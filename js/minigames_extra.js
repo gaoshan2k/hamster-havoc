@@ -20,6 +20,11 @@ window.HH.MINIGAMES_EXTRA = (() => {
     const targets = []; // { kind:'ship'|'barrel'|'keg'|'tentacle', x, y, vx, hp, maxHp, r, shootT, rivalIdx }
     let spawnT = 0.5;
     let krakenActive = false;
+    const seaForts = [
+      { x: 205, y: 185, hp: 3, maxHp: 3, respawnT: 0 },
+      { x: 695, y: 185, hp: 3, maxHp: 3, respawnT: 0 }
+    ];
+    const whirlpools = [{ x: 350, y: 290 }, { x: 560, y: 290 }];
 
     g.btnHost.innerHTML = `
       <button id="pr-fire" type="button" class="act-btn h-8 px-3.5 rounded-lg bg-[#f05228] text-white font-black cursor-pointer">💥 CANNON (Spc)</button>
@@ -234,6 +239,30 @@ window.HH.MINIGAMES_EXTRA = (() => {
           }
         }
 
+        // Interactive Sea-Fort Powder-Keg Towers!
+        seaForts.forEach(ft => {
+          if (ft.respawnT > 0) {
+            ft.respawnT -= dt;
+            if (ft.respawnT <= 0) ft.hp = ft.maxHp;
+            return;
+          }
+          for (let i = myShots.length - 1; i >= 0; i--) {
+            const s = myShots[i];
+            if (Math.hypot(s.x - ft.x, s.y - ft.y) < 36) {
+              myShots.splice(i, 1); ft.hp--;
+              A.bumper(); g.particles.burst(ft.x, ft.y, '#f97316', 10, 170);
+              if (ft.hp <= 0) {
+                ft.respawnT = 6.5; sinks++;
+                const pts = Math.round(90 * g.goldMult); score += pts;
+                A.boom(); g.shake(0.28); g.hitstop(0.04);
+                g.particles.burst(ft.x, ft.y, '#facc15', 28, 300);
+                g.particles.ring(ft.x, ft.y, '#ef4444', 120, 0.45);
+                g.particles.text(ft.x, ft.y - 34, `🏰 FORT KABOOM +${pts}!!`, '#facc15', 20);
+              }
+              break;
+            }
+          }
+        });
         if (timeLeft <= 0) g.finishGame(score, `${sinks} ships & targets sunk`);
       },
       draw(now) {
@@ -256,6 +285,28 @@ window.HH.MINIGAMES_EXTRA = (() => {
           }
           ctx.lineTo(g.W, g.H); ctx.closePath(); ctx.fill();
         }
+
+        // Swirling Ocean Whirlpools + Floating Sea-Fort Cannon Towers!
+        whirlpools.forEach(wp => {
+          ctx.save(); ctx.translate(wp.x, wp.y); ctx.rotate(t * 3.5);
+          ctx.strokeStyle = 'rgba(125,211,252,0.55)'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.ellipse(0, 0, 32, 12, 0, 0, Math.PI * 1.6); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(0, 0, 18, 7, 0, Math.PI * 0.5, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        });
+        seaForts.forEach(ft => {
+          if (ft.respawnT > 0) return;
+          const bob = Math.sin(t * 3 + ft.x) * 4;
+          const fy = ft.y + bob;
+          ctx.fillStyle = '#475569'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
+          G.roundRect(ctx, ft.x - 28, fy - 24, 56, 48, 8); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#dc2626'; ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2;
+          G.roundRect(ctx, ft.x - 14, fy - 36, 28, 18, 4); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#fde047'; ctx.font = '900 10px monospace'; ctx.textAlign = 'center';
+          ctx.fillText('KEG', ft.x, fy - 24);
+          ctx.fillStyle = '#18181b'; ctx.fillRect(ft.x - 22, fy + 28, 44, 6);
+          ctx.fillStyle = '#f97316'; ctx.fillRect(ft.x - 22, fy + 28, 44 * (ft.hp / ft.maxHp), 6);
+        });
 
         // Draw Targets (Ships, Barrels, Kegs, Kraken Tentacles)
         targets.forEach(tg => {
@@ -342,6 +393,11 @@ window.HH.MINIGAMES_EXTRA = (() => {
     let rune = { x: g.W * 0.72, y: g.H * 0.52, active: true, cd: 0 };
 
     const enemies = []; // { kind:'rat'|'mage'|'knight', x, y, hp, maxHp, r, spd, shootT, hitCd, rival }
+    const colPillars = [
+      { x: 265, y: 195, r: 22 }, { x: 635, y: 195, r: 22 },
+      { x: 265, y: 365, r: 22 }, { x: 635, y: 365, r: 22 }
+    ];
+    let spikeTimer = 3.0, spikesUp = 0;
     const bolts = [];   // { x, y, vx, vy, friendly }
     let spawnT = 0.4;
 
@@ -528,6 +584,29 @@ window.HH.MINIGAMES_EXTRA = (() => {
           }
         }
 
+        // Marble Pillars block enemy fireballs + Retractable Center Spike Trap Grate!
+        for (let i = bolts.length - 1; i >= 0; i--) {
+          if (!bolts[i].friendly && colPillars.some(cp => Math.hypot(bolts[i].x - cp.x, bolts[i].y - cp.y) < cp.r + 6)) {
+            g.particles.burst(bolts[i].x, bolts[i].y, '#e2e8f0', 6, 120);
+            bolts.splice(i, 1);
+          }
+        }
+        spikeTimer -= dt;
+        if (spikeTimer <= 0) {
+          spikeTimer = 4.5; spikesUp = 1.15; A.zap();
+          g.particles.ring(g.W / 2, g.H / 2 + 20, '#ef4444', 72, 0.35);
+        }
+        if (spikesUp > 0) {
+          spikesUp -= dt;
+          for (let i = enemies.length - 1; i >= 0; i--) {
+            if (Math.hypot(enemies[i].x - g.W / 2, enemies[i].y - (g.H / 2 + 20)) < 58) {
+              kos++; const pts = Math.round(50 * g.goldMult); score += pts; A.ko();
+              g.particles.burst(enemies[i].x, enemies[i].y, '#ef4444', 16, 200);
+              g.particles.text(enemies[i].x, enemies[i].y - 18, `🩸 SPIKE TRAP +${pts}!`, '#facc15', 16);
+              enemies.splice(i, 1);
+            }
+          }
+        }
         if (timeLeft <= 0) g.finishGame(score, `${kos} KOs · ${parries} parries`);
       },
       draw(now) {
@@ -543,6 +622,20 @@ window.HH.MINIGAMES_EXTRA = (() => {
         ctx.beginPath(); ctx.arc(g.W / 2, g.H / 2 + 20, 75, 0, Math.PI * 2); ctx.stroke();
 
         if (rune.active) { ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(rune.x, rune.y + Math.sin(now / 160) * 5, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#18181b'; ctx.font = '900 12px monospace'; ctx.textAlign = 'center'; ctx.fillText('⚡', rune.x, rune.y + 5); }
+        // Center Retractable Spike Trap Grate + 4 Marble Colosseum Pillars!
+        ctx.save();
+        ctx.fillStyle = spikesUp > 0 ? '#991b1b' : spikeTimer < 1.1 ? '#7c2d12' : '#334155';
+        ctx.strokeStyle = spikesUp > 0 ? '#ef4444' : '#94a3b8'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(g.W / 2, g.H / 2 + 20, 48, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = spikesUp > 0 ? '#facc15' : '#94a3b8'; ctx.font = '900 11px monospace'; ctx.textAlign = 'center';
+        ctx.fillText(spikesUp > 0 ? '▲ SPIKES UP! ▲' : spikeTimer < 1.1 ? '⚠️ ARMED!' : 'TRAP GRATE', g.W / 2, g.H / 2 + 24);
+        ctx.restore();
+        colPillars.forEach(cp => {
+          ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(cp.x, cp.y, cp.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.arc(cp.x - 4, cp.y - 4, cp.r * 0.55, 0, Math.PI * 2); ctx.fill();
+        });
+
         // Enemies
         enemies.forEach(e => {
           if (e.kind === 'knight' && e.rival) {
@@ -611,6 +704,14 @@ window.HH.MINIGAMES_EXTRA = (() => {
     const cruiser = { active: false, x: g.W + 120, y: 260, hp: 18, maxHp: 18, shootT: 1.5, dir: 1, kos: 0 };
     const eShots = [];
     let spawnT = 0.4;
+    const warpRings = [
+      { x: 340, y: 155, cd: 0 },
+      { x: 340, y: 385, cd: 0 }
+    ];
+    const satellites = [
+      { x: 520, y: 140, activeT: 0, fireCd: 0 },
+      { x: 520, y: 400, activeT: 0, fireCd: 0 }
+    ];
 
     g.btnHost.innerHTML = `
       <button id="jp-dash" type="button" class="act-btn h-8 px-3.5 rounded-lg bg-[#38bdf8] text-[#082f49] font-black cursor-pointer">🚀 DASH (Space)</button>
@@ -806,6 +907,34 @@ window.HH.MINIGAMES_EXTRA = (() => {
           }
         }
 
+        // Hyper Warp-Ring Accelerator Gates + Hackable Orbiting Defense Satellites!
+        warpRings.forEach(wr => {
+          if (wr.cd > 0) wr.cd -= dt;
+          if (wr.cd <= 0 && Math.hypot(px - wr.x, py - wr.y) < 38) {
+            wr.cd = 4.2; dashT = Math.max(dashT, 0.75);
+            const pts = Math.round(40 * g.goldMult); score += pts; A.warp();
+            g.particles.ring(wr.x, wr.y, '#38bdf8', 90, 0.4);
+            g.particles.text(wr.x, wr.y - 26, `🌀 WARP RING +${pts}!`, '#38bdf8', 17);
+          }
+        });
+        satellites.forEach(sat => {
+          if (sat.activeT > 0) {
+            sat.activeT -= dt; sat.fireCd -= dt;
+            if (sat.fireCd <= 0) {
+              sat.fireCd = 0.36;
+              const tx = cruiser.active ? cruiser.x : (rocks[0]?.x ?? g.W - 60);
+              const ty = cruiser.active ? cruiser.y : (rocks[0]?.y ?? sat.y);
+              const a = Math.atan2(ty - sat.y, tx - sat.x);
+              shots.push({ x: sat.x, y: sat.y, vx: Math.cos(a) * 680, vy: Math.sin(a) * 680 });
+              A.turret();
+            }
+          } else if (Math.hypot(px - sat.x, py - sat.y) < 34) {
+            sat.activeT = 7.0; sat.fireCd = 0.1;
+            score += Math.round(30 * g.goldMult); A.levelup();
+            g.particles.ring(sat.x, sat.y, '#4ade80', 75, 0.4);
+            g.particles.text(sat.x, sat.y - 24, '🛰️ SATELLITE HACKED +30!', '#4ade80', 15);
+          }
+        });
         if (timeLeft <= 0) g.finishGame(score, `${rocksBroken} asteroids · ${cruiser.kos} cruisers`);
       },
       draw(now) {
@@ -822,6 +951,20 @@ window.HH.MINIGAMES_EXTRA = (() => {
           ctx.fillStyle = i % 3 === 0 ? '#38bdf8' : '#e2e8f0';
           ctx.fillRect(sx, sy, 2 + (i % 3), 2);
         }
+
+        // Glowing Hyper Warp-Ring Gates & Defense Satellite Turrets!
+        warpRings.forEach(wr => {
+          ctx.strokeStyle = wr.cd <= 0 ? '#38bdf8' : 'rgba(148,163,184,0.35)'; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.ellipse(wr.x, wr.y, 16, 36, 0, 0, Math.PI * 2); ctx.stroke();
+        });
+        satellites.forEach(sat => {
+          ctx.fillStyle = sat.activeT > 0 ? '#065f46' : '#1e293b';
+          ctx.strokeStyle = sat.activeT > 0 ? '#4ade80' : '#facc15'; ctx.lineWidth = 3;
+          G.roundRect(ctx, sat.x - 16, sat.y - 16, 32, 32, 8); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#38bdf8'; ctx.fillRect(sat.x - 30, sat.y - 6, 12, 12); ctx.fillRect(sat.x + 18, sat.y - 6, 12, 12);
+          ctx.fillStyle = sat.activeT > 0 ? '#4ade80' : '#facc15'; ctx.font = '900 9px monospace'; ctx.textAlign = 'center';
+          ctx.fillText(sat.activeT > 0 ? 'ONLINE' : '🛰️HACK', sat.x, sat.y + 28);
+        });
 
         // Gems
         gems.forEach(gm => {
@@ -907,6 +1050,16 @@ window.HH.MINIGAMES_EXTRA = (() => {
     ];
     // Center Dragon-Cat Boss!
     const boss = { x: 450, y: 215, r: 42, hp: 10, maxHp: 10, glow: 0 };
+
+    // Twin Slingshot Kickers + Side Treasure Spinner Gates!
+    const kickers = [
+      { x: LEFT + 52, y: 382, glow: 0, dirX: 1 },
+      { x: RIGHT - 52, y: 382, glow: 0, dirX: -1 }
+    ];
+    const spinners = [
+      { x: LEFT + 38, y: 265, spin: 0, cd: 0 },
+      { x: RIGHT - 38, y: 265, spin: 0, cd: 0 }
+    ];
 
     // Twin Flippers
     let leftFlip = 0, rightFlip = 0;
@@ -1099,6 +1252,29 @@ window.HH.MINIGAMES_EXTRA = (() => {
           }
         }
 
+        // Slingshot Kickers & Treasure Spinner Lanes!
+        kickers.forEach(k => {
+          if (k.glow > 0) k.glow -= dt;
+          balls.forEach(b => {
+            if (Math.hypot(b.x - k.x, b.y - k.y) < 34) {
+              b.vx = k.dirX * 420; b.vy = -440; k.glow = 0.25; bumperHits++;
+              const pts = Math.round(18 * g.goldMult); score += pts; A.bumper();
+              g.particles.burst(k.x, k.y, '#ec4899', 10, 170);
+              g.particles.text(k.x, k.y - 20, `SLING +${pts}!`, '#f472b6', 14);
+            }
+          });
+        });
+        spinners.forEach(sp => {
+          if (sp.spin > 0) sp.spin = Math.max(0, sp.spin - dt * 6);
+          if (sp.cd > 0) sp.cd -= dt;
+          balls.forEach(b => {
+            if (sp.cd <= 0 && Math.hypot(b.x - sp.x, b.y - sp.y) < 28) {
+              sp.cd = 0.55; sp.spin = 10;
+              const pts = Math.round(25 * g.goldMult); score += pts; A.coin();
+              g.particles.text(sp.x, sp.y - 16, `🌀 SPIN +${pts}!`, '#facc15', 14);
+            }
+          });
+        });
         if (timeLeft <= 0) g.finishGame(score, `${bossKOs} boss KOs · ${bumperHits} bumper hits`);
       },
       draw(now) {
@@ -1123,6 +1299,23 @@ window.HH.MINIGAMES_EXTRA = (() => {
           G.roundRect(ctx, tg.x - 24, tg.y - 10, 48, 20, 6); ctx.fill(); ctx.stroke();
           ctx.fillStyle = '#fff'; ctx.font = '900 10px monospace'; ctx.textAlign = 'center';
           ctx.fillText(tg.hit ? 'LIT!' : 'MULTI', tg.x, tg.y + 3);
+        });
+
+        // Side Slingshot Kickers & Treasure Spinner Gates!
+        kickers.forEach(k => {
+          ctx.fillStyle = k.glow > 0 ? '#ffffff' : '#ec4899'; ctx.strokeStyle = '#fbcfe8'; ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(k.x - k.dirX * 18, k.y - 28);
+          ctx.lineTo(k.x + k.dirX * 22, k.y + 18);
+          ctx.lineTo(k.x - k.dirX * 18, k.y + 22);
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+        });
+        spinners.forEach(sp => {
+          ctx.save(); ctx.translate(sp.x, sp.y);
+          ctx.strokeStyle = '#facc15'; ctx.lineWidth = 4;
+          const h = 14 * Math.abs(Math.cos(sp.spin * 2 + now / 220)) + 4;
+          ctx.fillStyle = '#38bdf8'; ctx.fillRect(-18, -h / 2, 36, h); ctx.strokeRect(-18, -h / 2, 36, h);
+          ctx.restore();
         });
 
         // Glowing Magma Bumpers

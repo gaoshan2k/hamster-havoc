@@ -86,6 +86,14 @@ window.HH.MINIGAMES_ULTRA = (() => {
 
     const shells = [];   // { x, y, vx, vy, friendly, r }
     const mortars = [];  // { sx, sy, tx, ty, t, dur }
+    const bunkerTurrets = [
+      { x: 530, y: 540, activeT: 0, fireCd: 0 },
+      { x: 1270, y: 540, activeT: 0, fireCd: 0 }
+    ];
+    const repairDepots = [
+      { x: 260, y: 540, cd: 0 },
+      { x: 1540, y: 540, cd: 0 }
+    ];
     let camX = px - g.W / 2, camY = py - g.H / 2;
 
     g.btnHost.innerHTML = `
@@ -277,6 +285,34 @@ window.HH.MINIGAMES_ULTRA = (() => {
         }
 
         wp.update(dt);
+        // Capturable Bunker Turrets & Repair Depot Garages!
+        bunkerTurrets.forEach(bt => {
+          if (bt.activeT > 0) {
+            bt.activeT -= dt; bt.fireCd -= dt;
+            if (bt.fireCd <= 0 && rivals.length > 0) {
+              bt.fireCd = 0.55;
+              let best = rivals[0], bd = 9999;
+              rivals.forEach(rv => { const d = Math.hypot(rv.x - bt.x, rv.y - bt.y); if (d < bd) { bd = d; best = rv; } });
+              const a = Math.atan2(best.y - bt.y, best.x - bt.x);
+              shells.push({ x: bt.x, y: bt.y, vx: Math.cos(a) * 640, vy: Math.sin(a) * 640, friendly: true, r: 7, bounces: 1 });
+              A.turret();
+            }
+          } else if (Math.hypot(px - bt.x, py - bt.y) < 48) {
+            bt.activeT = 8.0; bt.fireCd = 0.1;
+            const pts = Math.round(35 * g.goldMult); score += pts; A.levelup();
+            wp.ring(bt.x, bt.y, '#4ade80', 95, 0.45);
+            wp.text(bt.x, bt.y - 30, `📡 BUNKER CAPTURED +${pts}!`, '#4ade80', 17);
+          }
+        });
+        repairDepots.forEach(dp => {
+          if (dp.cd > 0) dp.cd -= dt;
+          if (dp.cd <= 0 && Math.hypot(px - dp.x, py - dp.y) < 46) {
+            dp.cd = 7.5; mortarCd = 0; tripleT = Math.max(tripleT, 5.0);
+            const pts = Math.round(35 * g.goldMult); score += pts; A.star();
+            wp.ring(dp.x, dp.y, '#38bdf8', 85, 0.4);
+            wp.text(dp.x, dp.y - 26, `🔧 DEPOT RELOAD +${pts}!`, '#38bdf8', 16);
+          }
+        });
         if (timeLeft <= 0) g.finishGame(score, `${wrecks} tanks wrecked`);
       },
       draw(now) {
@@ -296,6 +332,25 @@ window.HH.MINIGAMES_ULTRA = (() => {
         // Shrinking Plasma Storm Ring
         ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 8; ctx.setLineDash([20, 14]);
         ctx.beginPath(); ctx.arc(MW / 2, MH / 2, stormR, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+
+        // Iron Canyon Bridges & Capturable Radar Bunker Turrets + Repair Depots!
+        ctx.fillStyle = '#334155'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4;
+        G.roundRect(ctx, 845, 210, 110, 190, 8); ctx.fill(); ctx.stroke();
+        G.roundRect(ctx, 845, 700, 110, 190, 8); ctx.fill(); ctx.stroke();
+        bunkerTurrets.forEach(bt => {
+          ctx.fillStyle = bt.activeT > 0 ? '#14532d' : '#1e293b';
+          ctx.strokeStyle = bt.activeT > 0 ? '#4ade80' : '#facc15'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(bt.x, bt.y, 28, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = bt.activeT > 0 ? '#4ade80' : '#facc15'; ctx.font = '900 10px monospace'; ctx.textAlign = 'center';
+          ctx.fillText(bt.activeT > 0 ? `ON ${bt.activeT.toFixed(0)}s` : '📡CAPTURE', bt.x, bt.y + 42);
+        });
+        repairDepots.forEach(dp => {
+          ctx.fillStyle = dp.cd <= 0 ? '#0369a1' : '#1e293b';
+          ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+          G.roundRect(ctx, dp.x - 30, dp.y - 22, 60, 44, 8); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#fff'; ctx.font = '900 11px monospace'; ctx.textAlign = 'center';
+          ctx.fillText(dp.cd <= 0 ? '🔧DEPOT' : `${Math.ceil(dp.cd)}s`, dp.x, dp.y + 4);
+        });
 
         // Cover Bunkers
         walls.forEach(w => {
@@ -385,6 +440,17 @@ window.HH.MINIGAMES_ULTRA = (() => {
     const gems = [];
     const turrets = []; // { x, y, life, fireCd }
     let spawnT = 0.25;
+    const teslas = [
+      { x: 520, y: 340, activeT: 0, zapCd: 0 },
+      { x: 1280, y: 340, activeT: 0, zapCd: 0 },
+      { x: 900, y: 810, activeT: 0, zapCd: 0 }
+    ];
+    const vats = [
+      { x: 640, y: 560, active: true, cd: 0 },
+      { x: 1160, y: 560, active: true, cd: 0 },
+      { x: 900, y: 260, active: true, cd: 0 },
+      { x: 900, y: 690, active: true, cd: 0 }
+    ];
 
     g.btnHost.innerHTML = `
       <button id="zm-nova" type="button" class="act-btn h-8 px-3.5 rounded-lg bg-[#38bdf8] text-[#082f49] font-black cursor-pointer">💥 SHOCKWAVE (Spc)</button>
@@ -587,6 +653,52 @@ window.HH.MINIGAMES_ULTRA = (() => {
           wp.text(px, py - 42, `📦 SUPPLY DROP → LVL ${level} (+75)!!`, '#facc15', 21);
         }
         wp.update(dt);
+        // Activatable Tesla Coil Towers + Shootable Explosive Cheese-Vats!
+        teslas.forEach(tl => {
+          if (tl.activeT > 0) {
+            tl.activeT -= dt; tl.zapCd -= dt;
+            if (tl.zapCd <= 0) {
+              tl.zapCd = 0.42;
+              let zapped = 0;
+              for (let i = zombies.length - 1; i >= 0 && zapped < 3; i--) {
+                const z = zombies[i];
+                if (Math.hypot(z.x - tl.x, z.y - tl.y) < 230) {
+                  z.hp -= 2; zapped++;
+                  wp.ring(z.x, z.y, '#38bdf8', 35, 0.2);
+                  if (z.hp <= 0) {
+                    kills++; score += Math.round(18 * g.goldMult);
+                    gems.push({ x: z.x, y: z.y, val: 1 });
+                    zombies.splice(i, 1);
+                  }
+                }
+              }
+              if (zapped > 0) A.zap();
+            }
+          } else if (Math.hypot(px - tl.x, py - tl.y) < 48) {
+            tl.activeT = 7.5; tl.zapCd = 0.05;
+            score += Math.round(30 * g.goldMult); A.levelup();
+            wp.ring(tl.x, tl.y, '#38bdf8', 110, 0.45);
+            wp.text(tl.x, tl.y - 30, '⚡ TESLA COIL ACTIVE +30!', '#38bdf8', 17);
+          }
+        });
+        vats.forEach(vt => {
+          if (!vt.active) { vt.cd -= dt; if (vt.cd <= 0) vt.active = true; return; }
+          const hit = shots.some(s => Math.hypot(s.x - vt.x, s.y - vt.y) < 30) || Math.hypot(px - vt.x, py - vt.y) < 38;
+          if (hit) {
+            vt.active = false; vt.cd = 8.0;
+            const pts = Math.round(60 * g.goldMult); score += pts;
+            A.boom(); g.shake(0.28);
+            wp.ring(vt.x, vt.y, '#facc15', 195, 0.45);
+            wp.burst(vt.x, vt.y, '#f97316', 26, 280);
+            wp.text(vt.x, vt.y - 26, `🧀 VAT BLAST +${pts}!!`, '#facc15', 20);
+            for (let i = zombies.length - 1; i >= 0; i--) {
+              if (Math.hypot(zombies[i].x - vt.x, zombies[i].y - vt.y) < 195) {
+                kills++; gems.push({ x: zombies[i].x, y: zombies[i].y, val: 1 });
+                zombies.splice(i, 1);
+              }
+            }
+          }
+        });
         if (timeLeft <= 0) g.finishGame(score, `LVL ${level} · ${kills} zombies blasted`);
       },
       draw(now) {
@@ -602,6 +714,22 @@ window.HH.MINIGAMES_ULTRA = (() => {
         ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 6; ctx.strokeRect(4, 4, MW - 8, MH - 8);
 
         if (supply.active) { ctx.fillStyle = '#eab308'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; G.roundRect(ctx, supply.x - 18, supply.y - 18, 36, 36, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#18181b'; ctx.font = '900 11px monospace'; ctx.textAlign = 'center'; ctx.fillText('LVL+', supply.x, supply.y + 4); }
+        // Tesla Coil Towers & Explosive Radioactive Cheese-Vats!
+        teslas.forEach(tl => {
+          ctx.fillStyle = tl.activeT > 0 ? '#0369a1' : '#1e293b';
+          ctx.strokeStyle = tl.activeT > 0 ? '#38bdf8' : '#64748b'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(tl.x, tl.y, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#38bdf8'; ctx.font = '900 11px monospace'; ctx.textAlign = 'center';
+          ctx.fillText(tl.activeT > 0 ? `⚡${tl.activeT.toFixed(0)}s` : '⚡TESLA', tl.x, tl.y + 4);
+        });
+        vats.forEach(vt => {
+          if (!vt.active) return;
+          ctx.fillStyle = '#ca8a04'; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(vt.x, vt.y, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#18181b'; ctx.font = '900 10px monospace'; ctx.textAlign = 'center';
+          ctx.fillText('🧀TNT', vt.x, vt.y + 4);
+        });
+
         // XP Gems
         gems.forEach(gm => {
           ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(gm.x, gm.y, gm.val > 1 ? 8 : 5.5, 0, Math.PI * 2); ctx.fill();
@@ -673,6 +801,14 @@ window.HH.MINIGAMES_ULTRA = (() => {
     const ramps = [
       { x: 480, y: 340, r: 46 }, { x: 1320, y: 340, r: 46 },
       { x: 480, y: 760, r: 46 }, { x: 1320, y: 760, r: 46 }
+    ];
+    const crushers = [
+      { x: 700, y: 550, r: 38 },
+      { x: 1100, y: 550, r: 38 }
+    ];
+    const fuelDepots = [
+      { x: 900, y: 210, cd: 0 },
+      { x: 900, y: 890, cd: 0 }
     ];
     const junk = [];
     for (let i = 0; i < 12; i++) {
@@ -808,6 +944,25 @@ window.HH.MINIGAMES_ULTRA = (() => {
         }
 
         wp.update(dt);
+        // Spinning Crusher Bumper Pillars + Pit-Lane Nitro Fuel Depots!
+        crushers.forEach(cr => {
+          const d = Math.hypot(px - cr.x, py - cr.y);
+          if (d < cr.r + 28) {
+            const nx = (px - cr.x) / (d || 1), ny = (py - cr.y) / (d || 1);
+            vx = nx * 460; vy = ny * 460;
+            score += 15; A.bumper(); g.shake(0.14);
+            wp.burst(cr.x + nx * cr.r, cr.y + ny * cr.r, '#facc15', 12, 200);
+          }
+        });
+        fuelDepots.forEach(fd => {
+          if (fd.cd > 0) fd.cd -= dt;
+          if (fd.cd <= 0 && Math.hypot(px - fd.x, py - fd.y) < 46) {
+            fd.cd = 6.0; nitroCd = 0; nitroT = Math.max(nitroT, 1.0);
+            const pts = Math.round(35 * g.goldMult); score += pts; A.rev();
+            wp.ring(fd.x, fd.y, '#22c55e', 90, 0.4);
+            wp.text(fd.x, fd.y - 26, `⛽ NITRO DEPOT +${pts}!`, '#4ade80', 17);
+          }
+        });
         if (timeLeft <= 0) g.finishGame(score, `${kos} T-Bone KOs · ${stunts} ramp stunts`);
       },
       draw(now) {
@@ -822,7 +977,27 @@ window.HH.MINIGAMES_ULTRA = (() => {
         ctx.beginPath(); ctx.ellipse(MW / 2, MH / 2, MW * 0.42, MH * 0.4, 0, 0, Math.PI * 2); ctx.stroke();
         ctx.strokeStyle = '#f97316'; ctx.lineWidth = 10; ctx.strokeRect(5, 5, MW - 10, MH - 10);
 
-        // Flaming Stunt Ramps
+        // Spinning Crusher Bumper Pillars & Nitro Fuel Depots!
+        crushers.forEach(cr => {
+          ctx.save(); ctx.translate(cr.x, cr.y); ctx.rotate(now / 260);
+          ctx.fillStyle = '#334155'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(0, 0, cr.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = '#f97316'; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.moveTo(-cr.r - 10, 0); ctx.lineTo(cr.r + 10, 0); ctx.moveTo(0, -cr.r - 10); ctx.lineTo(0, cr.r + 10); ctx.stroke();
+          ctx.restore();
+        });
+        fuelDepots.forEach(fd => {
+          ctx.fillStyle = fd.cd <= 0 ? '#15803d' : '#1e293b'; ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 3;
+          G.roundRect(ctx, fd.x - 32, fd.y - 22, 64, 44, 8); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#fff'; ctx.font = '900 11px monospace'; ctx.textAlign = 'center';
+          ctx.fillText(fd.cd <= 0 ? '⛽NITRO' : `${Math.ceil(fd.cd)}s`, fd.x, fd.y + 4);
+        });
+
+        // Flaming Stunt Ramps (with Overhead Circus Fire Rings!)
+        ramps.forEach(rm => {
+          ctx.strokeStyle = '#facc15'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(rm.x, rm.y - 34, 24, 0, Math.PI * 2); ctx.stroke();
+        });
         ramps.forEach(rm => {
           ctx.fillStyle = '#ea580c'; ctx.strokeStyle = '#fde047'; ctx.lineWidth = 4;
           G.roundRect(ctx, rm.x - 38, rm.y - 24, 76, 48, 10); ctx.fill(); ctx.stroke();
@@ -905,6 +1080,11 @@ window.HH.MINIGAMES_ULTRA = (() => {
     for (let i = 0; i < 6; i++) spawnBandit(i);
 
     const blimp = { x: MW * 0.72, y: MH * 0.35, hp: 16, maxHp: 16, shootT: 1.4 };
+    const islands = [
+      { x: 460, y: 310, r: 70, hp: 4, maxHp: 4, respawnT: 0 },
+      { x: 1540, y: 330, r: 70, hp: 4, maxHp: 4, respawnT: 0 },
+      { x: 1000, y: 890, r: 70, hp: 4, maxHp: 4, respawnT: 0 }
+    ];
     const bullets = [];
     const missiles = []; // { x, y, vx, vy, life }
     const eShots = [];
@@ -1097,6 +1277,27 @@ window.HH.MINIGAMES_ULTRA = (() => {
         }
 
         wp.update(dt);
+        // Floating Sky-Island Fortress Radar Dishes (+75 RADAR KO!)
+        islands.forEach(isl => {
+          if (isl.respawnT > 0) { isl.respawnT -= dt; if (isl.respawnT <= 0) isl.hp = isl.maxHp; return; }
+          const hitList = [bullets, missiles];
+          hitList.forEach(arr => {
+            for (let i = arr.length - 1; i >= 0; i--) {
+              if (Math.hypot(arr[i].x - isl.x, arr[i].y - isl.y) < 42) {
+                arr.splice(i, 1); isl.hp -= (arr === missiles ? 2 : 1);
+                wp.burst(isl.x, isl.y, '#38bdf8', 10, 180); A.bumper();
+                if (isl.hp <= 0) {
+                  isl.respawnT = 7.5;
+                  const pts = Math.round(75 * g.goldMult); score += pts;
+                  A.boom(); g.shake(0.24);
+                  wp.ring(isl.x, isl.y, '#facc15', 110, 0.45);
+                  wp.text(isl.x, isl.y - 36, `🏝️ RADAR FORTRESS +${pts}!!`, '#facc15', 19);
+                  break;
+                }
+              }
+            }
+          });
+        });
         if (timeLeft <= 0) g.finishGame(score, `${acesDown} ace jets · ${blimpKOs} blimps`);
       },
       draw(now) {
@@ -1113,6 +1314,20 @@ window.HH.MINIGAMES_ULTRA = (() => {
         clouds.forEach(c => {
           ctx.fillStyle = 'rgba(255,255,255,0.28)';
           ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2); ctx.arc(c.x + c.r * 0.7, c.y + 8, c.r * 0.72, 0, Math.PI * 2); ctx.fill();
+        });
+
+        // Floating Sky-Island Fortresses with Spinning Anti-Air Radar Dishes!
+        islands.forEach(isl => {
+          ctx.fillStyle = '#15803d'; ctx.strokeStyle = '#78350f'; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.ellipse(isl.x, isl.y, isl.r, isl.r * 0.65, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          if (isl.respawnT <= 0) {
+            ctx.save(); ctx.translate(isl.x, isl.y - 6); ctx.rotate(now / 320);
+            ctx.fillStyle = '#cbd5e1'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.arc(0, 0, 22, -1.1, 1.1); ctx.lineTo(0, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.restore();
+            ctx.fillStyle = '#18181b'; ctx.fillRect(isl.x - 26, isl.y - 44, 52, 6);
+            ctx.fillStyle = '#facc15'; ctx.fillRect(isl.x - 26, isl.y - 44, 52 * (isl.hp / isl.maxHp), 6);
+          }
         });
 
         // Sky Rings

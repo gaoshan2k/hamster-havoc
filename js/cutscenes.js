@@ -1,4 +1,4 @@
-// Full-Viewport 900x520 Widescreen 3-Act Animated Story Cutscene Engine
+// Full-Viewport 900x520 Widescreen 4-Act High-Context Animated Story Cutscene Engine
 window.HH = window.HH || {};
 
 window.HH.CUTSCENE = (() => {
@@ -10,7 +10,7 @@ window.HH.CUTSCENE = (() => {
     const G = window.HH.GFX;
     const A = window.HH.Audio;
     const st = game.story;
-    const DURATION = 7.6; // 3 full dramatic acts!
+    const DURATION = 10.2; // 4 full dramatic story acts!
 
     A.setMusicMode(game.music || 'action');
 
@@ -18,8 +18,9 @@ window.HH.CUTSCENE = (() => {
       <div class="relative w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-[#0b0c12] shadow-xl">
         <div class="flex items-center justify-between gap-2 px-4 py-2 bg-[#141620] border-b border-white/10">
           <div class="flex items-center gap-2 min-w-0">
-            <span id="cut-pill" class="px-2.5 py-0.5 rounded-md bg-[#facc15] text-[#18181b] text-xs font-black tracking-wide shrink-0">ACT 1 · SETUP</span>
+            <span id="cut-pill" class="px-2.5 py-0.5 rounded-md bg-[#facc15] text-[#18181b] text-xs font-black tracking-wide shrink-0">ACT 1 · STORY</span>
             <span class="text-xs sm:text-sm font-extrabold text-white truncate">${game.name}</span>
+            ${st.location ? `<span class="hidden md:inline-block text-[11px] font-bold text-[#38bdf8] truncate">· 📍 ${st.location}</span>` : ''}
           </div>
           <button id="btn-skip-cut" type="button" class="act-btn h-7 px-3 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-extrabold cursor-pointer shrink-0">
             Skip ›
@@ -29,16 +30,20 @@ window.HH.CUTSCENE = (() => {
         <canvas id="cut-cv" width="${W}" height="${H}" class="w-full h-auto block"></canvas>
 
         <div class="p-3.5 sm:p-4 bg-[#141620] border-t border-white/10 space-y-2.5">
-          <div class="flex items-center justify-between gap-3 min-h-[38px]">
-            <p id="cut-sub" class="text-sm sm:text-base font-bold text-white leading-snug">${st.act1}</p>
+          <div class="flex items-center justify-between gap-3 min-h-[42px]">
+            <div class="space-y-1 min-w-0">
+              <p id="cut-sub" class="text-sm sm:text-base font-bold text-white leading-snug">${st.act1}</p>
+              ${st.structures ? `<div class="text-[11px] font-extrabold text-amber-300/90 truncate">🏗️ ARENA STRUCTURES: ${st.structures}</div>` : ''}
+            </div>
             <button id="btn-cut-go" type="button" class="hidden act-btn h-9 px-4 rounded-xl bg-[#facc15] text-[#18181b] text-xs font-black cursor-pointer shrink-0">
               PLAY NOW →
             </button>
           </div>
-          <div class="grid grid-cols-3 gap-2">
+          <div class="grid grid-cols-4 gap-2">
             <div class="h-1.5 rounded-full bg-white/15 overflow-hidden"><div id="cb1" class="h-full bg-[#facc15]" style="width:0%"></div></div>
             <div class="h-1.5 rounded-full bg-white/15 overflow-hidden"><div id="cb2" class="h-full bg-[#f05228]" style="width:0%"></div></div>
-            <div class="h-1.5 rounded-full bg-white/15 overflow-hidden"><div id="cb3" class="h-full bg-[#22c55e]" style="width:0%"></div></div>
+            <div class="h-1.5 rounded-full bg-white/15 overflow-hidden"><div id="cb3" class="h-full bg-[#38bdf8]" style="width:0%"></div></div>
+            <div class="h-1.5 rounded-full bg-white/15 overflow-hidden"><div id="cb4" class="h-full bg-[#22c55e]" style="width:0%"></div></div>
           </div>
         </div>
       </div>
@@ -46,7 +51,7 @@ window.HH.CUTSCENE = (() => {
 
     const cv = document.getElementById('cut-cv'), ctx = cv.getContext('2d');
     const pill = document.getElementById('cut-pill'), sub = document.getElementById('cut-sub');
-    const cb1 = document.getElementById('cb1'), cb2 = document.getElementById('cb2'), cb3 = document.getElementById('cb3');
+    const cb1 = document.getElementById('cb1'), cb2 = document.getElementById('cb2'), cb3 = document.getElementById('cb3'), cb4 = document.getElementById('cb4');
     const goBtn = document.getElementById('btn-cut-go');
     const players = state.players.slice(0, state.playerCount);
 
@@ -60,7 +65,7 @@ window.HH.CUTSCENE = (() => {
     document.getElementById('btn-skip-cut').addEventListener('click', finish);
     goBtn.addEventListener('click', finish);
     const onKey = e => {
-      if ((e.code === 'Space' || e.code === 'Enter') && performance.now() - started > 450) { e.preventDefault(); finish(); }
+      if ((e.code === 'Space' || e.code === 'Enter' || e.code === 'Escape') && performance.now() - started > 300) { e.preventDefault(); finish(); }
     };
     window.addEventListener('keydown', onKey);
     registerCleanup(() => { window.removeEventListener('keydown', onKey); cancelAnimationFrame(rafId); });
@@ -85,22 +90,33 @@ window.HH.CUTSCENE = (() => {
     }
 
     function draw(el) {
-      const act = el < 2.5 ? 1 : el < 5.1 ? 2 : 3;
-      const at = act === 1 ? el / 2.5 : act === 2 ? (el - 2.5) / 2.6 : Math.min(1, (el - 5.1) / 2.5);
+      const storyAct = el < 2.6 ? 1 : el < 5.2 ? 2 : el < 7.8 ? 3 : 4;
+      const storyAt = storyAct === 1 ? el / 2.6 : storyAct === 2 ? (el - 2.6) / 2.6 : storyAct === 3 ? (el - 5.2) / 2.6 : Math.min(1, (el - 7.8) / 2.4);
+      // Map 4 story acts cleanly into existing 3-stage scene animation curves (Act 3 & 4 both play peak action!)
+      const act = storyAct <= 2 ? storyAct : 3;
+      const at = storyAct <= 2 ? storyAt : Math.min(1, (el - 5.2) / 5.0);
 
-      if (act !== lastAct) {
-        lastAct = act;
-        pill.textContent = act === 1 ? 'ACT 1 · SETUP' : act === 2 ? 'ACT 2 · DANGER!' : 'ACT 3 · MISSION!';
-        pill.style.backgroundColor = act === 1 ? '#facc15' : act === 2 ? '#ef4444' : '#22c55e';
-        pill.style.color = act === 2 ? '#ffffff' : '#18181b';
-        sub.textContent = act === 1 ? st.act1 : act === 2 ? st.act2 : st.act3;
+      if (storyAct !== lastAct) {
+        lastAct = storyAct;
+        const pills = {
+          1: ['ACT 1 · STORY', '#facc15', '#18181b', st.act1],
+          2: ['ACT 2 · DANGER!', '#ef4444', '#ffffff', st.act2],
+          3: ['ACT 3 · ARENA TECH', '#38bdf8', '#082f49', st.act3],
+          4: ['ACT 4 · MISSION!', '#22c55e', '#052e16', st.act4 || st.act3]
+        };
+        const cfg = pills[storyAct];
+        pill.textContent = cfg[0];
+        pill.style.backgroundColor = cfg[1];
+        pill.style.color = cfg[2];
+        sub.textContent = cfg[3];
       }
-      cb1.style.width = `${Math.min(100, (el / 2.5) * 100)}%`;
-      cb2.style.width = `${Math.max(0, Math.min(100, ((el - 2.5) / 2.6) * 100))}%`;
-      cb3.style.width = `${Math.max(0, Math.min(100, ((el - 5.1) / 2.5) * 100))}%`;
+      cb1.style.width = `${Math.min(100, (el / 2.6) * 100)}%`;
+      cb2.style.width = `${Math.max(0, Math.min(100, ((el - 2.6) / 2.6) * 100))}%`;
+      cb3.style.width = `${Math.max(0, Math.min(100, ((el - 5.2) / 2.6) * 100))}%`;
+      cb4.style.width = `${Math.max(0, Math.min(100, ((el - 7.8) / 2.4) * 100))}%`;
 
       ctx.clearRect(0, 0, W, H);
-      const shake = (act === 2 && at > 0.3 && at < 0.6) ? (Math.random() - 0.5) * 11 : 0;
+      const shake = (storyAct === 2 && storyAt > 0.25 && storyAt < 0.6) ? (Math.random() - 0.5) * 11 : 0;
       ctx.save();
       ctx.translate(shake, shake * 0.6);
 
@@ -519,34 +535,64 @@ window.HH.CUTSCENE = (() => {
         drawSquad(335, players.length > 5 ? 0.8 : 1.0, el, (i, fx) => ({ y: 335 - (act === 3 ? at * 155 : Math.abs(Math.sin(el * 5 + i)) * 55) }));
       }
 
-      // Rival Dialogue Bubbles in Act 1 & Act 2
-      if (act === 1 && at > 0.3) {
-        G.drawComicBubble(ctx, W * 0.34, H - 158, `${players[0].name}: "${st.say1}"`, W);
-      } else if (act === 2 && at > 0.25) {
+      // 3-Character Squad Comic Dialogue Bubbles across Acts 1, 2 & 3!
+      if (storyAct === 1 && storyAt > 0.25) {
+        G.drawComicBubble(ctx, W * 0.32, H - 158, `${players[0].name}: "${st.say1}"`, W);
+      } else if (storyAct === 2 && storyAt > 0.22) {
         const p2 = players[Math.min(1, players.length - 1)];
-        G.drawComicBubble(ctx, W * 0.66, H - 158, `${p2.name}: "${st.say2}"`, W);
+        G.drawComicBubble(ctx, W * 0.68, H - 158, `${p2.name}: "${st.say2}"`, W);
+      } else if (storyAct === 3 && storyAt > 0.2 && st.say3) {
+        const p3 = players[Math.min(2, players.length - 1)];
+        G.drawComicBubble(ctx, W * 0.50, H - 158, `${p3.name}: "${st.say3}"`, W);
       }
 
       ctx.restore();
 
-      // Cinematic Letterbox + Act 3 Mission Card
-      ctx.fillStyle = 'rgba(0,0,0,0.42)';
+      // Cinematic Letterbox + High-Context Intel Overlays for Every Act!
+      ctx.fillStyle = 'rgba(0,0,0,0.48)';
       ctx.fillRect(0, 0, W, 18); ctx.fillRect(0, H - 18, W, 18);
-      if (act === 3) {
-        ctx.fillStyle = 'rgba(12,14,22,0.9)';
-        G.roundRect(ctx, 70, 30, W - 140, 44, 16); ctx.fill();
+
+      if (storyAct === 1 && st.location) {
+        ctx.fillStyle = 'rgba(10,14,26,0.88)';
+        G.roundRect(ctx, 26, 26, 520, 46, 12); ctx.fill();
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#facc15'; ctx.font = '900 11px ui-monospace, monospace';
+        ctx.fillText(`📍 LOCATION: ${st.location}`, 40, 41);
+        ctx.fillStyle = '#94a3b8'; ctx.font = '800 11px ui-monospace, monospace';
+        ctx.fillText(`⚠️ THREAT: ${st.threat || 'HIGH-OCTANE RIVAL CHAOS'}`, 40, 58);
+      } else if (storyAct === 2 && st.threat) {
+        ctx.fillStyle = 'rgba(30,10,16,0.9)';
+        G.roundRect(ctx, 130, 26, W - 260, 42, 12); ctx.fill();
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#fca5a5'; ctx.font = '900 14px ui-monospace, monospace';
+        ctx.fillText(`🚨 THREAT ALERT: ${st.threat}`, W / 2, 47);
+      } else if (storyAct === 3 && st.structures) {
+        ctx.fillStyle = 'rgba(8,22,38,0.92)';
+        G.roundRect(ctx, 42, 26, W - 84, 46, 14); ctx.fill();
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#38bdf8'; ctx.font = '900 11px ui-monospace, monospace';
+        ctx.fillText('🏗️ INTERACTIVE ARENA STRUCTURES INTEL', W / 2, 40);
+        ctx.fillStyle = '#ffffff'; ctx.font = '800 13px -apple-system, sans-serif';
+        ctx.fillText(st.structures, W / 2, 58);
+      } else if (storyAct === 4) {
+        ctx.fillStyle = 'rgba(12,18,24,0.94)';
+        G.roundRect(ctx, 48, 26, W - 96, 46, 16); ctx.fill();
         ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 2.5; ctx.stroke();
-        ctx.font = '900 16px -apple-system, sans-serif'; ctx.fillStyle = '#4ade80'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(st.act3, W / 2, 52);
+        ctx.font = '900 15px -apple-system, sans-serif'; ctx.fillStyle = '#4ade80'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(st.act4 || st.act3, W / 2, 49);
       }
     }
 
     function tick(now) {
       const el = (now - started) / 1000;
       cue('a1', 0.15, el, () => A.squeak());
-      cue('a2', 2.55, el, () => A.alert());
-      cue('a2b', 3.4, el, () => A.boom());
-      cue('a3', 5.15, el, () => A.perfect());
+      cue('a2', 2.65, el, () => A.alert());
+      cue('a2b', 3.45, el, () => A.boom());
+      cue('a3', 5.25, el, () => A.squeak());
+      cue('a4', 7.85, el, () => A.perfect());
       draw(Math.min(DURATION, el));
       if (el >= DURATION && !done) {
         goBtn.classList.remove('hidden');

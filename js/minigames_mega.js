@@ -95,6 +95,7 @@ window.HH.MINIGAMES_MEGA = (() => {
     let nextRoofX = 1040;
     const hooks = [];      // { x, y, used }
     const ninjas = [];     // { x, y, hp, throwT, roofY }
+    const toriis = [{ x: 420, y: 380, used: false }]; // Glowing Neon Torii Shrine Gates!
     const scrolls = [];    // { x, y, kind }
     const shurikens = [];  // { x, y, vx, vy, friendly }
     const petals = Array.from({ length: 24 }, () => ({
@@ -123,6 +124,10 @@ window.HH.MINIGAMES_MEGA = (() => {
       // Golden Scrolls along the arc & roof
       for (let i = 0; i < 3; i++) {
         scrolls.push({ x: rx + 50 + i * 58, y: y - 34 - (i === 1 ? 26 : 0), kind: i === 1 ? 'scroll' : 'coin' });
+      }
+      // Neon Torii Shrine Gate on rooftop (dash through for +35 & Katana reset!)
+      if (Math.random() < 0.65) {
+        toriis.push({ x: rx + w * 0.35, y, used: false });
       }
       // Robo-Ninja guard on roof
       if (Math.random() < 0.85) {
@@ -210,6 +215,16 @@ window.HH.MINIGAMES_MEGA = (() => {
         nextRoofX -= dx;
         for (const r of roofs) r.x -= dx;
         for (const h of hooks) h.x -= dx;
+        for (const tr of toriis) {
+          tr.x -= dx;
+          if (!tr.used && Math.abs(tr.x - px) < 28 && Math.abs((tr.y - 36) - py) < 48) {
+            tr.used = true; dashCd = 0;
+            const pts = Math.round(35 * g.goldMult); score += pts; A.star();
+            g.particles.ring(tr.x, tr.y - 34, '#ec4899', 75, 0.38);
+            g.particles.text(tr.x, tr.y - 68, `⛩️ TORII SHRINE +${pts} · KATANA READY!`, '#facc15', 15);
+          }
+        }
+        while (toriis.length > 0 && toriis[0].x < -90) toriis.shift();
         for (const n of ninjas) n.x -= dx;
         for (const s of scrolls) s.x -= dx;
         while (nextRoofX < g.W + 420) spawnRoofChunk();
@@ -429,6 +444,15 @@ window.HH.MINIGAMES_MEGA = (() => {
           }
         }
 
+        // Glowing Neon Torii Shrine Gates on Rooftops!
+        for (const tr of toriis) {
+          ctx.fillStyle = tr.used ? '#22c55e' : '#dc2626';
+          ctx.fillRect(tr.x - 24, tr.y - 66, 8, 66); ctx.fillRect(tr.x + 16, tr.y - 66, 8, 66);
+          ctx.fillStyle = tr.used ? '#4ade80' : '#facc15';
+          G.roundRect(ctx, tr.x - 34, tr.y - 74, 68, 10, 4); ctx.fill();
+          ctx.fillRect(tr.x - 26, tr.y - 54, 52, 6);
+        }
+
         // Overhead Lantern Grapple Hooks
         for (const h of hooks) {
           ctx.strokeStyle = 'rgba(250,204,21,0.35)'; ctx.lineWidth = 2;
@@ -551,6 +575,15 @@ window.HH.MINIGAMES_MEGA = (() => {
 
     const cells = [];   // Power cells dropped from buildings
     const rockets = []; // Player homing rockets
+    const reactors = [
+      { x: 460, y: 340, alive: true, cd: 0 },
+      { x: 1340, y: 340, alive: true, cd: 0 },
+      { x: 900, y: 860, alive: true, cd: 0 }
+    ];
+    const helipads = [
+      { x: 460, y: 780, cd: 0 },
+      { x: 1340, y: 780, cd: 0 }
+    ];
     const fireballs = []; // Kaiju plasma breath
     const shockwaves = [];
 
@@ -689,6 +722,31 @@ window.HH.MINIGAMES_MEGA = (() => {
           });
         }
 
+        // Smash Nuclear Reactor Cooling Towers (+80 EMP Meltdown!) & Recharge on Mech Helipads!
+        reactors.forEach(rc => {
+          if (!rc.alive) { rc.cd -= dt; if (rc.cd <= 0) rc.alive = true; return; }
+          if (Math.hypot(px - rc.x, py - rc.y) < 62) {
+            rc.alive = false; rc.cd = 9.0;
+            const pts = Math.round(80 * g.goldMult); score += pts;
+            A.boom(); g.shake(0.32); g.hitstop(0.05);
+            shockwaves.push({ x: rc.x, y: rc.y, r: 30, maxR: 280, life: 0.45 });
+            wp.burst(rc.x, rc.y, '#4ade80', 30, 320, 0.6);
+            wp.text(rc.x, rc.y - 30, `☢️ REACTOR MELTDOWN +${pts}!!`, '#4ade80', 22);
+            for (let ki = kaijus.length - 1; ki >= 0; ki--) {
+              if (Math.hypot(kaijus[ki].x - rc.x, kaijus[ki].y - rc.y) < 310) damageKaiju(kaijus[ki], 2, ki);
+            }
+          }
+        });
+        helipads.forEach(hp => {
+          if (hp.cd > 0) hp.cd -= dt;
+          if (hp.cd <= 0 && Math.hypot(px - hp.x, py - hp.y) < 52) {
+            hp.cd = 6.5; rocketCd = 0; stompCd = 0;
+            const pts = Math.round(30 * g.goldMult); score += pts; A.levelup();
+            wp.ring(hp.x, hp.y, '#38bdf8', 95, 0.4);
+            wp.text(hp.x, hp.y - 26, `🚁 HELIPAD RELOAD +${pts}!`, '#38bdf8', 17);
+          }
+        });
+
         // Collect Power Cells
         const pull = g.magnetOn ? 160 : 48;
         for (let i = cells.length - 1; i >= 0; i--) {
@@ -811,6 +869,21 @@ window.HH.MINIGAMES_MEGA = (() => {
         for (let gy = 0; gy <= MH; gy += 220) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(MW, gy); ctx.stroke(); }
         ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 6; ctx.strokeRect(18, 18, MW - 36, MH - 36);
 
+        // Mech-Repair Helipads & Nuclear Reactor Cooling Towers!
+        for (const hp of helipads) {
+          ctx.fillStyle = hp.cd <= 0 ? '#0c4a6e' : '#1e293b'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(hp.x, hp.y, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#facc15'; ctx.font = '900 22px monospace'; ctx.textAlign = 'center';
+          ctx.fillText('H', hp.x, hp.y + 8);
+        }
+        for (const rc of reactors) {
+          if (!rc.alive) continue;
+          ctx.fillStyle = '#14532d'; ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(rc.x, rc.y, 32, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#4ade80'; ctx.font = '900 11px monospace'; ctx.textAlign = 'center';
+          ctx.fillText('☢️CORE', rc.x, rc.y + 4);
+        }
+
         // Skyscrapers
         for (const b of buildings) {
           ctx.fillStyle = 'rgba(0,0,0,0.45)';
@@ -929,7 +1002,8 @@ window.HH.MINIGAMES_MEGA = (() => {
           if ((r === 0 || r === ROWS - 1) && (c === 0 || c === COLS - 1)) continue;
           const x = OX + c * HEX_W + (r % 2 ? HEX_W / 2 : 0);
           const y = OY + r * HEX_H;
-          tiles.push({ x, y, state: 'solid', timer: 0 }); // solid | cracking | gone
+          const isTramp = (r === 2 || r === 4) && (c === 2 || c === COLS - 3);
+          tiles.push({ x, y, state: 'solid', timer: 0, tramp: isTramp }); // solid | cracking | gone
         }
       }
       return tiles;
@@ -1057,7 +1131,11 @@ window.HH.MINIGAMES_MEGA = (() => {
         if (jumpT <= 0) {
           const under = findTile(curGrid, px, py);
           if (under) {
-            if (under.state === 'solid') { under.state = 'cracking'; under.timer = 0.65; }
+            if (under.tramp) {
+              jumpT = 0.72; score += Math.round(20 * g.goldMult); A.boing();
+              g.particles.ring(under.x, under.y, '#c084fc', 65, 0.35);
+              g.particles.text(under.x, under.y - 24, '🟣 TRAMPOLINE +20!', '#e879f9', 15);
+            } else if (under.state === 'solid') { under.state = 'cracking'; under.timer = 0.65; }
           } else {
             // Fell through gap!
             if (floor > 1) {
@@ -1181,9 +1259,9 @@ window.HH.MINIGAMES_MEGA = (() => {
           ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fill();
           // Main hex face
           drawHex(ctx, t.x, t.y, HEX_R - 2);
-          ctx.fillStyle = cracking ? (Math.sin(t.timer * 34) > 0 ? '#ef4444' : '#ffffff') : fMeta.fill;
+          ctx.fillStyle = t.tramp ? '#9333ea' : cracking ? (Math.sin(t.timer * 34) > 0 ? '#ef4444' : '#ffffff') : fMeta.fill;
           ctx.fill();
-          ctx.strokeStyle = cracking ? '#fef08a' : fMeta.stroke;
+          ctx.strokeStyle = t.tramp ? '#f0abfc' : cracking ? '#fef08a' : fMeta.stroke;
           ctx.lineWidth = 2.5; ctx.stroke();
           ctx.restore();
         }
@@ -1253,7 +1331,10 @@ window.HH.MINIGAMES_MEGA = (() => {
 
     let px = cellCenter(0, 0).x, py = cellCenter(0, 0).y;
     let faceX = 1, faceY = 0;
-    let fireRange = 2, maxBombs = 2, speedBoost = 1, hurtCd = 0;
+    let fireRange = 2, maxBombs = 2, speedBoost = 1, hurtCd = 0, teleCd = 0;
+    const telePads = [{ c: 2, r: 0 }, { c: 10, r: 6 }];
+    const vaults = [{ c: 6, r: 2, alive: true }, { c: 6, r: 4, alive: true }];
+    grid[0][2] = 0; grid[6][10] = 0; grid[2][6] = 0; grid[4][6] = 0;
     let spWas = false, eWas = false;
 
     const bombs = [];    // { c, r, x, y, fuse, range, owner, vx, vy }
@@ -1347,6 +1428,38 @@ window.HH.MINIGAMES_MEGA = (() => {
         }
         if (hurtCd > 0) hurtCd -= dt;
 
+        if (teleCd > 0) teleCd -= dt;
+        const pCur = toCell(px, py);
+        if (pCur.r === 2 && !isBlocked(toCell(px + 20, py).c, 2)) px = Math.min(OX + COLS * CELL - 20, px + 85 * dt);
+        if (pCur.r === 4 && !isBlocked(toCell(px - 20, py).c, 4)) px = Math.max(OX + 20, px - 85 * dt);
+        bombs.forEach(b => {
+          if (b.vx === 0 && b.vy === 0) {
+            if (b.r === 2) b.vx = 180;
+            else if (b.r === 4) b.vx = -180;
+          }
+        });
+        if (teleCd <= 0) {
+          for (let ti = 0; ti < telePads.length; ti++) {
+            const tp = telePads[ti];
+            if (pCur.c === tp.c && pCur.r === tp.r) {
+              const dst = cellCenter(telePads[1 - ti].c, telePads[1 - ti].r);
+              px = dst.x; py = dst.y; teleCd = 2.8; score += 15; A.warp();
+              g.particles.ring(dst.x, dst.y, '#a855f7', 65, 0.35);
+              g.particles.text(dst.x, dst.y - 22, '🌀 WARP PAD +15!', '#e879f9', 15);
+              break;
+            }
+          }
+        }
+        vaults.forEach(vt => {
+          if (!vt.alive) return;
+          if (blasts.some(bl => bl.c === vt.c && bl.r === vt.r)) {
+            vt.alive = false;
+            const pts = Math.round(90 * g.goldMult); score += pts; A.crown();
+            const pt = cellCenter(vt.c, vt.r);
+            g.particles.burst(pt.x, pt.y, '#facc15', 22, 220, 0.5);
+            g.particles.text(pt.x, pt.y - 22, `💰 GOLD VAULT +${pts}!!`, '#facc15', 19);
+          }
+        });
         const spNow = !!g.keys.Space, eNow = !!(g.keys.KeyE || g.keys.ShiftLeft);
         if (spNow && !spWas) dropBomb(px, py, 'player', fireRange);
         if (eNow && !eWas) kickBomb();
@@ -1522,6 +1635,33 @@ window.HH.MINIGAMES_MEGA = (() => {
           }
         }
 
+        // Conveyor Belt Speed Lanes, Paired Teleporters & Golden Vault Chests!
+        for (let c = 0; c < COLS; c++) {
+          if (grid[2][c] === 0) {
+            ctx.fillStyle = 'rgba(56,189,248,0.16)'; ctx.fillRect(OX + c * CELL + 2, OY + 2 * CELL + 8, CELL - 4, CELL - 16);
+            ctx.fillStyle = '#38bdf8'; ctx.font = '900 13px monospace'; ctx.textAlign = 'center';
+            ctx.fillText('>>', OX + c * CELL + CELL / 2, OY + 2 * CELL + CELL / 2 + 4);
+          }
+          if (grid[4][c] === 0) {
+            ctx.fillStyle = 'rgba(236,72,153,0.16)'; ctx.fillRect(OX + c * CELL + 2, OY + 4 * CELL + 8, CELL - 4, CELL - 16);
+            ctx.fillStyle = '#f472b6'; ctx.font = '900 13px monospace'; ctx.textAlign = 'center';
+            ctx.fillText('<<', OX + c * CELL + CELL / 2, OY + 4 * CELL + CELL / 2 + 4);
+          }
+        }
+        telePads.forEach(tp => {
+          const pt = cellCenter(tp.c, tp.r);
+          ctx.fillStyle = teleCd <= 0 ? '#581c87' : '#1e293b'; ctx.strokeStyle = '#e879f9'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(pt.x, pt.y, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.font = '16px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🌀', pt.x, pt.y + 6);
+        });
+        vaults.forEach(vt => {
+          if (!vt.alive) return;
+          const pt = cellCenter(vt.c, vt.r);
+          ctx.fillStyle = '#ca8a04'; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 3;
+          G.roundRect(ctx, pt.x - 20, pt.y - 18, 40, 36, 7); ctx.fill(); ctx.stroke();
+          ctx.font = '18px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('💰', pt.x, pt.y + 6);
+        });
+
         // Pickups
         for (const pk of pickups) {
           const pt = cellCenter(pk.c, pk.r);
@@ -1602,6 +1742,13 @@ window.HH.MINIGAMES_MEGA = (() => {
       { x: 350, y: 400, ang: -Math.PI * 0.34 }
     ];
 
+    const STUNT_RAMPS = [
+      { x: 1030, y: 190, cd: 0 },
+      { x: 1410, y: 845, cd: 0 }
+    ];
+    const PIN_POSTS = [
+      { x: 920, y: 545, r: 22 }, { x: 765, y: 690, r: 22 }, { x: 1085, y: 690, r: 22 }
+    ];
     let px = 370, py = 240, ang = -0.1, spd = 120;
     let nextGate = 0, turboT = 0, turboCd = 0, empCd = 0, empRing = 0;
     let camX = px - g.W / 2, camY = py - g.H / 2;
@@ -1706,6 +1853,26 @@ window.HH.MINIGAMES_MEGA = (() => {
           wp.burst(px - Math.cos(ang) * 22, py - Math.sin(ang) * 22, '#38bdf8', 2, 90, 0.2);
         }
 
+        // Neon Stunt Jump Ramps (+45 AIR STUNT!) & Hairpin Pinball Bumpers!
+        for (const sr of STUNT_RAMPS) {
+          if (sr.cd > 0) sr.cd -= dt;
+          if (sr.cd <= 0 && Math.hypot(sr.x - px, sr.y - py) < 58) {
+            sr.cd = 3.2; turboT = 1.35;
+            const pts = Math.round(45 * g.goldMult); score += pts; A.boing(); g.shake(0.18);
+            wp.ring(sr.x, sr.y, '#facc15', 95, 0.4);
+            wp.text(sr.x, sr.y - 26, `🚀 AIR STUNT +${pts}!!`, '#facc15', 19);
+          }
+        }
+        for (const pp of PIN_POSTS) {
+          const d = Math.hypot(px - pp.x, py - pp.y);
+          if (d < pp.r + 24) {
+            const nx = (px - pp.x) / (d || 1), ny = (py - pp.y) / (d || 1);
+            px = pp.x + nx * (pp.r + 28); py = pp.y + ny * (pp.r + 28);
+            spd = Math.max(spd, 340); score += 10; A.bumper();
+            wp.burst(pp.x, pp.y, '#38bdf8', 10, 180);
+          }
+        }
+
         // Boost Chevron Pads
         for (const bp of BOOST_PADS) {
           if (Math.hypot(bp.x - px, bp.y - py) < 54 && turboT < 0.4) {
@@ -1796,6 +1963,22 @@ window.HH.MINIGAMES_MEGA = (() => {
         // Inner cyan lane stripes
         traceLoop(); ctx.strokeStyle = 'rgba(56,189,248,0.45)'; ctx.lineWidth = 4; ctx.setLineDash([28, 22]); ctx.stroke();
         ctx.setLineDash([]);
+
+        // Stadium Grandstand Bleachers + Neon Stunt Jump Ramps + Hairpin Pinball Bumpers!
+        ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+        G.roundRect(ctx, 640, 35, 520, 48, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#facc15'; ctx.font = '900 14px monospace'; ctx.textAlign = 'center';
+        ctx.fillText('🏟️ CYBER-CIRCUIT GRANDSTAND', 900, 64);
+        for (const sr of STUNT_RAMPS) {
+          ctx.fillStyle = sr.cd <= 0 ? '#eab308' : '#713f12'; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 3;
+          G.roundRect(ctx, sr.x - 36, sr.y - 22, 72, 44, 8); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#18181b'; ctx.font = '900 12px monospace'; ctx.textAlign = 'center';
+          ctx.fillText('🚀RAMP', sr.x, sr.y + 4);
+        }
+        for (const pp of PIN_POSTS) {
+          ctx.fillStyle = '#0ea5e9'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(pp.x, pp.y, pp.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
 
         // Boost Chevron Pads
         for (const bp of BOOST_PADS) {
@@ -1910,7 +2093,7 @@ window.HH.MINIGAMES_MEGA = (() => {
           ? (i === 0 ? 110 + Math.random() * 210 : 470 + Math.random() * 220)
           : 130 + Math.random() * (g.W - 260 - w);
         const r = Math.random();
-        const kind = r < 0.20 ? 'spring' : r < 0.42 ? 'moving' : r < 0.60 ? 'crumble' : 'solid';
+        const kind = r < 0.14 ? 'cannon' : r < 0.30 ? 'spring' : r < 0.50 ? 'moving' : r < 0.66 ? 'crumble' : 'solid';
         platforms.push({
           x, y: highestPlatY, w, kind,
           vx: kind === 'moving' ? (Math.random() < 0.5 ? 1 : -1) * (105 + Math.random() * 60) : 0,
@@ -2017,7 +2200,13 @@ window.HH.MINIGAMES_MEGA = (() => {
           if (vy >= 0 && px + 16 > p.x && px - 16 < p.x + p.w && prevY + 20 <= p.y + 10 && py + 20 >= p.y) {
             py = p.y - 20;
             jumps = 0;
-            if (p.kind === 'spring') {
+            if (p.kind === 'cannon') {
+              vy = -1020; springsHit++; jumps = 2;
+              const pts = Math.round(55 * g.goldMult); score += pts;
+              A.cannon(); g.shake(0.22);
+              g.particles.burst(px, py - camY + 18, '#f97316', 18, 240, 0.45);
+              g.particles.text(px, py - camY - 26, `💣 CANNON BLAST +${pts}!!`, '#facc15', 18);
+            } else if (p.kind === 'spring') {
               vy = -790; springsHit++;
               score += Math.round(25 * g.goldMult);
               A.boing(); g.shake(0.14);
@@ -2115,11 +2304,16 @@ window.HH.MINIGAMES_MEGA = (() => {
         for (const p of platforms) {
           if (p.gone || p.y < camY - 60 || p.y > camY + g.H + 60) continue;
           const shakeX = p.crumble > 0 ? Math.sin(p.crumble * 60) * 4 : 0;
-          ctx.fillStyle = p.kind === 'spring' ? '#9333ea' : p.kind === 'moving' ? '#0284c7' : p.kind === 'crumble' ? '#b45309' : '#475569';
+          ctx.fillStyle = p.kind === 'cannon' ? '#1e293b' : p.kind === 'spring' ? '#9333ea' : p.kind === 'moving' ? '#0284c7' : p.kind === 'crumble' ? '#b45309' : '#475569';
           G.roundRect(ctx, p.x + shakeX, p.y, p.w, 18, 6); ctx.fill();
-          ctx.strokeStyle = p.kind === 'spring' ? '#f0abfc' : p.kind === 'moving' ? '#7dd3fc' : p.kind === 'crumble' ? '#fde68a' : '#94a3b8';
+          ctx.strokeStyle = p.kind === 'cannon' ? '#facc15' : p.kind === 'spring' ? '#f0abfc' : p.kind === 'moving' ? '#7dd3fc' : p.kind === 'crumble' ? '#fde68a' : '#94a3b8';
           ctx.lineWidth = 2.5; ctx.stroke();
-          if (p.kind === 'spring') {
+          if (p.kind === 'cannon') {
+            ctx.fillStyle = '#334155'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2.5;
+            G.roundRect(ctx, p.x + p.w / 2 - 14, p.y - 22, 28, 22, 5); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#facc15'; ctx.font = '900 10px monospace'; ctx.textAlign = 'center';
+            ctx.fillText('💣CANNON', p.x + p.w / 2, p.y - 27);
+          } else if (p.kind === 'spring') {
             ctx.fillStyle = '#e879f9'; ctx.font = '900 11px monospace'; ctx.textAlign = 'center';
             ctx.fillText('🍄 SPRING', p.x + p.w / 2, p.y - 5);
           }

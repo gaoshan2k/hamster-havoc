@@ -84,10 +84,14 @@ window.HH.DATA = (() => {
       controls: 'WASD / Arrows (or Drag) to Roll · Space / Click to Boost-Ram!',
       award: 'Arena Wrecker', music: 'action',
       story: {
-        act1: 'Welcome to the Floating Neon Sumo Deck! Every hamster & NPC locks into a titanium-grade Battle Ball!',
-        act2: 'WATCH THE EDGES! The arena shrinks every 6 seconds — grab Heavy Power Cores and detonate TNT barrels to launch rivals!',
-        act3: 'RAM RIVALS OFF THE EDGE (+60 KO) · GRAB CROWNS & HEAVY CORES!',
-        say1: 'Locking battle ball!!', say2: 'See ya over the edge!'
+        location: "SKULL VOLCANO STRAIT · STORMY TREASURE SEAS",
+        threat: "GIANT SEA-CAT KRAKEN & GOLDEN GHOST GALLEON",
+        structures: "Bobbing Sea-Fort Cannon Towers · Treasure Whirlpools · Powder-Keg Reefs · Broadside Cannons",
+        act1: "All hands on deck! Rival pirate crews just spotted the Floating Gold Armada sailing past Skull Volcano under a thunderstorm!",
+        act2: "SPLASH!! A Giant Sea-Cat Kraken and the cursed Golden Ghost Galleon rise from the waves while armored Sea-Fort Towers open fire!",
+        act3: "ARENA TECH: Blast the Sea-Fort Powder-Keg Towers for massive chain booms (+90), ride Whirlpool treasure tosses, and fire Triple Broadside (E)!",
+        act4: "DESTROY SEA-FORTS (+90) · SINK GHOST GALLEON · BLAST KRAKEN TENTACLES!",
+        say1: "Load the cheddar cannons — full broadside!", say2: "Aim for the powder keg on that Sea-Fort!", say3: "Kraken dead ahead — fire everything!!"
       }
     },
     {
@@ -96,10 +100,14 @@ window.HH.DATA = (() => {
       controls: 'WASD / Arrows to Move · Aim & Hold Click to Shoot · Space = Dodge Roll',
       award: 'Boss Slayer', music: 'boss',
       story: {
-        act1: 'CODE RED! Dr. Whiskers deployed his Giant Robo-Cat Mech and mini drone swarm to guard the Golden Seed Vault!',
-        act2: 'Grab green Rapid-Fire & blue Spread-Shot crates! Dodge homing yarn missiles and twin sweeping lasers!',
-        act3: 'SHATTER ALL 3 BOSS PHASES (+120) · DODGE ROLL (SPACE)!',
-        say1: 'Plasma blasters hot!', say2: 'Take down that mech!!'
+        location: "GOLDEN SEED VAULT · SECTOR 7 HANGAR",
+        threat: "DR. WHISKERS’ 40-FT ROBO-CAT MECH (3 PHASES)",
+        structures: "Blast-Proof Cover Bunkers · 2 Hackable Auto-Turret Towers · Spread-Shot Supply Crates",
+        act1: "CODE RED! Dr. Whiskers crashed through the Vault ceiling in his 40-ft Robo-Cat Mech to steal the island’s entire Golden Seed stash!",
+        act2: "Twin sweeping lasers and Homing Yarn Missiles lock onto the squad — duck behind the concrete Cover Bunkers before the blast hits!",
+        act3: "ARENA TECH: Step onto the glowing green Turret Pads on either flank to power up Friendly Plasma Turrets that automatically barrage the Mech!",
+        act4: "POWER UP FLANK TURRETS · USE BUNKER COVER · SHATTER ALL 3 BOSS PHASES (+120)!",
+        say1: "Dr. Whiskers broke into the Seed Vault!", say2: "Take cover behind those bunkers!!", say3: "Powering up the flank plasma turrets!"
       }
     },
     {
@@ -108,10 +116,14 @@ window.HH.DATA = (() => {
       controls: 'Space / Tap = Double-Jump · E / Shift = Air-Dash · Stomp Enemies!',
       award: 'Volcano Legend', music: 'action',
       story: {
-        act1: 'The Golden Volcano is erupting! All racers sprint across the high-altitude Magma Obby to reach the summit arch!',
-        act2: 'Chain-stomp slimes Mario-style for mega combos, fly through Golden Rings, and Air-Dash over lava geysers!',
-        act3: 'CHAIN STOMPS · FLY THROUGH GOLD RINGS (+45) · REACH THE SUMMIT!',
-        say1: 'First to the top wins!', say2: 'Stomp those slimes!!'
+        location: "MOUNT CHEDDAR VOLCANO · HIGH-ALTITUDE LAVA TRAIL",
+        threat: "ERUPTING MAGMA GEYSERS & SWINGING WRECKING BALLS",
+        structures: "Overhead Cyber Ziplines · Swinging Lava Pendulums · Spring Pads · Gold Checkpoint Arches",
+        act1: "Mount Cheddar is blowing its top! To escape the rising eruption, the squad must sprint across the floating Volcanic Sky-Obby!",
+        act2: "Patrol slimes, lava geysers, and swinging Iron Wrecking Balls guard the narrow stone ledges high above the bubbling magma!",
+        act3: "ARENA TECH: Jump up to latch onto glowing cyan Overhead Ziplines, chain-stomp slimes Mario-style (×4!), and sprint through Gold Checkpoint Arches!",
+        act4: "RIDE OVERHEAD ZIPLINES · CHAIN-STOMP SLIMES · FLY THROUGH GOLD RINGS (+45)!",
+        say1: "The volcano floor is cracking beneath us!", say2: "Jump onto that cyan Zipline cable!!", say3: "Chain-stomp those slimes to the summit!"
       }
     },
     {
@@ -120,10 +132,14 @@ window.HH.DATA = (() => {
       controls: 'W / S or ↑ / ↓ = Switch Lanes · Space = Jump · E / Shift = Fire Weapon / Nitro',
       award: 'Grand Prix Ace', music: 'action',
       story: {
-        act1: 'Engines roaring on the Mega-Wheel Combat Speedway! Mystery Item Boxes & Stunt Ramps line all 3 neon tracks!',
-        act2: 'Smash ? Boxes for Homing Cheese Shells & Lightning Zaps — launch off ramps onto the Sky Coin Track during FINAL LAP!',
-        act3: 'GRAB ? WEAPONS (E) · JUMP RAMPS TO SKY TRACK · SPIN OUT RIVALS!',
-        say1: 'Homing Cheese Shell locked!!', say2: 'See ya on the Sky Track!'
+        location: "MEGA-WHEEL COMBAT SPEEDWAY · 3-LANE NEON CIRCUIT",
+        threat: "ROLLING BOULDERS, OIL SLICKS & ARMED RIVAL KARTS",
+        structures: "Mystery ? Weapon Boxes · Stunt Ramps → Sky Coin Track · Breakable Barricades · Overpass Gates",
+        act1: "Engines screaming at the Mega-Wheel Combat Speedway! All racers tear down 3 neon turbo lanes packed with Mystery ? Item Boxes and highway structures!",
+        act2: "CHAOS ON THE TRACK! Rolling Boulders, purple Oil Slicks, and wooden Barricade Fences just dropped straight across the highway!",
+        act3: "ARENA TECH: Launch off yellow Stunt Ramps onto the Elevated Sky Coin Track, smash barricades with Nitro/Weapons, and charge through Pit-Stop Refill Pads!",
+        act4: "FIRE ? WEAPONS (E) · LAUNCH TO SKY TRACK · SMASH BARRICADES & SPIN OUT RIVALS!",
+        say1: "Mystery Box grabbed — Homing Cheese Shell!", say2: "Hit the yellow ramp to the Sky Track!!", say3: "Smash right through that barricade!"
       }
     },
     {
@@ -132,10 +148,14 @@ window.HH.DATA = (() => {
       controls: 'WASD / Arrows (or Drag) = Sneak · Space = Roll · E = Smoke Bomb',
       award: 'Vault Phantom', music: 'boss',
       story: {
-        act1: 'Midnight heist at the High-Security Cheese Museum! The Mega-Cheddar & Vault Diamond gleam behind moving lasers!',
-        act2: 'Step on cyan Security Terminals to stun Robo-Cat guards & disable lasers — pop purple Smoke Bombs (E) to vanish!',
-        act3: 'HACK TERMINALS · STEAL ARTIFACTS → DELIVER TO GREEN EXIT PAD!',
-        say1: 'Hacking the laser grid!', say2: 'Pop the smoke bomb!'
+        location: "GRAND CHEESE MUSEUM · HIGH-SECURITY LASER VAULT",
+        threat: "ROBO-CAT GUARDS & SWEEPING LASER GRIDS",
+        structures: "Cyan Security Hack Terminals · Paired Teleport Air-Vents · Glass Relic Cases · Exit Pad",
+        act1: "Midnight stealth mission! The priceless Mega-Cheddar and Vault Diamond sit locked behind laser walls inside the Grand Cheese Museum!",
+        act2: "SECURITY TRIPPED! Patrol Robo-Cats sweep the marble halls with red spotlights while triple laser beams seal off the treasure wing!",
+        act3: "ARENA TECH: Hack the cyan Security Terminal to disable lasers, dive through Paired Teleport Air-Vents (🌀) to skip guards, and smash side Display Cases!",
+        act4: "USE TELEPORT VENTS · HACK TERMINALS · POP SMOKE (E) · EXTRACT ARTIFACTS!",
+        say1: "Spotlights sweeping the main hall!", say2: "Dive into that Air-Vent to warp across!", say3: "Terminal hacked — grab the Mega-Cheddar!"
       }
     },
     {
@@ -144,10 +164,14 @@ window.HH.DATA = (() => {
       controls: 'A / D or ← / → (or Drag) = Skate · Space = Double-Ollie / 360 Flip',
       award: 'Skate Legend', music: 'action',
       story: {
-        act1: 'Alien Saucers & Laser Drones invaded the Multi-Tier Neon Skatepark — grab your rocket skateboard and climb high!',
-        act2: 'Leap across floating sky-platforms, bounce springs & moving rails while dodging rolling plasma mines and falling meteors!',
-        act3: 'CHAIN PLATFORM & RAIL COMBOS (×5) · EMP-BLAST THE MOTHERSHIP!',
-        say1: 'Hit that spring pad to the top deck!', say2: 'Watch out for plasma mines!'
+        location: "NEON SKY-SKATEPARK · ALIEN INVASION ZONE",
+        threat: "MOTHERSHIP BEAMS, LASER DRONES & PLASMA MINES",
+        structures: "5 Floating Decks · Moving Hover-Deck · Quarter-Pipes · Trick Hoops · Sonic Boombox · Springs",
+        act1: "Alien Saucers just descended over the Multi-Tier Neon Skatepark — grab your rocket skateboard and climb above the street!",
+        act2: "INVASION WAVE! Rolling Plasma Mines, hovering Laser Drones, and falling Space Meteors rain across the ramps while UFO tractor beams sweep below!",
+        act3: "ARENA TECH: Blast up Quarter-Pipe walls, jump through Floating Trick Hoops (+50), bounce off Springs, and grind past the Mega Boombox to blast enemies away!",
+        act4: "CHAIN PLATFORM & HOOP COMBOS (×5) · TRIGGER BOOMBOX BLAST · EMP THE UFO!",
+        say1: "Launch off the quarter-pipe to the top rail!", say2: "Jump through that glowing Trick Hoop!!", say3: "Hit the Boombox — clear the plasma mines!"
       }
     },
     {
@@ -168,10 +192,14 @@ window.HH.DATA = (() => {
       controls: 'WASD / Arrows = Move · Click / Space = Sword Slash & Parry · E = Fury Spin',
       award: 'Arena Champion', music: 'boss',
       story: {
-        act1: 'The roaring crowd shakes the Golden Colosseum! Your hamster draws a glowing Plasma Blade at center stage!',
-        act2: 'Waves of Clockwork Rats and Rival Gladiators charge in — time your sword slash to PARRY red energy bolts right back!',
-        act3: 'CHAIN SWORD COMBOS · PARRY BOLTS (+45) · UNLEASH FURY SPIN (E)!',
-        say1: 'My blade is charged!', say2: 'Time to parry that shot!'
+        location: "GOLDEN HAMSTER COLOSSEUM · CHAMPIONSHIP SAND",
+        threat: "CLOCKWORK RATS, SHIELD KNIGHTS & FIREBALL MAGES",
+        structures: "4 Marble Colosseum Pillars · Center Retractable Spike Trap · Lightning Blade Forge Runes",
+        act1: "60,000 hamsters roar in the Golden Colosseum! The arena gates slam shut and your fighter ignites a glowing Plasma Energy Blade!",
+        act2: "Wave after wave of Clockwork Rats and armored Shield Knights charge in — firing scorching red bolts across the arena floor!",
+        act3: "ARENA TECH: Use the 4 Marble Pillars to block shots, lure enemies onto the glowing Center Spike Trap (+50 KO), and grab Lightning Blade Runes!",
+        act4: "PARRY FIREBALLS (+45) · LURE FOES ONTO SPIKE TRAP · WHIRLWIND FURY (E)!",
+        say1: "Energy blade humming — bring on the wave!", say2: "Use the marble pillars for cover!", say3: "Lure them right over the center spikes!!"
       }
     },
     {
@@ -180,10 +208,14 @@ window.HH.DATA = (() => {
       controls: 'WASD / Arrows (or Drag) = Jetpack Thrust · Space = Hyper Shield Dash',
       award: 'Star Commander', music: 'action',
       story: {
-        act1: '3... 2... 1... LIFTOFF! The Hamster Star-Squad launches into the Neon Asteroid Belt with dual turbo jetpacks!',
-        act2: 'Crystal meteors shatter into glowing star gems — and the Space-Cat Cruiser warps in firing plasma barrages!',
-        act3: 'SHATTER ASTEROIDS · HYPER-DASH (SPACE) · DESTROY THE CRUISER!',
-        say1: 'Jetpacks at 100%!!', say2: 'Incoming Space-Cat Cruiser!'
+        location: "CRYSTAL ASTEROID BELT · ZERO-G ORBIT",
+        threat: "SPACE-CAT WAR CRUISER & SPLITTING METEORS",
+        structures: "2 Hyper Warp-Ring Gates · Hackable Defense Satellite Turrets · Crystal Meteor Clusters",
+        act1: "3... 2... 1... LIFTOFF! The Hamster Star-Squad blasts into Zero-G Orbit with twin turbo jetpacks and dual plasma blasters!",
+        act2: "WARP SIGNATURE DETECTED! A heavily armored Space-Cat Cruiser drops out of hyperspace flanked by splitting crystal asteroids!",
+        act3: "ARENA TECH: Fly through glowing Warp-Ring Gates (+40 speed burst), bump Defense Satellites to hack them friendly, and fire EMP Nova Bombs (E)!",
+        act4: "FLY THROUGH WARP RINGS · HACK SATELLITES · EMP NOVA (E) · WRECK THE CRUISER!",
+        say1: "Jetpacks burning hot in Zero-G!", say2: "Fly through that Warp Ring for boost!", say3: "Defense Satellite hacked — lighting up the Cruiser!"
       }
     },
     {
@@ -192,10 +224,14 @@ window.HH.DATA = (() => {
       controls: 'A / ← = Left Flipper · D / → = Right Flipper · Space = Boost Slam / Launch',
       award: 'Pinball Wizard', music: 'boss',
       story: {
-        act1: 'Deep inside Dragon-Cat Keep lies the Giant Lava Pinball Table — and your squad rolls straight into the shooter lane!',
-        act2: 'Smack all 3 glowing Drop Targets to trigger 3-BALL MULTIBALL Chaos and open the Dragon-Cat Boss’s magma shield!',
-        act3: 'FLIP LEFT/RIGHT (A/D) · TRIGGER MULTIBALL · SMASH THE BOSS!',
-        say1: 'Rolling into the bumper zone!', say2: 'MULTIBALL INCOMING!!'
+        location: "DRAGON-CAT KEEP · GIANT LAVA PINBALL HALL",
+        threat: "MAGMA-SHIELDED DRAGON-CAT BOSS",
+        structures: "Twin Flippers · Side Slingshot Kickers · Treasure Spinner Lanes · 5-Ball Super-Multiball",
+        act1: "Deep beneath Dragon-Cat Keep lies a colossal mechanical Lava Pinball Table — and your armored hamster rolls straight into the shooter lane!",
+        act2: "The Dragon-Cat Boss guards the top magma vault behind 3 Drop Targets while lava bumpers crackle across the steel playfield!",
+        act3: "ARENA TECH: Ricochet off twin Slingshot Kickers, rip through Side Spinner Gates (+25), and smash all Drop Targets to unleash 5-Ball SUPER-MULTIBALL!",
+        act4: "FLIP (A/D) · BOOST SLAM (SPACE) · TRIGGER 5-BALL MULTIBALL · KO THE DRAGON!",
+        say1: "Launching into the pinball launcher!", say2: "Hit those side spinner gates for mega pts!", say3: "FIVE-BALL MULTIBALL CHAOS UNLOCKED!!"
       }
     },
     {
@@ -204,10 +240,14 @@ window.HH.DATA = (() => {
       controls: 'WASD / Arrows = Drive Tank · Aim & Click / Space = Fire Cannon · E = Mega Mortar',
       award: 'Tank Commander', music: 'boss',
       story: {
-        act1: 'Rolling out into the GIANT Iron Canyon Battlefield! Every squad member deploys inside a custom turret-mounted Tank!',
-        act2: 'A shrinking Plasma Storm closes around the canyon! Blast crates for Triple-Shells and fire Mega Mortars (E) over walls!',
-        act3: 'WRECK RIVAL TANKS (+85) · BLAST CRATES · STAY INSIDE THE STORM RING!',
-        say1: 'Turret locked & loaded!', say2: 'Watch that Mega Mortar!!'
+        location: "IRON CANYON BATTLEFIELD · 1800PX GIANT WARZONE",
+        threat: "SHRINKING PLASMA STORM & 6 RIVAL BATTLE TANKS",
+        structures: "Capturable Bunker Turrets · Canyon Lava Bridges · Ricochet Stone Walls · Repair Depots",
+        act1: "Engines rumbling across the massive 1800px Iron Canyon! Every fighter deploys inside an armored Turret Tank with live Radar tracking!",
+        act2: "STORM CLOSING IN! A purple Plasma Storm shrinks around the canyon while rival tanks lob heavy shells over the stone bunkers!",
+        act3: "ARENA TECH: Capture glowing Bunker Turrets so they auto-fire at rivals, bounce Ricochet Shells off walls, and cross the Iron Bridges over lava trenches!",
+        act4: "CAPTURE BUNKER TURRETS · BOUNCE RICOCHETS · FIRE MEGA MORTARS (E)!",
+        say1: "Radar online — 6 enemy tanks spotted!", say2: "Capture that Bunker Turret on the flank!", say3: "Bank a ricochet shot off the bunker wall!!"
       }
     },
     {
@@ -216,10 +256,14 @@ window.HH.DATA = (() => {
       controls: 'WASD / Arrows (or Drag) = Move & Auto-Shoot · Space = Shockwave · E = Auto-Turret',
       award: 'Swarm Survivor', music: 'boss',
       story: {
-        act1: 'OH NO! Someone spilled radioactive cheddar in the Old Cheese Factory — now swarms of Robo-Zombie Mice are loose!',
-        act2: 'Collect glowing blue XP Gems to LEVEL UP mid-match! Unlock Orbiting Sawblades, Twin Blasters & deploy Auto-Turrets (E)!',
-        act3: 'SCOOP XP TO LEVEL UP · DEPLOY TURRETS (E) · SURVIVE THE SWARM!',
-        say1: 'Leveling up to Sawblades!!', say2: 'Drop an Auto-Turret now!'
+        location: "OLD CHEDDAR FACTORY GRAVEYARD · 1800PX SWARM ZONE",
+        threat: "RADIOACTIVE ROBO-ZOMBIE MICE & GIANT BRUTE CATS",
+        structures: "3 Activatable Tesla Coil Towers · Explosive Cheese-Vats · Stone Mausoleums · Supply Crates",
+        act1: "BIOHAZARD ALERT! Radioactive cheddar spilled inside the Old Factory — now hundreds of Robo-Zombie Mice are swarming the graveyard!",
+        act2: "Giant Brute Cats stomp through the fog! Scoop blue XP Gems to level up mid-match into Orbiting Sawblades and Twin Plasma Cannons!",
+        act3: "ARENA TECH: Step near dormant Tesla Coil Towers to zap swarms with chain lightning, shoot Explosive Cheese-Vats (+60), and grab LVL+ Supply Crates!",
+        act4: "ACTIVATE TESLA COILS · DETONATE CHEESE-VATS · DEPLOY TURRETS (E) · LEVEL UP!",
+        say1: "Radioactive mice coming from every side!", say2: "Power up that Tesla Coil Tower — ZAP!!", say3: "Shoot the Explosive Cheese-Vat now!!"
       }
     },
     {
@@ -228,10 +272,14 @@ window.HH.DATA = (() => {
       controls: 'WASD / Arrows (or Drag) = Drive & Drift · Space = Nitro Ram Boost',
       award: 'Derby Destroyer', music: 'action',
       story: {
-        act1: 'START YOUR ENGINES! 60,000 cheering hamsters pack the Giant Dirt-Bowl Stadium for Monster Truck Demolition Derby!',
-        act2: 'Launch off flaming Stunt Jump Ramps, grab Spiked Grill Power-Ups, and Nitro-Slam Rival Trucks into scrap metal!',
-        act3: 'NITRO T-BONE RIVALS (+75) · LAUNCH STUNT RAMPS (+50) · CRUSH CARS!',
-        say1: 'CRUSHING TIME!!', say2: 'Hit that flaming stunt ramp!'
+        location: "THUNDERBOWL DIRT STADIUM · 1800PX MONSTER ARENA",
+        threat: "RIVAL MONSTER TRUCKS & EXPLOSIVE TNT BARRELS",
+        structures: "Flaming Stunt Ramps + Circus Fire Rings · Giant Spinning Bumper Pillars · Nitro Fuel Depots",
+        act1: "START YOUR ENGINES! 60,000 fans shake the massive 1800px Thunderbowl Stadium for Monster Truck Demolition Derby!",
+        act2: "Red TNT Fuel Barrels, flaming Stunt Ramps, and massive spinning Bumper Pillars fill the dirt bowl as 5 rival Monster Trucks rev to ram you!",
+        act3: "ARENA TECH: Launch off Stunt Ramps through Floating Rings of Fire (+65), smash TNT Barrels (+65 BOOM), and top off boost at Nitro Fuel Depots!",
+        act4: "NITRO T-BONE RIVALS (+75) · JUMP RINGS OF FIRE (+65) · SMASH TNT BARRELS!",
+        say1: "Monster tires spinning — CRUSHING TIME!!", say2: "Launch right through that Ring of Fire!", say3: "Nitro-slam him into the TNT barrels!!"
       }
     },
     {
@@ -240,10 +288,14 @@ window.HH.DATA = (() => {
       controls: 'WASD / Arrows (or Mouse) = Fly Jet · Space = Homing Missiles · E = Barrel Roll',
       award: 'Top Gun Ace', music: 'action',
       story: {
-        act1: 'Afterburners engaged! The Hamster Air-Squad blasts through the clouds into a GIANT open-sky dogfight!',
-        act2: 'Bandits on radar! Lock onto Rival Ace Jets with Homing Missiles (Space) and hunt down the Giant Sky-Cat Blimp!',
-        act3: 'FIRE HOMING MISSILES (SPACE) · BARREL ROLL (E) · SINK THE BLIMP!',
-        say1: 'Fox Two — missiles away!!', say2: 'Do a barrel roll!!'
+        location: "CLOUD CITADEL SKIES · 2000PX OPEN-AIR ZONE",
+        threat: "GIANT SKY-CAT BLIMP & RIVAL ACE SQUADRONS",
+        structures: "3 Floating Sky-Island Fortresses · Destructible Radar Dishes · Glowing Ace Sky-Rings",
+        act1: "AFTERBURNERS ENGAGED! The Hamster Air-Squad rockets above the clouds into a colossal 2000px sky battlefield!",
+        act2: "BANDITS ON RADAR! The Giant Sky-Cat Blimp cruises between Floating Sky-Islands escorted by rival fighter jets!",
+        act3: "ARENA TECH: Dive through glowing Ace Sky-Rings (+45 turbo bonus), bomb Enemy Radar Dishes (+75) on the Floating Islands, and fire 3-Missile Salvos (Space)!",
+        act4: "BOMB ISLAND RADARS (+75) · FLY ACE RINGS · 3-MISSILE SALVOS (SPACE) · SINK BLIMP!",
+        say1: "Fox Two — 3-missile cluster away!!", say2: "Bomb the radar dish on that floating island!", say3: "Barrel roll through the Ace Sky-Ring!!"
       }
     },
     {
@@ -252,10 +304,14 @@ window.HH.DATA = (() => {
       controls: 'Space / Tap = Double-Jump & Grapple Swing · E / Shift = Katana Dash-Slash',
       award: 'Shadow Shogun', music: 'action',
       story: {
-        act1: 'Midnight in Neon Tokyo! The Shogun Mech-Cat stole the Golden Scroll and fled across the skyscraper rooftops!',
-        act2: 'Latch onto glowing Lantern Hooks (Space) to swing over neon chasms and slice straight through Robo-Ninjas with Katana Dash (E)!',
-        act3: 'GRAPPLE SWING (SPACE) · KATANA DASH (E) · DEFEAT THE SHOGUN!',
-        say1: 'Grapple hook locked!!', say2: 'Feel my plasma katana!'
+        location: "NEON TOKYO SKYLINE · MIDNIGHT ROOFTOP CHASE",
+        threat: "SHOGUN MECH-CAT & CYBER-NINJA CLAN",
+        structures: "Lantern Grapple Hooks · Glowing Neon Torii Shrine Gates · Explosive Paper-Lantern Bombs",
+        act1: "Midnight in Neon Tokyo! The Shogun Mech-Cat raided the Dojo and fled across the high-rise skyscraper rooftops with the Golden Scroll!",
+        act2: "Cyber-Ninjas ambush from the neon towers while the hovering Shogun Mech-Cat rains triple red Kunai blades across the skyline!",
+        act3: "ARENA TECH: Latch onto Lantern Grapple Hooks (Space), dash through glowing Neon Torii Shrine Gates (+35 + instant Katana recharge!), and parry Kunai (E)!",
+        act4: "GRAPPLE SWING (SPACE) · DASH TORII GATES (+35) · KATANA SLASH & PARRY (E)!",
+        say1: "Shogun Mech-Cat spotted on the skyline!", say2: "Dash through that glowing Torii Gate!!", say3: "Grapple swing locked — Katana Dash!"
       }
     },
     {
@@ -264,10 +320,14 @@ window.HH.DATA = (() => {
       controls: 'WASD / Arrows = Stomp & Smash · Space = Seismic Pound · E = Rocket Salvo',
       award: 'Kaiju Crusher', music: 'boss',
       story: {
-        act1: 'ALERT!! Giant Robo-Kaiju Cats just landed in Downtown Cheese-City — deploy the 50-ft Hamster Mechs!',
-        act2: 'Crash straight through glowing skyscrapers for power cells, slam Seismic Shockwaves (Space) & launch 6-Rocket Salvos (E)!',
-        act3: 'SMASH SKYSCRAPERS · SEISMIC POUND (SPACE) · WRECK KAIJU BOSSES!',
-        say1: 'Mech reactor at 100%!!', say2: 'TIMBER — skyscraper down!'
+        location: "DOWNTOWN CHEESE-CITY · 1800PX DESTRUCTIBLE METRO",
+        threat: "4 GIANT KAIJU ROBO-CATS",
+        structures: "26 Destructible Skyscrapers · Nuclear Reactor Cooling Towers · Highway Bridges · Repair Helipads",
+        act1: "EMERGENCY SIREN!! Four towering Kaiju Robo-Cats just stomped into Downtown Cheese-City — launch the 50-ft Hamster Battle-Mechs!",
+        act2: "Plasma fireballs light up the downtown skyline as Kaiju bosses converge on your Mech from every avenue!",
+        act3: "ARENA TECH: Smash green Reactor Cooling Towers for a massive EMP Meltdown Blast (+80), recharge rockets at glowing Helipads, and flatten skyscrapers!",
+        act4: "SMASH REACTOR TOWERS (+80) · SEISMIC POUND (SPACE) · 6-ROCKET SALVO (E)!",
+        say1: "50-ft Battle-Mech reactor at 100%!!", say2: "Smash that green Reactor Tower for EMP!", say3: "TIMBER — skyscraper and Kaiju down!!"
       }
     },
     {
@@ -276,10 +336,14 @@ window.HH.DATA = (() => {
       controls: 'WASD / Arrows (or Drag) = Run · Space = Jump Gaps · E = Air-Dash',
       award: 'Hexagon King', music: 'action',
       story: {
-        act1: 'Three towering floors of glowing glass hexagons float high above the clouds — and all racers just dropped onto Floor 3!',
-        act2: 'DON’T STOP MOVING! Every tile cracks and vanishes after one step — cut off rival hamsters and leap across missing gaps!',
-        act3: 'CUT OFF RIVALS (+65 ELIM) · JUMP GAPS (SPACE) · STAY ALOFT!',
-        say1: 'The floor is disappearing!!', say2: 'Cutting off your path!'
+        location: "STRATOSPHERE HEX-TOWER · 3-LAYER SKY ARENA",
+        threat: "CRUMBLING GLASS HEXAGONS & CUT-THROAT RIVALS",
+        structures: "3 Crumbling Honeycomb Floors · Permanent Purple Trampoline Hexes · Floating Repair Orbs",
+        act1: "Three towering glass honeycomb floors float miles above the clouds — and the entire squad just parachuted onto Floor 3!",
+        act2: "DON’T STAND STILL! Every hexagon cracks and vanishes 0.7 seconds after a single footstep while 4 rivals race to cut off your path!",
+        act3: "ARENA TECH: Aim for permanent purple Sky-Trampoline Hexes that NEVER crumble and super-bounce you across massive gaps, plus Repair Orbs!",
+        act4: "USE TRAMPOLINE HEXES · CUT OFF RIVALS (+65) · JUMP (SPACE) & AIR-DASH (E)!",
+        say1: "Every tile we touch vanishes behind us!", say2: "Bounce off the purple Trampoline Hex!!", say3: "Cut off their lane — grab the Sky Crown!"
       }
     },
     {
@@ -288,10 +352,14 @@ window.HH.DATA = (() => {
       controls: 'WASD / Arrows = Move Maze · Space = Drop Bomb · E = Kick Bomb Forward',
       award: 'Demolition Ace', music: 'action',
       story: {
-        act1: 'Locked inside the Golden Block Labyrinth! Destructible treasure crates hide explosive Fire+ and Extra-Bomb upgrades!',
-        act2: 'Drop timed bombs (Space) to trigger huge chain-reaction cross-blasts — then KICK bombs (E) straight at Rival Hamsters!',
-        act3: 'COLLECT 🔥/💣 UPGRADES · CHAIN-BLAST RIVALS (+75) · DODGE BLASTS!',
-        say1: 'Fire in the hole!!', say2: 'Kicking this bomb right at ya!'
+        location: "GOLDEN BLOCK LABYRINTH · BLAST DUNGEON",
+        threat: "RIVAL BOMBER HAMSTERS & PATROL MAZE GOLEMS",
+        structures: "Conveyor Belt Speed Lanes · Paired Teleport Pads (🌀) · Armored Treasure Vaults · Crates",
+        act1: "Locked inside the Golden Block Labyrinth! Wooden crates hide blazing 🔥 Fire-Range+, 💣 Extra-Bomb+, and 👟 Turbo-Speed upgrades!",
+        act2: "Rival hamsters and purple Maze Golems patrol the stone corridors — one bomb spark triggers massive cross-lane chain reactions!",
+        act3: "ARENA TECH: Drop bombs on Conveyor Belts to launch them down corridors automatically, warp through Paired Teleport Pads (🌀), and crack Golden Vaults (+90)!",
+        act4: "DROP BOMBS ON CONVEYORS · KICK BOMBS (E) · CRACK GOLD VAULTS (+90)!",
+        say1: "Fire in the hole — chain blast incoming!", say2: "Drop that bomb right onto the Conveyor Belt!", say3: "Teleporting behind them — KICK BOMB!!"
       }
     },
     {
@@ -300,10 +368,14 @@ window.HH.DATA = (() => {
       controls: 'WASD / Arrows (or Drag) = Steer & Drift · Space = Turbo Boost · E = EMP Zap',
       award: 'Circuit Champion', music: 'action',
       story: {
-        act1: 'Lights out at the Neon Cyber-Circuit! A full 1800px looping racetrack with boost strips, hairpin turns & rival karts!',
-        act2: 'Hit every numbered Checkpoint Gate in order, fire Drift Turbo (Space) on straightaways, and EMP-Zap rivals (E) in tight corners!',
-        act3: 'CLEAR CHECKPOINTS (+40) · COMPLETE LAPS (+140) · EMP RIVALS (E)!',
-        say1: 'Taking the inside shortcut!!', say2: 'Full turbo through the apex!'
+        location: "NEON CYBER-CIRCUIT · 1800PX GRAND PRIX STADIUM",
+        threat: "5 RIVAL SPEEDSTER KARTS & HAIRPIN CHICANES",
+        structures: "8 Checkpoint Gates · Neon Stunt Jump Ramps · Hairpin Pinball Bumpers · Pit-Stop Turbo Arches",
+        act1: "LIGHTS OUT at the 1800px Neon Cyber-Circuit! A full looping stadium speedway packed with sweeping chicanes, bleachers, and rival karts!",
+        act2: "Five rival karts jostle bumper-to-bumper through the inner chicane — miss a gate or clip a hairpin wall and you lose the lead!",
+        act3: "ARENA TECH: Hit glowing yellow Neon Stunt Ramps (+45 air-boost), roar under Pit-Stop Turbo Arches, and zap rival packs with EMP Pulse (E)!",
+        act4: "HIT STUNT RAMPS (+45) · CLEAR GATES (+40) · LAP BONUS (+140) · EMP RIVALS (E)!",
+        say1: "Full throttle into Gate 1 — apex locked!", say2: "Hit that yellow Stunt Ramp on the straight!", say3: "EMP Pulse ready — spinning out the pack!!"
       }
     },
     {
@@ -312,10 +384,14 @@ window.HH.DATA = (() => {
       controls: 'A / D or ← / → = Run · Space = Double-Jump · E = Dash-Vault',
       award: 'Tower Conqueror', music: 'boss',
       story: {
-        act1: 'The moat just turned into rising magma! Sprint up the towering Dragon-Cat Castle to reach the Sky Treasure Hoard!',
-        act2: 'Bounce off purple Spring Mushrooms, leap across moving drawbridges & dodge fireballs breathed by the Dragon-Cat!',
-        act3: 'CLIMB HIGHER · BOUNCE MUSHROOMS · DODGE LAVA & FIREBALLS!',
-        say1: 'Lava’s rising — climb faster!!', say2: 'Winged Boots — I’m flying!'
+        location: "DRAGON-CAT FORTRESS · RISING MAGMA SPIRE",
+        threat: "RISING DRAGON MAGMA & HORIZONTAL FIREBALLS",
+        structures: "Iron Launch Cannons · Spring Mushrooms · Moving Drawbridges · Crumbling Ledges · Winged Boots",
+        act1: "The castle moat just erupted into rising molten magma! Sprint up the towering Dragon-Cat Fortress before the lava catches your tail!",
+        act2: "Crumbling stone ledges give way beneath your paws while the Dragon-Cat breathes blazing fireballs straight across the spire!",
+        act3: "ARENA TECH: Hop into Iron Launch Cannons mounted on tower ledges to rocket up 3 stories (+55!), bounce off Spring Mushrooms, and grab Winged Boots!",
+        act4: "BLAST IRON CANNONS (+55) · BOUNCE SPRINGS · DODGE FIREBALLS · CLIMB HIGH!",
+        say1: "Magma rising fast — keep climbing!!", say2: "Jump into that Iron Launch Cannon!!", say3: "Winged Boots grabbed — soaring past the lava!"
       }
     }
   ];
