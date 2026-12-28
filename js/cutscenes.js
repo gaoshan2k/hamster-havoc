@@ -1,0 +1,278 @@
+// Full-Viewport 900x520 Widescreen 3-Act Animated Story Cutscene Engine
+window.HH = window.HH || {};
+
+window.HH.CUTSCENE = (() => {
+  const W = 900, H = 520;
+
+  function mount(opts) {
+    const { container, state, game, onFinish, registerCleanup } = opts;
+    const D = window.HH.DATA;
+    const G = window.HH.GFX;
+    const A = window.HH.Audio;
+    const st = game.story;
+    const DURATION = 7.6; // 3 full dramatic acts!
+
+    A.setMusicMode(game.music || 'action');
+
+    container.innerHTML = `
+      <div class="relative w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-[#0b0c12] shadow-xl">
+        <div class="flex items-center justify-between gap-2 px-4 py-2 bg-[#141620] border-b border-white/10">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="cut-pill" class="px-2.5 py-0.5 rounded-md bg-[#facc15] text-[#18181b] text-xs font-black tracking-wide shrink-0">ACT 1 · SETUP</span>
+            <span class="text-xs sm:text-sm font-extrabold text-white truncate">${game.name}</span>
+          </div>
+          <button id="btn-skip-cut" type="button" class="act-btn h-7 px-3 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-extrabold cursor-pointer shrink-0">
+            Skip ›
+          </button>
+        </div>
+
+        <canvas id="cut-cv" width="${W}" height="${H}" class="w-full h-auto block"></canvas>
+
+        <div class="p-3.5 sm:p-4 bg-[#141620] border-t border-white/10 space-y-2.5">
+          <div class="flex items-center justify-between gap-3 min-h-[38px]">
+            <p id="cut-sub" class="text-sm sm:text-base font-bold text-white leading-snug">${st.act1}</p>
+            <button id="btn-cut-go" type="button" class="hidden act-btn h-9 px-4 rounded-xl bg-[#facc15] text-[#18181b] text-xs font-black cursor-pointer shrink-0">
+              PLAY NOW →
+            </button>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div class="h-1.5 rounded-full bg-white/15 overflow-hidden"><div id="cb1" class="h-full bg-[#facc15]" style="width:0%"></div></div>
+            <div class="h-1.5 rounded-full bg-white/15 overflow-hidden"><div id="cb2" class="h-full bg-[#f05228]" style="width:0%"></div></div>
+            <div class="h-1.5 rounded-full bg-white/15 overflow-hidden"><div id="cb3" class="h-full bg-[#22c55e]" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const cv = document.getElementById('cut-cv'), ctx = cv.getContext('2d');
+    const pill = document.getElementById('cut-pill'), sub = document.getElementById('cut-sub');
+    const cb1 = document.getElementById('cb1'), cb2 = document.getElementById('cb2'), cb3 = document.getElementById('cb3');
+    const goBtn = document.getElementById('btn-cut-go');
+    const players = state.players.slice(0, state.playerCount);
+
+    const started = performance.now();
+    let done = false, lastAct = 0, rafId = null;
+    const sfx = new Set();
+
+    const cue = (id, sec, el, fn) => { if (el >= sec && !sfx.has(id)) { sfx.add(id); fn(); } };
+    const finish = () => { if (done) return; done = true; A.click(); onFinish(); };
+
+    document.getElementById('btn-skip-cut').addEventListener('click', finish);
+    goBtn.addEventListener('click', finish);
+    const onKey = e => {
+      if ((e.code === 'Space' || e.code === 'Enter') && performance.now() - started > 450) { e.preventDefault(); finish(); }
+    };
+    window.addEventListener('keydown', onKey);
+    registerCleanup(() => { window.removeEventListener('keydown', onKey); cancelAnimationFrame(rafId); });
+
+    function drawSquad(y, scale, el, fn) {
+      const n = players.length;
+      const span = Math.min(680, n * 135);
+      const sx = (W - span) / 2 + span / (n * 2);
+      players.forEach((p, i) => {
+        const fx = sx + (i * span) / n;
+        const ex = fn ? fn(i, fx) : {};
+        G.drawFighter(ctx, ex.x ?? fx, ex.y ?? y, p, i, {
+          scale, facing: ex.facing ?? (i < n / 2 ? 1 : -1),
+          runCycle: ex.freeze ? 0 : el * 14 + i * 1.4,
+          expression: ex.expr ?? 'excited',
+          inBall: ex.inBall ?? false,
+          onSkateboard: ex.skate ?? false,
+          tilt: ex.tilt ?? 0,
+          nameTag: p.name
+        });
+      });
+    }
+
+    function draw(el) {
+      const act = el < 2.5 ? 1 : el < 5.1 ? 2 : 3;
+      const at = act === 1 ? el / 2.5 : act === 2 ? (el - 2.5) / 2.6 : Math.min(1, (el - 5.1) / 2.5);
+
+      if (act !== lastAct) {
+        lastAct = act;
+        pill.textContent = act === 1 ? 'ACT 1 · SETUP' : act === 2 ? 'ACT 2 · DANGER!' : 'ACT 3 · MISSION!';
+        pill.style.backgroundColor = act === 1 ? '#facc15' : act === 2 ? '#ef4444' : '#22c55e';
+        pill.style.color = act === 2 ? '#ffffff' : '#18181b';
+        sub.textContent = act === 1 ? st.act1 : act === 2 ? st.act2 : st.act3;
+      }
+      cb1.style.width = `${Math.min(100, (el / 2.5) * 100)}%`;
+      cb2.style.width = `${Math.max(0, Math.min(100, ((el - 2.5) / 2.6) * 100))}%`;
+      cb3.style.width = `${Math.max(0, Math.min(100, ((el - 5.1) / 2.5) * 100))}%`;
+
+      ctx.clearRect(0, 0, W, H);
+      const shake = (act === 2 && at > 0.3 && at < 0.6) ? (Math.random() - 0.5) * 11 : 0;
+      ctx.save();
+      ctx.translate(shake, shake * 0.6);
+
+      if (game.id === 'smash') {
+        const bg = ctx.createRadialGradient(W / 2, H / 2, 40, W / 2, H / 2, 520);
+        bg.addColorStop(0, '#1e293b'); bg.addColorStop(1, '#070a12');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        // Floating neon sumo arena disk
+        const rad = act === 1 ? 225 : act === 2 ? 225 - at * 35 : 190;
+        ctx.fillStyle = '#0f172a'; ctx.strokeStyle = act === 2 ? '#ef4444' : '#38bdf8'; ctx.lineWidth = 8;
+        ctx.beginPath(); ctx.ellipse(W / 2, H * 0.62, rad * 1.45, rad * 0.62, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        // TNT Barrel center
+        if (act < 3 || at < 0.35) {
+          ctx.fillStyle = '#dc2626'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 3;
+          G.roundRect(ctx, W / 2 - 22, H * 0.56 - 24, 44, 48, 8); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#fde047'; ctx.font = '900 15px monospace'; ctx.textAlign = 'center'; ctx.fillText('TNT', W / 2, H * 0.56 + 5);
+        } else {
+          G.drawStarburst(ctx, W / 2, H * 0.54, 72, 'KABOOM!!', '#f97316');
+        }
+        drawSquad(H * 0.62, 1.15, el, (i, fx) => ({
+          inBall: true, tilt: el * (i % 2 === 0 ? 5 : -5),
+          x: act === 3 ? fx + (i % 2 === 0 ? -at * 80 : at * 80) : fx,
+          y: H * 0.64 + (i % 2 === 0 ? -25 : 25)
+        }));
+      } else if (game.id === 'boss') {
+        ctx.fillStyle = '#0d1018'; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = '#1e2230'; ctx.lineWidth = 2;
+        for (let gx = 45; gx < W; gx += 60) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+        const cx = W / 2, cy = act === 1 ? -40 + at * 255 : 215;
+        if (act >= 2) {
+          ctx.save(); ctx.translate(cx, cy); ctx.rotate(el * 2.1);
+          ctx.fillStyle = 'rgba(239,68,68,0.34)'; ctx.fillRect(-W, -12, W * 2, 24); ctx.fillRect(-12, -H, 24, H * 2);
+          ctx.restore();
+        }
+        // Giant 40-ft Robo-Cat Boss!
+        ctx.fillStyle = '#475569'; ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(cx, cy, 56, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx - 44, cy - 32); ctx.lineTo(cx - 36, cy - 76); ctx.lineTo(cx - 8, cy - 50);
+        ctx.moveTo(cx + 8, cy - 50); ctx.lineTo(cx + 36, cy - 76); ctx.lineTo(cx + 44, cy - 32); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(cx - 18, cy - 6, 9, 0, Math.PI * 2); ctx.arc(cx + 18, cy - 6, 9, 0, Math.PI * 2); ctx.fill();
+        if (act === 3) {
+          const ry = 390 - at * 175;
+          ctx.fillStyle = '#4ade80';
+          ctx.beginPath(); ctx.arc(cx - 95 + at * 85, ry, 10, 0, Math.PI * 2); ctx.arc(cx + 95 - at * 85, ry, 10, 0, Math.PI * 2); ctx.fill();
+          if (at > 0.5) G.drawStarburst(ctx, cx, cy, 62, 'SHATTER!', '#4ade80');
+        }
+        drawSquad(418, 1.15, el, () => ({ expr: act === 2 ? 'shocked' : 'excited' }));
+      } else if (game.id === 'obby') {
+        const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#1c1215'); bg.addColorStop(1, '#3b150e');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        // Parallax Volcano peaks
+        ctx.fillStyle = '#291512';
+        ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(200, 180); ctx.lineTo(420, H); ctx.lineTo(680, 140); ctx.lineTo(W, H); ctx.fill();
+        // Lava pit
+        const lg = ctx.createLinearGradient(0, H - 80, 0, H); lg.addColorStop(0, '#f97316'); lg.addColorStop(1, '#dc2626');
+        ctx.fillStyle = lg; ctx.fillRect(0, H - 72, W, 72);
+        // Platforms
+        [150, 360, 560, 760].forEach((px, i) => {
+          ctx.fillStyle = i === 1 ? '#22c55e' : i === 2 ? '#ea580c' : '#64748b';
+          ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
+          G.roundRect(ctx, px - 64, 330 - (i % 2) * 55 + (act === 2 && i === 2 ? at * 65 : 0), 128, 24, 6); ctx.fill(); ctx.stroke();
+        });
+        if (act >= 2) {
+          // Green patrol slime getting stomped in Act 3!
+          const sy = 252;
+          ctx.fillStyle = '#22c55e'; ctx.strokeStyle = '#14532d'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(560, sy, act === 3 && at > 0.45 ? 10 : 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          if (act === 3 && at > 0.45) G.drawStarburst(ctx, 560, 225, 56, 'STOMP +35!', '#facc15');
+        }
+        const hop = Math.abs(Math.sin(el * 4.2)) * 85;
+        drawSquad(292, 1.12, el, (i) => ({ y: 292 - (i % 2) * 44 - (act === 3 ? hop : hop * 0.45), facing: 1 }));
+      } else if (game.id === 'wheel') {
+        const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#1e1b2e'); bg.addColorStop(1, '#3b2416');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        // 3-Lane Neon Speedway!
+        [210, 300, 390].forEach((ly, i) => {
+          ctx.fillStyle = i % 2 === 0 ? '#27272f' : '#1f1f27';
+          ctx.fillRect(0, ly - 40, W, 80);
+          ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2; ctx.setLineDash([24, 18]);
+          ctx.beginPath(); ctx.moveTo(0, ly + 40); ctx.lineTo(W, ly + 40); ctx.stroke(); ctx.setLineDash([]);
+        });
+        // Boost chevrons
+        for (let b = 0; b < 3; b++) {
+          const bx = ((W - (el * 320 + b * 290)) % (W + 100) + W + 100) % (W + 100) - 50;
+          ctx.fillStyle = '#22c55e'; G.roundRect(ctx, bx, 282, 56, 36, 8); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = '900 18px monospace'; ctx.textAlign = 'center'; ctx.fillText('>>>', bx + 28, 306);
+        }
+        drawSquad(300, 1.15, el, (i) => ({
+          x: 160 + i * 110 + (act === 3 ? at * 180 : 0),
+          y: [210, 300, 390][i % 3], facing: 1, expr: 'excited'
+        }));
+        if (act === 3 && at > 0.35) G.drawStarburst(ctx, 620, 220, 62, 'NITRO SLAM!', '#facc15');
+      } else if (game.id === 'heist') {
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, W, H);
+        // Museum marble floor grid
+        ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2;
+        for (let x = 0; x < W; x += 64) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+        for (let y = 0; y < H; y += 64) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+        // Giant Mega-Cheddar pedestal
+        ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#a16207'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(W - 150, 290); ctx.lineTo(W - 60, 290); ctx.lineTo(W - 85, 210); ctx.closePath(); ctx.fill(); ctx.stroke();
+        // Sweeping red spotlight
+        if (act >= 2) {
+          ctx.save(); ctx.translate(W * 0.65, 160); ctx.rotate(Math.sin(el * 2.5) * 0.45);
+          ctx.fillStyle = 'rgba(239,68,68,0.28)';
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-260, 260); ctx.lineTo(-90, 320); ctx.closePath(); ctx.fill();
+          ctx.restore();
+        }
+        // Pillars
+        ctx.fillStyle = '#475569'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
+        G.roundRect(ctx, 260, 200, 56, 130, 8); ctx.fill(); ctx.stroke();
+        drawSquad(385, 1.1, el, (i, fx) => ({ x: fx * 0.65 + 40 + (act === 3 ? at * 130 : 0), facing: 1, expr: act === 2 ? 'shocked' : 'sneaky', tilt: act === 3 ? at * 6.28 : 0 }));
+        if (act === 2 && at > 0.35) G.drawStarburst(ctx, 480, 165, 58, 'SPOTLIGHT!', '#ef4444');
+      } else if (game.id === 'ufo') {
+        const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#070b18'); bg.addColorStop(1, '#1e1b3a');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#15803d'; ctx.fillRect(0, H - 64, W, 64);
+        // Neon Grind Rail + Ramp!
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(260, H - 125); ctx.lineTo(620, H - 125); ctx.stroke();
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.moveTo(150, H - 64); ctx.lineTo(255, H - 64); ctx.lineTo(255, H - 125); ctx.closePath(); ctx.fill();
+        // Saucer UFO
+        const ux = W / 2 + Math.sin(el * 3) * 120, uy = act === 1 ? -30 + at * 150 : 120;
+        if (act >= 2) {
+          ctx.fillStyle = 'rgba(74,222,128,0.28)';
+          ctx.beginPath(); ctx.moveTo(ux - 32, uy + 18); ctx.lineTo(ux + 32, uy + 18); ctx.lineTo(ux + 95, H - 60); ctx.lineTo(ux - 95, H - 60); ctx.closePath(); ctx.fill();
+        }
+        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(ux, uy - 6, 28, Math.PI, 0); ctx.fill();
+        ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.ellipse(ux, uy + 6, 66, 18, 0, 0, Math.PI * 2); ctx.fill();
+        drawSquad(H - 94, 1.12, el, (i) => ({ skate: true, y: act === 3 && i === 0 ? H - 155 : H - 94, expr: act === 2 ? 'shocked' : 'excited' }));
+        if (act === 3 && at > 0.4) G.drawStarburst(ctx, ux, uy, 60, 'EMP BLAST!', '#facc15');
+      }
+
+      // Rival Dialogue Bubbles in Act 1 & Act 2
+      if (act === 1 && at > 0.3) {
+        G.drawComicBubble(ctx, W * 0.34, H - 158, `${players[0].name}: "${st.say1}"`, W);
+      } else if (act === 2 && at > 0.25) {
+        const p2 = players[Math.min(1, players.length - 1)];
+        G.drawComicBubble(ctx, W * 0.66, H - 158, `${p2.name}: "${st.say2}"`, W);
+      }
+
+      ctx.restore();
+
+      // Cinematic Letterbox + Act 3 Mission Card
+      ctx.fillStyle = 'rgba(0,0,0,0.42)';
+      ctx.fillRect(0, 0, W, 18); ctx.fillRect(0, H - 18, W, 18);
+      if (act === 3) {
+        ctx.fillStyle = 'rgba(12,14,22,0.9)';
+        G.roundRect(ctx, 70, 30, W - 140, 44, 16); ctx.fill();
+        ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.font = '900 16px -apple-system, sans-serif'; ctx.fillStyle = '#4ade80'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(st.act3, W / 2, 52);
+      }
+    }
+
+    function tick(now) {
+      const el = (now - started) / 1000;
+      cue('a1', 0.15, el, () => A.squeak());
+      cue('a2', 2.55, el, () => A.alert());
+      cue('a2b', 3.4, el, () => A.boom());
+      cue('a3', 5.15, el, () => A.perfect());
+      draw(Math.min(DURATION, el));
+      if (el >= DURATION && !done) {
+        goBtn.classList.remove('hidden');
+        const tid = setTimeout(() => { if (!done) finish(); }, 700);
+        registerCleanup(() => clearTimeout(tid));
+        return;
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  return { mount };
+})();

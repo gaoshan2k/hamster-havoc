@@ -1,21 +1,27 @@
-# Hamster Havoc — Squad Chaos
+# 🐹 Hamster Havoc — Island Party & 6-Game Arcade
 
-A non-educational, 2-to-5 player pass-and-play & bot party game starring **6 Hamster Classes + Arcade NPCs**, **3-act animated story cutscenes**, **8 action mini-games**, and a **between-round Black Market Shop**.
+A full-viewport, 2–5 player pass-and-play & smart NPC party video game built for ages 9–12 — zero educational quizzes, pure arcade chaos.
 
-## Play Online
-Open the GitHub Pages site: **https://gaoshan2k.github.io/hamster-havoc/**
+**Play Live:** https://gaoshan2k.github.io/hamster-havoc/
 
-## Features
-- **2 to 5 Players**: Mix Humans, Chill NPCs, and Pro NPCs.
-- **6 Hamster Classes + Arcade NPC**: Street Hamster, Cyber Hamster, Ninja Hamster, Tank Hamster, Wizard Hamster, Pirate Hamster, and Arcade NPC — each with a unique passive perk, customizable fur/gear, and bold arcade palette.
-- **3-Act Story Cutscenes**: Every mini-game opens with a 3-act animated cartoon intro featuring your squad, banter bubbles, and mission briefing.
-- **8 Action Mini-Games**:
-  1. **Hamster Wheel Overdrive** — Gear shifts + Fever Slam
-  2. **Robo-Cat Boss Raid** — 360° dodge + Plasma Seed counter-rockets
-  3. **Lava Obby Gauntlet** — Double-Jump + Air-Dash parkour
-  4. **TNT Ball Demolition** — Sliding gate + explosive TNT barrels + mid-roll Nitro
-  5. **Laser Vault Heist** — Red-light sneak + Laser Roll + escape hatch
-  6. **Sky Jetpack Arena** — Jetpack boost + Slam Dive super bounce + Boost Rings
-  7. **Slime Boss Swarm** — 2-HP Armored Slimes, Ice Freeze, Bomb Chains & Mega Blast
-  8. **UFO Skate Havoc** — Kickflip ramps, ollies & EMP UFO counter-zaps
-- **Hamster Black Market Shop**: Spend Coins between rounds on 2× Turbo Chips, Mega Shields, Loot Magnets, Slow-Mo Lenses, Rival Bounties, and Prank Traps.
+## Game Modes
+- **🏝️ Island Party Mode:** Roll the floating dice block across a 20-tile Volcano Island board, bonk rivals with Prank Bombs, shop at the Black Market Stall, claim moving Golden Crowns, and battle in a real-time mini-game after every board round.
+- **🏆 Quick Arcade Cup:** Jump straight into a 3–6 game tournament with between-rounds Black Market tactical gear upgrades.
+- **🎮 Free Play Arena:** Pick any of the 6 mini-games immediately with its full 3-Act animated cutscene.
+
+## 6 Hamster Classes + Arcade NPC (Real Perks!)
+- **Street Hamster** — +14% speed & acceleration
+- **Cyber Hamster** — +1 Armor Shield every mini-game
+- **Ninja Hamster** — 35% faster Dash / Roll / Boost cooldown
+- **Tank Hamster** — Heavier knockback & 35% less damage
+- **Wizard Hamster** — +25% bonus points from Gold & Bosses
+- **Pirate Hamster** — +30% extra Coins from board & rounds
+- **Arcade NPC** — Starts with 2 free Tactical Items
+
+## 6 Full-Viewport Real-Time Mini-Games (Each with a 3-Act Animated Cutscene)
+1. **Battle Ball Smash** — 2D momentum sumo physics on a shrinking neon arena with live rival battle balls & explosive TNT barrels.
+2. **Robo-Cat Mech Raid** — 360° plasma-seed shooter + Dodge Roll against Dr. Whiskers' 3-phase Giant Robo-Cat Boss & drone swarm.
+3. **Volcano Obby Run** — Scrolling parkour race with Mario-style slime stomps, spring pads, crumbling magma bridges, Double-Jump & Air-Dash.
+4. **Turbo Wheel Grand Prix** — 3-lane neon speedway race with lane switching, chevron boost pads, tire jumps & Fever Nitro Slam.
+5. **Laser Vault Break-In** — Top-down stealth maze with marble pillars, patrolling Robo-Cat spotlight cones, blinking laser gates & loot extraction.
+6. **Alien Skatepark Havoc** — Kickflip ramps, elevated neon grind rails, ollie shockwave dodges & EMP switches that blast UFOs.
