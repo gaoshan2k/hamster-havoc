@@ -50,11 +50,14 @@ window.HH.DATA = (() => {
   ];
 
   const SHOP_ITEMS = {
-    turbo_dice: { id: 'turbo_dice', name: 'Turbo Dice',   cost: 25, color: '#e8a80c', icon: '🎲', scope: 'board', short: 'Roll 2–10 on the Island Board!' },
-    shield:     { id: 'shield',     name: 'Mega Shield',  cost: 30, color: '#2563eb', icon: '🛡️', scope: 'mini',  short: 'Blocks 2 hits in your next mini-game!' },
-    double:     { id: 'double',     name: '2× Chip',      cost: 40, color: '#d97706', icon: '⚡', scope: 'mini',  short: 'Doubles your next mini-game score!' },
-    magnet:     { id: 'magnet',     name: 'Loot Magnet',  cost: 30, color: '#0fa39f', icon: '🧲', scope: 'mini',  short: 'Auto-pulls nearby loot & power cells!' },
-    trap:       { id: 'trap',       name: 'Prank Bomb',   cost: 35, color: '#dc2626', icon: '💣', scope: 'board', short: 'Drop a bomb on the leader (-15 Coins)!' }
+    turbo_dice:  { id: 'turbo_dice',  name: 'Turbo Dice',   cost: 25, color: '#e8a80c', icon: '🎲', scope: 'board', short: 'Roll 2–10 on the Island Board!' },
+    coin_boost:  { id: 'coin_boost',  name: 'Coin Doubler', cost: 25, color: '#10b981', icon: '💰', scope: 'board', short: '2× Coins on your next board landing!' },
+    trap:        { id: 'trap',        name: 'Prank Bomb',   cost: 35, color: '#dc2626', icon: '💣', scope: 'board', short: 'Blast the leader for -15 Coins!' },
+    swap_remote: { id: 'swap_remote', name: 'Swap Remote',  cost: 45, color: '#9333ea', icon: '📡', scope: 'board', short: 'Swap board spots with whoever is closest to the Crown!' },
+    shield:      { id: 'shield',      name: 'Mega Shield',  cost: 30, color: '#2563eb', icon: '🛡️', scope: 'mini',  short: 'Blocks 2 hits in your next mini-game!' },
+    magnet:      { id: 'magnet',      name: 'Loot Magnet',  cost: 30, color: '#0fa39f', icon: '🧲', scope: 'mini',  short: 'Auto-pulls nearby loot & power cells!' },
+    double:      { id: 'double',      name: '2× Chip',      cost: 40, color: '#d97706', icon: '⚡', scope: 'mini',  short: 'Doubles your next mini-game score!' },
+    hyper_star:  { id: 'hyper_star',  name: 'Hyper Star',   cost: 45, color: '#eab308', icon: '🌟', scope: 'mini',  short: 'Start your mini-game with 8s of Invincible Rainbow Turbo!' }
   };
 
   const DEFAULT_ROSTER = [
@@ -65,85 +68,146 @@ window.HH.DATA = (() => {
     { name: 'NPC_9000', classIdx: 6, ctrlIdx: 2, furIdx: 4, gearIdx: 4 }
   ];
 
-  // 6 Complete, Deep, Full-Viewport 900x520 Real-Time Arcade Mini-Games!
+  // 10 Complete, Deep, Full-Viewport 900x520 Real-Time Arcade Mini-Games!
   const GAMES = [
     {
       id: 'smash', name: 'Battle Ball Smash', tagline: 'Sumo Physics + TNT KOs',
-      shortRule: 'Roll inside your Battle Hamster Ball! Charge & Ram (Space) to knock rival Hamsters off the shrinking arena and blast TNT barrels!',
+      shortRule: 'Roll inside your Battle Hamster Ball! Charge & Ram (Space) to knock rival Hamsters off the shrinking arena, grab Giant Ball boosts, and blast TNT barrels!',
       controls: 'WASD / Arrows (or Drag) to Roll · Space / Click to Boost-Ram!',
       award: 'Arena Wrecker', music: 'action',
       story: {
         act1: 'Welcome to the Floating Neon Sumo Deck! Every hamster & NPC locks into a titanium-grade Battle Ball!',
-        act2: 'WATCH THE EDGES! The arena shrinks every 6 seconds — and red TNT barrels explode on impact, launching rivals flying!',
-        act3: 'RAM RIVALS OFF THE EDGE (+60 KO) · GRAB CROWNS (+25)!',
+        act2: 'WATCH THE EDGES! The arena shrinks every 6 seconds — grab Heavy Power Cores and detonate TNT barrels to launch rivals!',
+        act3: 'RAM RIVALS OFF THE EDGE (+60 KO) · GRAB CROWNS & HEAVY CORES!',
         say1: 'Locking battle ball!!', say2: 'See ya over the edge!'
       }
     },
     {
-      id: 'boss', name: 'Robo-Cat Mech Raid', tagline: 'Move, Shoot & Dodge!',
-      shortRule: 'Battle Dr. Whiskers’ 40-ft Robo-Cat Boss! Move (WASD), Aim & Shoot Plasma Seeds (Click / Auto-Fire), Dash (Space) through Twin Lasers, and destroy 3 Boss Phases!',
+      id: 'boss', name: 'Robo-Cat Mech Raid', tagline: '3-Phase Boss + Spread Shot',
+      shortRule: 'Battle Dr. Whiskers’ 40-ft Robo-Cat Boss! Move (WASD), Aim & Shoot Plasma Seeds (Click / Auto-Fire), grab Spread-Shot crates, Dash (Space) through Twin Lasers & Yarn Missiles!',
       controls: 'WASD / Arrows to Move · Aim & Hold Click to Shoot · Space = Dodge Roll',
       award: 'Boss Slayer', music: 'boss',
       story: {
         act1: 'CODE RED! Dr. Whiskers deployed his Giant Robo-Cat Mech and mini drone swarm to guard the Golden Seed Vault!',
-        act2: 'Grab green Rapid-Fire crates and unleash Plasma Seed blasters! Smash its armor while dodging twin sweeping lasers!',
-        act3: 'SHATTER BOSS PHASES (+100) · DODGE ROLL (SPACE) THROUGH LASERS!',
+        act2: 'Grab green Rapid-Fire & blue Spread-Shot crates! Dodge homing yarn missiles and twin sweeping lasers!',
+        act3: 'SHATTER ALL 3 BOSS PHASES (+120) · DODGE ROLL (SPACE)!',
         say1: 'Plasma blasters hot!', say2: 'Take down that mech!!'
       }
     },
     {
-      id: 'obby', name: 'Volcano Obby Run', tagline: 'Parkour + Stomp + Dash',
-      shortRule: 'Race live against rival hamsters across a volcanic parkour course! Stomp patrol slimes (+35), hit Spring Pads, Double-Jump (Space) & Air-Dash (E/Shift)!',
-      controls: 'Space / Tap = Double-Jump · E / Shift = Air-Dash · Stomp Slimes!',
+      id: 'obby', name: 'Volcano Obby Run', tagline: 'Parkour + Stomp Chains + Rings',
+      shortRule: 'Race live against rival hamsters across a volcanic parkour course! Chain-stomp slimes & beetles (+35/+55), dash through Golden Rings (+45), hit Spring Pads, Double-Jump (Space) & Air-Dash (E)!',
+      controls: 'Space / Tap = Double-Jump · E / Shift = Air-Dash · Stomp Enemies!',
       award: 'Volcano Legend', music: 'action',
       story: {
-        act1: 'The Golden Volcano is erupting! All racers sprint across the high-altitude Magma Obby to reach the summit!',
-        act2: 'Stomp green slimes Mario-style for mega bounce combos, leap crumbling lava bridges, and Air-Dash across giant gaps!',
-        act3: 'STOMP SLIMES (+35) · GRAB GEMS (+20) · OUTRUN RIVALS!',
+        act1: 'The Golden Volcano is erupting! All racers sprint across the high-altitude Magma Obby to reach the summit arch!',
+        act2: 'Chain-stomp slimes Mario-style for mega combos, fly through Golden Rings, and Air-Dash over lava geysers!',
+        act3: 'CHAIN STOMPS · FLY THROUGH GOLD RINGS (+45) · REACH THE SUMMIT!',
         say1: 'First to the top wins!', say2: 'Stomp those slimes!!'
       }
     },
     {
-      id: 'wheel', name: 'Turbo Wheel Grand Prix', tagline: '3-Lane Nitro Race!',
-      shortRule: 'Race head-to-head against the rival squad on the 3-Lane Mega-Wheel Track! Switch lanes (W/S), hit green Boost Pads, jump tires (Space), and fire FEVER NITRO (E)!',
+      id: 'wheel', name: 'Turbo Wheel Grand Prix', tagline: '3-Lane Nitro Race + Final Lap',
+      shortRule: 'Race head-to-head on the 3-Lane Mega-Wheel Speedway! Switch lanes (W/S), hit green Boost Pads, jump spiky tires & oil slicks (Space), and fire FEVER NITRO (E) to spin out rivals!',
       controls: 'W / S or ↑ / ↓ = Switch Lanes · Space = Jump · E / Shift = Nitro Slam',
       award: 'Grand Prix Ace', music: 'action',
       story: {
         act1: 'Engines revving inside the Giant 3-Lane Cage Speedway! All rival hamsters line up at the starting lights!',
-        act2: 'Hit neon chevron boost pads to charge your FEVER NITRO bar — then slam right through spiky tires and spin out rivals!',
-        act3: 'SWITCH LANES (W/S) · HIT BOOST PADS · FIRE NITRO (E)!',
+        act2: 'Hit chevron boost pads to charge FEVER NITRO — then slam straight through tires and spin out rivals during FINAL LAP!',
+        act3: 'SWITCH LANES (W/S) · DODGE OIL & TIRES · FIRE NITRO (E)!',
         say1: 'Eat my sawdust!!', say2: 'Nitro charged — MOVE!'
       }
     },
     {
-      id: 'heist', name: 'Laser Vault Break-In', tagline: 'Top-Down Stealth Maze',
-      shortRule: 'Infiltrate the 2D Cheese Museum! Hide behind pillars from sweeping Robo-Cat spotlights, Dash-Roll (Space) through laser gates, steal Vault Cheddar, and haul it to the Exit!',
-      controls: 'WASD / Arrows (or Drag) to Sneak · Space = Laser Roll Dodge',
+      id: 'heist', name: 'Laser Vault Break-In', tagline: 'Stealth Maze + Smoke Bombs',
+      shortRule: 'Infiltrate the 2D Cheese Museum! Hide behind pillars from sweeping Robo-Cat spotlights, use Smoke Bombs (E) to vanish, Roll (Space) through laser gates, and haul Mega-Cheddar to the Exit!',
+      controls: 'WASD / Arrows (or Drag) = Sneak · Space = Roll · E = Smoke Bomb',
       award: 'Vault Phantom', music: 'boss',
       story: {
-        act1: 'Midnight heist at the High-Security Cheese Museum! The legendary Mega-Cheddar and gold artifacts sit inside the vault!',
-        act2: 'Two patrolling Robo-Cats sweep the corridors with red spotlight cones — hide behind marble pillars and ROLL through laser gates!',
-        act3: 'STEAL TREASURE → DELIVER TO GREEN EXIT PAD FOR HUGE PAYOUT!',
-        say1: 'Stay behind the pillars!', say2: 'Eyes on the Mega-Cheddar!'
+        act1: 'Midnight heist at the High-Security Cheese Museum! The Mega-Cheddar & Diamond Acorn sit gleaming inside the vault!',
+        act2: 'Two patrolling Robo-Cats sweep with red spotlights — grab purple Smoke Bombs (E) to vanish and ROLL past lasers!',
+        act3: 'STEAL ARTIFACTS → DELIVER TO GREEN EXIT PAD FOR MEGA PAYOUT!',
+        say1: 'Stay behind the pillars!', say2: 'Pop the smoke bomb!'
       }
     },
     {
-      id: 'ufo', name: 'Alien Skatepark Havoc', tagline: 'Ramps, Rails & EMP Zaps',
-      shortRule: 'Shred the midnight skatepark! Grind neon rails for trick combos, launch off yellow Kickflip Ramps into high-air Alien Cores, ollie Shockwaves (Space), and hit EMP switches to blast UFOs!',
-      controls: 'A / D or ← / → (or Drag) = Skate · Space = Ollie / Kickflip',
+      id: 'ufo', name: 'Alien Skatepark Havoc', tagline: 'Ramps, Rails & Combo Multiplier',
+      shortRule: 'Shred the midnight skatepark! Chain Kickflip Ramps + Neon Rail Grinds for up to ×4 Trick Combos, ollie Shockwaves (Space), and smack EMP Switches to blast UFO Saucers out of the sky!',
+      controls: 'A / D or ← / → (or Drag) = Skate · Space = Ollie / 360 Kickflip',
       award: 'Skate Legend', music: 'action',
       story: {
         act1: 'Saucer squadrons just invaded the Neon Skatepark — and the hamsters grabbed their rocket skateboards to fight back!',
-        act2: 'Launch off Kickflip Ramps, grind neon rails for ×3 trick combos, and smack glowing EMP Cores to blast UFOs out of the sky!',
-        act3: 'GRIND RAILS · LAUNCH RAMPS · EMP-BLAST UFOS (+55)!',
-        say1: 'Nobody steals our park!!', say2: 'Time for a 360 kickflip!'
+        act2: 'Chain Kickflip Ramps into Rail Grinds for ×4 TRICK COMBOS, and smack glowing EMP Batteries to fry the UFOs!',
+        act3: 'CHAIN GRINDS & KICKFLIPS · EMP-BLAST UFOS (+65)!',
+        say1: 'Nobody steals our park!!', say2: 'Watch this 360 kickflip!'
+      }
+    },
+    {
+      id: 'pirate', name: 'Pirate Ship Cannon Clash', tagline: 'Naval Battles + Kraken Boss',
+      shortRule: 'Captain your Hamster Galleon across stormy waves! Sail left/right (A/D), aim & blast Rival Pirate Ships, Treasure Barrels & Giant Kraken Tentacles (Click/Space), and unleash Triple Broadside (E)!',
+      controls: 'A / D or ← / → = Sail Ship · Aim & Click / Space = Fire Cannon · E = Broadside',
+      award: 'Kraken Admiral', music: 'boss',
+      story: {
+        act1: 'All hands on deck! Rival hamster pirate ships just spotted the Floating Gold Armada off Skull Volcano!',
+        act2: 'SPLASH! A Giant Sea-Cat Kraken rises from the waves — dodge flying cannonballs and blast its glowing tentacles!',
+        act3: 'SINK RIVAL SHIPS (+50) · BLAST KRAKEN TENTACLES (+85) · BROADSIDE (E)!',
+        say1: 'Load the cheddar cannons!', say2: 'Watch out — KRAKEN!!'
+      }
+    },
+    {
+      id: 'gladiator', name: 'Gladiator Sword Arena', tagline: '360° Blade + Parry + Fury Spin',
+      shortRule: 'Step into the Hamster Colosseum! Move (WASD), swing your Energy Blade (Click/Space) to slice Clockwork Rats & Shield Knights, PARRY incoming fireballs back, and unleash Whirlwind Fury (E)!',
+      controls: 'WASD / Arrows = Move · Click / Space = Sword Slash & Parry · E = Fury Spin',
+      award: 'Arena Champion', music: 'boss',
+      story: {
+        act1: 'The roaring crowd shakes the Golden Colosseum! Your hamster draws a glowing Plasma Blade at center stage!',
+        act2: 'Waves of Clockwork Rats and Rival Gladiators charge in — time your sword slash to PARRY red energy bolts right back!',
+        act3: 'CHAIN SWORD COMBOS · PARRY BOLTS (+45) · UNLEASH FURY SPIN (E)!',
+        say1: 'My blade is charged!', say2: 'Time to parry that shot!'
+      }
+    },
+    {
+      id: 'jetpack', name: 'Jetpack Asteroid Blitz', tagline: 'Zero-G Space Combat + Cruiser',
+      shortRule: 'Fire up your Rocket Jetpack in deep space! Fly in 360° (WASD/Drag), blast splitting Crystal Asteroids & Alien Drones (Auto-Fire/Click), Hyper-Dash (Space) through rocks, and wreck the Space Cat Cruiser!',
+      controls: 'WASD / Arrows (or Drag) = Jetpack Thrust · Space = Hyper Shield Dash',
+      award: 'Star Commander', music: 'action',
+      story: {
+        act1: '3... 2... 1... LIFTOFF! The Hamster Star-Squad launches into the Neon Asteroid Belt with dual turbo jetpacks!',
+        act2: 'Crystal meteors shatter into glowing star gems — and the Space-Cat Cruiser warps in firing plasma barrages!',
+        act3: 'SHATTER ASTEROIDS · HYPER-DASH (SPACE) · DESTROY THE CRUISER!',
+        say1: 'Jetpacks at 100%!!', say2: 'Incoming Space-Cat Cruiser!'
+      }
+    },
+    {
+      id: 'dungeon', name: 'Lava Dungeon Pinball Boss', tagline: 'Twin Flippers + 3-Ball Multiball',
+      shortRule: 'Your armored Battle Hamster IS the pinball! Flip Left (A/←) & Right (D/→) flippers, Boost-Slam (Space) to smash Treasure Bumpers, unlock 3-BALL MULTIBALL, and KO the Dragon-Cat Boss!',
+      controls: 'A / ← = Left Flipper · D / → = Right Flipper · Space = Boost Slam / Launch',
+      award: 'Pinball Wizard', music: 'boss',
+      story: {
+        act1: 'Deep inside Dragon-Cat Keep lies the Giant Lava Pinball Table — and your squad rolls straight into the shooter lane!',
+        act2: 'Smack all 3 glowing Drop Targets to trigger 3-BALL MULTIBALL Chaos and open the Dragon-Cat Boss’s magma shield!',
+        act3: 'FLIP LEFT/RIGHT (A/D) · TRIGGER MULTIBALL · SMASH THE BOSS!',
+        say1: 'Rolling into the bumper zone!', say2: 'MULTIBALL INCOMING!!'
       }
     }
   ];
 
   const GAME_BY_ID = Object.fromEntries(GAMES.map(g => [g.id, g]));
 
-  return { SLOT_COLORS, CLASSES, CONTROLLERS, FUR_COATS, GEAR, SHOP_ITEMS, DEFAULT_ROSTER, GAMES, GAME_BY_ID };
+  const TROPHIES = [
+    { id: 'first_match',   icon: '🎮', name: 'Arcade Rookie',   desc: 'Complete your first mini-game run!' },
+    { id: 'high_roller',   icon: '🏆', name: 'Score Crusher',   desc: 'Score 350+ points in a single mini-game!' },
+    { id: 'mega_legend',   icon: '🔥', name: '500-Point Legend',desc: 'Break 500+ points in any mini-game!' },
+    { id: 'first_crown',   icon: '👑', name: 'Island Royalty',  desc: 'Claim a Golden Crown on Hamster Island!' },
+    { id: 'shopaholic',    icon: '🛒', name: 'Black Market Pro',desc: 'Buy a tactical item from the Black Market!' },
+    { id: 'squad_five',    icon: '🐹', name: '5-Player Chaos',  desc: 'Launch a full 5-Player match!' },
+    { id: 'boss_buster',   icon: '🤖', name: 'Mech Wrecker',    desc: 'Play & score 200+ in Robo-Cat Mech Raid!' },
+    { id: 'kraken_tamer',  icon: '🏴‍☠️', name: 'Pirate Captain',  desc: 'Score 200+ in Pirate Ship Cannon Clash!' },
+    { id: 'blade_master',  icon: '⚔️', name: 'Colosseum Hero',  desc: 'Score 200+ in Gladiator Sword Arena!' },
+    { id: 'pinball_wiz',   icon: '🐉', name: 'Pinball Wizard',  desc: 'Score 250+ in Lava Dungeon Pinball Boss!' }
+  ];
+
+  return { SLOT_COLORS, CLASSES, CONTROLLERS, FUR_COATS, GEAR, SHOP_ITEMS, DEFAULT_ROSTER, GAMES, GAME_BY_ID, TROPHIES };
 })();
 
 window.HH.GFX = (() => {

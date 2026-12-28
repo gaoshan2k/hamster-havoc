@@ -81,6 +81,9 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-1.5">
+        <button id="btn-trophies" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-400 text-[11px] font-black cursor-pointer">
+          🏆 0/10
+        </button>
         <button id="btn-music" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-[var(--muted)] border border-[var(--border)] text-[11px] font-extrabold cursor-pointer">
           🎵 Music: ON
         </button>
@@ -100,14 +103,17 @@
     <main id="app-stage"></main>
   </div>
 
-  <!-- Inline Overlay Modal Host (Black Market Shop during Island Board) -->
+  <!-- Inline Overlay Modal Host (Black Market Shop & Trophy Room) -->
   <div id="modal-host" class="hidden"></div>
+  <!-- Floating Toast Host for Trophy Unlocks & High Scores -->
+  <div id="toast-host" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Modular Game Scripts -->
   <script src="js/audio.js"></script>
   <script src="js/fighters.js"></script>
   <script src="js/board.js"></script>
   <script src="js/cutscenes.js"></script>
+  <script src="js/minigames_extra.js"></script>
   <script src="js/minigames.js"></script>
   <script src="js/main.js"></script>
 </body>

@@ -134,6 +134,14 @@ window.HH.Audio = (() => {
     ko: () => { tone(620, 0.08, 'sawtooth', 0.12, 0, 220); tone(220, 0.22, 'sawtooth', 0.13, 0.08, 65); },
     zap: () => tone(860, 0.18, 'sawtooth', 0.085, 0, 160),
     countdown: (isGo) => isGo ? tone(880, 0.22, 'square', 0.1, 0, 1175) : tone(440, 0.1, 'square', 0.08),
-    finish: () => { [587.33, 783.99, 1046.5, 1174.66].forEach((f, i) => tone(f, 0.18, 'triangle', 0.13, i * 0.08)); }
+    finish: () => { [587.33, 783.99, 1046.5, 1174.66].forEach((f, i) => tone(f, 0.18, 'triangle', 0.13, i * 0.08)); },
+    cannon: () => { tone(140, 0.24, 'sawtooth', 0.16, 0, 38); tone(85, 0.18, 'triangle', 0.14, 0.02, 32); },
+    sword: () => { tone(760, 0.08, 'sawtooth', 0.08, 0, 210); tone(520, 0.06, 'triangle', 0.07, 0.03, 980); },
+    parry: () => { tone(1180, 0.09, 'square', 0.1, 0, 1760); tone(1560, 0.14, 'triangle', 0.11, 0.05, 1980); },
+    bumper: (b = 0) => { tone(520 + b * 65, 0.085, 'triangle', 0.13, 0, 960 + b * 75); },
+    flipper: () => tone(310, 0.065, 'square', 0.08, 0, 620),
+    warp: () => { tone(260, 0.12, 'sine', 0.1, 0, 880); tone(520, 0.18, 'triangle', 0.11, 0.09, 1320); },
+    star: () => { [659.25, 783.99, 1046.5, 1318.5, 1567.98].forEach((f, i) => tone(f, 0.11, 'square', 0.08, i * 0.055)); },
+    trophy: () => { [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98].forEach((f, i) => tone(f, 0.14, 'triangle', 0.11, i * 0.065)); }
   };
 })();

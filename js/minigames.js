@@ -6,7 +6,7 @@ window.HH.MINIGAMES = (() => {
   const W = 900, H = 520;
 
   function mount(opts) {
-    const { container, state, game, playerIdx, activeItem, scoreToBeat, onFinish, registerCleanup } = opts;
+    const { container, state, game, playerIdx, activeItem, scoreToBeat, onFinish, onAbort, onRetry, registerCleanup } = opts;
     const D = window.HH.DATA;
     const G = window.HH.GFX;
     const A = window.HH.Audio;
@@ -17,8 +17,9 @@ window.HH.MINIGAMES = (() => {
     A.setMusicMode(game.music || 'action');
 
     let shields = (cls === 'cyber' ? 1 : 0) + (activeItem === 'shield' ? 2 : 0);
+    let starTimer = activeItem === 'hyper_star' ? 8.0 : 0;
     const magnetOn = activeItem === 'magnet';
-    const moveMult = cls === 'street' ? 1.14 : 1;
+    const baseMoveMult = cls === 'street' ? 1.14 : 1;
     const cdMult = cls === 'ninja' ? 0.65 : 1;
     const dmgMult = cls === 'tank' ? 0.65 : 1;
     const goldMult = cls === 'wizard' ? 1.25 : 1;
@@ -32,9 +33,30 @@ window.HH.MINIGAMES = (() => {
     container.innerHTML = `
       <div class="relative w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-[#090b12] shadow-xl">
         <canvas id="mg-cv" width="${W}" height="${H}" class="w-full h-auto block cursor-crosshair"></canvas>
+
+        <!-- In-Game Pause Overlay -->
+        <div id="mg-pause" class="hidden absolute inset-0 z-20 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+          <div class="w-full max-w-sm rounded-2xl bg-[var(--card)] border-2 border-[#facc15] p-5 text-center space-y-3 shadow-2xl">
+            <div class="text-xs font-black uppercase tracking-widest text-[#facc15]">GAME PAUSED</div>
+            <h3 class="text-xl font-black text-[var(--foreground)]">${game.name}</h3>
+            <p class="text-xs font-semibold text-[var(--muted-foreground)] leading-snug">${game.shortRule}</p>
+            <div class="p-2.5 rounded-xl bg-[var(--muted)] border border-[var(--border)] text-[11px] font-bold text-[var(--foreground)]">
+              ${game.controls}
+            </div>
+            <div class="flex flex-col gap-2 pt-1">
+              <button id="btn-mg-resume" type="button" class="act-btn h-10 rounded-xl bg-[#22c55e] text-[#052e16] text-sm font-black cursor-pointer">▶ RESUME GAME</button>
+              ${onRetry ? `<button id="btn-mg-retry" type="button" class="act-btn h-9 rounded-xl bg-[#e8a80c] text-[#18181b] text-xs font-black cursor-pointer">🔁 RESTART RUN</button>` : ''}
+              ${onAbort ? `<button id="btn-mg-quit" type="button" class="act-btn h-9 rounded-xl bg-[var(--muted)] border border-[var(--border)] text-xs font-extrabold cursor-pointer">🏠 EXIT TO LOBBY</button>` : ''}
+            </div>
+          </div>
+        </div>
+
         <div id="mg-touchbar" class="px-3 py-2.5 bg-[var(--card)] border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span class="text-[var(--muted-foreground)] font-semibold">${game.controls}</span>
-          <div id="mg-btns" class="flex items-center gap-1.5"></div>
+          <div class="flex items-center gap-2 min-w-0">
+            <button id="btn-mg-pause" type="button" class="act-btn h-7 px-2.5 rounded-lg bg-[var(--muted)] border border-[var(--border)] text-[11px] font-black cursor-pointer shrink-0">⏸ Pause</button>
+            <span class="text-[var(--muted-foreground)] font-semibold truncate">${game.controls}</span>
+          </div>
+          <div id="mg-btns" class="flex items-center gap-1.5 flex-wrap"></div>
         </div>
       </div>
     `;
@@ -42,7 +64,20 @@ window.HH.MINIGAMES = (() => {
     const cv = document.getElementById('mg-cv');
     const ctx = cv.getContext('2d');
     const btnHost = document.getElementById('mg-btns');
+    const pauseEl = document.getElementById('mg-pause');
     const particles = G.createParticles();
+
+    let paused = false;
+    function setPaused(val) {
+      if (ended) return;
+      paused = val;
+      pauseEl.classList.toggle('hidden', !paused);
+      if (!paused) lastTs = performance.now();
+    }
+    document.getElementById('btn-mg-pause')?.addEventListener('click', () => { A.click(); setPaused(!paused); });
+    document.getElementById('btn-mg-resume')?.addEventListener('click', () => { A.click(); setPaused(false); });
+    document.getElementById('btn-mg-retry')?.addEventListener('click', () => { A.click(); if (onRetry) onRetry(); });
+    document.getElementById('btn-mg-quit')?.addEventListener('click', () => { A.click(); if (onAbort) onAbort(); });
 
     // Shared input helper (maps client coordinates to logical 900x520 canvas coordinates!)
     const pointer = { x: W / 2, y: H / 2, down: false, active: false };
@@ -54,6 +89,9 @@ window.HH.MINIGAMES = (() => {
     }
     const keys = {};
     const onKD = e => {
+      if ((e.code === 'Escape' || e.code === 'KeyP') && !e.repeat && !ended) {
+        e.preventDefault(); setPaused(!paused); return;
+      }
       keys[e.code] = true;
       if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
     };
@@ -86,11 +124,20 @@ window.HH.MINIGAMES = (() => {
     const api = {
       W, H, ctx, cv, btnHost, particles, keys, pointer,
       player, playerIdx, rivals, color, cls,
-      moveMult, cdMult, dmgMult, goldMult, magnetOn, activeItem, scoreToBeat,
+      get moveMult() { return starTimer > 0 ? baseMoveMult * 1.28 : baseMoveMult; },
+      cdMult, dmgMult, goldMult, magnetOn, activeItem, scoreToBeat,
       getShields: () => shields,
+      isStarActive: () => starTimer > 0,
+      getStarTimer: () => starTimer,
       shake: (s) => { shake = Math.max(shake, s); },
       hitstop: (s) => { hitstop = Math.max(hitstop, s); },
       tryShield: (x, y) => {
+        if (starTimer > 0) {
+          A.star();
+          particles.ring(x, y, '#facc15', 60, 0.3);
+          particles.text(x, y - 26, 'STAR INVINCIBLE!', '#facc15', 16);
+          return true;
+        }
         if (shields > 0) {
           shields--; A.shield();
           particles.ring(x, y, '#38bdf8', 55, 0.35);
@@ -103,9 +150,9 @@ window.HH.MINIGAMES = (() => {
       drawHud: (score, timeLeft, totalTime, extraLeft = '') => {
         // Sleek in-canvas arcade HUD bar across top
         ctx.save();
-        ctx.fillStyle = 'rgba(10,12,20,0.78)';
+        ctx.fillStyle = 'rgba(10,12,20,0.82)';
         G.roundRect(ctx, 14, 12, W - 28, 44, 12); ctx.fill();
-        ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.strokeStyle = starTimer > 0 ? '#facc15' : 'rgba(255,255,255,0.14)'; ctx.lineWidth = starTimer > 0 ? 2.5 : 1.5; ctx.stroke();
 
         // Player tag
         ctx.fillStyle = color;
@@ -114,15 +161,20 @@ window.HH.MINIGAMES = (() => {
         ctx.fillText(player.name, 44, 34);
 
         let rx = 44 + ctx.measureText(player.name).width + 12;
+        if (starTimer > 0) {
+          ctx.fillStyle = '#eab308'; G.roundRect(ctx, rx, 22, 66, 24, 6); ctx.fill();
+          ctx.fillStyle = '#18181b'; ctx.font = '900 11px monospace'; ctx.fillText(`🌟${starTimer.toFixed(1)}s`, rx + 6, 34);
+          rx += 72;
+        }
         if (shields > 0) {
-          ctx.fillStyle = '#2563eb'; G.roundRect(ctx, rx, 22, 60, 24, 6); ctx.fill();
-          ctx.fillStyle = '#fff'; ctx.font = '800 12px monospace'; ctx.fillText(`🛡️×${shields}`, rx + 8, 34);
-          rx += 68;
+          ctx.fillStyle = '#2563eb'; G.roundRect(ctx, rx, 22, 58, 24, 6); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = '800 12px monospace'; ctx.fillText(`🛡️×${shields}`, rx + 7, 34);
+          rx += 64;
         }
         if (activeItem === 'double') {
-          ctx.fillStyle = '#d97706'; G.roundRect(ctx, rx, 22, 54, 24, 6); ctx.fill();
-          ctx.fillStyle = '#fff'; ctx.font = '800 12px monospace'; ctx.fillText('⚡2×', rx + 8, 34);
-          rx += 62;
+          ctx.fillStyle = '#d97706'; G.roundRect(ctx, rx, 22, 52, 24, 6); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = '800 12px monospace'; ctx.fillText('⚡2×', rx + 7, 34);
+          rx += 58;
         }
         if (extraLeft) {
           ctx.fillStyle = '#facc15'; ctx.font = '800 13px ui-monospace, monospace';
@@ -143,7 +195,7 @@ window.HH.MINIGAMES = (() => {
         ctx.fillStyle = '#facc15'; ctx.font = '900 20px ui-monospace, monospace';
         ctx.fillText(`${Math.floor(score)} PTS`, W - 26, 34);
 
-        if (scoreToBeat !== null && scoreToBeat !== undefined) {
+        if (scoreToBeat !== null && scoreToBeat !== undefined && scoreToBeat > 0) {
           const eff = activeItem === 'double' ? Math.floor(score) * 2 : Math.floor(score);
           const ahead = eff > scoreToBeat;
           ctx.fillStyle = ahead ? '#22c55e' : '#94a3b8';
@@ -161,19 +213,28 @@ window.HH.MINIGAMES = (() => {
       }
     };
 
-    // Instantiate the chosen mini-game module
+    // Instantiate the chosen mini-game module (6 Core + 4 Extra Deluxe Games!)
     let gameCtrl;
+    const EX = window.HH.MINIGAMES_EXTRA || {};
     switch (game.id) {
-      case 'smash': gameCtrl = createBattleBallSmash(api); break;
-      case 'boss':  gameCtrl = createRoboCatBoss(api); break;
-      case 'obby':  gameCtrl = createVolcanoObby(api); break;
-      case 'wheel': gameCtrl = createTurboWheelGP(api); break;
-      case 'heist': gameCtrl = createLaserVaultHeist(api); break;
-      case 'ufo':   gameCtrl = createAlienSkatepark(api); break;
+      case 'smash':     gameCtrl = createBattleBallSmash(api); break;
+      case 'boss':      gameCtrl = createRoboCatBoss(api); break;
+      case 'obby':      gameCtrl = createVolcanoObby(api); break;
+      case 'wheel':     gameCtrl = createTurboWheelGP(api); break;
+      case 'heist':     gameCtrl = createLaserVaultHeist(api); break;
+      case 'ufo':       gameCtrl = createAlienSkatepark(api); break;
+      case 'pirate':    gameCtrl = EX.createPirateCannonClash(api); break;
+      case 'gladiator': gameCtrl = EX.createGladiatorSwordArena(api); break;
+      case 'jetpack':   gameCtrl = EX.createJetpackAsteroidBlitz(api); break;
+      case 'dungeon':   gameCtrl = EX.createLavaDungeonPinball(api); break;
     }
 
     let lastTs = performance.now();
     function loop(now) {
+      if (paused) {
+        rafId = requestAnimationFrame(loop);
+        return;
+      }
       const rawDt = Math.min(0.05, (now - lastTs) / 1000);
       lastTs = now;
 
@@ -189,6 +250,7 @@ window.HH.MINIGAMES = (() => {
         }
         if (cdTimer <= 0) {
           goBannerT = 0.75; A.countdown(true);
+          if (starTimer > 0) A.star();
         }
         playDt = 0; // freeze actors during countdown
       } else if (ended) {
@@ -207,6 +269,7 @@ window.HH.MINIGAMES = (() => {
 
       if (goBannerT > 0) goBannerT -= rawDt;
       if (playDt > 0) {
+        if (starTimer > 0) starTimer = Math.max(0, starTimer - playDt);
         gameCtrl.update(playDt, now);
         particles.update(playDt);
       }
@@ -1154,6 +1217,7 @@ window.HH.MINIGAMES = (() => {
     const G = window.HH.GFX, A = window.HH.Audio;
     let timeLeft = DURATION, score = 0, hauls = 0;
     let px = 78, py = 280, facing = 1, carrying = 0, rollT = 0, rollCd = 0, caughtCd = 0;
+    let smokes = 1, smokeT = 0;
 
     // Marble Pillars (solid cover!)
     const pillars = [
@@ -1173,15 +1237,29 @@ window.HH.MINIGAMES = (() => {
       loot = [
         { x: 420, y: 115, val: 25, kind: 'gem', got: false },
         { x: 420, y: 455, val: 25, kind: 'gem', got: false },
-        { x: 815, y: 280, val: 90, kind: 'cheese', got: false }
+        { x: 520, y: 295, val: 40, kind: 'smoke', got: false },
+        { x: 815, y: 280, val: 95, kind: 'cheese', got: false }
       ];
     }
     spawnVaultLoot();
 
-    g.btnHost.innerHTML = `<button id="hs-roll" type="button" class="act-btn h-8 px-4 rounded-lg bg-[#0fa39f] text-white font-black cursor-pointer">STEALTH ROLL (Space)</button>`;
+    g.btnHost.innerHTML = `
+      <button id="hs-roll" type="button" class="act-btn h-8 px-3.5 rounded-lg bg-[#0fa39f] text-white font-black cursor-pointer">ROLL (Space)</button>
+      <button id="hs-smoke" type="button" class="act-btn h-8 px-3.5 rounded-lg bg-[#9333ea] text-white font-black cursor-pointer">💨 SMOKE (E)</button>
+    `;
     const rollBtn = document.getElementById('hs-roll');
+    const smokeBtn = document.getElementById('hs-smoke');
     function doRoll() { if (rollCd <= 0) { rollT = 0.42; rollCd = 1.45 * g.cdMult; A.dash(); g.particles.burst(px, py, '#38bdf8', 10, 140); } }
+    function doSmoke() {
+      if (smokes > 0 && smokeT <= 0) {
+        smokes--; smokeT = 2.6; A.whoosh();
+        g.particles.burst(px, py, '#c084fc', 24, 190);
+        g.particles.ring(px, py, '#a855f7', 85, 0.45);
+        g.particles.text(px, py - 28, 'SMOKE VANISH!', '#d8b4fe', 17);
+      }
+    }
     rollBtn.addEventListener('pointerdown', e => { e.preventDefault(); doRoll(); });
+    smokeBtn.addEventListener('pointerdown', e => { e.preventDefault(); doSmoke(); });
 
     function blockedByPillar(nx, ny) {
       return pillars.some(p => nx + 16 > p.x && nx - 16 < p.x + p.w && ny + 16 > p.y && ny - 16 < p.y + p.h);
@@ -1191,8 +1269,12 @@ window.HH.MINIGAMES = (() => {
       update(dt) {
         timeLeft -= dt;
         if (rollT > 0) rollT -= dt; if (rollCd > 0) rollCd -= dt; if (caughtCd > 0) caughtCd -= dt;
+        if (smokeT > 0) smokeT -= dt;
         rollBtn.style.opacity = rollCd <= 0 ? '1' : '0.45';
+        smokeBtn.style.opacity = smokes > 0 && smokeT <= 0 ? '1' : '0.4';
+        smokeBtn.textContent = smokeT > 0 ? `💨 ${smokeT.toFixed(1)}s` : `💨 SMOKE×${smokes} (E)`;
         if (g.keys.Space) doRoll();
+        if (g.keys.KeyE || g.keys.ShiftLeft || g.keys.ShiftRight) doSmoke();
 
         let vx = 0, vy = 0;
         if (g.keys.KeyA || g.keys.ArrowLeft) vx -= 1; if (g.keys.KeyD || g.keys.ArrowRight) vx += 1;
@@ -1203,7 +1285,7 @@ window.HH.MINIGAMES = (() => {
         }
         const vl = Math.hypot(vx, vy);
         if (vl > 0) {
-          const spd = (rollT > 0 ? 410 : 255) * g.moveMult;
+          const spd = (rollT > 0 ? 415 : smokeT > 0 ? 310 : 255) * g.moveMult;
           const nx = Math.max(36, Math.min(g.W - 36, px + (vx / vl) * spd * dt));
           const ny = Math.max(76, Math.min(g.H - 32, py + (vy / vl) * spd * dt));
           if (!blockedByPillar(nx, py)) px = nx;
@@ -1215,6 +1297,7 @@ window.HH.MINIGAMES = (() => {
         laserT -= dt;
         if (laserT <= 0) { laserOn = !laserOn; laserT = laserOn ? 1.35 : 1.75; if (laserOn) A.zap(); }
 
+        const invisible = rollT > 0 || smokeT > 0 || g.isStarActive();
         const busted = (msg) => {
           if (caughtCd > 0) return;
           caughtCd = 1.1; g.shake(0.25);
@@ -1226,15 +1309,16 @@ window.HH.MINIGAMES = (() => {
           }
         };
 
-        if (laserOn && rollT <= 0 && Math.abs(px - 590) < 16 && py > 258 && py < 332) busted('LASER TRIP!');
+        if (laserOn && !invisible && Math.abs(px - 590) < 16 && py > 258 && py < 332) busted('LASER TRIP!');
 
         // Guard patrol + spotlight cone check
         guards.forEach((gu, i) => {
-          gu.y += gu.dir * 105 * dt;
+          const alertSpeed = carrying > 0 ? 132 : 105;
+          gu.y += gu.dir * alertSpeed * dt;
           if (gu.y < gu.minY) gu.dir = 1; if (gu.y > gu.maxY) gu.dir = -1;
-          gu.ang = (i === 0 ? Math.PI : Math.PI) + Math.sin(timeLeft * 2.2 + i * 2) * 0.65;
+          gu.ang = Math.PI + Math.sin(timeLeft * 2.2 + i * 2) * 0.65;
           const dx = px - gu.x, dy = py - gu.y, dist = Math.hypot(dx, dy);
-          if (rollT <= 0 && dist < 145) {
+          if (!invisible && dist < 145) {
             const a = Math.atan2(dy, dx);
             let diff = Math.atan2(Math.sin(a - gu.ang), Math.cos(a - gu.ang));
             if (Math.abs(diff) < 0.36) busted('SPOTTED!');
@@ -1244,9 +1328,15 @@ window.HH.MINIGAMES = (() => {
         // Loot pickup
         loot.forEach(l => {
           if (l.got) return;
-          if (g.magnetOn && Math.hypot(l.x - px, l.y - py) < 120) { l.x += (px - l.x) * dt * 6; l.y += (py - l.y) * dt * 6; }
+          if (g.magnetOn && Math.hypot(l.x - px, l.y - py) < 130) { l.x += (px - l.x) * dt * 6; l.y += (py - l.y) * dt * 6; }
           if (Math.hypot(l.x - px, l.y - py) < 34) {
             l.got = true;
+            if (l.kind === 'smoke') {
+              smokes++; score += 20; A.perfect();
+              g.particles.burst(l.x, l.y, '#c084fc', 16, 170);
+              g.particles.text(l.x, l.y - 18, '+1 SMOKE BOMB!', '#d8b4fe', 16);
+              return;
+            }
             const pts = Math.round(l.val * g.goldMult);
             carrying += pts; score += Math.round(pts * 0.4); A.coin();
             g.particles.burst(l.x, l.y, '#facc15', 14, 170);
@@ -1254,9 +1344,9 @@ window.HH.MINIGAMES = (() => {
           }
         });
 
-        // Deliver to Green Escape Zone on left (x < 115)
+        // Deliver to Green Escape Zone on left (x < 118)
         if (carrying > 0 && px < 118) {
-          hauls++; const bonus = carrying + 30; score += bonus; carrying = 0; A.perfect();
+          hauls++; const bonus = carrying + 35; score += bonus; carrying = 0; A.perfect();
           g.particles.burst(px, py, '#4ade80', 24, 220);
           g.particles.text(px + 60, py - 24, `VAULT ESCAPE +${bonus}!`, '#4ade80', 20);
           if (loot.every(l => l.got)) spawnVaultLoot();
@@ -1267,6 +1357,9 @@ window.HH.MINIGAMES = (() => {
       draw(now) {
         const ctx = g.ctx;
         ctx.fillStyle = '#0d1322'; ctx.fillRect(0, 0, g.W, g.H);
+        if (carrying > 0 && Math.floor(now / 320) % 2 === 0) {
+          ctx.fillStyle = 'rgba(239,68,68,0.07)'; ctx.fillRect(0, 0, g.W, g.H);
+        }
         ctx.strokeStyle = '#192238'; ctx.lineWidth = 1.5;
         for (let x = 0; x < g.W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, g.H); ctx.stroke(); }
         for (let y = 0; y < g.H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(g.W, y); ctx.stroke(); }
@@ -1292,7 +1385,7 @@ window.HH.MINIGAMES = (() => {
         // Robo-Cat Guards + Spotlight Cones
         guards.forEach(gu => {
           ctx.save(); ctx.translate(gu.x, gu.y); ctx.rotate(gu.ang);
-          ctx.fillStyle = 'rgba(239,68,68,0.24)';
+          ctx.fillStyle = carrying > 0 ? 'rgba(239,68,68,0.34)' : 'rgba(239,68,68,0.22)';
           ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 145, -0.36, 0.36); ctx.closePath(); ctx.fill();
           ctx.restore();
           ctx.fillStyle = '#ea580c'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5;
@@ -1300,12 +1393,16 @@ window.HH.MINIGAMES = (() => {
           ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(gu.x - 5, gu.y - 2, 3.5, 0, Math.PI * 2); ctx.arc(gu.x + 5, gu.y - 2, 3.5, 0, Math.PI * 2); ctx.fill();
         });
 
-        // Vault Loot
+        // Vault Loot + Smoke Bomb Pickups
         loot.forEach(l => {
           if (l.got) return;
           if (l.kind === 'cheese') {
             ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#a16207'; ctx.lineWidth = 3;
             ctx.beginPath(); ctx.moveTo(l.x - 24, l.y + 18); ctx.lineTo(l.x + 24, l.y + 18); ctx.lineTo(l.x + 10, l.y - 22); ctx.closePath(); ctx.fill(); ctx.stroke();
+          } else if (l.kind === 'smoke') {
+            ctx.fillStyle = '#9333ea'; ctx.strokeStyle = '#e9d5ff'; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.arc(l.x, l.y + Math.sin(now / 180) * 4, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#fff'; ctx.font = '900 12px monospace'; ctx.textAlign = 'center'; ctx.fillText('💨', l.x, l.y + 5);
           } else {
             G.drawCrownIcon(ctx, l.x, l.y + Math.sin(now / 190 + l.y) * 4, 1);
           }
@@ -1316,11 +1413,11 @@ window.HH.MINIGAMES = (() => {
           expression: caughtCd > 0 ? 'dizzy' : 'sneaky',
           tilt: rollT > 0 ? (now / 32) % 6.28 : 0,
           shieldCount: g.getShields(), magnetOn: g.magnetOn,
-          alpha: caughtCd > 0 && Math.floor(now / 70) % 2 ? 0.5 : 1,
-          nameTag: carrying > 0 ? `BAG +${carrying}` : 'YOU'
+          alpha: smokeT > 0 ? 0.35 : (caughtCd > 0 && Math.floor(now / 70) % 2 ? 0.5 : 1),
+          nameTag: smokeT > 0 ? 'VANISHED!' : carrying > 0 ? `BAG +${carrying}` : 'YOU'
         });
 
-        g.drawHud(score, timeLeft, DURATION, carrying > 0 ? `DELIVER +${carrying} ←` : 'GRAB LOOT →');
+        g.drawHud(score, timeLeft, DURATION, smokeT > 0 ? `💨 SMOKE ${smokeT.toFixed(1)}s` : carrying > 0 ? `DELIVER +${carrying} ←` : 'GRAB LOOT →');
       }
     };
   }

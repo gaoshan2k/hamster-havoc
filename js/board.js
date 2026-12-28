@@ -38,7 +38,7 @@ window.HH.BOARD = (() => {
     { x: 670, y: 442, type: 'shop',  label: 'SHOP' },
     { x: 778, y: 424, type: 'gold',  label: '+25' },
     { x: 822, y: 342, type: 'trap',  label: '!' },
-    { x: 822, y: 254, type: 'coin',  label: '+15' },
+    { x: 822, y: 254, type: 'warp',  label: '🚀' },
     { x: 814, y: 164, type: 'chaos', label: '?' },
     { x: 750, y: 96,  type: 'gold',  label: '+25' },
     { x: 642, y: 84,  type: 'coin',  label: '+15' },
@@ -48,7 +48,7 @@ window.HH.BOARD = (() => {
     { x: 200, y: 96,  type: 'coin',  label: '+15' },
     { x: 106, y: 144, type: 'chaos', label: '?' },
     { x: 78,  y: 232, type: 'gold',  label: '+25' },
-    { x: 78,  y: 320, type: 'trap',  label: '!' },
+    { x: 78,  y: 320, type: 'duel',  label: '⚔️' },
     { x: 92,  y: 382, type: 'coin',  label: '+15' }
   ];
 
@@ -58,7 +58,9 @@ window.HH.BOARD = (() => {
     gold:  { fill: '#ca8a04', stroke: '#fef08a', txt: '#18181b' },
     chaos: { fill: '#7e22ce', stroke: '#e879f9', txt: '#ffffff' },
     shop:  { fill: '#0f766e', stroke: '#5eead4', txt: '#ffffff' },
-    trap:  { fill: '#b91c1c', stroke: '#fca5a5', txt: '#ffffff' }
+    trap:  { fill: '#b91c1c', stroke: '#fca5a5', txt: '#ffffff' },
+    warp:  { fill: '#0284c7', stroke: '#7dd3fc', txt: '#ffffff' },
+    duel:  { fill: '#c2410c', stroke: '#fdba74', txt: '#ffffff' }
   };
 
   function pickNewCrownTile(excludeIdx) {
@@ -67,7 +69,7 @@ window.HH.BOARD = (() => {
   }
 
   function mount(opts) {
-    const { container, state, onRoundComplete, onOpenShop, onUpdateHud, registerCleanup } = opts;
+    const { container, state, onRoundComplete, onOpenShop, onUpdateHud, onCrownClaimed, registerCleanup } = opts;
     const D = window.HH.DATA;
     const G = window.HH.GFX;
     const A = window.HH.Audio;
@@ -176,6 +178,28 @@ window.HH.BOARD = (() => {
         A.perfect();
         particles.burst(vis[curTurnIdx].x, vis[curTurnIdx].y, '#facc15', 18, 180);
         particles.text(vis[curTurnIdx].x, vis[curTurnIdx].y - 36, 'TURBO DICE (2–10)!', '#facc15', 16);
+      } else if (id === 'coin_boost') {
+        p._coinDouble = true;
+        A.coin();
+        particles.burst(vis[curTurnIdx].x, vis[curTurnIdx].y, '#10b981', 18, 180);
+        particles.text(vis[curTurnIdx].x, vis[curTurnIdx].y - 36, '2× COIN BOOST!', '#10b981', 16);
+      } else if (id === 'swap_remote') {
+        // Swap spots with the rival closest to the Golden Crown!
+        const crownIdx = state.board.crownTile;
+        const distToCrown = (t) => (crownIdx - t + LOOP.length) % LOOP.length;
+        const rivals = players.map((rp, idx) => ({ idx, d: distToCrown(rp.tile) })).filter(r => r.idx !== curTurnIdx).sort((a, b) => a.d - b.d);
+        if (rivals.length) {
+          const rIdx = rivals[0].idx;
+          const tmp = p.tile;
+          p.tile = players[rIdx].tile;
+          players[rIdx].tile = tmp;
+          vis[curTurnIdx].x = LOOP[p.tile].x; vis[curTurnIdx].y = LOOP[p.tile].y;
+          vis[rIdx].x = LOOP[players[rIdx].tile].x; vis[rIdx].y = LOOP[players[rIdx].tile].y;
+          A.warp(); shake = 0.22;
+          particles.ring(vis[curTurnIdx].x, vis[curTurnIdx].y, '#a855f7', 80, 0.45);
+          particles.ring(vis[rIdx].x, vis[rIdx].y, '#a855f7', 80, 0.45);
+          particles.text(vis[curTurnIdx].x, vis[curTurnIdx].y - 36, `SWAPPED WITH ${players[rIdx].name}!`, '#c084fc', 16);
+        }
       } else if (id === 'trap') {
         // Blast the current richest rival!
         const rivals = players.map((rp, idx) => ({ idx, coins: rp.coins })).filter(r => r.idx !== curTurnIdx).sort((a, b) => b.coins - a.coins);
@@ -226,6 +250,7 @@ window.HH.BOARD = (() => {
         particles.ring(t.x, t.y, '#facc15', 95, 0.55);
         particles.text(t.x, t.y - 44, '+1 GOLDEN CROWN!!', '#facc15', 22, 1.3);
         state.board.crownTile = pickNewCrownTile(tileIdx);
+        if (typeof onCrownClaimed === 'function') onCrownClaimed(curTurnIdx);
         onUpdateHud();
         return true;
       } else {
@@ -238,7 +263,8 @@ window.HH.BOARD = (() => {
     function resolveTileLanding() {
       const p = curPlayer();
       const tile = LOOP[p.tile];
-      const pirateMult = D.CLASSES[p.classIdx].id === 'pirate' ? 1.3 : 1;
+      const pirateMult = (D.CLASSES[p.classIdx].id === 'pirate' ? 1.3 : 1) * (p._coinDouble ? 2 : 1);
+      p._coinDouble = false;
       phase = 'event';
       let openShopAfter = false;
 
@@ -254,6 +280,31 @@ window.HH.BOARD = (() => {
         particles.burst(tile.x, tile.y, '#fde047', 24, 200);
         particles.text(tile.x, tile.y - 36, `JACKPOT +${amt}c!`, '#fde047', 20);
         showBanner(`GOLD JACKPOT +${amt}c!`, `${p.name} hit the shiny stash!`, '#eab308', 1.35);
+      } else if (tile.type === 'warp') {
+        const dest = (state.board.crownTile - 2 + LOOP.length) % LOOP.length;
+        p.tile = dest;
+        vis[curTurnIdx].x = LOOP[dest].x; vis[curTurnIdx].y = LOOP[dest].y;
+        p.coins += 10; A.warp(); shake = 0.22;
+        particles.ring(LOOP[dest].x, LOOP[dest].y, '#38bdf8', 90, 0.5);
+        particles.burst(LOOP[dest].x, LOOP[dest].y, '#38bdf8', 22, 200);
+        showBanner('🚀 WARP CANNON BLAST!', `${p.name} rocketed right next to the Golden Crown (+10c)!`, '#0284c7', 1.5);
+      } else if (tile.type === 'duel') {
+        const rivals = players.map((rp, idx) => ({ idx, coins: rp.coins })).filter(r => r.idx !== curTurnIdx).sort((a, b) => b.coins - a.coins);
+        if (rivals.length) {
+          const rIdx = rivals[0].idx;
+          const r1 = 1 + Math.floor(Math.random() * 6), r2 = 1 + Math.floor(Math.random() * 6);
+          if (r1 >= r2) {
+            const win = Math.min(20, Math.max(10, players[rIdx].coins));
+            players[rIdx].coins = Math.max(0, players[rIdx].coins - win);
+            p.coins += win; A.parry();
+            particles.burst(tile.x, tile.y, '#facc15', 22, 200);
+            showBanner(`⚔️ DUEL WIN (${r1} vs ${r2})!`, `${p.name} bested ${players[rIdx].name} and took +${win} Coins!`, '#ea580c', 1.55);
+          } else {
+            const lose = Math.min(10, p.coins);
+            p.coins -= lose; players[rIdx].coins += lose; A.bonk();
+            showBanner(`⚔️ DUEL UPSET (${r1} vs ${r2})!`, `${players[rIdx].name} won the clash for ${lose} Coins!`, '#dc2626', 1.55);
+          }
+        }
       } else if (tile.type === 'trap') {
         const lost = Math.min(p.coins, D.CLASSES[p.classIdx].id === 'tank' ? 8 : 12);
         p.coins -= lost; A.boom(); shake = 0.25;
@@ -374,15 +425,33 @@ window.HH.BOARD = (() => {
       ctx.fillStyle = '#166534'; // inner valley shadow
       G.roundRect(ctx, 165, 148, W - 330, H - 296, 40); ctx.fill();
 
-      // Centerpiece Landmark: Mini Hamster Arena Stadium + Volcano Peak!
+      // Centerpiece Landmark: Mini Hamster Arena Stadium + Volcano Peak + Palm Trees!
       const cx = W / 2, cy = H / 2;
-      // Mini volcano on left of center
+      const sway = Math.sin(now / 700) * 5;
+      // Swaying tropical palm trees in the 4 inner corners
+      [[205, 192], [695, 192], [205, 336], [695, 336]].forEach(([tx, ty], i) => {
+        ctx.strokeStyle = '#78350f'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(tx, ty + 14); ctx.quadraticCurveTo(tx + sway * 0.4, ty, tx + sway * 0.6, ty - 14); ctx.stroke();
+        ctx.fillStyle = '#22c55e';
+        for (let a = 0; a < 5; a++) {
+          const ang = (a / 5) * Math.PI * 2 + sway * 0.04 + i;
+          ctx.beginPath(); ctx.ellipse(tx + sway * 0.6 + Math.cos(ang) * 11, ty - 14 + Math.sin(ang) * 7, 10, 4, ang, 0, Math.PI * 2); ctx.fill();
+        }
+      });
+      // Mini volcano on left of center with lava flow & rising smoke puffs
       ctx.fillStyle = '#44403c';
       ctx.beginPath(); ctx.moveTo(cx - 175, cy + 56); ctx.lineTo(cx - 125, cy - 32); ctx.lineTo(cx - 85, cy - 32); ctx.lineTo(cx - 35, cy + 56); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#f97316';
-      ctx.beginPath(); ctx.ellipse(cx - 105, cy - 31, 20, 6, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ea580c';
+      ctx.beginPath(); ctx.moveTo(cx - 114, cy - 30); ctx.lineTo(cx - 98, cy - 30); ctx.lineTo(cx - 90, cy + 12); ctx.lineTo(cx - 108, cy + 2); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#fb923c';
+      ctx.beginPath(); ctx.ellipse(cx - 105, cy - 31, 20 + Math.sin(now / 260) * 2, 6, 0, 0, Math.PI * 2); ctx.fill();
+      for (let s = 0; s < 3; s++) {
+        const sp = ((now / 1800) + s / 3) % 1;
+        ctx.fillStyle = `rgba(226,232,240,${(1 - sp) * 0.32})`;
+        ctx.beginPath(); ctx.arc(cx - 105 + Math.sin(sp * 5 + s) * 10, cy - 42 - sp * 46, 7 + sp * 10, 0, Math.PI * 2); ctx.fill();
+      }
       // Center Emblem Banner
-      ctx.fillStyle = 'rgba(15,23,42,0.78)';
+      ctx.fillStyle = 'rgba(15,23,42,0.82)';
       G.roundRect(ctx, cx - 15, cy - 52, 200, 104, 18); ctx.fill();
       ctx.strokeStyle = 'rgba(250,204,21,0.5)'; ctx.lineWidth = 2; ctx.stroke();
       ctx.fillStyle = '#facc15'; ctx.font = '900 13px -apple-system, sans-serif'; ctx.textAlign = 'center';

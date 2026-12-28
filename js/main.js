@@ -59,12 +59,111 @@ window.HH = window.HH || {};
   const hudEl = document.getElementById('hud-strip');
   const badgeEl = document.getElementById('header-status');
   const modalHost = document.getElementById('modal-host');
+  const toastHost = document.getElementById('toast-host');
+
+  // Persistent High Scores & Trophy Room Storage
+  const SAVE_KEY = 'hamster_havoc_dx_v1';
+  let saveData = { bestScores: {}, trophies: [] };
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        saveData.bestScores = parsed.bestScores || {};
+        saveData.trophies = Array.isArray(parsed.trophies) ? parsed.trophies : [];
+      }
+    }
+  } catch (_) {}
+
+  function persistSave() {
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(saveData)); } catch (_) {}
+  }
+
+  function showToast(title, sub, accent = '#facc15') {
+    if (!toastHost) return;
+    const div = document.createElement('div');
+    div.className = 'px-4 py-2.5 rounded-xl bg-[#131826]/95 border-2 shadow-2xl text-white max-w-xs transition-all';
+    div.style.borderColor = accent;
+    div.innerHTML = `<div class="text-xs font-black" style="color:${accent}">${escapeHtml(title)}</div><div class="text-[11px] font-bold text-slate-200">${escapeHtml(sub)}</div>`;
+    toastHost.appendChild(div);
+    setTimeout(() => { div.style.opacity = '0'; div.style.transform = 'translateY(8px)'; }, 2900);
+    setTimeout(() => { div.remove(); }, 3400);
+  }
+
+  function unlockTrophy(id) {
+    if (saveData.trophies.includes(id)) return;
+    const tr = D.TROPHIES.find(t => t.id === id);
+    if (!tr) return;
+    saveData.trophies.push(id);
+    persistSave();
+    syncHeaderButtons();
+    A.trophy();
+    showToast(`🏆 TROPHY UNLOCKED: ${tr.icon} ${tr.name}`, tr.desc, '#facc15');
+  }
+
+  function recordHighScore(gameId, score) {
+    const prev = saveData.bestScores[gameId] || 0;
+    if (score > prev) {
+      saveData.bestScores[gameId] = score;
+      persistSave();
+      return true;
+    }
+    return false;
+  }
+
+  function openTrophyModal() {
+    if (!modalHost) return;
+    modalHost.classList.remove('hidden');
+    modalHost.innerHTML = `
+      <div class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 overflow-y-auto">
+        <div class="w-full max-w-2xl rounded-2xl bg-[var(--card)] border-2 border-[#facc15] p-4 sm:p-5 shadow-2xl space-y-4 my-auto max-h-[88vh] overflow-y-auto">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-black uppercase tracking-wider text-amber-400">HALL OF FAME &amp; MEDALS</div>
+              <h3 class="text-xl font-black">🏆 Trophy Room (${saveData.trophies.length}/${D.TROPHIES.length})</h3>
+            </div>
+            <button id="btn-close-tr" type="button" class="act-btn h-8 px-3.5 rounded-lg bg-[var(--muted)] border border-[var(--border)] text-xs font-black cursor-pointer">✕ Close</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${D.TROPHIES.map(tr => {
+              const got = saveData.trophies.includes(tr.id);
+              return `
+                <div class="p-2.5 rounded-xl border flex items-center gap-2.5 ${got ? 'bg-amber-500/10 border-amber-400/50' : 'bg-[var(--muted)]/50 border-[var(--border)] opacity-60'}">
+                  <span class="text-2xl shrink-0">${got ? tr.icon : '🔒'}</span>
+                  <div class="min-w-0">
+                    <div class="text-xs font-black truncate ${got ? 'text-amber-300' : 'text-[var(--foreground)]'}">${tr.name}</div>
+                    <div class="text-[11px] font-semibold text-[var(--muted-foreground)] leading-snug">${tr.desc}</div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="space-y-2 pt-2 border-t border-[var(--border)]">
+            <div class="text-xs font-black uppercase tracking-wider text-[var(--muted-foreground)]">10-Game All-Time High Scores</div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+              ${D.GAMES.map(gm => `
+                <div class="p-2 rounded-lg bg-[var(--muted)] border border-[var(--border)] text-center">
+                  <div class="text-[10px] font-extrabold truncate">${gm.name}</div>
+                  <div class="text-xs font-mono font-black text-amber-400 mt-0.5">${saveData.bestScores[gm.id] || 0} pts</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    document.getElementById('btn-close-tr')?.addEventListener('click', () => { A.click(); closeModal(); });
+  }
 
   // Top Chrome Buttons
   function syncHeaderButtons() {
+    const trBtn = document.getElementById('btn-trophies');
     const mBtn = document.getElementById('btn-music');
     const sBtn = document.getElementById('btn-sfx');
     const tBtn = document.getElementById('btn-theme');
+    if (trBtn) trBtn.textContent = `🏆 ${saveData.trophies.length}/${D.TROPHIES.length}`;
     if (mBtn) {
       const on = A.isMusicOn();
       mBtn.textContent = on ? '🎵 Music: ON' : '🔇 Music: OFF';
@@ -82,6 +181,9 @@ window.HH = window.HH || {};
   }
 
   function wireGlobalChrome() {
+    document.getElementById('btn-trophies')?.addEventListener('click', () => {
+      A.unlock(); A.click(); openTrophyModal();
+    });
     document.getElementById('btn-music')?.addEventListener('click', () => {
       A.unlock(); A.toggleMusic(); syncHeaderButtons();
     });
@@ -249,18 +351,18 @@ window.HH = window.HH || {};
                 2–5 PLAYERS · PASS &amp; PLAY + SMART NPCS
               </span>
               <span class="hidden sm:inline-flex px-3 py-1 rounded-full bg-black/55 border border-white/15 text-emerald-300 text-[11px] font-black tracking-wider uppercase backdrop-blur-sm">
-                6 HAMSTER CLASSES · 6 REAL-TIME GAMES
+                6 HAMSTER CLASSES · 10 REAL-TIME GAMES
               </span>
             </div>
             <div class="text-center my-auto pb-5 sm:pb-10">
               <div class="hidden sm:inline-block px-3 py-0.5 rounded-md bg-[#f05228] text-white text-[11px] font-black tracking-widest uppercase mb-1.5 shadow">
-                ULTIMATE PARTY EDITION
+                10-GAME DELUXE EDITION
               </div>
               <h1 class="text-2xl sm:text-6xl font-black tracking-tight text-white drop-shadow-[0_4px_0_rgba(0,0,0,0.8)]">
                 HAMSTER <span class="text-[#facc15]">HAVOC</span>
               </h1>
               <p class="hidden sm:block mt-1.5 text-sm font-bold text-slate-200 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] max-w-lg mx-auto">
-                Roll the Island Board, steal Crowns, watch 3-Act Story Cutscenes, and clash across 6 wild arcade arenas!
+                Roll the Island Board, battle Pirates, Gladiators, Space Cruisers &amp; Pinball Bosses across 10 wild arcade arenas!
               </p>
             </div>
             <div></div>
@@ -275,7 +377,7 @@ window.HH = window.HH || {};
             </div>
             <div class="mt-2 text-lg font-black tracking-tight">ISLAND PARTY</div>
             <p class="mt-0.5 text-xs text-white/90 font-semibold leading-snug">
-              20-tile Volcano Board, dice bonks, Black Market traps, Crown hunts &amp; mini-games every round!
+              20-tile Volcano Board with Warp Cannons, Duel tiles, Black Market traps, Crown hunts &amp; 10 mini-games!
             </p>
           </button>
 
@@ -286,18 +388,18 @@ window.HH = window.HH || {};
             </div>
             <div class="mt-2 text-lg font-black tracking-tight text-[var(--foreground)]">QUICK ARCADE CUP</div>
             <p class="mt-0.5 text-xs text-[var(--muted-foreground)] font-semibold leading-snug">
-              Skip the board and blast straight through 3–6 mini-games back-to-back with tactical shop upgrades!
+              Blast straight through 3–10 mini-games back-to-back with Hyper Stars, Mega Shields &amp; shop upgrades!
             </p>
           </button>
 
           <button id="go-freeplay" type="button" class="act-btn group text-left p-4 rounded-2xl bg-[var(--card)] hover:border-[#e8a80c] border-2 border-[var(--border)] shadow-md cursor-pointer">
             <div class="flex items-center justify-between">
               <span class="text-2xl">🎮</span>
-              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#e8a80c]/20 text-[#facc15]">INSTANT PLAY</span>
+              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#e8a80c]/20 text-[#facc15]">10 ARENAS</span>
             </div>
             <div class="mt-2 text-lg font-black tracking-tight text-[var(--foreground)]">FREE PLAY ARENA</div>
             <p class="mt-0.5 text-xs text-[var(--muted-foreground)] font-semibold leading-snug">
-              Pick any of the 6 mini-games right away — Battle Ball Smash, Robo-Cat Boss, Volcano Obby &amp; more!
+              Pick any of the 10 mini-games right away — Pirate Cannons, Sword Colosseum, Pinball Boss &amp; more!
             </p>
           </button>
         </div>
@@ -427,7 +529,7 @@ window.HH = window.HH || {};
             ${state.mode !== 'freeplay' ? `
               <div class="flex items-center gap-1 bg-[var(--muted)] p-1 rounded-xl border border-[var(--border)]">
                 <span class="text-[11px] font-bold text-[var(--muted-foreground)] px-1.5">${state.mode === 'party' ? 'Turns:' : 'Games:'}</span>
-                ${[3, 4, 5, 6].map(r => `
+                ${(state.mode === 'party' ? [3, 4, 5, 6] : [3, 5, 7, 10]).map(r => `
                   <button type="button" data-rounds="${r}" class="h-7 w-8 rounded-lg text-xs font-black cursor-pointer ${state.totalRounds === r ? 'bg-[#0fa39f] text-white' : 'text-[var(--foreground)] hover:bg-[var(--card)]'}">
                     ${r}
                   </button>
@@ -439,14 +541,23 @@ window.HH = window.HH || {};
 
         ${state.mode === 'freeplay' ? `
           <div class="p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
-            <div class="text-xs font-black uppercase tracking-wider text-[var(--muted-foreground)] mb-2">Pick Your Mini-Game Arena</div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-              ${D.GAMES.map(g => `
-                <button type="button" data-fpgame="${g.id}" class="act-btn text-left p-2.5 rounded-xl border-2 cursor-pointer transition-all ${state.freeplayGameId === g.id ? 'bg-[#f05228]/15 border-[#f05228]' : 'bg-[var(--muted)] border-[var(--border)]'}">
-                  <div class="text-xs sm:text-sm font-black text-[var(--foreground)]">${g.name}</div>
-                  <div class="text-[11px] font-semibold text-[var(--muted-foreground)]">${g.tagline}</div>
-                </button>
-              `).join('')}
+            <div class="flex items-center justify-between mb-2">
+              <div class="text-xs font-black uppercase tracking-wider text-[var(--muted-foreground)]">Pick Any of the 10 Mini-Game Arenas</div>
+              <span class="text-[11px] font-bold text-amber-400">Saved Best Scores</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              ${D.GAMES.map(g => {
+                const best = saveData.bestScores[g.id] || 0;
+                return `
+                  <button type="button" data-fpgame="${g.id}" class="act-btn text-left p-2.5 rounded-xl border-2 cursor-pointer transition-all ${state.freeplayGameId === g.id ? 'bg-[#f05228]/15 border-[#f05228]' : 'bg-[var(--muted)] border-[var(--border)]'}">
+                    <div class="text-xs font-black text-[var(--foreground)] leading-tight">${g.name}</div>
+                    <div class="text-[10px] font-semibold text-[var(--muted-foreground)] mt-0.5 leading-tight">${g.tagline}</div>
+                    <div class="mt-1.5 text-[10px] font-mono font-black ${best > 0 ? 'text-amber-400' : 'text-[var(--muted-foreground)]/60'}">
+                      ${best > 0 ? `BEST: ${best}` : 'NEW'}
+                    </div>
+                  </button>
+                `;
+              }).join('')}
             </div>
           </div>
         ` : ''}
@@ -477,7 +588,7 @@ window.HH = window.HH || {};
     rootEl.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
       A.click();
       state.mode = b.getAttribute('data-mode');
-      if (state.mode === 'party' && state.totalRounds === 1) state.totalRounds = 4;
+      if (state.mode === 'party' && (state.totalRounds === 1 || state.totalRounds > 6)) state.totalRounds = 4;
       if (state.mode === 'cup' && state.totalRounds === 1) state.totalRounds = 5;
       renderLobbyScreen();
     }));
@@ -509,6 +620,7 @@ window.HH = window.HH || {};
     document.getElementById('btn-start-match').addEventListener('click', () => {
       A.unlock();
       A.finish();
+      if (state.playerCount === 5) unlockTrophy('squad_five');
       resetMatchState();
       if (state.mode === 'party') {
         goScreen('board');
@@ -617,6 +729,7 @@ window.HH = window.HH || {};
       state,
       registerCleanup,
       onUpdateHud: () => renderHud(state.board.turnIdx || 0),
+      onCrownClaimed: () => unlockTrophy('first_crown'),
       onOpenShop: (playerIdx, onDone) => openShopModal(playerIdx, onDone),
       onRoundComplete: () => {
         goScreen('cutscene');
@@ -632,8 +745,8 @@ window.HH = window.HH || {};
     function drawModal() {
       modalHost.classList.remove('hidden');
       modalHost.innerHTML = `
-        <div class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3">
-          <div class="w-full max-w-lg rounded-2xl bg-[var(--card)] border-2 p-4 sm:p-5 shadow-2xl space-y-3" style="border-color:${sc.hex}">
+        <div class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 overflow-y-auto">
+          <div class="w-full max-w-xl rounded-2xl bg-[var(--card)] border-2 p-4 sm:p-5 shadow-2xl space-y-3 my-auto" style="border-color:${sc.hex}">
             <div class="flex items-center justify-between gap-2">
               <div>
                 <div class="text-[11px] font-black uppercase tracking-wider text-[#2dd4bf]">BLACK MARKET GEAR STALL</div>
@@ -653,9 +766,9 @@ window.HH = window.HH || {};
                 const canAfford = p.coins >= it.cost && p.items.length < 3;
                 return `
                   <button type="button" data-buy-modal="${it.id}" ${canAfford ? '' : 'disabled'}
-                    class="act-btn text-left p-3 rounded-xl border transition-all ${canAfford ? 'bg-[var(--muted)] border-[var(--border)] hover:border-[#facc15] cursor-pointer' : 'bg-[var(--muted)]/40 border-[var(--border)] opacity-45 cursor-not-allowed'}">
+                    class="act-btn text-left p-2.5 rounded-xl border transition-all ${canAfford ? 'bg-[var(--muted)] border-[var(--border)] hover:border-[#facc15] cursor-pointer' : 'bg-[var(--muted)]/40 border-[var(--border)] opacity-45 cursor-not-allowed'}">
                     <div class="flex items-center justify-between gap-1">
-                      <span class="text-sm font-black">${it.icon} ${it.name}</span>
+                      <span class="text-xs sm:text-sm font-black">${it.icon} ${it.name}</span>
                       <span class="text-xs font-mono font-black text-amber-400">${it.cost}c</span>
                     </div>
                     <div class="mt-0.5 text-[11px] font-semibold text-[var(--muted-foreground)] leading-snug">${it.short}</div>
@@ -684,6 +797,7 @@ window.HH = window.HH || {};
           p.coins -= it.cost;
           p.items.push(id);
           A.buy();
+          unlockTrophy('shopaholic');
           renderHud(playerIdx);
           drawModal();
         });
@@ -872,16 +986,33 @@ window.HH = window.HH || {};
       activeItem: state.activeItem,
       scoreToBeat: bestSoFar,
       registerCleanup,
+      onAbort: () => goScreen('lobby'),
+      onRetry: state.mode === 'freeplay' ? () => goScreen('play') : null,
       onFinish: (payload) => {
         const baseScore = Math.max(0, Math.floor(payload.value || 0));
         const doubled = state.activeItem === 'double';
         const finalScore = doubled ? baseScore * 2 : baseScore;
+        const isNewRecord = recordHighScore(game.id, finalScore);
+
+        // Unlock Achievement Trophies!
+        unlockTrophy('first_match');
+        if (finalScore >= 350) unlockTrophy('high_roller');
+        if (finalScore >= 500) unlockTrophy('mega_legend');
+        if (game.id === 'boss' && finalScore >= 200) unlockTrophy('boss_buster');
+        if (game.id === 'pirate' && finalScore >= 200) unlockTrophy('kraken_tamer');
+        if (game.id === 'gladiator' && finalScore >= 200) unlockTrophy('blade_master');
+        if (game.id === 'dungeon' && finalScore >= 250) unlockTrophy('pinball_wiz');
+        if (isNewRecord && finalScore > 0) {
+          showToast(`🔥 NEW RECORD: ${finalScore} PTS!`, `${p.name} set a new ${game.name} high score!`, '#4ade80');
+        }
+
         p.totalScore += finalScore;
         state.roundResults.push({
           idx: pIdx,
           score: finalScore,
           baseScore,
           doubled,
+          isNewRecord,
           detail: payload.detail || `${finalScore} pts`
         });
         state.turnIdx++;
@@ -909,12 +1040,15 @@ window.HH = window.HH || {};
       usedItem = p.items.splice(mIdx, 1)[0];
     }
 
-    // Compute balanced arcade target score by game & bot skill
-    const baseByGame = { smash: 230, boss: 280, obby: 240, wheel: 260, heist: 250, ufo: 240 };
-    const mean = baseByGame[game.id] || 240;
+    // Compute balanced arcade target score across all 10 games & bot skill
+    const baseByGame = {
+      smash: 230, boss: 280, obby: 240, wheel: 260, heist: 250, ufo: 240,
+      pirate: 290, gladiator: 280, jetpack: 270, dungeon: 310
+    };
+    const mean = baseByGame[game.id] || 250;
     const skillFactor = 0.65 + ctrl.skill * 0.58 + (Math.random() - 0.5) * 0.36;
     const classBonus = (cls.id === 'wizard' ? 1.12 : cls.id === 'street' || cls.id === 'ninja' ? 1.07 : 1.0);
-    const itemBonus = usedItem === 'shield' ? 1.12 : usedItem === 'magnet' ? 1.15 : 1.0;
+    const itemBonus = usedItem === 'hyper_star' ? 1.24 : usedItem === 'shield' ? 1.12 : usedItem === 'magnet' ? 1.15 : 1.0;
     const baseScore = Math.max(45, Math.round(mean * skillFactor * classBonus * itemBonus));
     const doubled = usedItem === 'double';
     const targetScore = doubled ? baseScore * 2 : baseScore;
@@ -1216,7 +1350,7 @@ window.HH = window.HH || {};
             }).join('')}
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             ${cupItems.map(it => {
               const canBuy = !D.CONTROLLERS[p.ctrlIdx].isBot && p.coins >= it.cost && p.items.length < 3;
               return `
@@ -1251,6 +1385,7 @@ window.HH = window.HH || {};
         p.coins -= it.cost;
         p.items.push(id);
         A.buy();
+        unlockTrophy('shopaholic');
         drawShop();
       }));
 

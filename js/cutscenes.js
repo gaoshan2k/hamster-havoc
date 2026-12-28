@@ -232,6 +232,112 @@ window.HH.CUTSCENE = (() => {
         ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.ellipse(ux, uy + 6, 66, 18, 0, 0, Math.PI * 2); ctx.fill();
         drawSquad(H - 94, 1.12, el, (i) => ({ skate: true, y: act === 3 && i === 0 ? H - 155 : H - 94, expr: act === 2 ? 'shocked' : 'excited' }));
         if (act === 3 && at > 0.4) G.drawStarburst(ctx, ux, uy, 60, 'EMP BLAST!', '#facc15');
+      } else if (game.id === 'pirate') {
+        const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0c1c36'); bg.addColorStop(0.6, '#1e3a5f'); bg.addColorStop(1, '#082f49');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        // Stormy Moon & Lightning
+        ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(140, 95, 36, 0, Math.PI * 2); ctx.fill();
+        // Animated Ocean Waves
+        for (let w = 0; w < 3; w++) {
+          ctx.fillStyle = w === 0 ? '#0369a1' : w === 1 ? '#0284c7' : '#0c4a6e';
+          ctx.beginPath(); ctx.moveTo(0, H);
+          for (let x = 0; x <= W; x += 30) {
+            ctx.lineTo(x, 315 + w * 42 + Math.sin(x * 0.02 + el * (3 + w)) * 12);
+          }
+          ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+        }
+        // Hamster Pirate Galleon Ship on Left
+        const sx = 240 + Math.sin(el * 2.2) * 14, sy = 315 + Math.cos(el * 3) * 8;
+        ctx.fillStyle = '#78350f'; ctx.strokeStyle = '#451a03'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(sx - 95, sy - 10); ctx.lineTo(sx + 105, sy - 10); ctx.lineTo(sx + 75, sy + 42); ctx.lineTo(sx - 75, sy + 42); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fef3c7'; ctx.fillRect(sx - 6, sy - 115, 10, 105);
+        ctx.beginPath(); ctx.moveTo(sx + 4, sy - 110); ctx.quadraticCurveTo(sx + 75, sy - 70, sx + 4, sy - 30); ctx.fill();
+        // Giant Sea-Cat Kraken Tentacles rising in Act 2!
+        if (act >= 2) {
+          const rise = act === 2 ? at * 150 : 150;
+          for (let k = 0; k < 3; k++) {
+            const kx = 580 + k * 95;
+            ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 22; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(kx, 390);
+            ctx.quadraticCurveTo(kx - 28 * Math.sin(el * 4 + k), 390 - rise * 0.6, kx + 22 * Math.cos(el * 3 + k), 390 - rise);
+            ctx.stroke();
+          }
+          if (act === 2 && at > 0.35) G.drawStarburst(ctx, 670, 210, 62, 'KRAKEN!!', '#c084fc');
+        }
+        // Cannonball flying in Act 3!
+        if (act === 3) {
+          const cx = sx + 95 + at * 340, cy = sy - 30 - Math.sin(at * Math.PI) * 90;
+          ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(cx, cy, 12, 0, Math.PI * 2); ctx.fill();
+          if (at > 0.6) G.drawStarburst(ctx, 665, 250, 66, 'BROADSIDE!!', '#f97316');
+        }
+        drawSquad(398, 1.05, el, (i) => ({ x: 160 + i * 75, y: sy - 24, facing: 1, expr: act === 2 ? 'shocked' : 'excited' }));
+      } else if (game.id === 'gladiator') {
+        const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#291a12'); bg.addColorStop(1, '#5c3317');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        // Colosseum Stone Arches
+        ctx.fillStyle = '#785a3a'; ctx.fillRect(0, 80, W, 130);
+        ctx.fillStyle = '#1f120b';
+        for (let ax = 45; ax < W; ax += 110) {
+          ctx.beginPath(); ctx.arc(ax + 35, 145, 34, Math.PI, 0); ctx.lineTo(ax + 69, 210); ctx.lineTo(ax + 1, 210); ctx.closePath(); ctx.fill();
+        }
+        // Sandy Arena Floor
+        ctx.fillStyle = '#d97706'; ctx.beginPath(); ctx.ellipse(W / 2, 365, 430, 140, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 4; ctx.stroke();
+        // Glowing Energy Sword Arc
+        if (act >= 2) {
+          ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 10; ctx.beginPath();
+          ctx.arc(380, 320, 85, -0.8 + el * 4, 0.8 + el * 4); ctx.stroke();
+          // Clockwork Rat Enemy
+          ctx.fillStyle = '#64748b'; ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(640 - (act === 2 ? at * 90 : 90), 320, 28, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(630 - (act === 2 ? at * 90 : 90), 314, 5, 0, Math.PI * 2); ctx.fill();
+          if (act === 3 && at > 0.35) G.drawStarburst(ctx, 540, 260, 64, 'PARRY +45!', '#38bdf8');
+        }
+        drawSquad(345, 1.15, el, (i, fx) => ({ x: fx * 0.72 + 40, facing: 1, expr: 'excited' }));
+      } else if (game.id === 'jetpack') {
+        const bg = ctx.createRadialGradient(W / 2, H / 2, 30, W / 2, H / 2, 540);
+        bg.addColorStop(0, '#1e1b4b'); bg.addColorStop(1, '#020617');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        // Starfield & Crystal Asteroids
+        for (let s = 0; s < 40; s++) {
+          ctx.fillStyle = '#e0f2fe'; ctx.fillRect(((s * 97 - el * 140) % W + W) % W, (s * 43) % H, 3, 3);
+        }
+        [240, 480, 710].forEach((ax, i) => {
+          const rx = ((ax - el * 90) % (W + 120) + W + 120) % (W + 120) - 60;
+          ctx.fillStyle = '#475569'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(rx, 150 + i * 95, 28 + i * 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        });
+        // Space Cat Cruiser warping in!
+        if (act >= 2) {
+          const cx = W - (act === 2 ? at * 210 : 210), cy = 225;
+          ctx.fillStyle = '#334155'; ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.moveTo(cx - 85, cy); ctx.lineTo(cx + 60, cy - 48); ctx.lineTo(cx + 80, cy); ctx.lineTo(cx + 60, cy + 48); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(cx - 25, cy, 14, 0, Math.PI * 2); ctx.fill();
+          if (act === 3 && at > 0.4) G.drawStarburst(ctx, cx - 30, cy - 10, 66, 'HYPER BLAST!', '#facc15');
+        }
+        drawSquad(305, 1.12, el, (i) => ({ x: 145 + i * 85 + (act === 3 ? at * 150 : 0), y: 270 + Math.sin(el * 4 + i) * 32, facing: 1, tilt: 0.25 }));
+      } else if (game.id === 'dungeon') {
+        const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#180c24'); bg.addColorStop(1, '#3b0d14');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        // Pinball Table Rails + Glowing Bumpers
+        ctx.strokeStyle = '#f97316'; ctx.lineWidth = 8;
+        G.roundRect(ctx, 180, 40, 540, 440, 32); ctx.stroke();
+        [[330, 175], [570, 175], [450, 245]].forEach(([bx, by], i) => {
+          ctx.fillStyle = i === 2 ? '#ef4444' : '#facc15'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(bx, by, i === 2 ? 42 : 28, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        });
+        // Twin Flippers at bottom
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 14; ctx.lineCap = 'round';
+        const flip = Math.sin(el * 8) * 0.35;
+        ctx.beginPath(); ctx.moveTo(310, 415); ctx.lineTo(410, 435 - flip * 45); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(590, 415); ctx.lineTo(490, 435 + flip * 45); ctx.stroke();
+        // Bouncing Multiball Hamsters!
+        drawSquad(320, 1.05, el, (i) => ({
+          inBall: true, tilt: el * 8,
+          x: 340 + Math.sin(el * 4 + i * 2.1) * 140,
+          y: 250 + Math.cos(el * 5 + i * 1.7) * 95
+        }));
+        if (act === 3 && at > 0.35) G.drawStarburst(ctx, 450, 210, 68, '3× MULTIBALL!', '#facc15');
       }
 
       // Rival Dialogue Bubbles in Act 1 & Act 2
