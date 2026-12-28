@@ -419,6 +419,104 @@ window.HH.CUTSCENE = (() => {
           x: 130 + i * 75 + (act === 3 ? at * 180 : 0),
           y: 250 + Math.sin(el * 4 + i) * 35, facing: 1, tilt: 0.25
         }));
+      } else if (game.id === 'ninjadojo') {
+        const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#09071a'); bg.addColorStop(1, '#271042');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(760, 110, 44, 0, Math.PI * 2); ctx.fill();
+        // Cyber Skyscraper Rooftops + Lantern Grapple Points
+        [40, 290, 560].forEach((rx, i) => {
+          ctx.fillStyle = '#1e1b4b'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+          ctx.fillRect(rx, 330 - (i % 2) * 45, 210, 200); ctx.strokeRect(rx, 330 - (i % 2) * 45, 210, 200);
+        });
+        // Glowing Grapple Lantern & Rope Swing
+        ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(460, 150, 18, 0, Math.PI * 2); ctx.fill();
+        if (act >= 2) {
+          const swingX = 330 + at * 260, swingY = 250 + Math.sin(at * Math.PI) * 55;
+          ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(460, 150); ctx.lineTo(swingX, swingY); ctx.stroke();
+          if (act === 3 && at > 0.4) G.drawStarburst(ctx, 640, 240, 68, 'KATANA DASH!', '#38bdf8');
+        }
+        drawSquad(305, players.length > 5 ? 0.82 : 1.04, el, (i, fx) => ({
+          x: i === 0 && act >= 2 ? 330 + at * 260 : fx,
+          y: i === 0 && act >= 2 ? 250 + Math.sin(at * Math.PI) * 55 : 300, facing: 1
+        }));
+      } else if (game.id === 'mechbrawl') {
+        const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#111827'); bg.addColorStop(1, '#312e81');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        // Neon City Skyscrapers (crumbling in Act 2/3!)
+        [100, 240, 560, 720].forEach((bx, i) => {
+          const h = act === 3 && i === 2 ? 120 - at * 70 : 190 + (i % 2) * 50;
+          ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
+          ctx.fillRect(bx, H - h, 88, h); ctx.strokeRect(bx, H - h, 88, h);
+        });
+        // Giant 50-ft Hamster Battle-Mech torso
+        ctx.fillStyle = '#f05228'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 4;
+        G.roundRect(ctx, 360, 210, 160, 175, 22); ctx.fill(); ctx.stroke();
+        if (act >= 2) G.drawStarburst(ctx, 600, 245, 70, act === 3 ? 'ROCKET SALVO!' : 'KAIJU STOMP!', '#f97316');
+        drawSquad(315, players.length > 5 ? 0.82 : 1.05, el, (i, fx) => ({ x: i === 0 ? 440 : fx, y: i === 0 ? 238 : 420 }));
+      } else if (game.id === 'lavafloor') {
+        const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0f172a'); bg.addColorStop(1, '#4c1d95');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        // 3 Glowing Layers of Hexagons
+        [240, 330, 420].forEach((ly, row) => {
+          for (let col = 0; col < 7; col++) {
+            const hx = 140 + col * 105;
+            if (act >= 2 && row === 0 && col === 3) continue; // crumbled!
+            ctx.fillStyle = row === 0 ? '#38bdf8' : row === 1 ? '#facc15' : '#f97316';
+            ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5;
+            G.roundRect(ctx, hx - 42, ly - 14, 84, 28, 10); ctx.fill(); ctx.stroke();
+          }
+        });
+        if (act >= 2) G.drawStarburst(ctx, 455, 215, 62, act === 3 ? 'CUT THEM OFF!' : 'CRUMBLING!!', '#facc15');
+        drawSquad(212, players.length > 5 ? 0.8 : 1.0, el, (i, fx) => ({ y: i === 1 && act >= 2 ? 212 + at * 110 : 212 }));
+      } else if (game.id === 'bomber') {
+        ctx.fillStyle = '#18181b'; ctx.fillRect(0, 0, W, H);
+        // Destructible Grid Blocks + Cross-Blast Fire!
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 7; c++) {
+            const gx = 150 + c * 96, gy = 135 + r * 86;
+            ctx.fillStyle = (r + c) % 2 === 0 ? '#475569' : '#a16207';
+            ctx.strokeStyle = '#09090b'; ctx.lineWidth = 3;
+            G.roundRect(ctx, gx - 34, gy - 30, 68, 60, 8); ctx.fill(); ctx.stroke();
+          }
+        }
+        // Center Bomb -> Cross Explosion in Act 3!
+        if (act < 3) {
+          ctx.fillStyle = '#09090b'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(450, 260, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        } else {
+          ctx.fillStyle = 'rgba(249,115,22,0.85)';
+          ctx.fillRect(210, 232, 480, 56); ctx.fillRect(422, 90, 56, 340);
+          G.drawStarburst(ctx, 450, 260, 74, 'CHAIN BLAST!', '#facc15');
+        }
+        drawSquad(390, players.length > 5 ? 0.82 : 1.0, el);
+      } else if (game.id === 'cyberdrift') {
+        ctx.fillStyle = '#090d1a'; ctx.fillRect(0, 0, W, H);
+        // Neon Looping Circuit Track
+        ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 86;
+        ctx.beginPath(); ctx.ellipse(W / 2, H / 2 + 20, 330, 155, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.ellipse(W / 2, H / 2 + 20, 372, 198, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = '#facc15'; ctx.setLineDash([18, 14]);
+        ctx.beginPath(); ctx.ellipse(W / 2, H / 2 + 20, 330, 155, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+        if (act === 3 && at > 0.35) G.drawStarburst(ctx, W / 2, 150, 66, 'DRIFT TURBO!', '#38bdf8');
+        drawSquad(300, players.length > 5 ? 0.8 : 1.0, el, (i) => {
+          const a = el * 2.1 + i * 0.65;
+          return { x: W / 2 + Math.cos(a) * 330, y: H / 2 + 20 + Math.sin(a) * 155 };
+        });
+      } else if (game.id === 'dragonclimb') {
+        const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#1e1b4b'); bg.addColorStop(1, '#7f1d1d');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        // Castle Stone Tower & Rising Lava
+        ctx.fillStyle = '#334155'; ctx.fillRect(150, 40, 600, H - 40);
+        ctx.fillStyle = '#f97316'; ctx.fillRect(0, H - 55 - (act >= 2 ? at * 45 : 0), W, 110);
+        // Platforms & Spring Mushroom
+        [[290, 360], [560, 285], [320, 200], [590, 130]].forEach(([px, py], i) => {
+          ctx.fillStyle = i === 1 ? '#a855f7' : '#94a3b8';
+          G.roundRect(ctx, px - 72, py, 144, 20, 6); ctx.fill();
+        });
+        if (act >= 2) G.drawStarburst(ctx, 560, 220, 64, act === 3 ? 'WINGED BOOTS!' : 'LAVA RISING!', '#facc15');
+        drawSquad(335, players.length > 5 ? 0.8 : 1.0, el, (i, fx) => ({ y: 335 - (act === 3 ? at * 155 : Math.abs(Math.sin(el * 5 + i)) * 55) }));
       }
 
       // Rival Dialogue Bubbles in Act 1 & Act 2

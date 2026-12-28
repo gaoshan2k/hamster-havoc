@@ -101,7 +101,7 @@ window.HH.MINIGAMES_ULTRA = (() => {
       const offs = tripleT > 0 ? [-0.18, 0, 0.18] : [0];
       offs.forEach(o => {
         const a = turAng + o;
-        shells.push({ x: px + Math.cos(a) * 34, y: py + Math.sin(a) * 34, vx: Math.cos(a) * 720, vy: Math.sin(a) * 720, friendly: true, r: 7 });
+        shells.push({ x: px + Math.cos(a) * 34, y: py + Math.sin(a) * 34, vx: Math.cos(a) * 720, vy: Math.sin(a) * 720, friendly: true, r: 7, bounces: 1 });
       });
       A.cannon(); g.shake(0.08);
       wp.burst(px + Math.cos(turAng) * 34, py + Math.sin(turAng) * 34, '#facc15', 7, 150);
@@ -223,9 +223,10 @@ window.HH.MINIGAMES_ULTRA = (() => {
         for (let si = shells.length - 1; si >= 0; si--) {
           const s = shells[si];
           s.x += s.vx * dt; s.y += s.vy * dt;
-          if (s.x < 0 || s.x > MW || s.y < 0 || s.y > MH || hitWall(s.x, s.y, s.r)) {
-            wp.burst(s.x, s.y, '#94a3b8', 5, 110);
-            shells.splice(si, 1); continue;
+          if (s.x < 0 || s.x > MW || s.y < 0 || s.y > MH) { shells.splice(si, 1); continue; }
+          if (hitWall(s.x, s.y, s.r)) {
+            if (s.bounces > 0) { s.bounces--; s.vx = -s.vx; s.vy = -s.vy; A.parry(); wp.burst(s.x, s.y, '#38bdf8', 6, 120); }
+            else { wp.burst(s.x, s.y, '#94a3b8', 5, 110); shells.splice(si, 1); continue; }
           }
           if (s.friendly) {
             let used = false;
@@ -445,6 +446,7 @@ window.HH.MINIGAMES_ULTRA = (() => {
       });
     }
     for (let i = 0; i < 6; i++) spawnZombie();
+    let supply = { x: MW * 0.68, y: MH * 0.35, active: true, cd: 0 };
 
     return {
       update(dt, now) {
@@ -578,6 +580,12 @@ window.HH.MINIGAMES_ULTRA = (() => {
           }
         }
 
+        if (!supply.active) { supply.cd -= dt; if (supply.cd <= 0) { supply.active = true; supply.x = 220 + Math.random() * (MW - 440); supply.y = 180 + Math.random() * (MH - 360); } }
+        else if (Math.hypot(px - supply.x, py - supply.y) < 36) {
+          supply.active = false; supply.cd = 9.0; level++; score += 75; A.levelup(); g.shake(0.2);
+          wp.ring(px, py, '#facc15', 140, 0.5);
+          wp.text(px, py - 42, `📦 SUPPLY DROP → LVL ${level} (+75)!!`, '#facc15', 21);
+        }
         wp.update(dt);
         if (timeLeft <= 0) g.finishGame(score, `LVL ${level} · ${kills} zombies blasted`);
       },
@@ -593,6 +601,7 @@ window.HH.MINIGAMES_ULTRA = (() => {
         for (let y = 0; y <= MH; y += 90) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(MW, y); ctx.stroke(); }
         ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 6; ctx.strokeRect(4, 4, MW - 8, MH - 8);
 
+        if (supply.active) { ctx.fillStyle = '#eab308'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; G.roundRect(ctx, supply.x - 18, supply.y - 18, 36, 36, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#18181b'; ctx.font = '900 11px monospace'; ctx.textAlign = 'center'; ctx.fillText('LVL+', supply.x, supply.y + 4); }
         // XP Gems
         gems.forEach(gm => {
           ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(gm.x, gm.y, gm.val > 1 ? 8 : 5.5, 0, Math.PI * 2); ctx.fill();
@@ -667,7 +676,7 @@ window.HH.MINIGAMES_ULTRA = (() => {
     ];
     const junk = [];
     for (let i = 0; i < 12; i++) {
-      junk.push({ x: 180 + Math.random() * (MW - 360), y: 150 + Math.random() * (MH - 300), kind: i % 4 === 0 ? 'spike' : 'car' });
+      junk.push({ x: 180 + Math.random() * (MW - 360), y: 150 + Math.random() * (MH - 300), kind: i % 4 === 0 ? 'spike' : i % 4 === 1 ? 'barrel' : 'car' });
     }
 
     const rivals = [];
@@ -751,7 +760,11 @@ window.HH.MINIGAMES_ULTRA = (() => {
           const jk = junk[ji];
           if (Math.hypot(px - jk.x, py - jk.y) < 42) {
             junk.splice(ji, 1);
-            if (jk.kind === 'spike') {
+            if (jk.kind === 'barrel') {
+              const pts = Math.round(65 * g.goldMult); score += pts; A.boom(); g.shake(0.28);
+              wp.ring(jk.x, jk.y, '#ef4444', 150, 0.45); wp.burst(jk.x, jk.y, '#f97316', 26, 260);
+              wp.text(jk.x, jk.y - 24, `💥 FUEL BARREL +${pts}!!`, '#f97316', 20);
+            } else if (jk.kind === 'spike') {
               spikeT = 6.5; score += 35; A.star();
               wp.text(jk.x, jk.y - 24, '⚡ SPIKED CRUSHER!!', '#facc15', 20);
             } else {
@@ -760,7 +773,7 @@ window.HH.MINIGAMES_ULTRA = (() => {
               wp.burst(jk.x, jk.y, '#fb923c', 16, 200);
               wp.text(jk.x, jk.y - 20, `CRUSH +${pts}!`, '#fb923c', 17);
             }
-            junk.push({ x: 180 + Math.random() * (MW - 360), y: 150 + Math.random() * (MH - 300), kind: Math.random() < 0.25 ? 'spike' : 'car' });
+            junk.push({ x: 180 + Math.random() * (MW - 360), y: 150 + Math.random() * (MH - 300), kind: Math.random() < 0.25 ? 'spike' : Math.random() < 0.5 ? 'barrel' : 'car' });
           }
         }
 
@@ -818,11 +831,11 @@ window.HH.MINIGAMES_ULTRA = (() => {
 
         // Junk Cars & Spiked Power-ups
         junk.forEach(jk => {
-          ctx.fillStyle = jk.kind === 'spike' ? '#eab308' : '#64748b';
+          ctx.fillStyle = jk.kind === 'barrel' ? '#dc2626' : jk.kind === 'spike' ? '#eab308' : '#64748b';
           ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5;
           G.roundRect(ctx, jk.x - 20, jk.y - 12, 40, 24, 6); ctx.fill(); ctx.stroke();
           ctx.fillStyle = '#18181b'; ctx.font = '900 11px monospace'; ctx.textAlign = 'center';
-          ctx.fillText(jk.kind === 'spike' ? '⚡SPIKE' : 'CAR', jk.x, jk.y + 4);
+          ctx.fillText(jk.kind === 'barrel' ? '💥TNT' : jk.kind === 'spike' ? '⚡SPIKE' : 'CAR', jk.x, jk.y + 4);
         });
 
         function drawTruck(x, y, rot, col, playerObj, idx, sc, lift, nitro) {
@@ -906,7 +919,7 @@ window.HH.MINIGAMES_ULTRA = (() => {
     function fireMissiles() {
       if (missileCd > 0) return;
       missileCd = 1.9 * g.cdMult;
-      [-0.35, 0.35].forEach(off => {
+      [-0.4, 0, 0.4].forEach(off => {
         const a = ang + off;
         missiles.push({ x: px + Math.cos(a) * 20, y: py + Math.sin(a) * 20, vx: Math.cos(a) * 520, vy: Math.sin(a) * 520, life: 2.8 });
       });

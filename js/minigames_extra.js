@@ -120,6 +120,10 @@ window.HH.MINIGAMES_EXTRA = (() => {
         if (g.keys.KeyE || g.keys.ShiftLeft || g.keys.ShiftRight) fireBroadside();
 
         // Kraken Boss Tentacle Wave at 14s remaining!
+        if (krakenActive && timeLeft < 9.5 && !targets.some(t => t.kind === 'ghost')) {
+          targets.push({ kind: 'ghost', x: g.W + 50, y: 125, vx: -115, hp: 5, maxHp: 5, r: 40, shootT: 1.6 });
+          A.alert(); g.particles.text(g.W / 2, 125, '👻 GOLDEN GHOST GALLEON SPOTTED!!', '#facc15', 22, 1.2);
+        }
         if (!krakenActive && timeLeft < 14.5) {
           krakenActive = true;
           A.alert(); g.shake(0.35);
@@ -180,7 +184,7 @@ window.HH.MINIGAMES_EXTRA = (() => {
                   g.particles.text(t.x, t.y - 24, `KEG BLAST +${pts}!`, '#fb923c', 22);
                 } else {
                   sinks++;
-                  const base = t.kind === 'tentacle' ? 85 : t.kind === 'ship' ? 50 : 30;
+                  const base = t.kind === 'ghost' ? 125 : t.kind === 'tentacle' ? 85 : t.kind === 'ship' ? 50 : 30;
                   const pts = Math.round(base * mult * (t.kind === 'barrel' ? g.goldMult : 1));
                   score += pts;
                   broadCharge = Math.min(100, broadCharge + (t.kind === 'barrel' ? 28 : 20));
@@ -267,6 +271,11 @@ window.HH.MINIGAMES_EXTRA = (() => {
             // HP Bar
             ctx.fillStyle = '#18181b'; ctx.fillRect(tg.x - 24, ty - 60, 48, 7);
             ctx.fillStyle = '#c084fc'; ctx.fillRect(tg.x - 24, ty - 60, 48 * (tg.hp / tg.maxHp), 7);
+          } else if (tg.kind === 'ghost') {
+            ctx.fillStyle = 'rgba(250,204,21,0.85)'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(tg.x - 44, ty); ctx.lineTo(tg.x + 44, ty); ctx.lineTo(tg.x + 30, ty + 24); ctx.lineTo(tg.x - 30, ty + 24); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.moveTo(tg.x, ty - 44); ctx.lineTo(tg.x + 34, ty - 20); ctx.lineTo(tg.x, ty - 6); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#18181b'; ctx.fillRect(tg.x - 24, ty - 54, 48, 6); ctx.fillStyle = '#facc15'; ctx.fillRect(tg.x - 24, ty - 54, 48 * (tg.hp / tg.maxHp), 6);
           } else if (tg.kind === 'ship') {
             ctx.fillStyle = '#7c2d12'; ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 2.5;
             ctx.beginPath(); ctx.moveTo(tg.x - 36, ty); ctx.lineTo(tg.x + 36, ty); ctx.lineTo(tg.x + 24, ty + 20); ctx.lineTo(tg.x - 24, ty + 20); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -329,7 +338,8 @@ window.HH.MINIGAMES_EXTRA = (() => {
     const G = window.HH.GFX, A = window.HH.Audio;
     let timeLeft = DURATION, score = 0, kos = 0, parries = 0, combo = 0, comboT = 0;
     let px = g.W / 2, py = g.H / 2 + 20, aimAng = 0, facing = 1;
-    let slashT = 0, slashCd = 0, fury = 35, spinT = 0, hurtCd = 0;
+    let slashT = 0, slashCd = 0, fury = 35, spinT = 0, hurtCd = 0, bladeBuffT = 0;
+    let rune = { x: g.W * 0.72, y: g.H * 0.52, active: true, cd: 0 };
 
     const enemies = []; // { kind:'rat'|'mage'|'knight', x, y, hp, maxHp, r, spd, shootT, hitCd, rival }
     const bolts = [];   // { x, y, vx, vy, friendly }
@@ -394,6 +404,9 @@ window.HH.MINIGAMES_EXTRA = (() => {
         if (slashCd > 0) slashCd -= dt;
         if (spinT > 0) spinT -= dt;
         if (hurtCd > 0) hurtCd -= dt;
+        if (bladeBuffT > 0) bladeBuffT -= dt;
+        if (!rune.active) { rune.cd -= dt; if (rune.cd <= 0) { rune.active = true; rune.x = 180 + Math.random() * (g.W - 360); rune.y = 140 + Math.random() * (g.H - 220); } }
+        else if (Math.hypot(px - rune.x, py - rune.y) < 34) { rune.active = false; rune.cd = 7.5; bladeBuffT = 5.5; score += 30; A.star(); g.particles.ring(px, py, '#facc15', 100, 0.4); g.particles.text(px, py - 30, '⚡ LIGHTNING BLADE!!', '#facc15', 20); }
         if (comboT > 0) { comboT -= dt; if (comboT <= 0) combo = 0; }
 
         furyBtn.style.opacity = fury >= 100 ? '1' : '0.45';
@@ -446,7 +459,7 @@ window.HH.MINIGAMES_EXTRA = (() => {
           }
 
           // Check player sword slash or Whirlwind Fury hit!
-          const swordRange = spinT > 0 ? 96 : 86;
+          const swordRange = spinT > 0 ? 112 : bladeBuffT > 0 ? 132 : 86;
           let hitBySword = false;
           if (e.hitCd <= 0 && d < swordRange + e.r) {
             if (spinT > 0 || g.isStarActive()) {
@@ -529,6 +542,7 @@ window.HH.MINIGAMES_EXTRA = (() => {
         ctx.strokeStyle = 'rgba(254,243,199,0.22)'; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.arc(g.W / 2, g.H / 2 + 20, 75, 0, Math.PI * 2); ctx.stroke();
 
+        if (rune.active) { ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(rune.x, rune.y + Math.sin(now / 160) * 5, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#18181b'; ctx.font = '900 12px monospace'; ctx.textAlign = 'center'; ctx.fillText('⚡', rune.x, rune.y + 5); }
         // Enemies
         enemies.forEach(e => {
           if (e.kind === 'knight' && e.rival) {
@@ -598,7 +612,10 @@ window.HH.MINIGAMES_EXTRA = (() => {
     const eShots = [];
     let spawnT = 0.4;
 
-    g.btnHost.innerHTML = `<button id="jp-dash" type="button" class="act-btn h-8 px-4 rounded-lg bg-[#38bdf8] text-[#082f49] font-black cursor-pointer">🚀 HYPER DASH (Space)</button>`;
+    g.btnHost.innerHTML = `
+      <button id="jp-dash" type="button" class="act-btn h-8 px-3.5 rounded-lg bg-[#38bdf8] text-[#082f49] font-black cursor-pointer">🚀 DASH (Space)</button>
+      <button id="jp-emp" type="button" class="act-btn h-8 px-3.5 rounded-lg bg-[#a855f7] text-white font-black cursor-pointer">💥 EMP NOVA (E)</button>
+    `;
     const dashBtn = document.getElementById('jp-dash');
     function doDash() {
       if (dashCd <= 0) {
@@ -607,7 +624,20 @@ window.HH.MINIGAMES_EXTRA = (() => {
         g.particles.ring(px, py, '#38bdf8', 75, 0.35);
       }
     }
+    let empCd = 0;
+    const empBtn = document.getElementById('jp-emp');
+    function doEmpNova() {
+      if (empCd > 0) return;
+      empCd = 5.0 * g.cdMult;
+      const cleared = rocks.length + eShots.length;
+      rocks.forEach(rk => { g.particles.burst(rk.x, rk.y, '#c084fc', 10, 180); gems.push({ x: rk.x, y: rk.y, val: 20, kind: 'gem' }); });
+      rocks.length = 0; eShots.length = 0;
+      const pts = Math.round((30 + cleared * 10) * g.goldMult); score += pts;
+      A.boom(); g.shake(0.32); g.particles.ring(px, py, '#c084fc', 220, 0.5);
+      g.particles.text(px, py - 32, `💥 EMP NOVA +${pts}!!`, '#e879f9', 22);
+    }
     dashBtn.addEventListener('pointerdown', e => { e.preventDefault(); doDash(); });
+    empBtn.addEventListener('pointerdown', e => { e.preventDefault(); doEmpNova(); });
 
     function spawnRock(tier = 2, x = g.W + 40, y = 95 + Math.random() * (g.H - 150)) {
       rocks.push({
@@ -631,7 +661,9 @@ window.HH.MINIGAMES_EXTRA = (() => {
         if (hurtCd > 0) hurtCd -= dt;
 
         dashBtn.style.opacity = dashCd <= 0 ? '1' : '0.45';
+        if (empCd > 0) empCd -= dt; empBtn.style.opacity = empCd <= 0 ? '1' : '0.45';
         if (g.keys.Space) doDash();
+        if (g.keys.KeyE || g.keys.ShiftLeft || g.keys.ShiftRight) doEmpNova();
 
         // Zero-G Jetpack Thruster Movement
         let ax = 0, ay = 0;
@@ -918,9 +950,10 @@ window.HH.MINIGAMES_EXTRA = (() => {
     function triggerMultiball() {
       A.crown(); g.shake(0.32); g.hitstop(0.05);
       g.particles.ring(450, 215, '#facc15', 150, 0.55);
-      g.particles.text(450, 155, '🔥 3-BALL MULTIBALL CHAOS!! 🔥', '#facc15', 22, 1.3);
+      g.particles.text(450, 155, '🔥 SUPER MULTIBALL CHAOS!! 🔥', '#facc15', 22, 1.3);
       score += 65;
-      while (balls.length < 3) {
+      const cap = balls.length >= 3 ? 5 : 3;
+      while (balls.length < cap) {
         const rv = g.rivals.length ? g.rivals[(balls.length - 1) % g.rivals.length] : { player: g.player, idx: g.playerIdx };
         balls.push({
           x: 450 + (balls.length === 1 ? -65 : 65), y: 150,

@@ -115,39 +115,39 @@ window.HH.DATA = (() => {
       }
     },
     {
-      id: 'wheel', name: 'Turbo Wheel Grand Prix', tagline: '3-Lane Nitro Race + Final Lap',
-      shortRule: 'Race head-to-head on the 3-Lane Mega-Wheel Speedway! Switch lanes (W/S), hit green Boost Pads, jump spiky tires & oil slicks (Space), and fire FEVER NITRO (E) to spin out rivals!',
-      controls: 'W / S or ↑ / ↓ = Switch Lanes · Space = Jump · E / Shift = Nitro Slam',
+      id: 'wheel', name: 'Turbo Wheel Grand Prix', tagline: 'Kart Weapons + Sky Track!',
+      shortRule: 'Kart-combat speedway! Grab Mystery Item Boxes (?) for Homing Cheese Shells, Rockets & Lightning Zaps (E), launch off Stunt Ramps onto the Elevated Sky Coin Track, dodge Rolling Boulders & Oil Slicks, and blast rivals!',
+      controls: 'W / S or ↑ / ↓ = Switch Lanes · Space = Jump · E / Shift = Fire Weapon / Nitro',
       award: 'Grand Prix Ace', music: 'action',
       story: {
-        act1: 'Engines revving inside the Giant 3-Lane Cage Speedway! All rival hamsters line up at the starting lights!',
-        act2: 'Hit chevron boost pads to charge FEVER NITRO — then slam straight through tires and spin out rivals during FINAL LAP!',
-        act3: 'SWITCH LANES (W/S) · DODGE OIL & TIRES · FIRE NITRO (E)!',
-        say1: 'Eat my sawdust!!', say2: 'Nitro charged — MOVE!'
+        act1: 'Engines roaring on the Mega-Wheel Combat Speedway! Mystery Item Boxes & Stunt Ramps line all 3 neon tracks!',
+        act2: 'Smash ? Boxes for Homing Cheese Shells & Lightning Zaps — launch off ramps onto the Sky Coin Track during FINAL LAP!',
+        act3: 'GRAB ? WEAPONS (E) · JUMP RAMPS TO SKY TRACK · SPIN OUT RIVALS!',
+        say1: 'Homing Cheese Shell locked!!', say2: 'See ya on the Sky Track!'
       }
     },
     {
-      id: 'heist', name: 'Laser Vault Break-In', tagline: 'Stealth Maze + Smoke Bombs',
-      shortRule: 'Infiltrate the 2D Cheese Museum! Hide behind pillars from sweeping Robo-Cat spotlights, use Smoke Bombs (E) to vanish, Roll (Space) through laser gates, and haul Mega-Cheddar to the Exit!',
+      id: 'heist', name: 'Laser Vault Break-In', tagline: 'Stealth + Terminals + Smoke',
+      shortRule: 'Infiltrate the 2D Cheese Museum! Hack cyan Security Terminals to shut down lasers & stun Robo-Cats, pop Smoke Bombs (E) to vanish, Roll (Space) past laser beams, and haul the Mega-Cheddar & Vault Diamond!',
       controls: 'WASD / Arrows (or Drag) = Sneak · Space = Roll · E = Smoke Bomb',
       award: 'Vault Phantom', music: 'boss',
       story: {
-        act1: 'Midnight heist at the High-Security Cheese Museum! The Mega-Cheddar & Diamond Acorn sit gleaming inside the vault!',
-        act2: 'Two patrolling Robo-Cats sweep with red spotlights — grab purple Smoke Bombs (E) to vanish and ROLL past lasers!',
-        act3: 'STEAL ARTIFACTS → DELIVER TO GREEN EXIT PAD FOR MEGA PAYOUT!',
-        say1: 'Stay behind the pillars!', say2: 'Pop the smoke bomb!'
+        act1: 'Midnight heist at the High-Security Cheese Museum! The Mega-Cheddar & Vault Diamond gleam behind moving lasers!',
+        act2: 'Step on cyan Security Terminals to stun Robo-Cat guards & disable lasers — pop purple Smoke Bombs (E) to vanish!',
+        act3: 'HACK TERMINALS · STEAL ARTIFACTS → DELIVER TO GREEN EXIT PAD!',
+        say1: 'Hacking the laser grid!', say2: 'Pop the smoke bomb!'
       }
     },
     {
-      id: 'ufo', name: 'Alien Skatepark Havoc', tagline: 'Ramps, Rails & Combo Multiplier',
-      shortRule: 'Shred the midnight skatepark! Chain Kickflip Ramps + Neon Rail Grinds for up to ×4 Trick Combos, ollie Shockwaves (Space), and smack EMP Switches to blast UFO Saucers out of the sky!',
-      controls: 'A / D or ← / → (or Drag) = Skate · Space = Ollie / 360 Kickflip',
+      id: 'ufo', name: 'Alien Skatepark Havoc', tagline: 'Multi-Platform Parkour + UFOs',
+      shortRule: 'Shred a multi-level alien-invaded skatepark! Leap across 5 Floating Platforms, Moving Hover-Decks, Bounce Springs & High Grind Rails while dodging Laser Drones, Rolling Plasma Mines, Meteors & UFO Beams — smash EMPs!',
+      controls: 'A / D or ← / → (or Drag) = Skate · Space = Double-Ollie / 360 Flip',
       award: 'Skate Legend', music: 'action',
       story: {
-        act1: 'Saucer squadrons just invaded the Neon Skatepark — and the hamsters grabbed their rocket skateboards to fight back!',
-        act2: 'Chain Kickflip Ramps into Rail Grinds for ×4 TRICK COMBOS, and smack glowing EMP Batteries to fry the UFOs!',
-        act3: 'CHAIN GRINDS & KICKFLIPS · EMP-BLAST UFOS (+65)!',
-        say1: 'Nobody steals our park!!', say2: 'Watch this 360 kickflip!'
+        act1: 'Alien Saucers & Laser Drones invaded the Multi-Tier Neon Skatepark — grab your rocket skateboard and climb high!',
+        act2: 'Leap across floating sky-platforms, bounce springs & moving rails while dodging rolling plasma mines and falling meteors!',
+        act3: 'CHAIN PLATFORM & RAIL COMBOS (×5) · EMP-BLAST THE MOTHERSHIP!',
+        say1: 'Hit that spring pad to the top deck!', say2: 'Watch out for plasma mines!'
       }
     },
     {
@@ -245,6 +245,78 @@ window.HH.DATA = (() => {
         act3: 'FIRE HOMING MISSILES (SPACE) · BARREL ROLL (E) · SINK THE BLIMP!',
         say1: 'Fox Two — missiles away!!', say2: 'Do a barrel roll!!'
       }
+    },
+    {
+      id: 'ninjadojo', name: 'Ninja Rooftop Hook & Slash', tagline: 'Grapple Hook + Katana Dash',
+      shortRule: 'Leap across midnight cyber-skyscrapers! Latch onto Lantern Grapple Hooks (Space) to swing over gaps, throw auto-Shurikens, Katana Dash-Slash (E) through Robo-Ninjas & Kunai, and duel the Shogun Mech-Cat!',
+      controls: 'Space / Tap = Double-Jump & Grapple Swing · E / Shift = Katana Dash-Slash',
+      award: 'Shadow Shogun', music: 'action',
+      story: {
+        act1: 'Midnight in Neon Tokyo! The Shogun Mech-Cat stole the Golden Scroll and fled across the skyscraper rooftops!',
+        act2: 'Latch onto glowing Lantern Hooks (Space) to swing over neon chasms and slice straight through Robo-Ninjas with Katana Dash (E)!',
+        act3: 'GRAPPLE SWING (SPACE) · KATANA DASH (E) · DEFEAT THE SHOGUN!',
+        say1: 'Grapple hook locked!!', say2: 'Feel my plasma katana!'
+      }
+    },
+    {
+      id: 'mechbrawl', name: 'Giant Mecha Kaiju Stomp', tagline: 'GIANT 1800px Destructible City',
+      shortRule: 'Pilot a 50-ft Hamster Battle-Mech across a MASSIVE destructible neon city! Smash skyscrapers for power cores, Seismic Ground-Pound (Space) rival Kaiju Cats, and fire Shoulder Rocket Salvos (E)!',
+      controls: 'WASD / Arrows = Stomp & Smash · Space = Seismic Pound · E = Rocket Salvo',
+      award: 'Kaiju Crusher', music: 'boss',
+      story: {
+        act1: 'ALERT!! Giant Robo-Kaiju Cats just landed in Downtown Cheese-City — deploy the 50-ft Hamster Mechs!',
+        act2: 'Crash straight through glowing skyscrapers for power cells, slam Seismic Shockwaves (Space) & launch 6-Rocket Salvos (E)!',
+        act3: 'SMASH SKYSCRAPERS · SEISMIC POUND (SPACE) · WRECK KAIJU BOSSES!',
+        say1: 'Mech reactor at 100%!!', say2: 'TIMBER — skyscraper down!'
+      }
+    },
+    {
+      id: 'lavafloor', name: 'Crumbling Sky-Hexagon Royale', tagline: '3-Layer Hex-a-Gone Survival!',
+      shortRule: 'Sprint, Jump (Space) & Air-Dash (E) across a giant 3-Layer Honeycomb Sky Arena! Every hexagon crumbles right after you step on it — cut off live Rival Hamsters to drop them into the void (+65 ELIM) and grab Sky Crowns!',
+      controls: 'WASD / Arrows (or Drag) = Run · Space = Jump Gaps · E = Air-Dash',
+      award: 'Hexagon King', music: 'action',
+      story: {
+        act1: 'Three towering floors of glowing glass hexagons float high above the clouds — and all racers just dropped onto Floor 3!',
+        act2: 'DON’T STOP MOVING! Every tile cracks and vanishes after one step — cut off rival hamsters and leap across missing gaps!',
+        act3: 'CUT OFF RIVALS (+65 ELIM) · JUMP GAPS (SPACE) · STAY ALOFT!',
+        say1: 'The floor is disappearing!!', say2: 'Cutting off your path!'
+      }
+    },
+    {
+      id: 'bomber', name: 'Mega Bomb Maze Showdown', tagline: 'Chain Blasts + Bomb Kick!',
+      shortRule: 'Classic grid-blasting chaos! Drop Timed Cross-Bombs (Space) to blow up destructible crates, collect 🔥 Fire-Range+ & 💣 Extra-Bomb+ upgrades, Kick Bombs across lanes (E), and blast Rival Hamsters & Maze Golems!',
+      controls: 'WASD / Arrows = Move Maze · Space = Drop Bomb · E = Kick Bomb Forward',
+      award: 'Demolition Ace', music: 'action',
+      story: {
+        act1: 'Locked inside the Golden Block Labyrinth! Destructible treasure crates hide explosive Fire+ and Extra-Bomb upgrades!',
+        act2: 'Drop timed bombs (Space) to trigger huge chain-reaction cross-blasts — then KICK bombs (E) straight at Rival Hamsters!',
+        act3: 'COLLECT 🔥/💣 UPGRADES · CHAIN-BLAST RIVALS (+75) · DODGE BLASTS!',
+        say1: 'Fire in the hole!!', say2: 'Kicking this bomb right at ya!'
+      }
+    },
+    {
+      id: 'cyberdrift', name: 'Neon Cyber-Circuit Kart Race', tagline: 'GIANT 1800px Looping Track!',
+      shortRule: 'Race full laps around a MASSIVE top-down Neon Speedway Circuit! Steer & Drift (WASD), fire Drift Turbo (Space), hit glowing Checkpoint Gates & Shortcut Boost Pads, and zap Rival Karts with EMP Pulse (E)!',
+      controls: 'WASD / Arrows (or Drag) = Steer & Drift · Space = Turbo Boost · E = EMP Zap',
+      award: 'Circuit Champion', music: 'action',
+      story: {
+        act1: 'Lights out at the Neon Cyber-Circuit! A full 1800px looping racetrack with boost strips, hairpin turns & rival karts!',
+        act2: 'Hit every numbered Checkpoint Gate in order, fire Drift Turbo (Space) on straightaways, and EMP-Zap rivals (E) in tight corners!',
+        act3: 'CLEAR CHECKPOINTS (+40) · COMPLETE LAPS (+140) · EMP RIVALS (E)!',
+        say1: 'Taking the inside shortcut!!', say2: 'Full turbo through the apex!'
+      }
+    },
+    {
+      id: 'dragonclimb', name: 'Dragon Tower Vertical Climb', tagline: 'Vertical Castle Parkour!',
+      shortRule: 'Scale the towering Dragon-Cat Fortress before the rising lava catches you! Leap across moving drawbridges, crumbling ledges & Spring Mushrooms (Space), grab Winged Boots, dodge Dragon Fireballs & grab the Hoard!',
+      controls: 'A / D or ← / → = Run · Space = Double-Jump · E = Dash-Vault',
+      award: 'Tower Conqueror', music: 'boss',
+      story: {
+        act1: 'The moat just turned into rising magma! Sprint up the towering Dragon-Cat Castle to reach the Sky Treasure Hoard!',
+        act2: 'Bounce off purple Spring Mushrooms, leap across moving drawbridges & dodge fireballs breathed by the Dragon-Cat!',
+        act3: 'CLIMB HIGHER · BOUNCE MUSHROOMS · DODGE LAVA & FIREBALLS!',
+        say1: 'Lava’s rising — climb faster!!', say2: 'Winged Boots — I’m flying!'
+      }
     }
   ];
 
@@ -264,7 +336,13 @@ window.HH.DATA = (() => {
     { id: 'pinball_wiz',   icon: '🐉', name: 'Pinball Wizard',  desc: 'Score 250+ in Lava Dungeon Pinball Boss!' },
     { id: 'tank_ace',      icon: '🪖', name: 'Tank Commander',  desc: 'Score 250+ in Hamster Tank Royale!' },
     { id: 'zombie_slayer', icon: '🧟', name: 'Swarm Survivor',  desc: 'Score 250+ in Zombie Cheese Survival!' },
-    { id: 'sky_ace',       icon: '✈️', name: 'Top Gun Ace',     desc: 'Score 250+ in Sky Jet Dogfight Aces!' }
+    { id: 'sky_ace',       icon: '✈️', name: 'Top Gun Ace',     desc: 'Score 250+ in Sky Jet Dogfight Aces!' },
+    { id: 'shogun_slayer', icon: '🥷', name: 'Shadow Shogun',   desc: 'Score 250+ in Ninja Rooftop Hook & Slash!' },
+    { id: 'kaiju_king',    icon: '🦾', name: 'Kaiju Crusher',   desc: 'Score 250+ in Giant Mecha Kaiju Stomp!' },
+    { id: 'hex_survivor',  icon: '⬡',  name: 'Hexagon King',    desc: 'Score 250+ in Crumbling Sky-Hexagon Royale!' },
+    { id: 'bomb_master',   icon: '💣', name: 'Demolition Ace',  desc: 'Score 250+ in Mega Bomb Maze Showdown!' },
+    { id: 'drift_champ',   icon: '🏎️', name: 'Circuit Legend',  desc: 'Score 250+ in Neon Cyber-Circuit Kart Race!' },
+    { id: 'tower_hero',    icon: '🏰', name: 'Tower Conqueror', desc: 'Score 250+ in Dragon Tower Vertical Climb!' }
   ];
 
   return { SLOT_COLORS, CLASSES, CONTROLLERS, FUR_COATS, GEAR, SHOP_ITEMS, DEFAULT_ROSTER, GAMES, GAME_BY_ID, TROPHIES };

@@ -221,25 +221,32 @@ window.HH.MINIGAMES = (() => {
       }
     };
 
-    // Instantiate the chosen mini-game module (6 Core + 4 Extra + 4 Ultra Giant-World Games = 14!)
+    // Instantiate the chosen mini-game module (6 Core + 4 Extra + 4 Ultra + 6 Mega = 20 Games!)
     let gameCtrl;
     const EX = window.HH.MINIGAMES_EXTRA || {};
     const UL = window.HH.MINIGAMES_ULTRA || {};
+    const MG = window.HH.MINIGAMES_MEGA || {};
     switch (game.id) {
-      case 'smash':     gameCtrl = createBattleBallSmash(api); break;
-      case 'boss':      gameCtrl = createRoboCatBoss(api); break;
-      case 'obby':      gameCtrl = createVolcanoObby(api); break;
-      case 'wheel':     gameCtrl = createTurboWheelGP(api); break;
-      case 'heist':     gameCtrl = createLaserVaultHeist(api); break;
-      case 'ufo':       gameCtrl = createAlienSkatepark(api); break;
-      case 'pirate':    gameCtrl = EX.createPirateCannonClash(api); break;
-      case 'gladiator': gameCtrl = EX.createGladiatorSwordArena(api); break;
-      case 'jetpack':   gameCtrl = EX.createJetpackAsteroidBlitz(api); break;
-      case 'dungeon':   gameCtrl = EX.createLavaDungeonPinball(api); break;
-      case 'tanks':     gameCtrl = UL.createHamsterTankRoyale(api); break;
-      case 'zombies':   gameCtrl = UL.createZombieCheeseSurvival(api); break;
-      case 'derby':     gameCtrl = UL.createMonsterTruckDerby(api); break;
-      case 'dogfight':  gameCtrl = UL.createSkyJetDogfight(api); break;
+      case 'smash':       gameCtrl = createBattleBallSmash(api); break;
+      case 'boss':        gameCtrl = createRoboCatBoss(api); break;
+      case 'obby':        gameCtrl = createVolcanoObby(api); break;
+      case 'wheel':       gameCtrl = createTurboWheelGP(api); break;
+      case 'heist':       gameCtrl = createLaserVaultHeist(api); break;
+      case 'ufo':         gameCtrl = createAlienSkatepark(api); break;
+      case 'pirate':      gameCtrl = EX.createPirateCannonClash(api); break;
+      case 'gladiator':   gameCtrl = EX.createGladiatorSwordArena(api); break;
+      case 'jetpack':     gameCtrl = EX.createJetpackAsteroidBlitz(api); break;
+      case 'dungeon':     gameCtrl = EX.createLavaDungeonPinball(api); break;
+      case 'tanks':       gameCtrl = UL.createHamsterTankRoyale(api); break;
+      case 'zombies':     gameCtrl = UL.createZombieCheeseSurvival(api); break;
+      case 'derby':       gameCtrl = UL.createMonsterTruckDerby(api); break;
+      case 'dogfight':    gameCtrl = UL.createSkyJetDogfight(api); break;
+      case 'ninjadojo':   gameCtrl = MG.createNinjaRooftop(api); break;
+      case 'mechbrawl':   gameCtrl = MG.createMechaKaijuStomp(api); break;
+      case 'lavafloor':   gameCtrl = MG.createSkyHexagonRoyale(api); break;
+      case 'bomber':      gameCtrl = MG.createMegaBombMaze(api); break;
+      case 'cyberdrift':  gameCtrl = MG.createCyberCircuitRace(api); break;
+      case 'dragonclimb': gameCtrl = MG.createDragonTowerClimb(api); break;
     }
 
     let lastTs = performance.now();
@@ -359,16 +366,23 @@ window.HH.MINIGAMES = (() => {
     }
 
     let tnts = [{ x: cx, y: cy - 75 }, { x: cx, y: cy + 75 }];
-    let loot = [{ x: cx + 120, y: cy }];
-    let tntCd = 3.5, lootCd = 2.0;
+    let loot = [{ x: cx + 120, y: cy, kind: 'crown' }, { x: cx - 40, y: cy - 95, kind: 'heavy' }];
+    const bumpers = [
+      { x: cx - 78, y: cy - 68, r: 16, glow: 0 },
+      { x: cx + 78, y: cy - 68, r: 16, glow: 0 },
+      { x: cx - 78, y: cy + 68, r: 16, glow: 0 },
+      { x: cx + 78, y: cy + 68, r: 16, glow: 0 }
+    ];
+    let heavyT = 0;
+    let tntCd = 3.2, lootCd = 1.9;
 
     g.btnHost.innerHTML = `<button id="sm-boost" type="button" class="act-btn h-8 px-3 rounded-lg bg-[#f05228] text-white font-black cursor-pointer">BOOST RAM (Space)</button>`;
     const boostBtn = document.getElementById('sm-boost');
 
     function triggerBoost() {
       if (me.respawnT > 0 || me.boostCd > 0) return;
-      me.boostCd = 1.65 * g.cdMult;
-      me.boostT = 0.28;
+      me.boostCd = 1.55 * g.cdMult;
+      me.boostT = 0.3;
       let dx = 0, dy = 0;
       if (g.keys.KeyA || g.keys.ArrowLeft) dx -= 1;
       if (g.keys.KeyD || g.keys.ArrowRight) dx += 1;
@@ -376,10 +390,10 @@ window.HH.MINIGAMES = (() => {
       if (g.keys.KeyS || g.keys.ArrowDown) dy += 1;
       if (dx === 0 && dy === 0) { dx = g.pointer.x - me.x; dy = g.pointer.y - me.y; }
       const len = Math.hypot(dx, dy) || 1;
-      me.vx = (dx / len) * 560 * g.moveMult;
-      me.vy = (dy / len) * 560 * g.moveMult;
+      me.vx = (dx / len) * (heavyT > 0 ? 640 : 560) * g.moveMult;
+      me.vy = (dy / len) * (heavyT > 0 ? 640 : 560) * g.moveMult;
       A.dash();
-      g.particles.burst(me.x, me.y, g.color, 14, 170);
+      g.particles.burst(me.x, me.y, heavyT > 0 ? '#facc15' : g.color, 14, 170);
     }
     boostBtn.addEventListener('pointerdown', e => { e.preventDefault(); triggerBoost(); });
 
@@ -390,10 +404,10 @@ window.HH.MINIGAMES = (() => {
       const blast = (b, isMe) => {
         if (b.respawnT > 0) return;
         const dx = b.x - tx, dy = b.y - ty, d = Math.hypot(dx, dy) || 1;
-        if (d < 155) {
-          const f = (1 - d / 155) * 540 * (isMe ? g.dmgMult : 1.15);
+        if (d < 160) {
+          const f = (1 - d / 160) * 560 * (isMe ? (heavyT > 0 ? 0.35 : g.dmgMult) : 1.2);
           b.vx += (dx / d) * f; b.vy += (dy / d) * f;
-          if (!isMe) b.lastHitByMe = 3.2;
+          if (!isMe) b.lastHitByMe = 3.5;
         }
       };
       blast(me, true);
@@ -403,7 +417,9 @@ window.HH.MINIGAMES = (() => {
     function collideBalls(a, b, aIsMe, bIsMe) {
       if (a.respawnT > 0 || b.respawnT > 0) return;
       const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
-      const minD = a.r + b.r;
+      const ra = aIsMe && heavyT > 0 ? a.r * 1.32 : a.r;
+      const rb = bIsMe && heavyT > 0 ? b.r * 1.32 : b.r;
+      const minD = ra + rb;
       if (d > 0 && d < minD) {
         const nx = dx / d, ny = dy / d, ov = minD - d;
         a.x -= nx * ov * 0.5; a.y -= ny * ov * 0.5;
@@ -411,21 +427,21 @@ window.HH.MINIGAMES = (() => {
         const rvx = b.vx - a.vx, rvy = b.vy - a.vy;
         const vn = rvx * nx + rvy * ny;
         if (vn < 0) {
-          const boostA = a.boostT > 0 ? 1.75 : 1.05;
-          const boostB = b.boostT > 0 ? 1.75 : 1.05;
+          const boostA = (a.boostT > 0 ? 1.75 : 1.05) * (aIsMe && heavyT > 0 ? 1.45 : 1);
+          const boostB = (b.boostT > 0 ? 1.75 : 1.05) * (bIsMe && heavyT > 0 ? 1.45 : 1);
           const tankBonus = (aIsMe && g.cls === 'tank') ? 1.25 : 1;
-          const imp = -vn * 1.1;
-          a.vx -= nx * imp * boostB * (aIsMe ? g.dmgMult : 1);
-          a.vy -= ny * imp * boostB * (aIsMe ? g.dmgMult : 1);
+          const imp = -vn * 1.12;
+          a.vx -= nx * imp * boostB * (aIsMe ? (heavyT > 0 ? 0.45 : g.dmgMult) : 1);
+          a.vy -= ny * imp * boostB * (aIsMe ? (heavyT > 0 ? 0.45 : g.dmgMult) : 1);
           b.vx += nx * imp * boostA * tankBonus;
           b.vy += ny * imp * boostA * tankBonus;
           if (aIsMe) b.lastHitByMe = 3.5;
           if (bIsMe) a.lastHitByMe = 3.5;
           A.crash(); g.shake(0.14);
           g.particles.burst((a.x + b.x) / 2, (a.y + b.y) / 2, '#facc15', 10, 180);
-          if ((aIsMe && a.boostT > 0) || (bIsMe && b.boostT > 0)) {
-            score += 12; g.hitstop(0.035);
-            g.particles.text((a.x + b.x) / 2, (a.y + b.y) / 2 - 20, 'SLAM +12!', '#facc15', 16);
+          if ((aIsMe && (a.boostT > 0 || heavyT > 0)) || (bIsMe && (b.boostT > 0 || heavyT > 0))) {
+            score += 15; g.hitstop(0.035);
+            g.particles.text((a.x + b.x) / 2, (a.y + b.y) / 2 - 20, heavyT > 0 ? 'MEGA SLAM +15!' : 'SLAM +15!', '#facc15', 16);
           }
         }
       }
@@ -436,6 +452,25 @@ window.HH.MINIGAMES = (() => {
         timeLeft -= dt;
         arenaR = Math.max(132, 215 - ((DURATION - timeLeft) / DURATION) * 78);
         score += dt * 4;
+        if (heavyT > 0) heavyT -= dt;
+        bumpers.forEach(bp => {
+          if (bp.glow > 0) bp.glow = Math.max(0, bp.glow - dt * 4);
+          const hitBumper = (ball, isMe) => {
+            if (ball.respawnT > 0) return;
+            const d = Math.hypot(ball.x - bp.x, ball.y - bp.y);
+            if (d < bp.r + ball.r) {
+              const nx = (ball.x - bp.x) / (d || 1), ny = (ball.y - bp.y) / (d || 1);
+              ball.x = bp.x + nx * (bp.r + ball.r + 2); ball.y = bp.y + ny * (bp.r + ball.r + 2);
+              ball.vx = nx * 420; ball.vy = ny * 420;
+              bp.glow = 1; A.bumper(2);
+              if (isMe) { score += 8; g.particles.text(bp.x, bp.y - 20, 'BOUNCE +8!', '#38bdf8', 13); }
+            }
+          };
+          if (Math.hypot(bp.x - cx, bp.y - cy) < arenaR - 18) {
+            hitBumper(me, true);
+            bots.forEach(b => hitBumper(b, false));
+          }
+        });
 
         if (g.keys.Space) triggerBoost();
         if (me.boostCd > 0) me.boostCd -= dt;
@@ -534,16 +569,22 @@ window.HH.MINIGAMES = (() => {
         lootCd -= dt;
         if (lootCd <= 0 && loot.length < 3) {
           const a = Math.random() * 6.28, r = 45 + Math.random() * (arenaR - 65);
-          loot.push({ x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r }); lootCd = 2.4;
+          loot.push({ x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r, kind: Math.random() < 0.32 ? 'heavy' : 'crown' }); lootCd = 2.4;
         }
         loot = loot.filter(l => {
           if (g.magnetOn && me.respawnT <= 0 && Math.hypot(l.x - me.x, l.y - me.y) < 130) {
             l.x += (me.x - l.x) * dt * 6; l.y += (me.y - l.y) * dt * 6;
           }
           if (me.respawnT <= 0 && Math.hypot(me.x - l.x, me.y - l.y) < 38) {
-            crowns++; const pts = Math.round(25 * g.goldMult); score += pts; A.coin();
-            g.particles.burst(l.x, l.y, '#facc15', 14, 160);
-            g.particles.text(l.x, l.y - 16, `+${pts} CROWN!`, '#facc15', 16);
+            if (l.kind === 'heavy') {
+              heavyT = 6.0; score += 30; A.star();
+              g.particles.ring(me.x, me.y, '#facc15', 85, 0.4);
+              g.particles.text(l.x, l.y - 18, '⚡ MEGA HEAVY BALL!!', '#facc15', 18);
+            } else {
+              crowns++; const pts = Math.round(25 * g.goldMult); score += pts; A.coin();
+              g.particles.burst(l.x, l.y, '#facc15', 14, 160);
+              g.particles.text(l.x, l.y - 16, `+${pts} CROWN!`, '#facc15', 16);
+            }
             return false;
           }
           return Math.hypot(l.x - cx, l.y - cy) < arenaR - 10;
@@ -557,21 +598,25 @@ window.HH.MINIGAMES = (() => {
         bg.addColorStop(0, '#161b2e'); bg.addColorStop(1, '#06080f');
         ctx.fillStyle = bg; ctx.fillRect(0, 0, g.W, g.H);
 
-        // Starry void beneath platform
         ctx.fillStyle = 'rgba(255,255,255,0.22)';
         for (let i = 0; i < 28; i++) ctx.fillRect((i * 97) % g.W, (i * 59) % g.H, 2, 2);
 
-        // Danger shrink ring warning
         ctx.strokeStyle = 'rgba(239,68,68,0.25)'; ctx.lineWidth = 4; ctx.setLineDash([12, 10]);
         ctx.beginPath(); ctx.arc(cx, cy, arenaR + 18, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
 
-        // Neon Sumo Arena Deck
         ctx.fillStyle = '#0f172a'; ctx.strokeStyle = arenaR < 165 ? '#ef4444' : '#38bdf8'; ctx.lineWidth = 7;
         ctx.beginPath(); ctx.arc(cx, cy, arenaR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.arc(cx, cy, arenaR * 0.55, 0, Math.PI * 2); ctx.stroke();
 
-        // TNT Barrels
+        // Bouncy Neon Pinball Bumpers
+        bumpers.forEach(bp => {
+          if (Math.hypot(bp.x - cx, bp.y - cy) >= arenaR - 18) return;
+          ctx.fillStyle = bp.glow > 0.1 ? '#ffffff' : '#0ea5e9';
+          ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(bp.x, bp.y, bp.r * (1 + bp.glow * 0.25), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        });
+
         tnts.forEach(t => {
           ctx.fillStyle = '#dc2626'; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2.5;
           G.roundRect(ctx, t.x - 16, t.y - 16, 32, 32, 6); ctx.fill(); ctx.stroke();
@@ -579,10 +624,16 @@ window.HH.MINIGAMES = (() => {
           ctx.fillText('TNT', t.x, t.y + 1);
         });
 
-        // Floating Golden Crowns
-        loot.forEach(l => G.drawCrownIcon(ctx, l.x, l.y + Math.sin(now / 180 + l.x) * 4, 1.05));
+        loot.forEach(l => {
+          if (l.kind === 'heavy') {
+            ctx.fillStyle = '#a855f7'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.arc(l.x, l.y + Math.sin(now / 150) * 4, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#fff'; ctx.font = '900 11px monospace'; ctx.textAlign = 'center'; ctx.fillText('BIG', l.x, l.y + 4);
+          } else {
+            G.drawCrownIcon(ctx, l.x, l.y + Math.sin(now / 180 + l.x) * 4, 1.05);
+          }
+        });
 
-        // Draw AI Rival Battle Balls
         bots.forEach(b => {
           if (b.respawnT > 0) return;
           G.drawFighter(ctx, b.x, b.y, b.player, b.idx, {
@@ -590,18 +641,17 @@ window.HH.MINIGAMES = (() => {
           });
         });
 
-        // Draw Player Battle Ball
         if (me.respawnT <= 0) {
           G.drawFighter(ctx, me.x, me.y, g.player, g.playerIdx, {
-            scale: 0.92, inBall: true, tilt: me.spin,
-            expression: me.boostT > 0 ? 'excited' : 'happy',
+            scale: heavyT > 0 ? 1.24 : 0.92, inBall: true, tilt: me.spin,
+            expression: me.boostT > 0 || heavyT > 0 ? 'excited' : 'happy',
             shieldCount: g.getShields(), magnetOn: g.magnetOn,
             alpha: me.invuln > 0 && Math.floor(now / 70) % 2 ? 0.5 : 1,
-            nameTag: 'YOU'
+            nameTag: heavyT > 0 ? `MEGA ${heavyT.toFixed(1)}s` : 'YOU'
           });
         }
 
-        g.drawHud(score, timeLeft, DURATION, `KOs: ${kos}`);
+        g.drawHud(score, timeLeft, DURATION, heavyT > 0 ? `🔥 MEGA BALL ${heavyT.toFixed(1)}s · KOs ${kos}` : `KOs: ${kos}`);
       }
     };
   }
@@ -670,25 +720,29 @@ window.HH.MINIGAMES = (() => {
             if (bd < 260) { tx = best.x; ty = best.y; }
           }
           const baseA = Math.atan2(ty - py, tx - px);
-          const shots = spreadT > 0 ? [-0.2, 0, 0.2] : [0];
+          const shots = spreadT > 0 ? [-0.28, -0.14, 0, 0.14, 0.28] : [0];
           shots.forEach(off => {
-            bullets.push({ x: px, y: py, vx: Math.cos(baseA + off) * 560, vy: Math.sin(baseA + off) * 560 });
+            bullets.push({ x: px, y: py, vx: Math.cos(baseA + off) * 590, vy: Math.sin(baseA + off) * 590 });
           });
           A.shoot();
         }
 
-        laserAngle += dt * (0.95 + phase * 0.22);
+        laserAngle += dt * (0.95 + phase * 0.24);
 
-        // Boss Fireballs
+        // Boss Fireballs & Homing Yarn Missiles (in Phase 2+!)
         orbCd -= dt;
         if (orbCd <= 0) {
           const base = Math.atan2(py - cy, px - cx);
           const cnt = phase >= 3 ? 3 : phase === 2 ? 2 : 1;
           for (let i = 0; i < cnt; i++) {
             const ang = base + (i - (cnt - 1) / 2) * 0.34;
-            orbs.push({ x: cx + Math.cos(ang) * 44, y: cy + Math.sin(ang) * 44, vx: Math.cos(ang) * (205 + phase * 25), vy: Math.sin(ang) * (205 + phase * 25) });
+            orbs.push({
+              x: cx + Math.cos(ang) * 44, y: cy + Math.sin(ang) * 44,
+              vx: Math.cos(ang) * (205 + phase * 25), vy: Math.sin(ang) * (205 + phase * 25),
+              homing: phase >= 2 && i === 0
+            });
           }
-          orbCd = Math.max(0.58, 1.05 - phase * 0.12);
+          orbCd = Math.max(0.56, 1.02 - phase * 0.12);
         }
 
         // Mini Hover-Drones
@@ -866,7 +920,7 @@ window.HH.MINIGAMES = (() => {
   function createVolcanoObby(g) {
     const DURATION = 24.0;
     const G = window.HH.GFX, A = window.HH.Audio;
-    let timeLeft = DURATION, score = 0, stomps = 0, gems = 0;
+    let timeLeft = DURATION, score = 0, stomps = 0, stompChain = 0, gems = 0;
     const px = 210;
     let py = 280, vy = 0, jumps = 2, dashT = 0, dashCd = 0, oofT = 0, dist = 0, fireCd = 1.9;
     let plats = [{ x: 40, y: 340, baseY: 340, w: 320, type: 'solid', stepped: false, fall: 0, ph: 0 }];
@@ -885,22 +939,23 @@ window.HH.MINIGAMES = (() => {
 
     function spawnPlat(x) {
       const r = Math.random();
-      const type = r < 0.2 ? 'spring' : r < 0.42 ? 'crumble' : r < 0.62 ? 'moving' : 'solid';
-      const w = type === 'spring' ? 96 : 130 + Math.random() * 75;
+      const type = r < 0.22 ? 'spring' : r < 0.44 ? 'crumble' : r < 0.65 ? 'moving' : 'solid';
+      const w = type === 'spring' ? 100 : 130 + Math.random() * 75;
       const y = 215 + Math.random() * 145;
       plats.push({ x, y, baseY: y, w, type, stepped: false, fall: 0, ph: Math.random() * 6 });
-      if (type === 'solid' && Math.random() < 0.48) {
+      if (type === 'solid' && Math.random() < 0.56) {
         slimes.push({ x: x + w * 0.5, y: y - 16, minX: x + 20, maxX: x + w - 20, dir: 1, alive: true });
       }
-      if (Math.random() < 0.8) {
-        coins.push({ x: x + w * 0.5, y: y - 52, gold: Math.random() < 0.28, got: false });
+      if (Math.random() < 0.85) {
+        const isRing = Math.random() < 0.25;
+        coins.push({ x: x + w * 0.5, y: y - (isRing ? 82 : 52), gold: isRing || Math.random() < 0.3, ring: isRing, got: false });
       }
     }
-    let nx = 410; while (nx < g.W + 360) { spawnPlat(nx); nx += 210 + Math.random() * 70; }
+    let nx = 410; while (nx < g.W + 360) { spawnPlat(nx); nx += 205 + Math.random() * 70; }
 
     let prevSpace = false, prevDash = false;
-    function doJump() { if (jumps > 0) { vy = jumps === 2 ? -510 : -455; jumps--; A.boing(); g.particles.burst(px, py + 18, '#fde047', 6, 90, 3, 0.25); } }
-    function doDash() { if (dashCd <= 0) { dashT = 0.28; dashCd = 1.55 * g.cdMult; vy = 0; A.dash(); g.particles.burst(px, py, '#38bdf8', 12, 160); } }
+    function doJump() { if (jumps > 0) { vy = jumps === 2 ? -515 : -460; jumps--; A.boing(); g.particles.burst(px, py + 18, '#fde047', 6, 90, 3, 0.25); } }
+    function doDash() { if (dashCd <= 0) { dashT = 0.28; dashCd = 1.45 * g.cdMult; vy = 0; A.dash(); g.particles.burst(px, py, '#38bdf8', 12, 160); } }
     bJ.addEventListener('pointerdown', e => { e.preventDefault(); doJump(); });
     bD.addEventListener('pointerdown', e => { e.preventDefault(); doDash(); });
     g.cv.addEventListener('pointerdown', () => doJump());
@@ -916,7 +971,7 @@ window.HH.MINIGAMES = (() => {
         const dNow = !!(g.keys.KeyE || g.keys.ShiftLeft || g.keys.ShiftRight);
         if (dNow && !prevDash) doDash(); prevDash = dNow;
 
-        const spd = (dashT > 0 ? 520 : (270 + (DURATION - timeLeft) * 5.5)) * g.moveMult;
+        const spd = (dashT > 0 ? 525 : (270 + (DURATION - timeLeft) * 5.8)) * g.moveMult;
         dist += spd * dt;
         score += dt * 9;
 
@@ -929,11 +984,11 @@ window.HH.MINIGAMES = (() => {
           if (p.stepped && p.type === 'crumble') p.fall += 195 * dt;
           const top = p.y + p.fall;
           if (vy >= 0 && px + 18 > p.x && px - 18 < p.x + p.w && prevY + 22 <= top + 14 && py + 22 >= top) {
-            py = top - 22; p.stepped = true;
+            py = top - 22; p.stepped = true; stompChain = 0;
             if (p.type === 'spring') {
-              vy = -660; jumps = 1; score += 15; A.perfect();
+              vy = -675; jumps = 1; score += 18; A.perfect();
               g.particles.burst(px, top, '#4ade80', 14, 170);
-              g.particles.text(px, py - 24, 'SPRING +15!', '#4ade80', 17);
+              g.particles.text(px, py - 24, 'MEGA SPRING +18!', '#4ade80', 17);
             } else { vy = 0; jumps = 2; }
           }
         });
@@ -941,19 +996,19 @@ window.HH.MINIGAMES = (() => {
         const rm = plats.reduce((m, p) => Math.max(m, p.x + p.w), 0);
         if (rm < g.W + 240) spawnPlat(rm + 75 + Math.random() * 75);
 
-        // Stompable Slimes!
+        // Stompable Slimes with Chain Combos!
         slimes.forEach(s => {
           s.x -= spd * dt; s.minX -= spd * dt; s.maxX -= spd * dt;
           s.x += s.dir * 55 * dt;
           if (s.x < s.minX) s.dir = 1; if (s.x > s.maxX) s.dir = -1;
           if (s.alive && Math.hypot(s.x - px, s.y - py) < 34) {
             if (vy > 40 || dashT > 0 || py < s.y - 6) {
-              s.alive = false; stomps++; vy = -440; jumps = 1;
-              const pts = Math.round(35 * g.goldMult); score += pts; A.pop(5); g.hitstop(0.035);
+              s.alive = false; stomps++; stompChain++; vy = -465; jumps = 1;
+              const pts = Math.round((35 + (stompChain - 1) * 15) * g.goldMult); score += pts; A.pop(4 + stompChain); g.hitstop(0.035);
               g.particles.burst(s.x, s.y, '#4ade80', 16, 190);
-              g.particles.text(s.x, s.y - 18, `STOMP +${pts}!`, '#4ade80', 18);
+              g.particles.text(s.x, s.y - 18, stompChain > 1 ? `×${stompChain} STOMP +${pts}!!` : `STOMP +${pts}!`, '#4ade80', 18);
             } else {
-              s.alive = false;
+              s.alive = false; stompChain = 0;
               if (!g.tryShield(px, py)) {
                 oofT = 0.5; g.shake(0.2); const pen = Math.round(16 * g.dmgMult); score = Math.max(0, score - pen); A.bonk();
                 g.particles.text(px, py - 22, `SLIMED! -${pen}`, '#ef4444', 17);
@@ -1066,158 +1121,302 @@ window.HH.MINIGAMES = (() => {
   // GAME 4: TURBO WHEEL GRAND PRIX (24s 3-Lane High-Speed Cage Speedway Race!)
   // ===========================================================================
   function createTurboWheelGP(g) {
-    const DURATION = 24.0;
+    const DURATION = 26.0;
     const G = window.HH.GFX, A = window.HH.Audio;
-    const LANES = [205, 310, 415];
-    let timeLeft = DURATION, score = 0, lane = 1, py = LANES[1], jumpY = 0, jumpVy = 0;
-    let speed = 340, fever = 0, nitroT = 0, trackOffset = 0, smashes = 0, bonkT = 0;
-    let props = [], spawnCd = 0.5;
-    let prevUp = false, prevDn = false, prevSp = false, prevN = false;
+    const LANES = [225, 325, 425];
+    const SKY_Y = 128;
+    let timeLeft = DURATION, score = 0, koSpins = 0, skyBonus = 0;
+    let lane = 1, py = LANES[1], jumpY = 0, jumpVy = 0;
+    let skyT = 0, rocketT = 0, bonkT = 0, trackOff = 0, finalLapDone = false;
+    let heldItem = 'shell'; // Start armed with a Homing Cheese Shell for instant kart-combat fun!
+    const ITEM_META = {
+      shell:     { icon: '🐢', label: 'CHEESE SHELL', col: '#22c55e' },
+      rocket:    { icon: '🚀', label: 'BULLET ROCKET', col: '#f97316' },
+      lightning: { icon: '⚡', label: 'LIGHTNING ZAP', col: '#eab308' }
+    };
 
-    const rivals = g.rivals.slice(0, 3).map((rv, i) => ({
-      idx: rv.idx, player: rv.player, lane: i % 3, x: 420 + i * 130, spinT: 0
+    const rivals = g.rivals.slice(0, 4).map((rv, i) => ({
+      idx: rv.idx, player: rv.player,
+      x: 340 + i * 115, lane: i % 3, spinT: 0, swapCd: 1.4 + i * 0.7
     }));
+    if (rivals.length < 2) {
+      rivals.push({ idx: 5, player: { name: 'SpeedBot', classIdx: 7, furIdx: 6, gearIdx: 3 }, x: 460, lane: 0, spinT: 0, swapCd: 1.5 });
+    }
+
+    let items = [];
+    let skyCoins = [];
+    let shells = [];
+    let spawnT = 0.25, skyCoinT = 0.2;
 
     g.btnHost.innerHTML = `
-      <button id="gp-u" type="button" class="act-btn h-8 px-3 rounded-lg bg-[var(--content)] border border-[var(--border)] font-black cursor-pointer">▲ Lane</button>
-      <button id="gp-d" type="button" class="act-btn h-8 px-3 rounded-lg bg-[var(--content)] border border-[var(--border)] font-black cursor-pointer">▼ Lane</button>
-      <button id="gp-j" type="button" class="act-btn h-8 px-3 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-black cursor-pointer">JUMP (Spc)</button>
-      <button id="gp-n" type="button" class="act-btn h-8 px-3 rounded-lg bg-[#d97706] text-white font-black cursor-pointer opacity-45">NITRO (E)</button>
+      <button id="wh-up" type="button" class="act-btn h-8 px-3 rounded-lg bg-[var(--muted)] border border-[var(--border)] font-black cursor-pointer">▲</button>
+      <button id="wh-dn" type="button" class="act-btn h-8 px-3 rounded-lg bg-[var(--muted)] border border-[var(--border)] font-black cursor-pointer">▼</button>
+      <button id="wh-jmp" type="button" class="act-btn h-8 px-3.5 rounded-lg bg-[#f05228] text-white font-black cursor-pointer">JUMP (Spc)</button>
+      <button id="wh-wpn" type="button" class="act-btn h-8 px-3.5 rounded-lg bg-[#22c55e] text-[#052e16] font-black cursor-pointer">🐢 SHELL (E)</button>
     `;
-    const bU = document.getElementById('gp-u'), bD = document.getElementById('gp-d'), bJ = document.getElementById('gp-j'), bN = document.getElementById('gp-n');
-    const upLane = () => { if (lane > 0) { lane--; A.click(); } };
-    const dnLane = () => { if (lane < 2) { lane++; A.click(); } };
-    const doJump = () => { if (jumpY <= 2) { jumpVy = 460; A.boing(); } };
-    const doNitro = () => {
-      if (fever < 100 || nitroT > 0) return;
-      fever = 0; nitroT = 3.6; speed = 640; A.boom(); g.shake(0.25);
-      g.particles.burst(190, py, '#facc15', 22, 240);
-      g.particles.text(190, py - 34, 'FEVER NITRO!!', '#facc15', 22);
-    };
-    bU.addEventListener('pointerdown', e => { e.preventDefault(); upLane(); });
-    bD.addEventListener('pointerdown', e => { e.preventDefault(); dnLane(); });
-    bJ.addEventListener('pointerdown', e => { e.preventDefault(); doJump(); });
-    bN.addEventListener('pointerdown', e => { e.preventDefault(); doNitro(); });
-    g.cv.addEventListener('pointerdown', () => {
-      if (g.pointer.y < 258) lane = 0; else if (g.pointer.y < 362) lane = 1; else lane = 2;
-    });
+    const bUp = document.getElementById('wh-up'), bDn = document.getElementById('wh-dn');
+    const bJmp = document.getElementById('wh-jmp'), bWpn = document.getElementById('wh-wpn');
 
+    function moveLane(d) {
+      if (skyT > 0) return;
+      const nl = Math.max(0, Math.min(2, lane + d));
+      if (nl !== lane) { lane = nl; A.whoosh(); }
+    }
+    function doJump() {
+      if (jumpY <= 1 && skyT <= 0) { jumpVy = 550; A.boing(); g.particles.burst(195, py + 12, '#fde047', 8, 120); }
+    }
+    function useWeapon() {
+      if (!heldItem) return;
+      const w = heldItem; heldItem = null;
+      if (w === 'shell') {
+        shells.push({ x: 225, y: skyT > 0 ? SKY_Y : py, vx: 780, vy: 0 });
+        A.missile(); g.shake(0.12);
+        g.particles.text(230, py - 28, '🐢 HOMING SHELL!!', '#4ade80', 18);
+      } else if (w === 'rocket') {
+        rocketT = 2.6; A.rev(); g.shake(0.24);
+        g.particles.ring(195, py, '#f97316', 110, 0.45);
+        g.particles.text(220, py - 32, '🚀 BULLET HAMSTER!!', '#f97316', 22);
+      } else if (w === 'lightning') {
+        A.zap(); g.shake(0.32); g.hitstop(0.05);
+        let hits = 0;
+        rivals.forEach(rv => {
+          rv.spinT = 2.4; hits++; koSpins++;
+          g.particles.burst(rv.x, LANES[rv.lane], '#facc15', 20, 240);
+        });
+        items = items.filter(it => it.kind !== 'tire' && it.kind !== 'boulder' && it.kind !== 'oil');
+        const pts = Math.round((55 + hits * 20) * g.goldMult);
+        score += pts;
+        g.particles.text(g.W / 2, 190, `⚡ MEGA LIGHTNING +${pts}!!`, '#facc15', 25, 1.1);
+      }
+    }
+
+    bUp.addEventListener('pointerdown', e => { e.preventDefault(); moveLane(-1); });
+    bDn.addEventListener('pointerdown', e => { e.preventDefault(); moveLane(1); });
+    bJmp.addEventListener('pointerdown', e => { e.preventDefault(); doJump(); });
+    bWpn.addEventListener('pointerdown', e => { e.preventDefault(); useWeapon(); });
+
+    let prevU = false, prevD = false, prevJ = false, prevW = false;
     return {
       update(dt) {
         timeLeft -= dt;
-        if (bonkT > 0) bonkT -= dt; if (nitroT > 0) nitroT -= dt;
-        const u = !!(g.keys.KeyW || g.keys.ArrowUp); if (u && !prevUp) upLane(); prevUp = u;
-        const d = !!(g.keys.KeyS || g.keys.ArrowDown); if (d && !prevDn) dnLane(); prevDn = d;
-        const s = !!g.keys.Space; if (s && !prevSp) doJump(); prevSp = s;
-        const n = !!(g.keys.KeyE || g.keys.ShiftLeft || g.keys.ShiftRight); if (n && !prevN) doNitro(); prevN = n;
+        if (bonkT > 0) bonkT -= dt;
+        if (rocketT > 0) rocketT -= dt;
+        if (skyT > 0) skyT -= dt;
 
-        const targetSpd = (nitroT > 0 ? 640 : 380) * g.moveMult;
-        speed += (targetSpd - speed) * Math.min(1, dt * 3);
-        trackOffset = (trackOffset + speed * dt) % 90;
-        score += (speed / 28) * dt;
-        py += (LANES[lane] - py) * Math.min(1, dt * 16);
-        if (jumpY > 0 || jumpVy > 0) { jumpY += jumpVy * dt; jumpVy -= 1180 * dt; if (jumpY <= 0) { jumpY = 0; jumpVy = 0; } }
-        bN.style.opacity = (fever >= 100 && nitroT <= 0) ? '1' : '0.4';
-
-        spawnCd -= dt;
-        if (spawnCd <= 0) {
-          const ln = Math.floor(Math.random() * 3);
-          const r = Math.random();
-          const type = r < 0.25 ? 'boost' : r < 0.58 ? 'seed' : 'tire';
-          props.push({ type, lane: ln, x: g.W + 50, active: true });
-          spawnCd = Math.max(0.36, 0.72 - (DURATION - timeLeft) * 0.012);
+        if (!finalLapDone && timeLeft < 8.5) {
+          finalLapDone = true; A.alert(); g.shake(0.2);
+          g.particles.text(g.W / 2, 175, '🏁 FINAL LAP OVERDRIVE!!', '#facc15', 24, 1.3);
         }
 
-        const px = 190;
-        props.forEach(pr => {
-          pr.x -= speed * dt;
-          const sameLane = pr.lane === lane || (pr.type === 'seed' && g.magnetOn && Math.abs(pr.lane - lane) <= 1);
-          if (pr.active && sameLane && Math.abs(pr.x - px) < 36) {
-            if (pr.type === 'boost') {
-              pr.active = false; speed = Math.min(620, speed + 170); fever = Math.min(100, fever + 26); score += 16; A.dash();
-              g.particles.burst(px, py, '#22c55e', 14, 170);
-              g.particles.text(px, py - 24, 'TURBO PAD +16!', '#4ade80', 16);
-            } else if (pr.type === 'seed') {
-              pr.active = false; fever = Math.min(100, fever + 16);
-              const pts = Math.round(22 * g.goldMult); score += pts; A.coin();
-              g.particles.text(px, py - 24, `+${pts} SEED!`, '#facc15', 16);
-            } else if (nitroT > 0) {
-              pr.active = false; smashes++; score += 35; A.boom(); g.shake(0.16);
-              g.particles.burst(pr.x, py, '#f97316', 18, 220);
-              g.particles.text(pr.x, py - 24, 'SMASH +35!', '#f97316', 18);
-            } else if (jumpY < 32) {
-              pr.active = false;
-              if (!g.tryShield(px, py)) {
-                bonkT = 0.5; speed = 200; g.shake(0.22);
-                const pen = Math.round(16 * g.dmgMult); score = Math.max(0, score - pen); A.bonk();
-                g.particles.text(px, py - 24, `TIRE! -${pen}`, '#ef4444', 17);
+        const u = !!(g.keys.KeyW || g.keys.ArrowUp), d = !!(g.keys.KeyS || g.keys.ArrowDown);
+        const j = !!g.keys.Space, w = !!(g.keys.KeyE || g.keys.ShiftLeft || g.keys.ShiftRight);
+        if (u && !prevU) moveLane(-1); prevU = u;
+        if (d && !prevD) moveLane(1); prevD = d;
+        if (j && !prevJ) doJump(); prevJ = j;
+        if (w && !prevW) useWeapon(); prevW = w;
+
+        if (heldItem) {
+          const m = ITEM_META[heldItem];
+          bWpn.style.opacity = '1'; bWpn.style.background = m.col;
+          bWpn.textContent = `${m.icon} ${m.label} (E)`;
+        } else {
+          bWpn.style.opacity = '0.4'; bWpn.style.background = '#334155';
+          bWpn.textContent = 'GET ? BOX';
+        }
+
+        const finalMult = finalLapDone ? 1.28 : 1;
+        const speed = (rocketT > 0 ? 780 : skyT > 0 ? 600 : 410) * finalMult * g.moveMult;
+        trackOff = (trackOff + speed * dt) % 90;
+        score += dt * (rocketT > 0 ? 32 : skyT > 0 ? 24 : 13) * finalMult;
+
+        const targetY = skyT > 0 ? SKY_Y : LANES[lane];
+        py += (targetY - py) * Math.min(1, dt * 16);
+        if (jumpY > 0 || jumpVy > 0) {
+          jumpY += jumpVy * dt; jumpVy -= 1550 * dt;
+          if (jumpY < 0) { jumpY = 0; jumpVy = 0; }
+        }
+
+        spawnT -= dt;
+        if (spawnT <= 0) {
+          spawnT = finalLapDone ? 0.42 : 0.56;
+          const r = Math.random();
+          const ln = Math.floor(Math.random() * 3);
+          const kind = r < 0.17 ? 'box' : r < 0.31 ? 'ramp' : r < 0.46 ? 'boost' : r < 0.64 ? 'coin' : r < 0.78 ? 'tire' : r < 0.90 ? 'boulder' : 'oil';
+          items.push({ x: g.W + 60, lane: ln, kind });
+        }
+
+        if (skyT > 0) {
+          skyCoinT -= dt;
+          if (skyCoinT <= 0) {
+            skyCoinT = 0.14;
+            skyCoins.push({ x: g.W + 30, y: SKY_Y + Math.sin(timeLeft * 8) * 14 });
+          }
+        }
+        for (let si = skyCoins.length - 1; si >= 0; si--) {
+          skyCoins[si].x -= speed * dt;
+          if (skyCoins[si].x < -30) { skyCoins.splice(si, 1); continue; }
+          if (skyT > 0 && Math.abs(skyCoins[si].x - 195) < 36) {
+            skyCoins.splice(si, 1); skyBonus++;
+            const pts = Math.round(18 * g.goldMult); score += pts; A.coin();
+            g.particles.burst(195, SKY_Y, '#facc15', 8, 130);
+            g.particles.text(195, SKY_Y - 22, `+${pts}`, '#facc15', 15);
+          }
+        }
+
+        for (let hi = shells.length - 1; hi >= 0; hi--) {
+          const sh = shells[hi];
+          const tgt = rivals.find(rv => rv.spinT <= 0 && rv.x > sh.x - 40);
+          if (tgt) sh.vy += (LANES[tgt.lane] - sh.y) * 9 * dt;
+          sh.x += sh.vx * dt; sh.y += sh.vy * dt;
+          if (sh.x > g.W + 40) { shells.splice(hi, 1); continue; }
+          for (const rv of rivals) {
+            if (rv.spinT <= 0 && Math.hypot(sh.x - rv.x, sh.y - LANES[rv.lane]) < 42) {
+              rv.spinT = 2.2; koSpins++; shells.splice(hi, 1);
+              const pts = Math.round(60 * g.goldMult); score += pts;
+              A.boom(); g.shake(0.22); g.hitstop(0.04);
+              g.particles.burst(rv.x, LANES[rv.lane], '#4ade80', 22, 240);
+              g.particles.text(rv.x, LANES[rv.lane] - 28, `SHELL KO +${pts}!!`, '#4ade80', 20);
+              break;
+            }
+          }
+        }
+
+        for (let i = items.length - 1; i >= 0; i--) {
+          const it = items[i];
+          it.x -= (it.kind === 'boulder' ? speed * 1.25 : speed) * dt;
+          if (it.x < -70) { items.splice(i, 1); continue; }
+          if (skyT > 0) continue;
+
+          if (it.lane === lane && Math.abs(it.x - 195) < 38) {
+            if (it.kind === 'box') {
+              items.splice(i, 1);
+              const pool = ['shell', 'rocket', 'lightning'];
+              heldItem = pool[Math.floor(Math.random() * pool.length)];
+              score += 20; A.levelup();
+              g.particles.burst(195, py, '#facc15', 16, 180);
+              g.particles.text(195, py - 26, `GOT ${ITEM_META[heldItem].icon} ${ITEM_META[heldItem].label}!`, '#facc15', 17);
+            } else if (it.kind === 'ramp') {
+              items.splice(i, 1);
+              skyT = 3.4; score += 40; A.boing(); g.shake(0.14);
+              g.particles.ring(195, py, '#38bdf8', 95, 0.4);
+              g.particles.text(195, py - 30, '🌈 SKY COIN TRACK +40!!', '#38bdf8', 20);
+            } else if (it.kind === 'boost') {
+              items.splice(i, 1); score += 28; A.dash();
+              g.particles.burst(195, py, '#4ade80', 14, 170);
+              g.particles.text(195, py - 24, 'TURBO +28!', '#4ade80', 17);
+            } else if (it.kind === 'coin') {
+              items.splice(i, 1); const pts = Math.round(22 * g.goldMult); score += pts; A.coin();
+              g.particles.text(195, py - 20, `+${pts}`, '#facc15', 15);
+            } else if (rocketT > 0 || g.isStarActive()) {
+              items.splice(i, 1); score += 25; A.crash(); g.shake(0.1);
+              g.particles.burst(195, py, '#f97316', 16, 200);
+              g.particles.text(195, py - 24, 'SMASH +25!', '#f97316', 17);
+            } else if (jumpY < 32 && bonkT <= 0) {
+              items.splice(i, 1); bonkT = 0.85; g.shake(0.2);
+              if (!g.tryShield(195, py)) {
+                const pen = Math.round((it.kind === 'boulder' ? 22 : 15) * g.dmgMult);
+                score = Math.max(0, score - pen); A.bonk();
+                g.particles.text(195, py - 26, `${it.kind === 'oil' ? 'OIL SPIN' : 'CRASH'} -${pen}!`, '#ef4444', 18);
               }
             }
           }
-        });
-        props = props.filter(pr => pr.active && pr.x > -60);
+        }
 
-        // Live Rival Racers on the 3 lanes!
         rivals.forEach(rv => {
-          if (rv.spinT > 0) rv.spinT -= dt;
-          rv.x += (345 - speed) * dt;
-          if (rv.x < -70) { rv.x = g.W + 120 + Math.random() * 180; rv.lane = Math.floor(Math.random() * 3); }
-          if (rv.x > g.W + 280) rv.x = -50;
-          if (rv.spinT <= 0 && rv.lane === lane && Math.abs(rv.x - px) < 40 && nitroT > 0) {
-            rv.spinT = 1.4; smashes++; score += 45; A.boom(); g.shake(0.2);
-            g.particles.burst(rv.x, LANES[rv.lane], '#facc15', 18, 220);
-            g.particles.text(rv.x, LANES[rv.lane] - 28, `SPINOUT +45!`, '#facc15', 19);
+          if (rv.spinT > 0) { rv.spinT -= dt; rv.x -= 95 * dt; }
+          else {
+            rv.x += Math.sin(timeLeft * 2.2 + rv.idx) * 75 * dt;
+            rv.swapCd -= dt;
+            if (rv.swapCd <= 0) { rv.swapCd = 1.6 + Math.random() * 1.4; rv.lane = Math.floor(Math.random() * 3); }
+          }
+          if (rv.x < 120) rv.x = g.W + 50;
+          if (rv.x > g.W - 60) rv.x = g.W - 60;
+          if (skyT <= 0 && rv.spinT <= 0 && rv.lane === lane && Math.abs(rv.x - 195) < 44 && (rocketT > 0 || g.isStarActive())) {
+            rv.spinT = 2.2; koSpins++; score += 55; A.boom(); g.shake(0.2);
+            g.particles.burst(rv.x, LANES[rv.lane], '#facc15', 22, 230);
+            g.particles.text(rv.x, LANES[rv.lane] - 26, 'ROCKET SLAM +55!', '#facc15', 19);
           }
         });
 
-        if (timeLeft <= 0) g.finishGame(score, `${smashes} nitro smashes`);
+        if (timeLeft <= 0) g.finishGame(score, `${koSpins} rival KOs · ${skyBonus} sky coins`);
       },
       draw(now) {
         const ctx = g.ctx;
-        ctx.fillStyle = '#141320'; ctx.fillRect(0, 0, g.W, g.H);
-        // Upper stadium crowd lights
-        for (let i = 0; i < 12; i++) {
-          ctx.fillStyle = i % 2 === 0 ? 'rgba(250,204,21,0.16)' : 'rgba(56,189,248,0.14)';
-          ctx.beginPath(); ctx.arc(45 + i * 78, 108, 22, 0, Math.PI * 2); ctx.fill();
-        }
-        // 3 Speedway Lanes
+        ctx.fillStyle = finalLapDone ? '#240f26' : '#111322'; ctx.fillRect(0, 0, g.W, g.H);
+
+        ctx.fillStyle = skyT > 0 ? 'rgba(56,189,248,0.22)' : 'rgba(56,189,248,0.08)';
+        ctx.fillRect(0, SKY_Y - 22, g.W, 44);
+        ctx.strokeStyle = skyT > 0 ? '#38bdf8' : 'rgba(56,189,248,0.3)'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(0, SKY_Y + 22); ctx.lineTo(g.W, SKY_Y + 22); ctx.stroke();
+        ctx.fillStyle = 'rgba(56,189,248,0.65)'; ctx.font = '900 10px monospace'; ctx.textAlign = 'left';
+        ctx.fillText('🌈 ELEVATED SKY COIN TRACK (HIT STUNT RAMPS!)', 24, SKY_Y - 8);
+
         LANES.forEach((ly, i) => {
-          ctx.fillStyle = i % 2 === 0 ? '#232530' : '#1b1d27';
-          ctx.fillRect(0, ly - 52, g.W, 104);
-          ctx.strokeStyle = 'rgba(250,204,21,0.45)'; ctx.lineWidth = 3; ctx.setLineDash([42, 48]);
-          ctx.lineDashOffset = trackOffset;
-          ctx.beginPath(); ctx.moveTo(0, ly + 52); ctx.lineTo(g.W, ly + 52); ctx.stroke(); ctx.setLineDash([]);
+          ctx.fillStyle = i % 2 === 0 ? '#1e2235' : '#171b2b';
+          ctx.fillRect(0, ly - 48, g.W, 96);
+          ctx.strokeStyle = finalLapDone ? '#f97316' : '#facc15'; ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (let x = -trackOff; x < g.W + 90; x += 90) { ctx.moveTo(x, ly + 48); ctx.lineTo(x + 48, ly + 48); }
+          ctx.stroke();
         });
 
-        props.forEach(pr => {
-          const ly = LANES[pr.lane];
-          if (pr.type === 'boost') {
-            ctx.fillStyle = '#16a34a'; G.roundRect(ctx, pr.x - 28, ly - 22, 56, 44, 8); ctx.fill();
-            ctx.fillStyle = '#fff'; ctx.font = '900 18px monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('>>>', pr.x, ly + 1);
-          } else if (pr.type === 'seed') {
-            ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#92400e'; ctx.lineWidth = 2.5;
-            ctx.beginPath(); ctx.ellipse(pr.x, ly, 11, 16, 0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        skyCoins.forEach(c => {
+          ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(c.x, c.y, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        });
+
+        items.forEach(it => {
+          const y = LANES[it.lane];
+          if (it.kind === 'box') {
+            ctx.fillStyle = '#a855f7'; ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
+            G.roundRect(ctx, it.x - 19, y - 19, 38, 38, 8); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#fff'; ctx.font = '900 20px monospace'; ctx.textAlign = 'center'; ctx.fillText('?', it.x, y + 7);
+          } else if (it.kind === 'ramp') {
+            ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#f97316'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(it.x - 26, y + 18); ctx.lineTo(it.x + 26, y + 18); ctx.lineTo(it.x + 26, y - 20); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#18181b'; ctx.font = '900 10px monospace'; ctx.textAlign = 'center'; ctx.fillText('SKY', it.x + 8, y + 12);
+          } else if (it.kind === 'boost') {
+            ctx.fillStyle = '#22c55e'; G.roundRect(ctx, it.x - 26, y - 16, 52, 32, 7); ctx.fill();
+            ctx.fillStyle = '#fff'; ctx.font = '900 16px monospace'; ctx.textAlign = 'center'; ctx.fillText('>>>', it.x, y + 6);
+          } else if (it.kind === 'coin') {
+            G.drawCrownIcon(ctx, it.x, y, 0.9);
+          } else if (it.kind === 'boulder') {
+            ctx.fillStyle = '#eab308'; ctx.strokeStyle = '#78350f'; ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.arc(it.x, y, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          } else if (it.kind === 'oil') {
+            ctx.fillStyle = '#4c1d95'; ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.ellipse(it.x, y + 8, 28, 12, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
           } else {
             ctx.fillStyle = '#18181b'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 4;
-            ctx.beginPath(); ctx.arc(pr.x, ly, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.beginPath(); ctx.arc(it.x, y, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
           }
+        });
+
+        shells.forEach(sh => {
+          ctx.fillStyle = '#22c55e'; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(sh.x, sh.y, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         });
 
         rivals.forEach(rv => {
           G.drawFighter(ctx, rv.x, LANES[rv.lane] - 6, rv.player, rv.idx, {
-            scale: 0.92, facing: 1, runCycle: now / 45,
-            tilt: rv.spinT > 0 ? (now / 40) % 6.28 : 0, expression: rv.spinT > 0 ? 'dizzy' : 'excited',
-            nameTag: rv.player.name
+            scale: 0.9, facing: 1, runCycle: now / 45,
+            tilt: rv.spinT > 0 ? (now / 36) % 6.28 : 0,
+            expression: rv.spinT > 0 ? 'dizzy' : 'excited', nameTag: rv.player.name
           });
         });
 
-        G.drawFighter(ctx, 190, py - 8 - jumpY, g.player, g.playerIdx, {
-          scale: 1.0, facing: 1, runCycle: now / 35,
-          expression: bonkT > 0 ? 'dizzy' : nitroT > 0 ? 'excited' : 'happy',
-          shieldCount: nitroT > 0 ? 1 : g.getShields(), magnetOn: g.magnetOn, nameTag: 'YOU'
+        if (rocketT > 0) {
+          ctx.fillStyle = '#f97316';
+          ctx.beginPath(); ctx.moveTo(165, py - 14); ctx.lineTo(118 - Math.random() * 20, py); ctx.lineTo(165, py + 14); ctx.closePath(); ctx.fill();
+        }
+        G.drawFighter(ctx, 195, py - 8 - jumpY, g.player, g.playerIdx, {
+          scale: rocketT > 0 ? 1.12 : 1.0, facing: 1, runCycle: now / 32,
+          expression: bonkT > 0 ? 'dizzy' : 'excited',
+          shieldCount: rocketT > 0 ? 1 : g.getShields(), magnetOn: g.magnetOn,
+          nameTag: skyT > 0 ? `SKY ${skyT.toFixed(1)}s` : heldItem ? ITEM_META[heldItem].icon : 'YOU'
         });
 
-        g.drawHud(score, timeLeft, DURATION, nitroT > 0 ? 'NITRO ACTIVE!' : `FEVER ${Math.floor(fever)}%`);
+        g.drawHud(score, timeLeft, DURATION, skyT > 0 ? `🌈 SKY TRACK ${skyT.toFixed(1)}s` : heldItem ? `ITEM: ${ITEM_META[heldItem].icon} ${ITEM_META[heldItem].label}` : finalLapDone ? '🏁 FINAL LAP!' : `RIVAL KOs: ${koSpins}`);
       }
     };
   }
@@ -1230,7 +1429,7 @@ window.HH.MINIGAMES = (() => {
     const G = window.HH.GFX, A = window.HH.Audio;
     let timeLeft = DURATION, score = 0, hauls = 0;
     let px = 78, py = 280, facing = 1, carrying = 0, rollT = 0, rollCd = 0, caughtCd = 0;
-    let smokes = 1, smokeT = 0;
+    let smokes = 1, smokeT = 0, hackT = 0, termReady = true;
 
     // Marble Pillars (solid cover!)
     const pillars = [
@@ -1283,6 +1482,12 @@ window.HH.MINIGAMES = (() => {
         timeLeft -= dt;
         if (rollT > 0) rollT -= dt; if (rollCd > 0) rollCd -= dt; if (caughtCd > 0) caughtCd -= dt;
         if (smokeT > 0) smokeT -= dt;
+        if (hackT > 0) hackT -= dt;
+        if (termReady && Math.hypot(px - 420, py - 295) < 32) {
+          termReady = false; hackT = 4.5; score += 45; A.levelup();
+          g.particles.ring(420, 295, '#38bdf8', 110, 0.45);
+          g.particles.text(420, 265, '💻 LASERS HACKED +45!!', '#38bdf8', 19);
+        }
         rollBtn.style.opacity = rollCd <= 0 ? '1' : '0.45';
         smokeBtn.style.opacity = smokes > 0 && smokeT <= 0 ? '1' : '0.4';
         smokeBtn.textContent = smokeT > 0 ? `💨 ${smokeT.toFixed(1)}s` : `💨 SMOKE×${smokes} (E)`;
@@ -1322,7 +1527,7 @@ window.HH.MINIGAMES = (() => {
           }
         };
 
-        if (laserOn && !invisible && Math.abs(px - 590) < 16 && py > 258 && py < 332) busted('LASER TRIP!');
+        if (laserOn && hackT <= 0 && !invisible && Math.abs(px - 590) < 16 && py > 258 && py < 332) busted('LASER TRIP!');
 
         // Guard patrol + spotlight cone check
         guards.forEach((gu, i) => {
@@ -1331,7 +1536,7 @@ window.HH.MINIGAMES = (() => {
           if (gu.y < gu.minY) gu.dir = 1; if (gu.y > gu.maxY) gu.dir = -1;
           gu.ang = Math.PI + Math.sin(timeLeft * 2.2 + i * 2) * 0.65;
           const dx = px - gu.x, dy = py - gu.y, dist = Math.hypot(dx, dy);
-          if (!invisible && dist < 145) {
+          if (!invisible && hackT <= 0 && dist < 145) {
             const a = Math.atan2(dy, dx);
             let diff = Math.atan2(Math.sin(a - gu.ang), Math.cos(a - gu.ang));
             if (Math.abs(diff) < 0.36) busted('SPOTTED!');
@@ -1382,6 +1587,12 @@ window.HH.MINIGAMES = (() => {
         ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 3; ctx.strokeRect(14, 68, 102, g.H - 82);
         ctx.fillStyle = '#4ade80'; ctx.font = '900 13px monospace'; ctx.textAlign = 'center';
         ctx.fillText('ESCAPE', 65, 100); ctx.fillText('ZONE', 65, 118);
+
+        // Cyan Hackable Security Terminal at center!
+        ctx.fillStyle = termReady ? '#0284c7' : '#1e293b'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+        G.roundRect(ctx, 400, 275, 40, 40, 8); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = '900 10px monospace'; ctx.textAlign = 'center';
+        ctx.fillText(termReady ? 'HACK' : 'OFF', 420, 299);
 
         // Pillars
         pillars.forEach(p => {
@@ -1439,182 +1650,288 @@ window.HH.MINIGAMES = (() => {
   // GAME 6: ALIEN SKATEPARK HAVOC (24s Grind Rails, Ramps, & EMP UFO Blasts!)
   // ===========================================================================
   function createAlienSkatepark(g) {
-    const DURATION = 24.0;
+    const DURATION = 28.0;
     const G = window.HH.GFX, A = window.HH.Audio;
-    const GROUND_Y = g.H - 68;
-    const RAIL_Y = GROUND_Y - 78;
-    let timeLeft = DURATION, score = 0, ufosDown = 0, tricks = 0;
-    let px = g.W / 2, py = GROUND_Y, vy = 0, facing = 1, grinding = false, invuln = 0, flipT = 0;
-    let beams = [], waves = [], pickups = [], beamCd = 0.9, waveCd = 2.6, pickCd = 0.55;
+    const GROUND_Y = g.H - 54;
+    let timeLeft = DURATION, score = 0, ufosDown = 0, tricks = 0, combo = 1, comboT = 0;
+    let px = g.W / 2, py = GROUND_Y, vy = 0, jumpsLeft = 2, facing = 1, invuln = 0, flipT = 0, onPlatKind = '';
+
+    // 5 Elevated Floating Skate Platforms + 2 High Neon Grind Rails + 1 Moving Hover-Platform!
+    const platforms = [
+      { x: 65,  y: GROUND_Y - 82,  w: 165, kind: 'deck' },
+      { x: 670, y: GROUND_Y - 82,  w: 165, kind: 'deck' },
+      { x: 270, y: GROUND_Y - 120, w: 360, kind: 'rail' },
+      { x: 115, y: GROUND_Y - 195, w: 185, kind: 'rail' },
+      { x: 600, y: GROUND_Y - 195, w: 185, kind: 'deck' },
+      { x: 365, y: GROUND_Y - 265, w: 170, kind: 'hover', baseX: 365 }
+    ];
+    // 2 Bounce Spring Pads + 2 Kickflip Ramps!
+    const springs = [{ x: 245, y: GROUND_Y }, { x: 655, y: GROUND_Y }];
+    const ramps = [{ x: 110, y: GROUND_Y }, { x: 790, y: GROUND_Y }];
+
+    // 4 Alien Obstacles: UFO Abduction Beams, Rolling Plasma Mines, Laser Drones & Falling Meteors!
+    let beams = [];
+    let mines = [{ x: 180, y: GROUND_Y - 14, vx: 155 }, { x: 720, y: GROUND_Y - 14, vx: -155 }];
+    let lasers = [];
+    let meteors = [];
+    let pickups = [];
+    let beamCd = 0.85, laserCd = 2.4, meteorCd = 1.9, pickCd = 0.4;
     let prevSp = false;
 
-    g.btnHost.innerHTML = `<button id="sk-ollie" type="button" class="act-btn h-8 px-4 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-black cursor-pointer">OLLIE / 360 FLIP (Space)</button>`;
+    g.btnHost.innerHTML = `<button id="sk-ollie" type="button" class="act-btn h-8 px-4 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-black cursor-pointer">DOUBLE OLLIE / 360 FLIP (Space)</button>`;
     const ollieBtn = document.getElementById('sk-ollie');
+
     function doOllie() {
-      if (py >= GROUND_Y - 4 || grinding) {
-        vy = -520; grinding = false; flipT = 0.45; tricks++; score += 10; A.boing();
-        g.particles.burst(px, py + 18, '#38bdf8', 10, 130);
+      if (jumpsLeft > 0) {
+        vy = jumpsLeft === 2 ? -540 : -495;
+        jumpsLeft--; flipT = 0.42; tricks++;
+        combo = Math.min(5, combo + 1); comboT = 2.6;
+        score += 10 * combo; A.boing();
+        g.particles.burst(px, py + 18, '#38bdf8', 10, 140);
       }
     }
     ollieBtn.addEventListener('pointerdown', e => { e.preventDefault(); doOllie(); });
     g.cv.addEventListener('pointerdown', () => doOllie());
 
+    function hurt(msg) {
+      if (invuln > 0) return;
+      invuln = 1.05; combo = 1; g.shake(0.24);
+      if (!g.tryShield(px, py)) {
+        const pen = Math.round(18 * g.dmgMult); score = Math.max(0, score - pen); A.zap();
+        g.particles.burst(px, py, '#ef4444', 18, 210);
+        g.particles.text(px, py - 28, `${msg} -${pen}`, '#ef4444', 18);
+      }
+    }
+
     return {
-      update(dt) {
+      update(dt, now) {
         timeLeft -= dt; score += dt * 5;
-        if (invuln > 0) invuln -= dt; if (flipT > 0) flipT -= dt;
+        if (invuln > 0) invuln -= dt;
+        if (flipT > 0) flipT -= dt;
+        if (comboT > 0) { comboT -= dt; if (comboT <= 0) combo = 1; }
+
+        // Move floating top hover-platform!
+        platforms.forEach(p => {
+          if (p.kind === 'hover') p.x = p.baseX + Math.sin(now / 650) * 145;
+        });
+
         const sp = !!(g.keys.Space || g.keys.ArrowUp || g.keys.KeyW);
         if (sp && !prevSp) doOllie(); prevSp = sp;
 
         let dir = 0;
         if (g.keys.KeyA || g.keys.ArrowLeft) dir -= 1;
         if (g.keys.KeyD || g.keys.ArrowRight) dir += 1;
-        if (dir === 0 && g.pointer.active && g.pointer.down) {
-          if (Math.abs(g.pointer.x - px) > 16) dir = g.pointer.x > px ? 1 : -1;
+        if (dir === 0 && g.pointer.active && g.pointer.down && Math.abs(g.pointer.x - px) > 16) {
+          dir = g.pointer.x > px ? 1 : -1;
         }
-        if (dir !== 0) {
-          facing = dir;
-          px = Math.max(44, Math.min(g.W - 44, px + dir * 365 * g.moveMult * dt));
-        }
-
-        // Kickflip Ramps at x=175 and x=725!
-        if (py >= GROUND_Y - 4 && (Math.abs(px - 175) < 30 || Math.abs(px - 725) < 30)) {
-          vy = -660; flipT = 0.65; tricks++; score += 18; A.perfect();
-          g.particles.burst(px, GROUND_Y, '#facc15', 16, 180);
-          g.particles.text(px, py - 32, 'MEGA RAMP +18!', '#facc15', 18);
-        }
+        if (dir !== 0) { facing = dir; px += dir * 355 * g.moveMult * dt; }
+        px = Math.max(36, Math.min(g.W - 36, px));
 
         const prevY = py;
-        vy += 1180 * dt;
-        py += vy * dt;
+        vy += 1260 * dt; py += vy * dt;
+        onPlatKind = '';
 
-        // Neon Grind Rail (x: 290..610 at RAIL_Y)
-        grinding = false;
-        if (vy >= 0 && px > 290 && px < 610 && prevY <= RAIL_Y + 12 && py >= RAIL_Y) {
-          py = RAIL_Y; vy = 0; grinding = true; score += dt * 32;
-          if (Math.random() < 0.35) g.particles.burst(px, RAIL_Y + 22, '#38bdf8', 2, 110, 3, 0.25);
-        }
-        if (py >= GROUND_Y) { py = GROUND_Y; vy = 0; }
-
-        beamCd -= dt;
-        if (beamCd <= 0) {
-          const tx = Math.random() < 0.55 ? Math.max(70, Math.min(g.W - 70, px + (Math.random() - 0.5) * 140)) : 80 + Math.random() * (g.W - 160);
-          beams.push({ x: tx, w: 82, state: 'warn', timer: 0.95 });
-          beamCd = Math.max(0.85, 1.45 - (DURATION - timeLeft) * 0.02);
-        }
-        waveCd -= dt;
-        if (waveCd <= 0) {
-          const fl = Math.random() < 0.5;
-          waves.push({ x: fl ? -20 : g.W + 20, vx: (fl ? 1 : -1) * 245 });
-          waveCd = 2.6;
-        }
-        pickCd -= dt;
-        if (pickCd <= 0 && pickups.length < 4) {
-          const r = Math.random();
-          if (r < 0.28) pickups.push({ kind: 'emp', x: 90 + Math.random() * (g.W - 180), y: 120 + Math.random() * 140, life: 5 });
-          else pickups.push({ kind: 'core', x: 100 + Math.random() * (g.W - 200), y: 140 + Math.random() * 220, life: 5 });
-          pickCd = 0.9;
-        }
-
-        const hurt = (msg) => {
-          if (invuln > 0) return;
-          invuln = 0.95; g.shake(0.24);
-          if (!g.tryShield(px, py)) {
-            const pen = Math.round(20 * g.dmgMult); score = Math.max(0, score - pen); A.bonk();
-            g.particles.burst(px, py, '#4ade80', 16, 180);
-            g.particles.text(px, py - 24, `${msg} -${pen}`, '#ef4444', 18);
+        // Platform & Grind Rail Landing!
+        if (vy >= 0) {
+          for (const p of platforms) {
+            if (px + 18 > p.x && px - 18 < p.x + p.w && prevY + 20 <= p.y + 12 && py + 20 >= p.y) {
+              py = p.y - 20; vy = 0; jumpsLeft = 2; onPlatKind = p.kind;
+              if (p.kind === 'rail') {
+                score += dt * 22 * combo; comboT = Math.max(comboT, 1.5);
+                if (Math.random() < 0.35) g.particles.burst(px, p.y, '#38bdf8', 2, 70);
+              }
+              break;
+            }
           }
-        };
+        }
+        if (py >= GROUND_Y) { py = GROUND_Y; vy = 0; jumpsLeft = 2; onPlatKind = 'ground'; }
 
-        beams = beams.filter(b => {
-          b.timer -= dt;
-          if (b.state === 'warn' && b.timer <= 0) { b.state = 'fire'; b.timer = 0.55; A.zap(); }
-          if (b.state === 'fire' && Math.abs(px - b.x) < b.w / 2 + 12) hurt('BEAMED!');
-          return b.timer > 0;
+        // Bounce Spring Pads!
+        springs.forEach(s => {
+          if (Math.abs(px - s.x) < 28 && Math.abs(py - GROUND_Y) < 16 && vy >= 0) {
+            vy = -720; jumpsLeft = 1; flipT = 0.6; combo = Math.min(5, combo + 1); comboT = 3.0;
+            score += 25; A.perfect();
+            g.particles.burst(s.x, GROUND_Y, '#4ade80', 16, 200);
+            g.particles.text(s.x, GROUND_Y - 34, `SPRING LAUNCH ×${combo}!`, '#4ade80', 17);
+          }
         });
-        waves = waves.filter(wv => {
-          wv.x += wv.vx * dt;
-          if (py > GROUND_Y - 26 && Math.abs(wv.x - px) < 28) hurt('SHOCKWAVE!');
-          return wv.x > -30 && wv.x < g.W + 30;
+
+        // Kickflip Ramps!
+        ramps.forEach(r => {
+          if (Math.abs(px - r.x) < 28 && py >= GROUND_Y - 10 && Math.abs(dir) > 0) {
+            vy = -610; jumpsLeft = 1; flipT = 0.55; tricks++; combo = Math.min(5, combo + 1); comboT = 3.0;
+            score += 22 * combo; A.boing();
+            g.particles.burst(px, py + 14, '#facc15', 12, 160);
+            g.particles.text(px, py - 28, `KICKFLIP ×${combo}!`, '#facc15', 17);
+          }
         });
-        pickups = pickups.filter(c => {
-          c.life -= dt;
-          if (g.magnetOn && Math.hypot(c.x - px, c.y - py) < 145) { c.x += (px - c.x) * dt * 6; c.y += (py - c.y) * dt * 6; }
-          if (Math.hypot(c.x - px, c.y - py) < 38) {
-            if (c.kind === 'emp') {
-              ufosDown++; beams = []; g.shake(0.28); g.hitstop(0.05); A.boom();
-              const pts = Math.round(55 * g.goldMult); score += pts;
-              g.particles.ring(c.x, c.y, '#38bdf8', 135, 0.45);
-              g.particles.text(c.x, c.y - 20, `UFO EMP BLAST +${pts}!`, '#38bdf8', 20);
+
+        // Rolling Alien Plasma Mines along ground!
+        mines.forEach(m => {
+          m.x += m.vx * dt;
+          if (m.x < 45 || m.x > g.W - 45) m.vx *= -1;
+          if (Math.hypot(px - m.x, py - m.y) < 30) hurt('PLASMA MINE!');
+        });
+
+        // Hovering Laser Turret Drones firing across platforms!
+        laserCd -= dt;
+        if (laserCd <= 0) {
+          laserCd = 2.2;
+          const fromL = Math.random() < 0.5;
+          const ly = [GROUND_Y - 24, GROUND_Y - 104, GROUND_Y - 144, GROUND_Y - 215][Math.floor(Math.random() * 4)];
+          lasers.push({ x: fromL ? -20 : g.W + 20, y: ly, vx: (fromL ? 1 : -1) * 330 });
+          A.shoot();
+        }
+        lasers = lasers.filter(l => {
+          l.x += l.vx * dt;
+          if (Math.hypot(px - l.x, py - l.y) < 24) { hurt('DRONE LASER!'); return false; }
+          return l.x > -40 && l.x < g.W + 40;
+        });
+
+        // Falling Space Meteors!
+        meteorCd -= dt;
+        if (meteorCd <= 0) {
+          meteorCd = 1.75;
+          meteors.push({ x: 80 + Math.random() * (g.W - 160), y: 60, vy: 220 + Math.random() * 90 });
+        }
+        meteors = meteors.filter(mt => {
+          mt.y += mt.vy * dt;
+          if (Math.hypot(px - mt.x, py - mt.y) < 26) { hurt('METEOR HIT!'); return false; }
+          return mt.y < GROUND_Y + 12;
+        });
+
+        // UFO Abduction Tractor Beams!
+        beamCd -= dt;
+        if (beamCd <= 0 && beams.length < 3) {
+          beams.push({ x: 95 + Math.random() * (g.W - 190), warn: 1.0, active: 1.05 });
+          beamCd = 1.45; A.alert();
+        }
+        beams.forEach(b => {
+          if (b.warn > 0) b.warn -= dt;
+          else {
+            b.active -= dt;
+            if (Math.abs(px - b.x) < 34) hurt('ABDUCTED!');
+          }
+        });
+        beams = beams.filter(b => b.active > 0);
+
+        // Spawn Alien Cores & EMP Switches across all 5 elevated platforms!
+        pickCd -= dt;
+        if (pickCd <= 0 && pickups.length < 5) {
+          const p = platforms[Math.floor(Math.random() * platforms.length)];
+          const isEmp = Math.random() < 0.34;
+          pickups.push({ x: p.x + 25 + Math.random() * (p.w - 50), y: p.y - 26, emp: isEmp });
+          pickCd = 0.85;
+        }
+        pickups = pickups.filter(pk => {
+          if (g.magnetOn && Math.hypot(pk.x - px, pk.y - py) < 135) { pk.x += (px - pk.x) * dt * 6; pk.y += (py - pk.y) * dt * 6; }
+          if (Math.hypot(pk.x - px, pk.y - py) < 34) {
+            if (pk.emp) {
+              ufosDown++;
+              const pts = Math.round((65 + beams.length * 25) * g.goldMult);
+              score += pts; beams = []; lasers = []; meteors = [];
+              A.boom(); g.shake(0.32); g.hitstop(0.05);
+              g.particles.ring(pk.x, pk.y, '#38bdf8', 180, 0.5);
+              g.particles.text(pk.x, pk.y - 22, `⚡ EMP BLAST +${pts}!!`, '#38bdf8', 21);
             } else {
-              const pts = Math.round(28 * g.goldMult); score += pts; A.coin();
-              g.particles.burst(c.x, c.y, '#facc15', 14, 160);
-              g.particles.text(c.x, c.y - 16, `+${pts} CORE!`, '#facc15', 17);
+              const pts = Math.round(16 * combo * g.goldMult); score += pts; A.coin();
+              g.particles.burst(pk.x, pk.y, '#facc15', 10, 150);
+              g.particles.text(pk.x, pk.y - 16, `+${pts} (×${combo})`, '#facc15', 15);
             }
             return false;
           }
-          return c.life > 0;
+          return true;
         });
 
-        if (timeLeft <= 0) g.finishGame(score, `${ufosDown} UFOs blasted · ${tricks} tricks`);
+        if (timeLeft <= 0) g.finishGame(score, `${ufosDown} EMP blasts · ${tricks} tricks`);
       },
       draw(now) {
         const ctx = g.ctx;
-        const bg = ctx.createLinearGradient(0, 0, 0, g.H); bg.addColorStop(0, '#070b18'); bg.addColorStop(1, '#1b1836');
+        const bg = ctx.createLinearGradient(0, 0, 0, g.H);
+        bg.addColorStop(0, '#070b1a'); bg.addColorStop(1, '#1e1b4b');
         ctx.fillStyle = bg; ctx.fillRect(0, 0, g.W, g.H);
 
-        // Skatepark ground
-        ctx.fillStyle = '#1e293b'; ctx.fillRect(0, GROUND_Y + 26, g.W, g.H - GROUND_Y);
-        ctx.fillStyle = '#38bdf8'; ctx.fillRect(0, GROUND_Y + 26, g.W, 4);
+        // Neon City Skyline Backdrop
+        ctx.fillStyle = '#0f172a';
+        for (let bx = 20; bx < g.W; bx += 78) {
+          const bh = 90 + ((bx * 17) % 140);
+          ctx.fillRect(bx, GROUND_Y - bh + 20, 56, bh);
+        }
 
-        // Yellow Kickflip Ramps
-        [175, 725].forEach(rx => {
-          ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#92400e'; ctx.lineWidth = 2.5;
-          ctx.beginPath(); ctx.moveTo(rx - 36, GROUND_Y + 26); ctx.lineTo(rx + 36, GROUND_Y + 26); ctx.lineTo(rx, GROUND_Y - 12); ctx.closePath(); ctx.fill(); ctx.stroke();
-        });
+        // Ground Skate Deck
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(0, GROUND_Y + 20, g.W, g.H - GROUND_Y);
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(0, GROUND_Y + 20); ctx.lineTo(g.W, GROUND_Y + 20); ctx.stroke();
 
-        // Neon Grind Rail
-        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 6;
-        ctx.beginPath(); ctx.moveTo(290, RAIL_Y + 24); ctx.lineTo(610, RAIL_Y + 24); ctx.stroke();
-        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.moveTo(315, RAIL_Y + 26); ctx.lineTo(315, GROUND_Y + 26); ctx.moveTo(585, RAIL_Y + 26); ctx.lineTo(585, GROUND_Y + 26); ctx.stroke();
-
-        // UFOs & Tractor Beams
-        beams.forEach(b => {
-          ctx.fillStyle = b.state === 'warn' ? 'rgba(250,204,21,0.16)' : 'rgba(74,222,128,0.42)';
-          ctx.fillRect(b.x - b.w / 2, 92, b.w, GROUND_Y - 66);
-          if (b.state === 'warn') { ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2; ctx.setLineDash([8, 6]); ctx.strokeRect(b.x - b.w / 2, 92, b.w, GROUND_Y - 66); ctx.setLineDash([]); }
-          ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(b.x, 78, 18, Math.PI, 0); ctx.fill();
-          ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.ellipse(b.x, 86, 40, 12, 0, 0, Math.PI * 2); ctx.fill();
-        });
-
-        waves.forEach(wv => {
-          ctx.fillStyle = '#f43f5e'; ctx.strokeStyle = '#fda4af'; ctx.lineWidth = 2.5;
-          ctx.beginPath(); ctx.arc(wv.x, GROUND_Y + 24, 16, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
-        });
-
-        pickups.forEach(c => {
-          const bob = Math.sin(now / 180 + c.x) * 5;
-          if (c.kind === 'emp') {
-            ctx.fillStyle = '#38bdf8'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5;
-            G.roundRect(ctx, c.x - 16, c.y - 16 + bob, 32, 32, 8); ctx.fill(); ctx.stroke();
-            ctx.fillStyle = '#0f172a'; ctx.font = '900 11px monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('EMP', c.x, c.y + bob + 1);
+        // Multi-Tier Floating Platforms, Rails & Moving Hover-Deck!
+        platforms.forEach(p => {
+          if (p.kind === 'rail') {
+            ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + p.w, p.y); ctx.stroke();
+            ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 2; ctx.stroke();
           } else {
-            ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#92400e'; ctx.lineWidth = 2.5;
-            ctx.beginPath(); ctx.arc(c.x, c.y + bob, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = p.kind === 'hover' ? '#7e22ce' : '#334155';
+            ctx.strokeStyle = p.kind === 'hover' ? '#e879f9' : '#64748b'; ctx.lineWidth = 3;
+            G.roundRect(ctx, p.x, p.y, p.w, 16, 6); ctx.fill(); ctx.stroke();
           }
         });
 
-        G.drawFighter(ctx, px, py, g.player, g.playerIdx, {
-          scale: 0.96, facing, onSkateboard: true,
-          expression: invuln > 0 ? 'dizzy' : 'excited',
-          tilt: flipT > 0 ? (now / 38) % 6.28 : 0,
-          shieldCount: g.getShields(), magnetOn: g.magnetOn,
-          alpha: invuln > 0 && Math.floor(now / 70) % 2 ? 0.5 : 1,
-          nameTag: grinding ? '50-50 GRIND!' : 'YOU'
+        // Bounce Spring Pads & Kickflip Ramps
+        springs.forEach(s => {
+          ctx.fillStyle = '#22c55e'; ctx.strokeStyle = '#bbf7d0'; ctx.lineWidth = 3;
+          G.roundRect(ctx, s.x - 22, GROUND_Y + 6, 44, 14, 5); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#052e16'; ctx.font = '900 10px monospace'; ctx.textAlign = 'center'; ctx.fillText('▲▲', s.x, GROUND_Y + 16);
+        });
+        ramps.forEach(r => {
+          ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#a16207'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(r.x - 26, GROUND_Y + 20); ctx.lineTo(r.x + 26, GROUND_Y + 20); ctx.lineTo(r.x + 26, GROUND_Y - 18); ctx.closePath(); ctx.fill(); ctx.stroke();
         });
 
-        g.drawHud(score, timeLeft, DURATION, `EMP: ${ufosDown} · TRICKS: ${tricks}`);
+        // UFO Saucers + Abduction Tractor Beams
+        beams.forEach(b => {
+          const uy = 86;
+          if (b.warn > 0) {
+            ctx.fillStyle = 'rgba(250,204,21,0.16)'; ctx.fillRect(b.x - 32, uy, 64, GROUND_Y - uy + 20);
+            ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2; ctx.setLineDash([6, 6]); ctx.strokeRect(b.x - 32, uy, 64, GROUND_Y - uy + 20); ctx.setLineDash([]);
+          } else {
+            ctx.fillStyle = 'rgba(74,222,128,0.42)'; ctx.fillRect(b.x - 36, uy, 72, GROUND_Y - uy + 20);
+          }
+          ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(b.x, uy - 4, 16, Math.PI, 0); ctx.fill();
+          ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.ellipse(b.x, uy + 4, 38, 11, 0, 0, Math.PI * 2); ctx.fill();
+        });
+
+        // Rolling Alien Plasma Mines, Drone Lasers, & Falling Meteors!
+        mines.forEach(m => {
+          ctx.fillStyle = '#dc2626'; ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(m.x, m.y, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        });
+        lasers.forEach(l => {
+          ctx.fillStyle = '#f43f5e'; G.roundRect(ctx, l.x - 16, l.y - 4, 32, 8, 4); ctx.fill();
+        });
+        meteors.forEach(mt => {
+          ctx.fillStyle = '#f97316'; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(mt.x, mt.y, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        });
+
+        // Alien Cores & EMP Switches
+        pickups.forEach(pk => {
+          const bob = Math.sin(now / 160 + pk.x) * 4;
+          ctx.fillStyle = pk.emp ? '#38bdf8' : '#facc15';
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(pk.x, pk.y + bob, pk.emp ? 16 : 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          if (pk.emp) { ctx.fillStyle = '#082f49'; ctx.font = '900 10px monospace'; ctx.textAlign = 'center'; ctx.fillText('EMP', pk.x, pk.y + bob + 3); }
+        });
+
+        G.drawFighter(ctx, px, py, g.player, g.playerIdx, {
+          scale: 0.94, facing, onSkateboard: true,
+          tilt: flipT > 0 ? (now / 26) % 6.28 : 0,
+          expression: invuln > 0 ? 'dizzy' : 'excited',
+          shieldCount: g.getShields(), magnetOn: g.magnetOn,
+          alpha: invuln > 0 && Math.floor(now / 70) % 2 ? 0.5 : 1,
+          nameTag: onPlatKind === 'rail' ? `GRIND ×${combo}!` : 'YOU'
+        });
+
+        g.drawHud(score, timeLeft, DURATION, `COMBO ×${combo} · EMP: ${ufosDown} · TRICKS: ${tricks}`);
       }
     };
   }
