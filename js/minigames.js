@@ -16,13 +16,14 @@ window.HH.MINIGAMES = (() => {
 
     A.setMusicMode(game.music || 'action');
 
-    let shields = (cls === 'cyber' ? 1 : 0) + (activeItem === 'shield' ? 2 : 0);
+    let shields = (cls === 'cyber' || cls === 'knight' ? 1 : 0) + (activeItem === 'shield' ? 2 : 0);
     let starTimer = activeItem === 'hyper_star' ? 8.0 : 0;
     const magnetOn = activeItem === 'magnet';
-    const baseMoveMult = cls === 'street' ? 1.14 : 1;
+    const baseMoveMult = cls === 'rocket' ? 1.16 : cls === 'street' ? 1.14 : 1;
     const cdMult = cls === 'ninja' ? 0.65 : 1;
-    const dmgMult = cls === 'tank' ? 0.65 : 1;
-    const goldMult = cls === 'wizard' ? 1.25 : 1;
+    const dmgMult = cls === 'tank' ? 0.65 : cls === 'knight' ? 0.70 : 1;
+    const goldMult = cls === 'wizard' ? 1.25 : cls === 'rocket' ? 1.15 : 1;
+    const diffMult = state.difficulty === 'chill' ? 0.8 : state.difficulty === 'insane' ? 1.3 : 1.0;
 
     // Build rival array (all other active players appear live in the arena!)
     const rivals = [];
@@ -31,7 +32,7 @@ window.HH.MINIGAMES = (() => {
     }
 
     container.innerHTML = `
-      <div class="relative w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-[#090b12] shadow-xl">
+      <div id="mg-shell" class="relative w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-[#090b12] shadow-xl">
         <canvas id="mg-cv" width="${W}" height="${H}" class="w-full h-auto block cursor-crosshair"></canvas>
 
         <!-- In-Game Pause Overlay -->
@@ -54,6 +55,7 @@ window.HH.MINIGAMES = (() => {
         <div id="mg-touchbar" class="px-3 py-2.5 bg-[var(--card)] border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex items-center gap-2 min-w-0">
             <button id="btn-mg-pause" type="button" class="act-btn h-7 px-2.5 rounded-lg bg-[var(--muted)] border border-[var(--border)] text-[11px] font-black cursor-pointer shrink-0">⏸ Pause</button>
+            <button id="btn-mg-fs" type="button" class="act-btn h-7 px-2.5 rounded-lg bg-[var(--muted)] border border-[var(--border)] text-[11px] font-black cursor-pointer shrink-0" title="Toggle Fullscreen Arena">⛶ Full</button>
             <span class="text-[var(--muted-foreground)] font-semibold truncate">${game.controls}</span>
           </div>
           <div id="mg-btns" class="flex items-center gap-1.5 flex-wrap"></div>
@@ -61,6 +63,7 @@ window.HH.MINIGAMES = (() => {
       </div>
     `;
 
+    const shellEl = document.getElementById('mg-shell');
     const cv = document.getElementById('mg-cv');
     const ctx = cv.getContext('2d');
     const btnHost = document.getElementById('mg-btns');
@@ -75,6 +78,11 @@ window.HH.MINIGAMES = (() => {
       if (!paused) lastTs = performance.now();
     }
     document.getElementById('btn-mg-pause')?.addEventListener('click', () => { A.click(); setPaused(!paused); });
+    document.getElementById('btn-mg-fs')?.addEventListener('click', () => {
+      A.click();
+      if (!document.fullscreenElement) shellEl?.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    });
     document.getElementById('btn-mg-resume')?.addEventListener('click', () => { A.click(); setPaused(false); });
     document.getElementById('btn-mg-retry')?.addEventListener('click', () => { A.click(); if (onRetry) onRetry(); });
     document.getElementById('btn-mg-quit')?.addEventListener('click', () => { A.click(); if (onAbort) onAbort(); });
@@ -125,7 +133,7 @@ window.HH.MINIGAMES = (() => {
       W, H, ctx, cv, btnHost, particles, keys, pointer,
       player, playerIdx, rivals, color, cls,
       get moveMult() { return starTimer > 0 ? baseMoveMult * 1.28 : baseMoveMult; },
-      cdMult, dmgMult, goldMult, magnetOn, activeItem, scoreToBeat,
+      cdMult, dmgMult, goldMult, diffMult, magnetOn, activeItem, scoreToBeat,
       getShields: () => shields,
       isStarActive: () => starTimer > 0,
       getStarTimer: () => starTimer,
@@ -213,9 +221,10 @@ window.HH.MINIGAMES = (() => {
       }
     };
 
-    // Instantiate the chosen mini-game module (6 Core + 4 Extra Deluxe Games!)
+    // Instantiate the chosen mini-game module (6 Core + 4 Extra + 4 Ultra Giant-World Games = 14!)
     let gameCtrl;
     const EX = window.HH.MINIGAMES_EXTRA || {};
+    const UL = window.HH.MINIGAMES_ULTRA || {};
     switch (game.id) {
       case 'smash':     gameCtrl = createBattleBallSmash(api); break;
       case 'boss':      gameCtrl = createRoboCatBoss(api); break;
@@ -227,6 +236,10 @@ window.HH.MINIGAMES = (() => {
       case 'gladiator': gameCtrl = EX.createGladiatorSwordArena(api); break;
       case 'jetpack':   gameCtrl = EX.createJetpackAsteroidBlitz(api); break;
       case 'dungeon':   gameCtrl = EX.createLavaDungeonPinball(api); break;
+      case 'tanks':     gameCtrl = UL.createHamsterTankRoyale(api); break;
+      case 'zombies':   gameCtrl = UL.createZombieCheeseSurvival(api); break;
+      case 'derby':     gameCtrl = UL.createMonsterTruckDerby(api); break;
+      case 'dogfight':  gameCtrl = UL.createSkyJetDogfight(api); break;
     }
 
     let lastTs = performance.now();

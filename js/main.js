@@ -24,9 +24,10 @@ window.HH = window.HH || {};
   const state = {
     screen: 'title',       // 'title' | 'lobby' | 'board' | 'cutscene' | 'handoff' | 'play' | 'bot_sim' | 'round_result' | 'cup_shop' | 'podium'
     mode: 'party',         // 'party' (Island Board + Mini-Games) | 'cup' (Quick Arcade Cup) | 'freeplay' (Single Mini-Game)
-    playerCount: 3,
+    difficulty: 'normal',  // 'chill' | 'normal' | 'insane'
+    playerCount: 4,
     totalRounds: 4,
-    freeplayGameId: 'smash',
+    freeplayGameId: 'tanks',
     round: 1,
     playlist: [],          // array of game IDs for current match
     turnIdx: 0,            // player index inside current mini-game turn loop
@@ -40,13 +41,13 @@ window.HH = window.HH || {};
       id: i,
       name: r.name,
       classIdx: r.classIdx,
-      ctrlIdx: i < 2 ? 0 : (i === 2 ? 2 : 1), // P1 & P2 Human, P3 Pro NPC, P4 Chill NPC, P5 Pro NPC
+      ctrlIdx: i < 2 ? 0 : (i % 2 === 0 ? 2 : 1), // P1 & P2 Human, P3–P8 mix of Pro/Chill NPCs
       furIdx: r.furIdx,
       gearIdx: r.gearIdx,
       // Per-match stats (reset on match launch)
       crowns: 0,
       points: 0,
-      coins: 20,
+      coins: 25,
       tile: 0,
       items: [],
       wins: 0,
@@ -141,11 +142,11 @@ window.HH = window.HH || {};
           </div>
 
           <div class="space-y-2 pt-2 border-t border-[var(--border)]">
-            <div class="text-xs font-black uppercase tracking-wider text-[var(--muted-foreground)]">10-Game All-Time High Scores</div>
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+            <div class="text-xs font-black uppercase tracking-wider text-[var(--muted-foreground)]">14-Game All-Time High Scores</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5">
               ${D.GAMES.map(gm => `
                 <div class="p-2 rounded-lg bg-[var(--muted)] border border-[var(--border)] text-center">
-                  <div class="text-[10px] font-extrabold truncate">${gm.name}</div>
+                  <div class="text-[10px] font-extrabold truncate" title="${gm.name}">${gm.name}</div>
                   <div class="text-xs font-mono font-black text-amber-400 mt-0.5">${saveData.bestScores[gm.id] || 0} pts</div>
                 </div>
               `).join('')}
@@ -160,10 +161,12 @@ window.HH = window.HH || {};
   // Top Chrome Buttons
   function syncHeaderButtons() {
     const trBtn = document.getElementById('btn-trophies');
+    const fsBtn = document.getElementById('btn-fullscreen');
     const mBtn = document.getElementById('btn-music');
     const sBtn = document.getElementById('btn-sfx');
     const tBtn = document.getElementById('btn-theme');
     if (trBtn) trBtn.textContent = `🏆 ${saveData.trophies.length}/${D.TROPHIES.length}`;
+    if (fsBtn) fsBtn.textContent = document.fullscreenElement ? '🗗 Exit Full' : '⛶ Fullscreen';
     if (mBtn) {
       const on = A.isMusicOn();
       mBtn.textContent = on ? '🎵 Music: ON' : '🔇 Music: OFF';
@@ -184,6 +187,13 @@ window.HH = window.HH || {};
     document.getElementById('btn-trophies')?.addEventListener('click', () => {
       A.unlock(); A.click(); openTrophyModal();
     });
+    document.getElementById('btn-fullscreen')?.addEventListener('click', () => {
+      A.unlock(); A.click();
+      const target = document.getElementById('mg-shell') || document.documentElement;
+      if (!document.fullscreenElement) target.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    });
+    document.addEventListener('fullscreenchange', syncHeaderButtons);
     document.getElementById('btn-music')?.addEventListener('click', () => {
       A.unlock(); A.toggleMusic(); syncHeaderButtons();
     });
@@ -211,13 +221,13 @@ window.HH = window.HH || {};
     }
   }
 
-  // Live 2–5P Scoreboard HUD Strip
+  // Live 2–8P Scoreboard HUD Strip
   function renderHud(highlightIdx = -1) {
     if (!hudEl) return;
     if (state.screen === 'title' || state.screen === 'lobby') {
       hudEl.classList.add('hidden');
       hudEl.innerHTML = '';
-      if (badgeEl) badgeEl.textContent = '2–5P ARCADE';
+      if (badgeEl) badgeEl.textContent = '2–8P · 14 GAMES';
       return;
     }
 
@@ -230,7 +240,7 @@ window.HH = window.HH || {};
       : `FREE PLAY`;
     if (badgeEl) badgeEl.textContent = modeLabel;
 
-    const colsClass = activeCount <= 2 ? 'grid-cols-2' : activeCount === 3 ? 'grid-cols-3' : activeCount === 4 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-2 sm:grid-cols-5';
+    const colsClass = activeCount <= 2 ? 'grid-cols-2' : activeCount === 3 ? 'grid-cols-3' : activeCount === 4 ? 'grid-cols-2 sm:grid-cols-4' : activeCount === 5 ? 'grid-cols-2 sm:grid-cols-5' : 'grid-cols-2 sm:grid-cols-4';
     hudEl.innerHTML = `
       <div class="grid ${colsClass} gap-2">
         ${state.players.slice(0, activeCount).map((p, i) => {
@@ -348,21 +358,21 @@ window.HH = window.HH || {};
           <div class="absolute inset-0 pointer-events-none flex flex-col justify-between p-2.5 sm:p-6">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-black/55 border border-white/15 text-[#facc15] text-[9px] sm:text-[11px] font-black tracking-wider uppercase backdrop-blur-sm">
-                2–5 PLAYERS · PASS &amp; PLAY + SMART NPCS
+                2–8 PLAYERS · PASS &amp; PLAY + SMART NPCS
               </span>
               <span class="hidden sm:inline-flex px-3 py-1 rounded-full bg-black/55 border border-white/15 text-emerald-300 text-[11px] font-black tracking-wider uppercase backdrop-blur-sm">
-                6 HAMSTER CLASSES · 10 REAL-TIME GAMES
+                8 HAMSTER CLASSES · 14 REAL-TIME GAMES
               </span>
             </div>
             <div class="text-center my-auto pb-5 sm:pb-10">
               <div class="hidden sm:inline-block px-3 py-0.5 rounded-md bg-[#f05228] text-white text-[11px] font-black tracking-widest uppercase mb-1.5 shadow">
-                10-GAME DELUXE EDITION
+                14-GAME ULTRA WIDESCREEN EDITION
               </div>
               <h1 class="text-2xl sm:text-6xl font-black tracking-tight text-white drop-shadow-[0_4px_0_rgba(0,0,0,0.8)]">
                 HAMSTER <span class="text-[#facc15]">HAVOC</span>
               </h1>
-              <p class="hidden sm:block mt-1.5 text-sm font-bold text-slate-200 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] max-w-lg mx-auto">
-                Roll the Island Board, battle Pirates, Gladiators, Space Cruisers &amp; Pinball Bosses across 10 wild arcade arenas!
+              <p class="hidden sm:block mt-1.5 text-sm font-bold text-slate-200 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] max-w-xl mx-auto">
+                Giant Scrolling Battlefields, Tank Royale, Zombie Level-Ups, Monster Truck Derby, Sky Dogfights &amp; 8-Player Island Party!
               </p>
             </div>
             <div></div>
@@ -373,33 +383,33 @@ window.HH = window.HH || {};
           <button id="go-party" type="button" class="act-btn group text-left p-4 rounded-2xl bg-[#f05228] text-white border-2 border-[#fb923c]/60 shadow-lg cursor-pointer">
             <div class="flex items-center justify-between">
               <span class="text-2xl">🏝️</span>
-              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-black/25">MAIN MODE</span>
+              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-black/25">2–8 PLAYERS</span>
             </div>
             <div class="mt-2 text-lg font-black tracking-tight">ISLAND PARTY</div>
             <p class="mt-0.5 text-xs text-white/90 font-semibold leading-snug">
-              20-tile Volcano Board with Warp Cannons, Duel tiles, Black Market traps, Crown hunts &amp; 10 mini-games!
+              20-tile Volcano Board with Warp Cannons, Duel tiles, Black Market traps, Crown hunts &amp; 14 mini-games!
             </p>
           </button>
 
           <button id="go-cup" type="button" class="act-btn group text-left p-4 rounded-2xl bg-[var(--card)] hover:border-[#0fa39f] border-2 border-[var(--border)] shadow-md cursor-pointer">
             <div class="flex items-center justify-between">
               <span class="text-2xl">🏆</span>
-              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#0fa39f]/20 text-[#2dd4bf]">FAST ACTION</span>
+              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#0fa39f]/20 text-[#2dd4bf]">3–14 GAMES</span>
             </div>
             <div class="mt-2 text-lg font-black tracking-tight text-[var(--foreground)]">QUICK ARCADE CUP</div>
             <p class="mt-0.5 text-xs text-[var(--muted-foreground)] font-semibold leading-snug">
-              Blast straight through 3–10 mini-games back-to-back with Hyper Stars, Mega Shields &amp; shop upgrades!
+              Blast straight through 3–14 mini-games back-to-back with Hyper Stars, Mega Shields &amp; shop upgrades!
             </p>
           </button>
 
           <button id="go-freeplay" type="button" class="act-btn group text-left p-4 rounded-2xl bg-[var(--card)] hover:border-[#e8a80c] border-2 border-[var(--border)] shadow-md cursor-pointer">
             <div class="flex items-center justify-between">
               <span class="text-2xl">🎮</span>
-              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#e8a80c]/20 text-[#facc15]">10 ARENAS</span>
+              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#e8a80c]/20 text-[#facc15]">14 ARENAS</span>
             </div>
             <div class="mt-2 text-lg font-black tracking-tight text-[var(--foreground)]">FREE PLAY ARENA</div>
             <p class="mt-0.5 text-xs text-[var(--muted-foreground)] font-semibold leading-snug">
-              Pick any of the 10 mini-games right away — Pirate Cannons, Sword Colosseum, Pinball Boss &amp; more!
+              Pick any of the 14 arenas immediately — Tank Royale, Zombie Survival, Monster Trucks, Sky Jets &amp; more!
             </p>
           </button>
         </div>
@@ -468,18 +478,18 @@ window.HH = window.HH || {};
         ctx.beginPath(); ctx.moveTo(x - offset, 342); ctx.lineTo(x - offset - 90, H); ctx.stroke();
       }
 
-      // Parade of all 5 default Hamster Classes & NPC dashing across the foreground!
+      // Parade of all 8 Squad Hamsters & NPC dashing across the foreground!
       state.players.forEach((p, i) => {
-        const px = 115 + i * 165 + Math.sin(t * 1.9 + i * 1.3) * 16;
-        const hop = Math.abs(Math.sin(t * 4.5 + i * 0.9)) * 16;
-        G.drawFighter(ctx, px, 384 - hop, p, i, {
-          scale: 1.15,
-          facing: i < 3 ? 1 : -1,
+        const px = 68 + i * 109 + Math.sin(t * 1.9 + i * 1.1) * 10;
+        const hop = Math.abs(Math.sin(t * 4.5 + i * 0.85)) * 14;
+        G.drawFighter(ctx, px, 386 - hop, p, i, {
+          scale: 0.96,
+          facing: i < 4 ? 1 : -1,
           runCycle: t * 14 + i * 2,
           expression: 'excited',
           inBall: i === 0,
           onSkateboard: i === 2,
-          shield: i === 1,
+          shield: i === 1 || i === 6,
           crown: i === 0,
           nameplate: true
         });
@@ -492,7 +502,7 @@ window.HH = window.HH || {};
   }
 
   // =========================================================================
-  // 2. SQUAD SELECT LOBBY (2–5P, 6 Hamster Classes + Arcade NPC, Cool Gear)
+  // 2. SQUAD SELECT LOBBY (2–8P, 8 Hamster Classes + Arcade NPC, Difficulty)
   // =========================================================================
   function renderLobbyScreen() {
     A.setMusicMode('lobby');
@@ -503,11 +513,16 @@ window.HH = window.HH || {};
       { id: 'cup', label: '🏆 Arcade Cup' },
       { id: 'freeplay', label: '🎮 Free Play' }
     ];
+    const diffs = [
+      { id: 'chill', label: 'Chill' },
+      { id: 'normal', label: 'Normal' },
+      { id: 'insane', label: '🔥 Insane' }
+    ];
 
     rootEl.innerHTML = `
-      <div class="space-y-4">
+      <div class="space-y-3.5">
         <!-- Match Settings Bar -->
-        <div class="p-3.5 sm:p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+        <div class="p-3 sm:p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex flex-wrap items-center gap-1.5">
             ${modeTabs.map(m => `
               <button type="button" data-mode="${m.id}" class="act-btn h-9 px-3 rounded-xl text-xs font-extrabold cursor-pointer border ${state.mode === m.id ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent' : 'bg-[var(--muted)] text-[var(--foreground)] border-[var(--border)]'}">
@@ -516,12 +531,21 @@ window.HH = window.HH || {};
             `).join('')}
           </div>
 
-          <div class="flex flex-wrap items-center gap-3">
-            <div class="flex items-center gap-1 bg-[var(--muted)] p-1 rounded-xl border border-[var(--border)]">
-              <span class="text-[11px] font-bold text-[var(--muted-foreground)] px-1.5">Squad:</span>
-              ${[2, 3, 4, 5].map(n => `
-                <button type="button" data-pcount="${n}" class="h-7 w-9 rounded-lg text-xs font-black cursor-pointer ${state.playerCount === n ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--foreground)] hover:bg-[var(--card)]'}">
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center gap-1 bg-[var(--muted)] p-1 rounded-xl border border-[var(--border)] flex-wrap">
+              <span class="text-[11px] font-bold text-[var(--muted-foreground)] px-1.5">Players:</span>
+              ${[2, 3, 4, 5, 6, 7, 8].map(n => `
+                <button type="button" data-pcount="${n}" class="h-7 w-8 rounded-lg text-xs font-black cursor-pointer ${state.playerCount === n ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--foreground)] hover:bg-[var(--card)]'}">
                   ${n}P
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="flex items-center gap-1 bg-[var(--muted)] p-1 rounded-xl border border-[var(--border)]">
+              <span class="text-[11px] font-bold text-[var(--muted-foreground)] px-1.5">Mode:</span>
+              ${diffs.map(df => `
+                <button type="button" data-diff="${df.id}" class="h-7 px-2 rounded-lg text-[11px] font-black cursor-pointer ${state.difficulty === df.id ? (df.id === 'insane' ? 'bg-[#e11d48] text-white' : 'bg-[#3b82f6] text-white') : 'text-[var(--foreground)] hover:bg-[var(--card)]'}">
+                  ${df.label}
                 </button>
               `).join('')}
             </div>
@@ -529,7 +553,7 @@ window.HH = window.HH || {};
             ${state.mode !== 'freeplay' ? `
               <div class="flex items-center gap-1 bg-[var(--muted)] p-1 rounded-xl border border-[var(--border)]">
                 <span class="text-[11px] font-bold text-[var(--muted-foreground)] px-1.5">${state.mode === 'party' ? 'Turns:' : 'Games:'}</span>
-                ${(state.mode === 'party' ? [3, 4, 5, 6] : [3, 5, 7, 10]).map(r => `
+                ${(state.mode === 'party' ? [3, 4, 5, 6] : [3, 5, 8, 14]).map(r => `
                   <button type="button" data-rounds="${r}" class="h-7 w-8 rounded-lg text-xs font-black cursor-pointer ${state.totalRounds === r ? 'bg-[#0fa39f] text-white' : 'text-[var(--foreground)] hover:bg-[var(--card)]'}">
                     ${r}
                   </button>
@@ -542,18 +566,21 @@ window.HH = window.HH || {};
         ${state.mode === 'freeplay' ? `
           <div class="p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
             <div class="flex items-center justify-between mb-2">
-              <div class="text-xs font-black uppercase tracking-wider text-[var(--muted-foreground)]">Pick Any of the 10 Mini-Game Arenas</div>
-              <span class="text-[11px] font-bold text-amber-400">Saved Best Scores</span>
+              <div class="text-xs font-black uppercase tracking-wider text-[var(--muted-foreground)]">Pick Any of the 14 Mini-Game Arenas</div>
+              <span class="text-[11px] font-bold text-amber-400">★ Last 4 = GIANT Scrolling Worlds + Radar!</span>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
               ${D.GAMES.map(g => {
                 const best = saveData.bestScores[g.id] || 0;
+                const isGiant = ['tanks', 'zombies', 'derby', 'dogfight'].includes(g.id);
                 return `
                   <button type="button" data-fpgame="${g.id}" class="act-btn text-left p-2.5 rounded-xl border-2 cursor-pointer transition-all ${state.freeplayGameId === g.id ? 'bg-[#f05228]/15 border-[#f05228]' : 'bg-[var(--muted)] border-[var(--border)]'}">
-                    <div class="text-xs font-black text-[var(--foreground)] leading-tight">${g.name}</div>
-                    <div class="text-[10px] font-semibold text-[var(--muted-foreground)] mt-0.5 leading-tight">${g.tagline}</div>
+                    <div class="flex items-center justify-between gap-1">
+                      <span class="text-[11px] font-black text-[var(--foreground)] leading-tight">${g.name}</span>
+                    </div>
+                    <div class="text-[10px] font-semibold ${isGiant ? 'text-[#38bdf8]' : 'text-[var(--muted-foreground)]'} mt-0.5 leading-tight">${g.tagline}</div>
                     <div class="mt-1.5 text-[10px] font-mono font-black ${best > 0 ? 'text-amber-400' : 'text-[var(--muted-foreground)]/60'}">
-                      ${best > 0 ? `BEST: ${best}` : 'NEW'}
+                      ${best > 0 ? `BEST: ${best}` : isGiant ? '★ GIANT' : 'NEW'}
                     </div>
                   </button>
                 `;
@@ -562,8 +589,8 @@ window.HH = window.HH || {};
           </div>
         ` : ''}
 
-        <!-- Fighter Customization Grid -->
-        <div id="lobby-fighters" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <!-- Fighter Customization Grid (Scales cleanly up to 8 Players!) -->
+        <div id="lobby-fighters" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
           ${state.players.slice(0, state.playerCount).map((p, i) => renderFighterCardHtml(p, i)).join('')}
         </div>
 
@@ -574,7 +601,7 @@ window.HH = window.HH || {};
               🎲 Randomize Gear
             </button>
             <span class="hidden sm:inline text-xs font-semibold text-[var(--muted-foreground)]">
-              Tip: Every Hamster Class has a real gameplay perk!
+              Tip: Click ⛶ Fullscreen inside any arena for maximum theater mode!
             </span>
           </div>
           <button id="btn-start-match" type="button" class="act-btn h-11 px-7 rounded-xl bg-[#f05228] text-white text-sm sm:text-base font-black tracking-wide shadow-lg cursor-pointer">
@@ -584,7 +611,7 @@ window.HH = window.HH || {};
       </div>
     `;
 
-    // Wire mode / count / rounds / freeplay game pickers
+    // Wire mode / count / diff / rounds / freeplay game pickers
     rootEl.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
       A.click();
       state.mode = b.getAttribute('data-mode');
@@ -594,6 +621,9 @@ window.HH = window.HH || {};
     }));
     rootEl.querySelectorAll('[data-pcount]').forEach(b => b.addEventListener('click', () => {
       A.click(); state.playerCount = Number(b.getAttribute('data-pcount')); renderLobbyScreen();
+    }));
+    rootEl.querySelectorAll('[data-diff]').forEach(b => b.addEventListener('click', () => {
+      A.click(); state.difficulty = b.getAttribute('data-diff'); renderLobbyScreen();
     }));
     rootEl.querySelectorAll('[data-rounds]').forEach(b => b.addEventListener('click', () => {
       A.click(); state.totalRounds = Number(b.getAttribute('data-rounds')); renderLobbyScreen();
@@ -620,7 +650,8 @@ window.HH = window.HH || {};
     document.getElementById('btn-start-match').addEventListener('click', () => {
       A.unlock();
       A.finish();
-      if (state.playerCount === 5) unlockTrophy('squad_five');
+      if (state.playerCount >= 5) unlockTrophy('squad_five');
+      if (state.playerCount === 8) unlockTrophy('squad_eight');
       resetMatchState();
       if (state.mode === 'party') {
         goScreen('board');
@@ -1002,6 +1033,9 @@ window.HH = window.HH || {};
         if (game.id === 'pirate' && finalScore >= 200) unlockTrophy('kraken_tamer');
         if (game.id === 'gladiator' && finalScore >= 200) unlockTrophy('blade_master');
         if (game.id === 'dungeon' && finalScore >= 250) unlockTrophy('pinball_wiz');
+        if (game.id === 'tanks' && finalScore >= 250) unlockTrophy('tank_ace');
+        if (game.id === 'zombies' && finalScore >= 250) unlockTrophy('zombie_slayer');
+        if (game.id === 'dogfight' && finalScore >= 250) unlockTrophy('sky_ace');
         if (isNewRecord && finalScore > 0) {
           showToast(`🔥 NEW RECORD: ${finalScore} PTS!`, `${p.name} set a new ${game.name} high score!`, '#4ade80');
         }
@@ -1040,10 +1074,11 @@ window.HH = window.HH || {};
       usedItem = p.items.splice(mIdx, 1)[0];
     }
 
-    // Compute balanced arcade target score across all 10 games & bot skill
+    // Compute balanced arcade target score across all 14 games & bot skill
     const baseByGame = {
       smash: 230, boss: 280, obby: 240, wheel: 260, heist: 250, ufo: 240,
-      pirate: 290, gladiator: 280, jetpack: 270, dungeon: 310
+      pirate: 290, gladiator: 280, jetpack: 270, dungeon: 310,
+      tanks: 320, zombies: 310, derby: 300, dogfight: 320
     };
     const mean = baseByGame[game.id] || 250;
     const skillFactor = 0.65 + ctrl.skill * 0.58 + (Math.random() - 0.5) * 0.36;
@@ -1177,8 +1212,8 @@ window.HH = window.HH || {};
     const game = currentGame();
     const sorted = [...state.roundResults].sort((a, b) => b.score - a.score);
     const maxScore = Math.max(1, sorted[0]?.score || 1);
-    const coinPrizes = [35, 25, 18, 12, 8];
-    const pointPrizes = [3, 2, 1, 0, 0];
+    const coinPrizes = [40, 30, 24, 18, 14, 10, 8, 6];
+    const pointPrizes = [4, 3, 2, 1, 1, 0, 0, 0];
     const isFinalRound = state.round >= state.totalRounds;
 
     // Award coins, wins, and cup points (or final-round bonus crown in Party Mode)

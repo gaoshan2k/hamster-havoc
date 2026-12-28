@@ -338,6 +338,87 @@ window.HH.CUTSCENE = (() => {
           y: 250 + Math.cos(el * 5 + i * 1.7) * 95
         }));
         if (act === 3 && at > 0.35) G.drawStarburst(ctx, 450, 210, 68, '3× MULTIBALL!', '#facc15');
+      } else if (game.id === 'tanks') {
+        ctx.fillStyle = '#292524'; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#44403c'; ctx.fillRect(0, 220, W, 300);
+        // Canyon cliffs & Storm ring
+        ctx.strokeStyle = act >= 2 ? '#a855f7' : '#64748b'; ctx.lineWidth = 6; ctx.setLineDash([16, 12]);
+        ctx.beginPath(); ctx.ellipse(W / 2, 340, 380 - (act >= 2 ? at * 45 : 0), 155, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+        // Two armored Hamster Tanks facing off!
+        [[260, 345, '#f05228', 1], [640, 345, '#3b82f6', -1]].forEach(([tx, ty, col, dir]) => {
+          ctx.fillStyle = '#1c1917'; G.roundRect(ctx, tx - 48, ty + 14, 96, 22, 8); ctx.fill();
+          ctx.fillStyle = col; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 3;
+          G.roundRect(ctx, tx - 40, ty - 18, 80, 36, 10); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#475569'; ctx.fillRect(tx, ty - 10, dir * 56, 12);
+        });
+        if (act === 3) {
+          const mx = 310 + at * 320, my = 320 - Math.sin(at * Math.PI) * 140;
+          ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(mx, my, 13, 0, Math.PI * 2); ctx.fill();
+          if (at > 0.65) G.drawStarburst(ctx, 640, 300, 72, 'MEGA MORTAR!', '#f97316');
+        }
+        drawSquad(305, players.length > 5 ? 0.85 : 1.05, el, (i, fx) => ({ x: fx, y: 300 + (i % 2) * 32 }));
+      } else if (game.id === 'zombies') {
+        const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#091510'); bg.addColorStop(1, '#14291f');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        // Radioactive Cheese Factory Vats
+        ctx.fillStyle = '#22c55e'; ctx.globalAlpha = 0.25; ctx.beginPath(); ctx.arc(W / 2, 260, 180 + Math.sin(el * 4) * 15, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
+        // Orbiting Sawblades in Act 3!
+        if (act === 3) {
+          for (let b = 0; b < 3; b++) {
+            const a = el * 7 + (b / 3) * Math.PI * 2;
+            ctx.fillStyle = '#38bdf8'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.arc(320 + Math.cos(a) * 85, 320 + Math.sin(a) * 85, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          }
+          if (at > 0.35) G.drawStarburst(ctx, 480, 210, 68, 'LEVEL UP!!', '#4ade80');
+        }
+        // Swarm of Zombie Robot-Mice from right
+        if (act >= 2) {
+          for (let z = 0; z < 5; z++) {
+            const zx = 760 - (act === 2 ? at * 130 : 130) + (z % 2) * 55;
+            const zy = 210 + z * 45;
+            ctx.fillStyle = '#4ade80'; ctx.strokeStyle = '#14532d'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.arc(zx, zy, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(zx - 6, zy - 3, 4, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        drawSquad(345, players.length > 5 ? 0.85 : 1.08, el, (i, fx) => ({ x: fx * 0.6 + 60, facing: 1 }));
+      } else if (game.id === 'derby') {
+        const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#1e1b4b'); bg.addColorStop(0.55, '#451a03'); bg.addColorStop(1, '#78350f');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        // Giant Flaming Stunt Ramp
+        ctx.fillStyle = '#ea580c'; ctx.strokeStyle = '#fde047'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(360, 415); ctx.lineTo(540, 415); ctx.lineTo(540, 310); ctx.closePath(); ctx.fill(); ctx.stroke();
+        // Monster Truck launching over the ramp!
+        const tx = 160 + (act >= 2 ? at * 440 : el * 45);
+        const ty = act >= 2 ? 360 - Math.sin(at * Math.PI) * 145 : 375;
+        ctx.fillStyle = '#f05228'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3;
+        G.roundRect(ctx, tx - 52, ty - 34, 104, 38, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#18181b'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(tx - 32, ty + 14, 22, 0, Math.PI * 2); ctx.arc(tx + 32, ty + 14, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        if (act === 3 && at > 0.4) G.drawStarburst(ctx, 560, 215, 70, 'T-BONE KO!!', '#facc15');
+        drawSquad(370, players.length > 5 ? 0.82 : 1.0, el, (i, fx) => ({ x: i === 0 ? tx : fx, y: i === 0 ? ty - 42 : 405 }));
+      } else if (game.id === 'dogfight') {
+        const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0284c7'); bg.addColorStop(0.7, '#38bdf8'); bg.addColorStop(1, '#bae6fd');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        // Billowing Clouds
+        for (let c = 0; c < 6; c++) {
+          const cx = ((c * 190 - el * 120) % (W + 160) + W + 160) % (W + 160) - 80;
+          ctx.fillStyle = 'rgba(255,255,255,0.75)';
+          ctx.beginPath(); ctx.arc(cx, 120 + (c % 3) * 125, 36, 0, Math.PI * 2); ctx.arc(cx + 32, 126 + (c % 3) * 125, 28, 0, Math.PI * 2); ctx.fill();
+        }
+        // Giant Sky-Cat Blimp Dreadnought!
+        if (act >= 2) {
+          const bx = W - (act === 2 ? at * 230 : 230), by = 180;
+          ctx.fillStyle = '#475569'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.ellipse(bx, by, 105, 52, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(bx - 42, by - 6, 10, 0, Math.PI * 2); ctx.fill();
+          if (act === 3 && at > 0.4) G.drawStarburst(ctx, bx - 20, by, 72, 'FOX TWO!!', '#facc15');
+        }
+        // Jet Fighter Squadron
+        drawSquad(315, players.length > 5 ? 0.85 : 1.05, el, (i) => ({
+          x: 130 + i * 75 + (act === 3 ? at * 180 : 0),
+          y: 250 + Math.sin(el * 4 + i) * 35, facing: 1, tilt: 0.25
+        }));
       }
 
       // Rival Dialogue Bubbles in Act 1 & Act 2

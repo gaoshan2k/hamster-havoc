@@ -498,19 +498,21 @@ window.HH.BOARD = (() => {
         ctx.restore();
       });
 
-      // Draw All 2–5 Fighters on the Board (offset slightly if sharing a tile!)
+      // Draw All 2–8 Fighters on the Board (fanned cleanly in a ring if sharing a tile!)
       const tileCounts = {};
       players.forEach((p, idx) => {
         const key = `${Math.round(vis[idx].x)},${Math.round(vis[idx].y)}`;
         const slot = tileCounts[key] || 0;
         tileCounts[key] = slot + 1;
-        const ox = (slot % 2 === 0 ? -1 : 1) * (slot > 0 ? 14 : 0);
-        const oy = slot >= 2 ? -10 : 0;
+        const ringAng = slot * 1.15;
+        const ringRad = slot === 0 ? 0 : (slot <= 4 ? 16 : 26);
+        const ox = Math.cos(ringAng) * ringRad;
+        const oy = Math.sin(ringAng) * (ringRad * 0.6);
         const isCur = idx === curTurnIdx && phase !== 'done';
         const idleBob = isCur && phase === 'ready' ? Math.abs(Math.sin(now / 260)) * 6 : 0;
 
         G.drawFighter(ctx, vis[idx].x + ox, vis[idx].y - 16 - vis[idx].hopY - idleBob + oy, p, idx, {
-          scale: isCur ? 0.92 : 0.78,
+          scale: isCur ? 0.9 : (players.length > 5 ? 0.68 : 0.78),
           facing: vis[idx].facing,
           runCycle: phase === 'hopping' && isCur ? now / 50 : now / 260,
           expression: isCur ? 'excited' : 'happy',

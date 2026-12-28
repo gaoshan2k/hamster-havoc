@@ -3,22 +3,27 @@ window.HH = window.HH || {};
 
 window.HH.DATA = (() => {
   const SLOT_COLORS = [
-    { id: 'blaze',  hex: '#f05228', soft: 'rgba(240,82,40,0.18)',  border: 'rgba(240,82,40,0.58)',  label: 'Blaze' },
-    { id: 'cyber',  hex: '#0fa39f', soft: 'rgba(15,163,159,0.18)', border: 'rgba(15,163,159,0.58)', label: 'Cyber' },
-    { id: 'volt',   hex: '#e8a80c', soft: 'rgba(232,168,12,0.18)', border: 'rgba(232,168,12,0.58)', label: 'Volt' },
-    { id: 'turbo',  hex: '#2eb85c', soft: 'rgba(46,184,92,0.18)',  border: 'rgba(46,184,92,0.58)',  label: 'Turbo' },
-    { id: 'cobalt', hex: '#3b82f6', soft: 'rgba(59,130,246,0.18)', border: 'rgba(59,130,246,0.58)', label: 'Cobalt' }
+    { id: 'blaze',    hex: '#f05228', soft: 'rgba(240,82,40,0.18)',  border: 'rgba(240,82,40,0.58)',  label: 'Blaze' },
+    { id: 'cyber',    hex: '#0fa39f', soft: 'rgba(15,163,159,0.18)', border: 'rgba(15,163,159,0.58)', label: 'Cyber' },
+    { id: 'volt',     hex: '#e8a80c', soft: 'rgba(232,168,12,0.18)', border: 'rgba(232,168,12,0.58)', label: 'Volt' },
+    { id: 'turbo',    hex: '#2eb85c', soft: 'rgba(46,184,92,0.18)',  border: 'rgba(46,184,92,0.58)',  label: 'Turbo' },
+    { id: 'cobalt',   hex: '#3b82f6', soft: 'rgba(59,130,246,0.18)', border: 'rgba(59,130,246,0.58)', label: 'Cobalt' },
+    { id: 'crimson',  hex: '#e11d48', soft: 'rgba(225,29,72,0.18)',  border: 'rgba(225,29,72,0.58)',  label: 'Crimson' },
+    { id: 'emerald',  hex: '#10b981', soft: 'rgba(16,185,129,0.18)', border: 'rgba(16,185,129,0.58)', label: 'Emerald' },
+    { id: 'titanium', hex: '#a855f7', soft: 'rgba(168,85,247,0.18)', border: 'rgba(168,85,247,0.58)', label: 'Titanium' }
   ];
 
-  // 6 Distinct Hamster Classes + 1 Arcade NPC (Zero Noobs!)
+  // 8 Distinct Hamster Classes + 1 Arcade NPC (Zero Noobs!)
   const CLASSES = [
-    { id: 'street', label: 'Street Hamster', short: 'Street Ham', perk: '+14% speed & acceleration', isNpc: false },
-    { id: 'cyber',  label: 'Cyber Hamster',  short: 'Cyber Ham',  perk: '+1 Armor Shield every mini-game', isNpc: false },
-    { id: 'ninja',  label: 'Ninja Hamster',  short: 'Ninja Ham',  perk: '35% faster Dash / Roll / Boost cooldown', isNpc: false },
-    { id: 'tank',   label: 'Tank Hamster',   short: 'Tank Ham',   perk: 'Heavier knockback & 35% less damage', isNpc: false },
-    { id: 'wizard', label: 'Wizard Hamster', short: 'Wizard Ham', perk: '+25% bonus points from Gold & Bosses', isNpc: false },
-    { id: 'pirate', label: 'Pirate Hamster', short: 'Pirate Ham', perk: '+30% extra Coins from board & rounds', isNpc: false },
-    { id: 'npc',    label: 'Arcade NPC',     short: 'Arcade NPC', perk: 'Starts with 2 free Tactical Items', isNpc: true }
+    { id: 'street', label: 'Street Hamster',      short: 'Street Ham',  perk: '+14% speed & acceleration', isNpc: false },
+    { id: 'cyber',  label: 'Cyber Hamster',       short: 'Cyber Ham',   perk: '+1 Armor Shield every mini-game', isNpc: false },
+    { id: 'ninja',  label: 'Ninja Hamster',       short: 'Ninja Ham',   perk: '35% faster Dash / Roll / Boost cooldown', isNpc: false },
+    { id: 'tank',   label: 'Tank Hamster',        short: 'Tank Ham',    perk: 'Heavier knockback & 35% less damage', isNpc: false },
+    { id: 'wizard', label: 'Wizard Hamster',      short: 'Wizard Ham',  perk: '+25% bonus points from Gold & Bosses', isNpc: false },
+    { id: 'pirate', label: 'Pirate Hamster',      short: 'Pirate Ham',  perk: '+30% extra Coins from board & rounds', isNpc: false },
+    { id: 'knight', label: 'Mecha-Knight Ham',    short: 'Knight Ham',  perk: '+1 Shield & 30% less knockback/damage', isNpc: false },
+    { id: 'rocket', label: 'Rocket-Ace Hamster',  short: 'Rocket Ham',  perk: '+16% speed & +15% Boss/KO bonus', isNpc: false },
+    { id: 'npc',    label: 'Arcade NPC',          short: 'Arcade NPC',  perk: 'Starts with 2 free Tactical Items', isNpc: true }
   ];
 
   const CONTROLLERS = [
@@ -65,10 +70,13 @@ window.HH.DATA = (() => {
     { name: 'MechaHam', classIdx: 1, ctrlIdx: 0, furIdx: 1, gearIdx: 1 },
     { name: 'Shadow',   classIdx: 2, ctrlIdx: 2, furIdx: 5, gearIdx: 6 },
     { name: 'Crusher',  classIdx: 3, ctrlIdx: 1, furIdx: 2, gearIdx: 2 },
-    { name: 'NPC_9000', classIdx: 6, ctrlIdx: 2, furIdx: 4, gearIdx: 4 }
+    { name: 'NPC_9000', classIdx: 8, ctrlIdx: 2, furIdx: 4, gearIdx: 4 },
+    { name: 'Vortex',   classIdx: 7, ctrlIdx: 2, furIdx: 6, gearIdx: 3 },
+    { name: 'Titan',    classIdx: 6, ctrlIdx: 1, furIdx: 7, gearIdx: 5 },
+    { name: 'Capt_Fur', classIdx: 5, ctrlIdx: 2, furIdx: 3, gearIdx: 7 }
   ];
 
-  // 10 Complete, Deep, Full-Viewport 900x520 Real-Time Arcade Mini-Games!
+  // 14 Complete, Deep, Full-Viewport Real-Time Arcade Mini-Games (including 4 Giant Scrolling Worlds!)
   const GAMES = [
     {
       id: 'smash', name: 'Battle Ball Smash', tagline: 'Sumo Physics + TNT KOs',
@@ -189,6 +197,54 @@ window.HH.DATA = (() => {
         act3: 'FLIP LEFT/RIGHT (A/D) · TRIGGER MULTIBALL · SMASH THE BOSS!',
         say1: 'Rolling into the bumper zone!', say2: 'MULTIBALL INCOMING!!'
       }
+    },
+    {
+      id: 'tanks', name: 'Hamster Tank Royale', tagline: 'GIANT 1800px World + Minimap',
+      shortRule: 'Command an armored Hamster Battle Tank across a MASSIVE scrolling battlefield! Drive (WASD), rotate turret & fire (Mouse/Space), smash Supply Crates, launch Mega Mortar Shells (E), and hunt Rival Tanks!',
+      controls: 'WASD / Arrows = Drive Tank · Aim & Click / Space = Fire Cannon · E = Mega Mortar',
+      award: 'Tank Commander', music: 'boss',
+      story: {
+        act1: 'Rolling out into the GIANT Iron Canyon Battlefield! Every squad member deploys inside a custom turret-mounted Tank!',
+        act2: 'A shrinking Plasma Storm closes around the canyon! Blast crates for Triple-Shells and fire Mega Mortars (E) over walls!',
+        act3: 'WRECK RIVAL TANKS (+85) · BLAST CRATES · STAY INSIDE THE STORM RING!',
+        say1: 'Turret locked & loaded!', say2: 'Watch that Mega Mortar!!'
+      }
+    },
+    {
+      id: 'zombies', name: 'Zombie Cheese Survival', tagline: 'GIANT Arena + XP Level-Ups',
+      shortRule: 'Survive massive swarms of Robo-Zombie Mice & Giant Brute Cats across a huge scrolling graveyard! Auto-fire blasters, scoop XP Gems to LEVEL UP (Orbiting Sawblades + Twin Cannons!), and drop Auto-Turrets (E)!',
+      controls: 'WASD / Arrows (or Drag) = Move & Auto-Shoot · Space = Shockwave · E = Auto-Turret',
+      award: 'Swarm Survivor', music: 'boss',
+      story: {
+        act1: 'OH NO! Someone spilled radioactive cheddar in the Old Cheese Factory — now swarms of Robo-Zombie Mice are loose!',
+        act2: 'Collect glowing blue XP Gems to LEVEL UP mid-match! Unlock Orbiting Sawblades, Twin Blasters & deploy Auto-Turrets (E)!',
+        act3: 'SCOOP XP TO LEVEL UP · DEPLOY TURRETS (E) · SURVIVE THE SWARM!',
+        say1: 'Leveling up to Sawblades!!', say2: 'Drop an Auto-Turret now!'
+      }
+    },
+    {
+      id: 'derby', name: 'Monster Truck Derby', tagline: 'GIANT Stadium + Stunt Ramps',
+      shortRule: 'Tear up a MASSIVE Monster Truck Stadium! Drift & steer (WASD), hit Nitro Boost (Space) to T-Bone Rival Monster Trucks (+75 KO), launch off Stunt Jump Ramps (+50), and crush Junk Cars!',
+      controls: 'WASD / Arrows (or Drag) = Drive & Drift · Space = Nitro Ram Boost',
+      award: 'Derby Destroyer', music: 'action',
+      story: {
+        act1: 'START YOUR ENGINES! 60,000 cheering hamsters pack the Giant Dirt-Bowl Stadium for Monster Truck Demolition Derby!',
+        act2: 'Launch off flaming Stunt Jump Ramps, grab Spiked Grill Power-Ups, and Nitro-Slam Rival Trucks into scrap metal!',
+        act3: 'NITRO T-BONE RIVALS (+75) · LAUNCH STUNT RAMPS (+50) · CRUSH CARS!',
+        say1: 'CRUSHING TIME!!', say2: 'Hit that flaming stunt ramp!'
+      }
+    },
+    {
+      id: 'dogfight', name: 'Sky Jet Dogfight Aces', tagline: 'GIANT 2000px Sky + Missiles',
+      shortRule: 'Pilot a supersonic Hamster Fighter Jet through a MASSIVE cloud sky world! Fly (WASD/Mouse), fire Vulcan Cannons, launch Lock-On Homing Missiles (Space), Barrel Roll (E), and destroy the Sky-Cat Blimp!',
+      controls: 'WASD / Arrows (or Mouse) = Fly Jet · Space = Homing Missiles · E = Barrel Roll',
+      award: 'Top Gun Ace', music: 'action',
+      story: {
+        act1: 'Afterburners engaged! The Hamster Air-Squad blasts through the clouds into a GIANT open-sky dogfight!',
+        act2: 'Bandits on radar! Lock onto Rival Ace Jets with Homing Missiles (Space) and hunt down the Giant Sky-Cat Blimp!',
+        act3: 'FIRE HOMING MISSILES (SPACE) · BARREL ROLL (E) · SINK THE BLIMP!',
+        say1: 'Fox Two — missiles away!!', say2: 'Do a barrel roll!!'
+      }
     }
   ];
 
@@ -200,11 +256,15 @@ window.HH.DATA = (() => {
     { id: 'mega_legend',   icon: '🔥', name: '500-Point Legend',desc: 'Break 500+ points in any mini-game!' },
     { id: 'first_crown',   icon: '👑', name: 'Island Royalty',  desc: 'Claim a Golden Crown on Hamster Island!' },
     { id: 'shopaholic',    icon: '🛒', name: 'Black Market Pro',desc: 'Buy a tactical item from the Black Market!' },
-    { id: 'squad_five',    icon: '🐹', name: '5-Player Chaos',  desc: 'Launch a full 5-Player match!' },
-    { id: 'boss_buster',   icon: '🤖', name: 'Mech Wrecker',    desc: 'Play & score 200+ in Robo-Cat Mech Raid!' },
+    { id: 'squad_five',    icon: '🐹', name: 'Big Squad Chaos', desc: 'Launch a 5+ Player match!' },
+    { id: 'squad_eight',   icon: '🏟️', name: '8-Player Mayhem', desc: 'Launch a massive full 8-Player match!' },
+    { id: 'boss_buster',   icon: '🤖', name: 'Mech Wrecker',    desc: 'Score 200+ in Robo-Cat Mech Raid!' },
     { id: 'kraken_tamer',  icon: '🏴‍☠️', name: 'Pirate Captain',  desc: 'Score 200+ in Pirate Ship Cannon Clash!' },
     { id: 'blade_master',  icon: '⚔️', name: 'Colosseum Hero',  desc: 'Score 200+ in Gladiator Sword Arena!' },
-    { id: 'pinball_wiz',   icon: '🐉', name: 'Pinball Wizard',  desc: 'Score 250+ in Lava Dungeon Pinball Boss!' }
+    { id: 'pinball_wiz',   icon: '🐉', name: 'Pinball Wizard',  desc: 'Score 250+ in Lava Dungeon Pinball Boss!' },
+    { id: 'tank_ace',      icon: '🪖', name: 'Tank Commander',  desc: 'Score 250+ in Hamster Tank Royale!' },
+    { id: 'zombie_slayer', icon: '🧟', name: 'Swarm Survivor',  desc: 'Score 250+ in Zombie Cheese Survival!' },
+    { id: 'sky_ace',       icon: '✈️', name: 'Top Gun Ace',     desc: 'Score 250+ in Sky Jet Dogfight Aces!' }
   ];
 
   return { SLOT_COLORS, CLASSES, CONTROLLERS, FUR_COATS, GEAR, SHOP_ITEMS, DEFAULT_ROSTER, GAMES, GAME_BY_ID, TROPHIES };
@@ -565,7 +625,7 @@ window.HH.GFX = (() => {
     canvas.width = sz * dpr; canvas.height = sz * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, sz, sz);
-    ctx.fillStyle = window.HH.DATA.SLOT_COLORS[slotIdx % 5].soft;
+    ctx.fillStyle = window.HH.DATA.SLOT_COLORS[slotIdx % window.HH.DATA.SLOT_COLORS.length].soft;
     roundRect(ctx, 0, 0, sz, sz, 8); ctx.fill();
     drawFighter(ctx, sz / 2, sz * 0.62, player, slotIdx, { scale: sz / 56 });
   }
