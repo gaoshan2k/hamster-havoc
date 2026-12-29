@@ -226,6 +226,7 @@ window.HH.MINIGAMES = (() => {
     const EX = window.HH.MINIGAMES_EXTRA || {};
     const UL = window.HH.MINIGAMES_ULTRA || {};
     const MG = window.HH.MINIGAMES_MEGA || {};
+    const V25 = window.HH.MINIGAMES_V25 || {};
     switch (game.id) {
       case 'smash':       gameCtrl = createBattleBallSmash(api); break;
       case 'boss':        gameCtrl = createRoboCatBoss(api); break;
@@ -247,6 +248,11 @@ window.HH.MINIGAMES = (() => {
       case 'bomber':      gameCtrl = MG.createMegaBombMaze(api); break;
       case 'cyberdrift':  gameCtrl = MG.createCyberCircuitRace(api); break;
       case 'dragonclimb': gameCtrl = MG.createDragonTowerClimb(api); break;
+      case 'surf':        gameCtrl = V25.createTidalSurf(api); break;
+      case 'brawler':     gameCtrl = V25.createSkyBrawler(api); break;
+      case 'sub':         gameCtrl = V25.createDeepSeaSub(api); break;
+      case 'snowboard':   gameCtrl = V25.createAvalancheSnowboard(api); break;
+      case 'spaceball':   gameCtrl = V25.createSpaceSoccer(api); break;
     }
 
     let lastTs = performance.now();

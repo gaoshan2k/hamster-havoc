@@ -1,57 +1,53 @@
-// Wild World Survival — Giant 4800x3600 Open-World Animal Roaming & Survival RPG Mode!
-// Features: Choose any of 8 Animals, Jungle / Arctic / Desert / Meadow biomes,
-// 3 Tiny Safe Human Cities with walking cartoon Humans & Home Dens,
-// Hostile NPC Wildlife + 3 Alpha Bosses, 5 Unlockable Moves (Scratch, Pounce, Roar, Tail Spin, Wild Surge),
-// Foraging, Landmarks, and a live Zoomable World Map!
+// 3D Cel-Shaded Wild World Survival — MASSIVE 7200x5400 Depth-Sorted 3D Open World!
+// Features: 12 Playable 3D Cartoon Animals (EACH with 5 Unique Unlockable Moves!),
+// True 3D Extruded Houses/Trees/Icebergs/Mesas/Pyramids with Y-Depth Sorting & Cast Shadows,
+// Jungle / Arctic / Desert / Meadow biomes, 3 Tiny Human Cities with Guard & Citizen Humans who can hit you,
+// Health Bar survival loop (Kill Wild Animals -> Drop Meat 🍖 -> Eat to Heal!), & Zoomable World Atlas!
 window.HH = window.HH || {};
 
 window.HH.WILDWORLD = (() => {
   const W = 900, H = 520;
-  const WORLD_W = 4800, WORLD_H = 3600;
+  const WORLD_W = 7200, WORLD_H = 5400;
 
-  // 3 Tiny Human Cities (very small ~320x240 compared to 4800x3600 wilderness!)
+  // 3 Tiny 3D Human Cities (< 0.7% of the massive 7200x5400 world!)
   const CITIES = [
     {
       id: 'pawville', name: 'Pawville Town', biome: 'meadow',
-      x: 2260, y: 1840, w: 320, h: 240, roof: '#dc2626', road: '#475569',
-      denX: 2345, denY: 1825, desc: 'Cozy heartland town with friendly humans & a warm pet den!'
+      x: 3400, y: 2740, w: 340, h: 250, roof: '#dc2626', sideRoof: '#991b1b', wall: '#fef3c7', sideWall: '#d6c79c',
+      denX: 3495, denY: 2730
     },
     {
       id: 'frostport', name: 'Frostport Village', biome: 'arctic',
-      x: 3650, y: 880, w: 300, h: 220, roof: '#2563eb', road: '#64748b',
-      denX: 3730, denY: 870, desc: 'Tiny glowing timber harbor nestled in the Frozen Arctic!'
+      x: 5480, y: 1280, w: 320, h: 230, roof: '#2563eb', sideRoof: '#1e3a8a', wall: '#e2e8f0', sideWall: '#94a3b8',
+      denX: 5565, denY: 1270
     },
     {
       id: 'oasistown', name: 'Oasis Outpost', biome: 'desert',
-      x: 3320, y: 2860, w: 310, h: 225, roof: '#d97706', road: '#78716c',
-      denX: 3405, denY: 2845, desc: 'Small sandstone market town beside a desert palm spring!'
+      x: 5050, y: 4260, w: 325, h: 235, roof: '#d97706', sideRoof: '#92400e', wall: '#fde68a', sideWall: '#d97706',
+      denX: 5135, denY: 4245
     }
   ];
 
-  // Wild Landmarks for Exploration XP
+  // 4 Giant 3D Wild Landmarks
   const LANDMARKS = [
-    { id: 'temple',  name: 'Ancient Jungle Temple', x: 960,  y: 920,  biome: 'jungle', icon: '🏛️' },
-    { id: 'icecave', name: 'Aurora Crystal Lake',   x: 4100, y: 520,  biome: 'arctic', icon: '💎' },
-    { id: 'pyramid', name: 'Golden Sand Pyramid',   x: 1380, y: 3020, biome: 'desert', icon: '🔺' },
-    { id: 'river',   name: 'Emerald River Falls',   x: 1450, y: 1580, biome: 'jungle', icon: '🌊' }
+    { id: 'temple',  name: 'Ancient 3D Jungle Temple', x: 1380, y: 1320, biome: 'jungle', icon: '🏛️' },
+    { id: 'icecave', name: 'Aurora 3D Crystal Spire',  x: 6150, y: 780,  biome: 'arctic', icon: '💎' },
+    { id: 'pyramid', name: 'Great 3D Sand Pyramid',    x: 2020, y: 4520, biome: 'desert', icon: '🔺' },
+    { id: 'river',   name: 'Emerald River Falls',      x: 2220, y: 2380, biome: 'jungle', icon: '🌊' }
   ];
 
-  // Biome classifier across the giant 4800x3600 map
   function getBiome(x, y) {
-    // Central Heartland Meadow around Pawville
-    if (Math.hypot(x - 2260, y - 1840) < 620) return 'meadow';
-    // Curved natural divider between South Desert and North Jungle/Arctic
-    const desertLine = 2240 + Math.sin(x * 0.0018) * 180;
+    if (Math.hypot(x - 3400, y - 2740) < 860) return 'meadow';
+    const desertLine = 3360 + Math.sin(x * 0.0012) * 260;
     if (y > desertLine) return 'desert';
-    const arcticLine = 2360 + Math.cos(y * 0.0022) * 210;
+    const arcticLine = 3520 + Math.cos(y * 0.0015) * 300;
     if (x < arcticLine) return 'jungle';
     return 'arctic';
   }
 
   function isInRiver(x, y) {
-    // Winding turquoise Jungle-to-Oasis river
-    const riverX = 1480 + Math.sin(y * 0.0028) * 240;
-    return Math.abs(x - riverX) < 58 && y > 240 && y < 3280;
+    const riverX = 2220 + Math.sin(y * 0.0019) * 340;
+    return Math.abs(x - riverX) < 66 && y > 320 && y < 4980;
   }
 
   function getCityAt(x, y, pad = 0) {
@@ -61,7 +57,94 @@ window.HH.WILDWORLD = (() => {
     ) || null;
   }
 
-  // Persistent pick preferences
+  // Helper: Draw a 3D Cel-Shaded Extruded Cartoon House (Front Face + 3D Side Depth + Pitched 3D Roof + Shadow!)
+  function draw3DHouse(ctx, x, y, city) {
+    ctx.save(); ctx.translate(x, y);
+    // Directional 3D Ground Shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.28)';
+    ctx.beginPath(); ctx.moveTo(-30, 18); ctx.lineTo(44, 18); ctx.lineTo(58, 4); ctx.lineTo(-16, 4); ctx.closePath(); ctx.fill();
+    // 3D Right Shaded Side Wall
+    ctx.fillStyle = city.sideWall; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.8;
+    ctx.beginPath(); ctx.moveTo(26, -24); ctx.lineTo(44, -36); ctx.lineTo(44, 6); ctx.lineTo(26, 18); ctx.closePath(); ctx.fill(); ctx.stroke();
+    // 3D Front Wall
+    ctx.fillStyle = city.wall;
+    ctx.fillRect(-30, -24, 56, 42); ctx.strokeRect(-30, -24, 56, 42);
+    // Glowing 3D Door & Window
+    ctx.fillStyle = '#78350f'; ctx.fillRect(-20, -4, 14, 22); ctx.strokeRect(-20, -4, 14, 22);
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(2, -14, 16, 14); ctx.strokeRect(2, -14, 16, 14);
+    // 3D Pitched Roof (Side Slope)
+    ctx.fillStyle = city.sideRoof;
+    ctx.beginPath(); ctx.moveTo(-2, -52); ctx.lineTo(18, -62); ctx.lineTo(48, -34); ctx.lineTo(30, -22); ctx.closePath(); ctx.fill(); ctx.stroke();
+    // 3D Pitched Roof (Front Gable)
+    ctx.fillStyle = city.roof;
+    ctx.beginPath(); ctx.moveTo(-36, -22); ctx.lineTo(-2, -52); ctx.lineTo(30, -22); ctx.closePath(); ctx.fill(); ctx.stroke();
+    // 3D Chimney
+    ctx.fillStyle = '#57534e'; ctx.fillRect(10, -56, 10, 16); ctx.strokeRect(10, -56, 10, 16);
+    ctx.restore();
+  }
+
+  // Helper: Draw 3D Cel-Shaded Trees, Icebergs, Mesas, Cacti, Pyramids & Temples!
+  function draw3DProp(ctx, pr) {
+    const G = window.HH.GFX;
+    ctx.save(); ctx.translate(pr.x, pr.y); ctx.scale(pr.s, pr.s);
+    ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.6;
+
+    // 3D Cast Ground Shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.28)';
+    ctx.beginPath(); ctx.ellipse(8, 12, 22, 8, 0, 0, Math.PI * 2); ctx.fill();
+
+    if (pr.kind === 'jtree' || pr.kind === 'mtree') {
+      // 3D Cylinder Trunk
+      ctx.fillStyle = '#78350f'; G.roundRect(ctx, -7, -14, 14, 28, 4); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#451a03'; ctx.fillRect(1, -13, 5, 25);
+      // 3D Layered Volumetric Leaf Canopy (3 stacked cel-shaded puffs!)
+      const dark = pr.kind === 'jtree' ? '#14532d' : '#15803d';
+      const bright = pr.kind === 'jtree' ? '#16a34a' : '#22c55e';
+      ctx.fillStyle = dark; ctx.beginPath(); ctx.arc(0, -18, 25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = bright; ctx.beginPath(); ctx.arc(-4, -27, 21, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.beginPath(); ctx.arc(-10, -34, 9, 0, Math.PI * 2); ctx.fill();
+    } else if (pr.kind === 'pine') {
+      ctx.fillStyle = '#78350f'; ctx.fillRect(-5, -2, 10, 16); ctx.strokeRect(-5, -2, 10, 16);
+      // 3D 3-Tier Stacked Snowy Pine Cone!
+      for (let tier = 0; tier < 3; tier++) {
+        const ty = -8 - tier * 16, tw = 24 - tier * 5;
+        ctx.fillStyle = '#0f766e';
+        ctx.beginPath(); ctx.moveTo(0, ty - 24); ctx.lineTo(tw, ty + 8); ctx.lineTo(-tw, ty + 8); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#115e59'; // 3D Right Shaded Face
+        ctx.beginPath(); ctx.moveTo(0, ty - 24); ctx.lineTo(tw, ty + 8); ctx.lineTo(0, ty + 8); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#ffffff'; // Snow Cap
+        ctx.beginPath(); ctx.moveTo(0, ty - 24); ctx.lineTo(tw * 0.45, ty - 9); ctx.lineTo(-tw * 0.45, ty - 9); ctx.closePath(); ctx.fill();
+      }
+    } else if (pr.kind === 'iceberg') {
+      // 3D Faceted Crystal Iceberg (Light left facet + Deep cyan right facet!)
+      ctx.fillStyle = '#7dd3fc';
+      ctx.beginPath(); ctx.moveTo(-28, 12); ctx.lineTo(-6, -42); ctx.lineTo(4, 12); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0284c7';
+      ctx.beginPath(); ctx.moveTo(-6, -42); ctx.lineTo(26, -12); ctx.lineTo(30, 12); ctx.lineTo(4, 12); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (pr.kind === 'cactus') {
+      // 3D Shaded Saguaro Cactus
+      ctx.fillStyle = '#16a34a'; G.roundRect(ctx, -7, -38, 14, 52, 6); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#14532d'; ctx.fillRect(1, -36, 5, 48);
+      ctx.fillStyle = '#16a34a'; G.roundRect(ctx, -19, -24, 13, 9, 4); ctx.fill(); ctx.stroke();
+      G.roundRect(ctx, 6, -18, 13, 9, 4); ctx.fill(); ctx.stroke();
+    } else if (pr.kind === 'mesa') {
+      // 3D Extruded Red-Rock Desert Cliff Mesa!
+      ctx.fillStyle = '#9a3412';
+      ctx.beginPath(); ctx.moveTo(-34, 12); ctx.lineTo(-24, -26); ctx.lineTo(24, -26); ctx.lineTo(36, 12); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ea580c'; // Lit 3D Top Plateau
+      ctx.beginPath(); ctx.ellipse(0, -26, 25, 9, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    } else if (pr.kind === 'snowman') {
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath(); ctx.arc(0, 2, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, -14, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.moveTo(2, -14); ctx.lineTo(12, -12); ctx.lineTo(2, -10); ctx.closePath(); ctx.fill();
+    } else {
+      ctx.fillStyle = '#64748b'; ctx.beginPath(); ctx.ellipse(0, 0, 16, 12, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.beginPath(); ctx.ellipse(-4, -4, 7, 4, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
   const pref = { speciesId: 'dog', tintIdx: 0, name: 'Scout', diff: 'wild' };
 
   function mount(opts) {
@@ -77,7 +160,7 @@ window.HH.WILDWORLD = (() => {
     registerCleanup(clearLocal);
 
     // =========================================================================
-    // 1. ANIMAL CREATOR / SELECTION SCREEN
+    // 1. 12-ANIMAL CREATOR SCREEN (Shows Each Animal's Unique 5-Move Kit!)
     // =========================================================================
     function renderPicker() {
       clearLocal();
@@ -85,13 +168,13 @@ window.HH.WILDWORLD = (() => {
       const curSp = AN.PLAYABLE.find(a => a.id === pref.speciesId) || AN.PLAYABLE[0];
 
       container.innerHTML = `
-        <div class="space-y-3.5">
-          <div class="p-4 rounded-2xl bg-[var(--card)] border-2 border-[#22c55e]/60 flex flex-wrap items-center justify-between gap-3">
+        <div class="space-y-3">
+          <div class="p-3.5 sm:p-4 rounded-2xl bg-[var(--card)] border-2 border-[#22c55e]/60 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div class="text-[11px] font-black uppercase tracking-widest text-emerald-400">🌍 OPEN-WORLD ANIMAL SURVIVAL MODE</div>
-              <h2 class="text-xl sm:text-2xl font-black tracking-tight">Choose Your Wild Animal</h2>
+              <div class="text-[11px] font-black uppercase tracking-widest text-emerald-400">🌍 3D CEL-SHADED WILD WORLD · 7200×5400 MAP</div>
+              <h2 class="text-xl sm:text-2xl font-black tracking-tight">Choose Any of 12 Wild Animals</h2>
               <p class="text-xs font-semibold text-[var(--muted-foreground)] mt-0.5">
-                Roam a massive 4800×3600 world (Jungle, Arctic, Desert &amp; 3 Tiny Human Cities), battle NPC predators &amp; unlock 5 survival moves!
+                Every animal unlocks its OWN 5 unique moves! Survive wild NPCs &amp; city humans — hunt wild animals for Meat 🍖 to heal your Health Bar!
               </p>
             </div>
             <div class="flex items-center gap-2">
@@ -105,32 +188,31 @@ window.HH.WILDWORLD = (() => {
             </div>
           </div>
 
-          <!-- 8 Playable Animal Cards -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <!-- 12 Playable 3D Cartoon Animals Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
             ${AN.PLAYABLE.map(sp => {
               const sel = sp.id === pref.speciesId;
               return `
-                <button type="button" data-species="${sp.id}" class="act-btn text-left p-3 rounded-2xl border-2 cursor-pointer transition-all flex flex-col gap-2 ${sel ? 'bg-emerald-500/15 border-[#22c55e] shadow-lg' : 'bg-[var(--card)] border-[var(--border)] hover:border-emerald-400/50'}">
-                  <div class="flex items-center gap-2.5">
-                    <canvas data-sp-av="${sp.id}" class="w-14 h-14 rounded-xl shrink-0 border border-[var(--border)]"></canvas>
+                <button type="button" data-species="${sp.id}" class="act-btn text-left p-2.5 rounded-2xl border-2 cursor-pointer transition-all flex flex-col gap-1.5 ${sel ? 'bg-emerald-500/15 border-[#22c55e] shadow-lg' : 'bg-[var(--card)] border-[var(--border)] hover:border-emerald-400/50'}">
+                  <div class="flex items-center gap-2">
+                    <canvas data-sp-av="${sp.id}" class="w-12 h-12 rounded-xl shrink-0 border border-[var(--border)]"></canvas>
                     <div class="min-w-0">
-                      <div class="text-sm font-black text-[var(--foreground)] truncate">${sp.icon} ${sp.name}</div>
+                      <div class="text-xs sm:text-sm font-black text-[var(--foreground)] truncate">${sp.icon} ${sp.name}</div>
                       <div class="text-[10px] font-extrabold text-emerald-400 truncate">${sp.title}</div>
-                      <div class="mt-1 flex gap-1.5 text-[10px] font-mono font-black text-amber-300">
+                      <div class="mt-0.5 flex gap-1.5 text-[10px] font-mono font-black text-amber-300">
                         <span>❤️${sp.stats.hp}</span>
                         <span>⚡${Math.round(sp.stats.speed * 100)}</span>
                         <span>⚔️${Math.round(sp.stats.atk * 100)}</span>
                       </div>
                     </div>
                   </div>
-                  <div class="text-[11px] font-semibold text-[var(--muted-foreground)] leading-snug">${sp.desc}</div>
-                  <div class="text-[10px] font-black text-[#38bdf8] mt-auto">${sp.perk}</div>
+                  <div class="text-[10px] font-black text-[#38bdf8] truncate">${sp.perk}</div>
                 </button>
               `;
             }).join('')}
           </div>
 
-          <!-- Customization + Unlockable Moves Preview + Launch -->
+          <!-- Selected Animal's UNIQUE 5-Move Kit + Customization + Launch -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
             <div class="p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
               <div class="text-xs font-black uppercase tracking-wider text-[var(--muted-foreground)]">Customize Your ${curSp.name}</div>
@@ -138,10 +220,10 @@ window.HH.WILDWORLD = (() => {
                 <span class="text-xs font-extrabold">Name:</span>
                 <input id="ww-name" type="text" maxlength="14" value="${pref.name}" class="flex-1 h-8 px-2.5 rounded-lg bg-[var(--muted)] border border-[var(--border)] text-xs font-extrabold text-[var(--foreground)]" />
               </div>
-              <div class="flex items-center gap-1.5 flex-wrap">
+              <div class="flex items-center gap-1 flex-wrap">
                 <span class="text-xs font-extrabold mr-1">Coat:</span>
                 ${AN.COAT_TINTS.map((ct, idx) => `
-                  <button type="button" data-tint="${idx}" title="${ct.name}" class="h-7 px-2 rounded-lg text-[10px] font-black cursor-pointer border ${pref.tintIdx === idx ? 'bg-[var(--foreground)] text-[var(--background)] border-transparent' : 'bg-[var(--muted)] border-[var(--border)] text-[var(--foreground)]'}">
+                  <button type="button" data-tint="${idx}" class="h-6 px-2 rounded-lg text-[10px] font-black cursor-pointer border ${pref.tintIdx === idx ? 'bg-[var(--foreground)] text-[var(--background)] border-transparent' : 'bg-[var(--muted)] border-[var(--border)] text-[var(--foreground)]'}">
                     ${ct.name}
                   </button>
                 `).join('')}
@@ -149,25 +231,25 @@ window.HH.WILDWORLD = (() => {
             </div>
 
             <div class="p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] space-y-2 lg:col-span-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-black uppercase tracking-wider text-amber-400">5 Unlockable Survival Moves</span>
-                <span class="text-[11px] font-bold text-[var(--muted-foreground)]">Level up by battling wild NPCs, exploring &amp; foraging!</span>
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <span class="text-xs font-black uppercase tracking-wider text-amber-400">${curSp.icon} ${curSp.name.toUpperCase()}'S UNIQUE 5 UNLOCKABLE MOVES</span>
+                <span class="text-[11px] font-bold text-rose-300">🍖 Kill wild animals for Meat to heal your Health Bar!</span>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
-                ${AN.MOVES.map(mv => `
+                ${curSp.moves.map(mv => `
                   <div class="p-2 rounded-xl bg-[var(--muted)] border border-[var(--border)] text-center">
                     <div class="text-base">${mv.icon}</div>
-                    <div class="text-[11px] font-black text-[var(--foreground)]">${mv.label}</div>
+                    <div class="text-[11px] font-black text-[var(--foreground)] truncate">${mv.label}</div>
                     <div class="text-[9px] font-mono font-black text-emerald-400">LV ${mv.unlockLvl} · ${mv.key}</div>
                   </div>
                 `).join('')}
               </div>
               <div class="pt-1 flex flex-wrap items-center justify-between gap-2">
                 <span class="text-[11px] font-bold text-[var(--muted-foreground)]">
-                  Biomes: 🌴 Jungle · ❄️ Arctic · 🏜️ Desert · 🏘️ 3 Tiny Safe Human Cities
+                  3D Biomes: 🌴 Jungle · ❄️ Arctic · 🏜️ Desert · 🏘️ 3 Tiny Human Cities
                 </span>
                 <button id="btn-enter-world" type="button" class="act-btn h-11 px-7 rounded-xl bg-[#22c55e] text-[#052e16] text-sm sm:text-base font-black tracking-wide shadow-lg cursor-pointer">
-                  🌍 ENTER WILD WORLD →
+                  🌍 ENTER 3D WILD WORLD →
                 </button>
               </div>
             </div>
@@ -199,41 +281,43 @@ window.HH.WILDWORLD = (() => {
     }
 
     // =========================================================================
-    // 2. LIVE 4800x3600 OPEN-WORLD SURVIVAL ENGINE
+    // 2. LIVE 7200x5400 DEPTH-SORTED 3D OPEN WORLD ENGINE
     // =========================================================================
     function startWorld() {
       clearLocal();
       A.setMusicMode('action');
       const sp = AN.PLAYABLE.find(a => a.id === pref.speciesId) || AN.PLAYABLE[0];
+      const moves = sp.moves;
       const diffMult = pref.diff === 'chill' ? 0.72 : 1.05;
 
       container.innerHTML = `
         <div id="mg-shell" class="relative w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-[#090b12] shadow-xl">
           <canvas id="ww-cv" width="${W}" height="${H}" class="w-full h-auto block cursor-crosshair"></canvas>
 
-          <!-- Full World Atlas Overlay (Toggled with M or Map button) -->
+          <!-- Full 7200x5400 3D World Atlas Overlay -->
           <div id="ww-atlas" class="hidden absolute inset-0 z-20 bg-black/82 backdrop-blur-sm flex items-center justify-center p-4">
             <div class="w-full max-w-2xl rounded-2xl bg-[var(--card)] border-2 border-[#38bdf8] p-4 space-y-3 shadow-2xl">
               <div class="flex items-center justify-between">
                 <div>
-                  <div class="text-[10px] font-black uppercase tracking-widest text-[#38bdf8]">4800×3600 OPEN WORLD ATLAS</div>
-                  <h3 class="text-lg font-black">🗺️ Wild World Map</h3>
+                  <div class="text-[10px] font-black uppercase tracking-widest text-[#38bdf8]">7200×5400 GIANT 3D OPEN WORLD ATLAS</div>
+                  <h3 class="text-lg font-black">🗺️ 3D Wild World Map</h3>
                 </div>
                 <button id="btn-atlas-close" type="button" class="act-btn h-8 px-3 rounded-lg bg-[var(--muted)] border border-[var(--border)] text-xs font-black cursor-pointer">✕ Close (M)</button>
               </div>
               <canvas id="ww-atlas-cv" width="600" height="450" class="w-full h-auto rounded-xl border border-[var(--border)]"></canvas>
               <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-[var(--muted-foreground)]">
-                <span>🌴 Jungle (NW) · ❄️ Arctic (NE) · 🏜️ Desert (S) · 🏘️ Tiny Cyan Squares = Safe Human Cities</span>
+                <span>🌴 Jungle · ❄️ Arctic · 🏜️ Desert · 🏘️ 3 Tiny Human Cities · 🍖 Kill Wild Animals for Meat!</span>
                 <span id="atlas-stats" class="text-amber-400 font-black"></span>
               </div>
             </div>
           </div>
 
-          <!-- Move Hotbar & World Controls -->
+          <!-- Controls & Unique Animal Move Hotbar -->
           <div class="px-3 py-2 bg-[var(--card)] border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-1.5 flex-wrap">
               <button id="btn-ww-map" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-[#38bdf8]/20 border border-[#38bdf8]/50 text-[#7dd3fc] text-[11px] font-black cursor-pointer">🗺️ Map (M)</button>
-              <button id="btn-ww-home" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[11px] font-black cursor-pointer" title="Fast-travel back to your Home City Den">🏠 Home</button>
+              <button id="btn-ww-jump" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[11px] font-black cursor-pointer">⬆️ Jump (Shift)</button>
+              <button id="btn-ww-home" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[11px] font-black cursor-pointer">🏠 Home</button>
               <button id="btn-ww-swap" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-[var(--muted)] border border-[var(--border)] text-[11px] font-extrabold cursor-pointer">🐾 Animals</button>
               <button id="btn-ww-exit" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-[var(--muted)] border border-[var(--border)] text-[11px] font-extrabold cursor-pointer">Modes</button>
             </div>
@@ -249,78 +333,75 @@ window.HH.WILDWORLD = (() => {
       const atlasCv = document.getElementById('ww-atlas-cv');
       const wp = G.createParticles();
 
-      // Player state (starts right outside cozy Pawville Town!)
-      let px = 2260, py = 2010, facing = 1, runT = 0;
+      // Player 3D position (px, py, pz vertical jump height!)
+      let px = 3400, py = 2945, pz = 0, vz = 0, facing = 1, runT = 0;
       let hp = sp.stats.hp, maxHp = sp.stats.hp;
       let energy = 100, maxEnergy = 100;
       let level = 1, xp = 0, xpNeed = 55;
-      let kills = 0, bossesSlain = 0, snacksEaten = 0;
+      let kills = 0, bossesSlain = 0, meatEaten = 0;
       let homeCityId = 'pawville';
-      let pounceT = 0, pounceVx = 0, pounceVy = 0;
+      let lungeT = 0, lungeVx = 0, lungeVy = 0;
       let spinT = 0, surgeT = 0, slashT = 0, slashAng = 0;
-      let invuln = 0, shake = 0;
-      let atlasOpen = false;
-      const moveCds = { scratch: 0, pounce: 0, roar: 0, spin: 0, surge: 0 };
+      let invuln = 0, shake = 0, atlasOpen = false;
+      const moveCds = { m1: 0, m2: 0, m3: 0, m4: 0, m5: 0 };
       const discovered = new Set(['pawville']);
-      let bannerText = '🌍 WELCOME TO WILD WORLD! Explore Jungle, Arctic, Desert & 3 Tiny Cities!';
-      let bannerT = 4.2;
+      let bannerText = `🌍 3D WILD WORLD (${WORLD_W}×${WORLD_H})! Hunt wild animals for 🍖 Meat to heal your Health Bar!`;
+      let bannerT = 4.4;
       let lastBiome = 'meadow';
-
       let camX = px - W / 2, camY = py - H / 2;
 
-      // Deterministic procedural world props (trees, icebergs, cacti, dunes, flowers, rocks!)
+      // Procedural 3D Props across the huge 7200x5400 world
       const props = [];
-      let seed = 1337;
+      let seed = 4242;
       const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-      for (let i = 0; i < 420; i++) {
-        const x = 90 + rand() * (WORLD_W - 180);
-        const y = 90 + rand() * (WORLD_H - 180);
-        if (getCityAt(x, y, 45) || isInRiver(x, y)) continue;
+      for (let i = 0; i < 620; i++) {
+        const x = 110 + rand() * (WORLD_W - 220);
+        const y = 110 + rand() * (WORLD_H - 220);
+        if (getCityAt(x, y, 55) || isInRiver(x, y)) continue;
         const b = getBiome(x, y);
         const r = rand();
-        let kind = 'tree';
-        if (b === 'jungle') kind = r < 0.65 ? 'jtree' : r < 0.85 ? 'fern' : 'rock';
-        else if (b === 'arctic') kind = r < 0.5 ? 'pine' : r < 0.8 ? 'iceberg' : 'snowman';
-        else if (b === 'desert') kind = r < 0.55 ? 'cactus' : r < 0.85 ? 'mesa' : 'palm';
-        else kind = r < 0.55 ? 'mtree' : 'flower';
-        props.push({ x, y, kind, s: 0.8 + rand() * 0.55 });
+        let kind = 'mtree';
+        if (b === 'jungle') kind = r < 0.72 ? 'jtree' : 'rock';
+        else if (b === 'arctic') kind = r < 0.5 ? 'pine' : r < 0.84 ? 'iceberg' : 'snowman';
+        else if (b === 'desert') kind = r < 0.58 ? 'cactus' : 'mesa';
+        else kind = r < 0.75 ? 'mtree' : 'rock';
+        props.push({ x, y, kind, s: 0.85 + rand() * 0.55 });
       }
 
-      // Wild Collectible Food (Jungle Berries, Arctic Fish, Desert Melons, Meadow Apples)
-      const foods = [];
-      function spawnFood(x, y, biome) {
-        const icon = biome === 'jungle' ? '🫐' : biome === 'arctic' ? '🐟' : biome === 'desert' ? '🍉' : '🍎';
-        foods.push({ x, y, icon, heal: 22, energy: 26, xp: 10 });
-      }
-      for (let i = 0; i < 95; i++) {
-        const fx = 120 + rand() * (WORLD_W - 240), fy = 120 + rand() * (WORLD_H - 240);
-        if (getCityAt(fx, fy, 15)) continue;
-        spawnFood(fx, fy, getBiome(fx, fy));
+      // Collectible Meat (heals Health Bar!) & Wild Berries (restores Energy!)
+      const meats = [];   // Dropped when you defeat wild animals!
+      const berries = []; // Wild energy snacks scattered around biomes
+      for (let i = 0; i < 75; i++) {
+        const bx = 140 + rand() * (WORLD_W - 280), by = 140 + rand() * (WORLD_H - 280);
+        if (getCityAt(bx, by, 20)) continue;
+        const b = getBiome(bx, by);
+        berries.push({ x: bx, y: by, icon: b === 'jungle' ? '🫐' : b === 'arctic' ? '🐟' : b === 'desert' ? '🍉' : '🍎' });
       }
 
-      // Friendly Walking Cartoon Humans inside the 3 Tiny Human Cities!
+      // City Humans: 3 Citizens + 1 City Guard per tiny city (Humans CAN hit your Health Bar!)
       const humans = [];
-      const humanLines = [
-        'Aww, what a cool animal!', 'Here, catch a tasty snack!', 'Stay safe out in the wild!',
-        'Watch out for Alpha Bosses!', 'Rest at the Pet Den anytime!', 'Have you seen the Desert Pyramid?'
-      ];
-      const shirts = ['#ef4444', '#3b82f6', '#22c55e', '#a855f7', '#f59e0b', '#ec4899'];
-      const skins = ['#fed7aa', '#fdba74', '#d97706', '#fde68a', '#92400e'];
-      const hairs = ['#18181b', '#78350f', '#ca8a04', '#dc2626', '#475569'];
+      const citizenLines = ['Watch out for the City Guard!', 'Hunt wild animals for 🍖 Meat!', 'Don’t scratch us humans!', 'Stay sharp in the Desert!'];
+      const guardLines = ['HEY! Stay back, wild beast!', 'No wild animals in my town!', 'Get out of here!!'];
+      const shirts = ['#ef4444', '#3b82f6', '#22c55e', '#a855f7', '#f59e0b'];
+      const skins = ['#fed7aa', '#fdba74', '#d97706', '#fde68a'];
+      const hairs = ['#18181b', '#78350f', '#ca8a04', '#dc2626'];
       CITIES.forEach((city, ci) => {
         for (let i = 0; i < 4; i++) {
+          const isGuard = i === 0;
           humans.push({
-            city, x: city.x + (i - 1.5) * 58, y: city.y + (i % 2 ? 42 : -22),
-            tx: city.x, ty: city.y, waitT: 0.8 + i * 0.5,
-            shirt: shirts[(ci * 3 + i) % shirts.length],
+            city, guard: isGuard,
+            x: city.x + (i - 1.5) * 62, y: city.y + (i % 2 ? 46 : -14),
+            tx: city.x, ty: city.y, waitT: 0.8 + i * 0.6,
+            shirt: shirts[(ci * 2 + i) % shirts.length],
             skin: skins[(ci + i) % skins.length],
             hair: hairs[(ci * 2 + i) % hairs.length],
-            seed: ci * 10 + i, bubbleT: 0, say: '', snackCd: 0
+            seed: ci * 10 + i, bubbleT: 0, say: '',
+            angryT: 0, atkCd: 0, hp: 55
           });
         }
       });
 
-      // Hostile & Neutral Wild NPC Animals across all 4 biomes + 3 Alpha Bosses!
+      // Balanced Wild NPC Animal Population ("don't put too much animals" — 42 total across 7200x5400!)
       const npcs = [];
       const biomePools = {
         jungle: ['croc', 'viper', 'boar'],
@@ -328,17 +409,17 @@ window.HH.WILDWORLD = (() => {
         desert: ['scorpion', 'coyote', 'komodo'],
         meadow: ['raccoon', 'bunny']
       };
-      function spawnNpcInBiome(biome, forcedId = null, fx = null, fy = null) {
+      function spawnNpc(biome, forcedId = null, fx = null, fy = null) {
         let x = fx, y = fy;
         if (x === null) {
-          for (let tries = 0; tries < 25; tries++) {
-            const cx = 140 + Math.random() * (WORLD_W - 280);
-            const cy = 140 + Math.random() * (WORLD_H - 280);
-            if (getBiome(cx, cy) === biome && !getCityAt(cx, cy, 120) && Math.hypot(cx - px, cy - py) > 360) {
+          for (let tries = 0; tries < 30; tries++) {
+            const cx = 180 + Math.random() * (WORLD_W - 360);
+            const cy = 180 + Math.random() * (WORLD_H - 360);
+            if (getBiome(cx, cy) === biome && !getCityAt(cx, cy, 180) && Math.hypot(cx - px, cy - py) > 420) {
               x = cx; y = cy; break;
             }
           }
-          if (x === null) { x = 600; y = 600; }
+          if (x === null) { x = 800; y = 800; }
         }
         const pool = biomePools[biome] || biomePools.meadow;
         const sid = forcedId || pool[Math.floor(Math.random() * pool.length)];
@@ -349,24 +430,23 @@ window.HH.WILDWORLD = (() => {
           stunT: 0, atkCd: 0, wanderT: 1 + Math.random() * 2, wx: 0, wy: 0, flash: 0
         });
       }
-      for (let i = 0; i < 20; i++) spawnNpcInBiome('jungle');
-      for (let i = 0; i < 20; i++) spawnNpcInBiome('arctic');
-      for (let i = 0; i < 20; i++) spawnNpcInBiome('desert');
-      for (let i = 0; i < 10; i++) spawnNpcInBiome('meadow');
-      // 3 Giant Biome Alpha Bosses!
-      spawnNpcInBiome('jungle', 'boss_jungle', 980, 990);
-      spawnNpcInBiome('arctic', 'boss_arctic', 4060, 580);
-      spawnNpcInBiome('desert', 'boss_desert', 1420, 2960);
+      for (let i = 0; i < 12; i++) spawnNpc('jungle');
+      for (let i = 0; i < 12; i++) spawnNpc('arctic');
+      for (let i = 0; i < 12; i++) spawnNpc('desert');
+      for (let i = 0; i < 6; i++)  spawnNpc('meadow');
+      // 3 Giant Alpha Bosses
+      spawnNpc('jungle', 'boss_jungle', 1420, 1410);
+      spawnNpc('arctic', 'boss_arctic', 6100, 860);
+      spawnNpc('desert', 'boss_desert', 2080, 4440);
 
-      // Build clickable Move Hotbar
       function renderMoveBar() {
-        moveBar.innerHTML = AN.MOVES.map(mv => {
+        moveBar.innerHTML = moves.map(mv => {
           const unlocked = level >= mv.unlockLvl;
           const cd = moveCds[mv.id] || 0;
           return `
             <button type="button" data-mv="${mv.id}" ${unlocked ? '' : 'disabled'}
-              class="act-btn h-8 px-2.5 rounded-lg text-[11px] font-black border flex items-center gap-1 ${unlocked ? 'cursor-pointer text-white' : 'opacity-45 cursor-not-allowed bg-[var(--muted)] text-[var(--muted-foreground)] border-[var(--border)]'}"
-              style="${unlocked ? `background:${cd > 0 ? '#334155' : mv.color}; border-color:rgba(255,255,255,0.28); color:${mv.id === 'scratch' ? '#18181b' : '#ffffff'}` : ''}"
+              class="act-btn h-8 px-2.5 rounded-lg text-[11px] font-black border flex items-center gap-1 ${unlocked ? 'cursor-pointer' : 'opacity-45 cursor-not-allowed bg-[var(--muted)] text-[var(--muted-foreground)] border-[var(--border)]'}"
+              style="${unlocked ? `background:${cd > 0 ? '#334155' : mv.color}; border-color:rgba(255,255,255,0.28); color:${mv.color === '#facc15' || mv.color === '#4ade80' ? '#18181b' : '#ffffff'}` : ''}"
               title="${mv.desc}">
               <span>${unlocked ? mv.icon : '🔒'}</span>
               <span>${mv.label}</span>
@@ -383,34 +463,46 @@ window.HH.WILDWORLD = (() => {
       }
       renderMoveBar();
 
-      function showBanner(text, dur = 3.2) {
-        bannerText = text; bannerT = dur;
+      function showBanner(text, dur = 3.2) { bannerText = text; bannerT = dur; }
+
+      function takeDamage(amount, sourceName) {
+        if (invuln > 0) return;
+        invuln = 0.6;
+        hp = Math.max(0, hp - amount);
+        A.bonk(); shake = Math.max(shake, 0.24);
+        wp.burst(px, py, '#ef4444', 15, 200, 0.35);
+        wp.text(px, py - 30, `-${amount} HP (${sourceName})`, '#ef4444', 16);
+        if (hp <= 0) {
+          const hc = CITIES.find(c => c.id === homeCityId) || CITIES[0];
+          px = hc.denX; py = hc.denY + 42; hp = Math.round(maxHp * 0.65); energy = maxEnergy; invuln = 2.0;
+          A.warp();
+          showBanner(`❤️ Knocked out! Woke up at ${hc.name} Den — hunt wild animals for 🍖 Meat to heal!`, 4.2);
+        }
       }
 
-      function gainXp(amount, tx, ty) {
+      function gainXp(amount) {
         const mult = sp.id === 'hamster' ? 1.25 : 1;
         xp += Math.round(amount * mult);
         while (xp >= xpNeed) {
           xp -= xpNeed;
           level++;
           xpNeed = Math.round(xpNeed * 1.45);
-          maxHp += 15; hp = maxHp; energy = maxEnergy;
+          maxHp += 15; hp = Math.min(maxHp, hp + 25); energy = maxEnergy;
           A.levelup(); shake = Math.max(shake, 0.25);
-          wp.ring(px, py, '#facc15', 140, 0.5);
+          wp.ring(px, py, '#facc15', 145, 0.5);
           wp.burst(px, py, '#4ade80', 26, 260, 0.6);
-          const newly = AN.MOVES.find(m => m.unlockLvl === level);
+          const newly = moves.find(m => m.unlockLvl === level);
           if (newly) {
-            showBanner(`🎉 LEVEL ${level}! UNLOCKED NEW MOVE: ${newly.icon} ${newly.label.toUpperCase()} (${newly.key})!`, 4.8);
-            wp.text(px, py - 42, `🔓 ${newly.icon} ${newly.label.toUpperCase()} UNLOCKED!`, '#facc15', 22);
+            showBanner(`🎉 LEVEL ${level}! UNLOCKED ${sp.name.toUpperCase()} MOVE: ${newly.icon} ${newly.label.toUpperCase()} (${newly.key})!`, 4.8);
+            wp.text(px, py - 44, `🔓 ${newly.icon} ${newly.label.toUpperCase()}!`, '#facc15', 22);
           } else {
-            showBanner(`⭐ LEVEL ${level} REACHED! Max HP & Attack Power Increased!`, 3.0);
-            wp.text(px, py - 38, `⭐ LEVEL ${level}!!`, '#4ade80', 20);
+            showBanner(`⭐ LEVEL ${level}! Max Health & Attack Power Up!`, 3.0);
           }
           renderMoveBar();
         }
       }
 
-      function damageNpc(n, idx, dmg, kb = 160, stun = 0) {
+      function damageNpc(n, idx, dmg, kb = 165, stun = 0) {
         const total = Math.round(dmg * sp.stats.atk * (1 + (level - 1) * 0.12) * (surgeT > 0 ? 1.45 : 1));
         n.hp -= total; n.flash = 0.14;
         if (stun > 0) n.stunT = Math.max(n.stunT, stun);
@@ -418,96 +510,113 @@ window.HH.WILDWORLD = (() => {
         n.vx += Math.cos(a) * kb * (sp.id === 'bear' ? 1.4 : 1);
         n.vy += Math.sin(a) * kb * (sp.id === 'bear' ? 1.4 : 1);
         wp.burst(n.x, n.y, '#facc15', 10, 180, 0.35);
-        wp.text(n.x, n.y - 24, `-${total}`, '#facc15', 15);
+        wp.text(n.x, n.y - 26, `-${total}`, '#facc15', 15);
         if (n.hp <= 0) {
           kills++;
           if (n.cfg.boss) bossesSlain++;
           A.ko(); shake = Math.max(shake, n.cfg.boss ? 0.35 : 0.14);
           wp.burst(n.x, n.y, n.cfg.col, n.cfg.boss ? 36 : 18, 280, 0.6);
           wp.ring(n.x, n.y, '#facc15', n.cfg.boss ? 160 : 75, 0.45);
-          wp.text(n.x, n.y - 32, `+${n.cfg.xp} XP!`, '#4ade80', n.cfg.boss ? 22 : 16);
-          // Drop meat snack on defeat!
-          foods.push({ x: n.x, y: n.y, icon: '🍖', heal: 30, energy: 30, xp: 8 });
-          gainXp(n.cfg.xp, n.x, n.y);
+          wp.text(n.x, n.y - 34, `🍖 MEAT DROPPED · +${n.cfg.xp} XP!`, '#4ade80', n.cfg.boss ? 21 : 15);
+          // Drop fresh Healing Meat! (Boss drops 3 giant meats!)
+          const count = n.cfg.boss ? 3 : 1;
+          for (let m = 0; m < count; m++) {
+            meats.push({ x: n.x + (m - (count - 1) / 2) * 28, y: n.y, heal: n.cfg.boss ? 55 : 35 });
+          }
+          gainXp(n.cfg.xp);
           const deadBiome = n.cfg.biome, wasBoss = n.cfg.boss, deadSid = n.sid;
           npcs.splice(idx, 1);
-          // Respawn wild animal elsewhere so the ecosystem stays vibrant!
-          if (!wasBoss) spawnNpcInBiome(deadBiome);
+          if (!wasBoss) spawnNpc(deadBiome);
           else {
-            showBanner(`👑 ALPHA BOSS DEFEATED: ${n.cfg.name}! (+${n.cfg.xp} XP!)`, 4.5);
-            setTimeout(() => spawnNpcInBiome(deadBiome, deadSid), 18000);
+            showBanner(`👑 ALPHA BOSS SLAIN: ${n.cfg.name}! Grab the 🍖 Meat & +${n.cfg.xp} XP!`, 4.6);
+            setTimeout(() => spawnNpc(deadBiome, deadSid), 20000);
           }
           return true;
         }
         return false;
       }
 
+      // Provoking a human by hitting them makes them chase & hit you!
+      function checkHumanHit(rad) {
+        humans.forEach(h => {
+          if (Math.hypot(h.x - px, h.y - py) < rad) {
+            h.angryT = 10.0;
+            h.say = 'Hey!! Back off, critter!!';
+            h.bubbleT = 3.0;
+            wp.burst(h.x, h.y, '#f97316', 8, 140, 0.25);
+          }
+        });
+      }
+
       function getAimAngle() {
-        if (pointer.active) {
-          return Math.atan2((pointer.y + camY) - py, (pointer.x + camX) - px);
-        }
+        if (pointer.active) return Math.atan2((pointer.y + camY) - py, (pointer.x + camX) - px);
         return facing > 0 ? 0 : Math.PI;
       }
 
+      function doJump() {
+        if (pz <= 1) { vz = 380; A.hop(); wp.burst(px, py + 12, '#e2e8f0', 6, 90, 0.2); }
+      }
+
       function triggerMove(id) {
-        const mv = AN.MOVES.find(m => m.id === id);
+        const mv = moves.find(m => m.id === id);
         if (!mv || level < mv.unlockLvl || moveCds[id] > 0) return;
         if (energy < mv.cost * 0.5) {
-          wp.text(px, py - 26, 'LOW ENERGY! Eat food or rest at City Den!', '#f97316', 14);
+          wp.text(px, py - 28, 'LOW ENERGY! Grab berries or rest at Den!', '#f97316', 14);
           return;
         }
         const cdScale = sp.id === 'fox' ? 0.75 : 1;
         moveCds[id] = mv.cd * cdScale;
         energy = Math.max(0, energy - mv.cost);
 
-        if (id === 'scratch') {
+        if (mv.kind === 'melee') {
           slashT = 0.22; slashAng = getAimAngle();
           facing = Math.cos(slashAng) >= 0 ? 1 : -1;
           A.sword();
+          checkHumanHit(85);
           for (let i = npcs.length - 1; i >= 0; i--) {
-            const n = npcs[i];
-            if (Math.hypot(n.x - px, n.y - py) < 88 + n.cfg.r) {
-              damageNpc(n, i, sp.id === 'cat' ? 28 : 22, 200, 0.25);
+            if (Math.hypot(npcs[i].x - px, npcs[i].y - py) < 88 + npcs[i].cfg.r) {
+              damageNpc(npcs[i], i, mv.dmg, 200, 0.25);
             }
           }
-        } else if (id === 'pounce') {
+        } else if (mv.kind === 'lunge') {
           const a = getAimAngle();
-          const distSpd = sp.id === 'jaguar' ? 790 : 650;
-          pounceT = 0.28; pounceVx = Math.cos(a) * distSpd; pounceVy = Math.sin(a) * distSpd;
+          const distSpd = sp.id === 'jaguar' ? 810 : 660;
+          lungeT = 0.3; lungeVx = Math.cos(a) * distSpd; lungeVy = Math.sin(a) * distSpd;
+          vz = 320; // True 3D airborne pounce arc!
           facing = Math.cos(a) >= 0 ? 1 : -1;
           A.dash(); shake = Math.max(shake, 0.16);
-          wp.ring(px, py, '#38bdf8', 75, 0.3);
-          wp.text(px, py - 28, '⚡ POUNCE!', '#38bdf8', 17);
-        } else if (id === 'roar') {
+          wp.ring(px, py, mv.color, 75, 0.3);
+          wp.text(px, py - 30, `${mv.icon} ${mv.label.toUpperCase()}!`, mv.color, 17);
+        } else if (mv.kind === 'nova') {
           A.boom(); shake = Math.max(shake, 0.24);
-          const rad = sp.id === 'dog' ? 235 : 195;
-          wp.ring(px, py, '#f97316', rad, 0.45);
-          wp.text(px, py - 30, sp.id === 'dog' ? '🔊 SUPER BARK!!' : '🔊 WILD ROAR!!', '#f97316', 19);
+          const rad = mv.rad || 215;
+          wp.ring(px, py, mv.color, rad, 0.45);
+          wp.text(px, py - 32, `${mv.icon} ${mv.label.toUpperCase()}!!`, mv.color, 19);
+          checkHumanHit(rad * 0.7);
           for (let i = npcs.length - 1; i >= 0; i--) {
             if (Math.hypot(npcs[i].x - px, npcs[i].y - py) < rad) {
-              damageNpc(npcs[i], i, 24, 420, 1.5);
+              damageNpc(npcs[i], i, mv.dmg, 420, 1.5);
             }
           }
-        } else if (id === 'spin') {
+        } else if (mv.kind === 'spin') {
           spinT = 0.65; invuln = Math.max(invuln, 0.7);
           A.whoosh(); shake = Math.max(shake, 0.18);
-          wp.ring(px, py, '#a855f7', 120, 0.45);
-          wp.text(px, py - 30, '🌀 TAIL SPIN!!', '#e879f9', 19);
-        } else if (id === 'surge') {
+          wp.ring(px, py, mv.color, 120, 0.45);
+          wp.text(px, py - 32, `${mv.icon} ${mv.label.toUpperCase()}!!`, mv.color, 19);
+        } else if (mv.kind === 'surge') {
           surgeT = 6.0; invuln = Math.max(invuln, 1.2);
           A.star(); shake = Math.max(shake, 0.34);
-          wp.ring(px, py, '#ef4444', 270, 0.55);
+          wp.ring(px, py, mv.color, 275, 0.55);
           wp.burst(px, py, '#facc15', 34, 320, 0.7);
-          wp.text(px, py - 34, '🔥 WILD SURGE NOVA!!', '#facc15', 22);
+          wp.text(px, py - 36, `${mv.icon} ${mv.label.toUpperCase()}!!`, '#facc15', 22);
           for (let i = npcs.length - 1; i >= 0; i--) {
-            if (Math.hypot(npcs[i].x - px, npcs[i].y - py) < 275) {
-              damageNpc(npcs[i], i, 58, 380, 1.2);
+            if (Math.hypot(npcs[i].x - px, npcs[i].y - py) < 280) {
+              damageNpc(npcs[i], i, mv.dmg, 380, 1.2);
             }
           }
         }
       }
 
-      // Input handling
       const keys = {};
       const pointer = { x: W / 2, y: H / 2, down: false, active: false };
       function updPtr(e) {
@@ -520,11 +629,12 @@ window.HH.WILDWORLD = (() => {
         if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
         keys[e.code] = true;
         if (!e.repeat) {
-          if (e.code === 'Space') triggerMove('scratch');
-          else if (e.code === 'KeyQ' || e.code === 'Digit1') triggerMove('pounce');
-          else if (e.code === 'KeyE' || e.code === 'Digit2') triggerMove('roar');
-          else if (e.code === 'KeyR' || e.code === 'Digit3') triggerMove('spin');
-          else if (e.code === 'KeyF' || e.code === 'Digit4') triggerMove('surge');
+          if (e.code === 'Space') triggerMove('m1');
+          else if (e.code === 'KeyQ' || e.code === 'Digit1') triggerMove('m2');
+          else if (e.code === 'KeyE' || e.code === 'Digit2') triggerMove('m3');
+          else if (e.code === 'KeyR' || e.code === 'Digit3') triggerMove('m4');
+          else if (e.code === 'KeyF' || e.code === 'Digit4') triggerMove('m5');
+          else if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') doJump();
           else if (e.code === 'KeyM') toggleAtlas();
         }
       };
@@ -543,11 +653,12 @@ window.HH.WILDWORLD = (() => {
       }
       document.getElementById('btn-ww-map')?.addEventListener('click', () => { A.click(); toggleAtlas(); });
       document.getElementById('btn-atlas-close')?.addEventListener('click', () => { A.click(); toggleAtlas(); });
+      document.getElementById('btn-ww-jump')?.addEventListener('pointerdown', e => { e.preventDefault(); doJump(); });
       document.getElementById('btn-ww-home')?.addEventListener('click', () => {
         const hc = CITIES.find(c => c.id === homeCityId) || CITIES[0];
-        px = hc.denX; py = hc.denY + 34; hp = maxHp; energy = maxEnergy;
+        px = hc.denX; py = hc.denY + 42; energy = maxEnergy;
         A.warp(); wp.ring(px, py, '#4ade80', 95, 0.45);
-        showBanner(`🏠 Returned home to ${hc.name}! HP & Energy restored!`);
+        showBanner(`🏠 Returned to ${hc.name} Den! Energy refilled — hunt for 🍖 Meat to heal HP!`);
       });
       document.getElementById('btn-ww-swap')?.addEventListener('click', () => { A.click(); renderPicker(); });
       document.getElementById('btn-ww-exit')?.addEventListener('click', () => { A.click(); onExitToTitle(); });
@@ -564,7 +675,6 @@ window.HH.WILDWORLD = (() => {
         const ac = atlasCv.getContext('2d');
         const aw = atlasCv.width, ah = atlasCv.height;
         const sx = aw / WORLD_W, sy = ah / WORLD_H;
-        // Paint biome grid cleanly
         const step = 12;
         for (let y = 0; y < ah; y += step) {
           for (let x = 0; x < aw; x += step) {
@@ -575,33 +685,27 @@ window.HH.WILDWORLD = (() => {
             ac.fillRect(x, y, step, step);
           }
         }
-        // Biome labels (spaced cleanly away from cities & landmarks!)
         ac.font = '900 15px -apple-system, sans-serif'; ac.textAlign = 'center';
         ac.fillStyle = 'rgba(0,0,0,0.72)';
         ac.fillText('🌴 JUNGLE', aw * 0.19, ah * 0.14);
         ac.fillText('❄️ ARCTIC', aw * 0.80, ah * 0.44);
         ac.fillText('🏜️ DESERT', aw * 0.48, ah * 0.86);
         ac.fillText('🌿 MEADOW', aw * 0.47, ah * 0.59);
-        // 3 Tiny Human Cities
         CITIES.forEach(c => {
           ac.fillStyle = '#38bdf8'; ac.strokeStyle = '#ffffff'; ac.lineWidth = 2;
-          ac.fillRect(c.x * sx - 12, c.y * sy - 9, 24, 18); ac.strokeRect(c.x * sx - 12, c.y * sy - 9, 24, 18);
+          ac.fillRect(c.x * sx - 10, c.y * sy - 7, 20, 14); ac.strokeRect(c.x * sx - 10, c.y * sy - 7, 20, 14);
           ac.fillStyle = '#ffffff'; ac.font = '900 10px monospace';
-          ac.fillText(`🏘️ ${c.name}`, c.x * sx, c.y * sy - 13);
+          ac.fillText(`🏘️ ${c.name}`, c.x * sx, c.y * sy - 11);
         });
-        // Landmarks & Bosses
-        LANDMARKS.forEach(lm => {
-          ac.font = '15px sans-serif'; ac.fillText(lm.icon, lm.x * sx, lm.y * sy + 5);
-        });
+        LANDMARKS.forEach(lm => { ac.font = '15px sans-serif'; ac.fillText(lm.icon, lm.x * sx, lm.y * sy + 5); });
         npcs.filter(n => n.cfg.boss).forEach(b => {
           ac.fillStyle = '#ef4444'; ac.beginPath(); ac.arc(b.x * sx, b.y * sy, 7, 0, Math.PI * 2); ac.fill();
           ac.strokeStyle = '#facc15'; ac.lineWidth = 2; ac.stroke();
         });
-        // Player dot
         ac.fillStyle = '#ffffff'; ac.beginPath(); ac.arc(px * sx, py * sy, 7, 0, Math.PI * 2); ac.fill();
         ac.fillStyle = '#22c55e'; ac.beginPath(); ac.arc(px * sx, py * sy, 4.5, 0, Math.PI * 2); ac.fill();
         const st = document.getElementById('atlas-stats');
-        if (st) st.textContent = `LV ${level} · Discovered ${discovered.size}/${CITIES.length + LANDMARKS.length} · Bosses: ${bossesSlain}`;
+        if (st) st.textContent = `LV ${level} · Meat Eaten: ${meatEaten} · KOs: ${kills} · Bosses: ${bossesSlain}/3`;
       }
 
       function update(dt) {
@@ -613,23 +717,27 @@ window.HH.WILDWORLD = (() => {
         if (surgeT > 0) surgeT -= dt;
         if (bannerT > 0) bannerT -= dt;
 
-        // Refresh cooldown labels cleanly ~5x/sec
+        // 3D Vertical Jump / Pounce Gravity!
+        if (pz > 0 || vz !== 0) {
+          vz -= 1150 * dt;
+          pz += vz * dt;
+          if (pz <= 0) { pz = 0; vz = 0; }
+        }
+
         uiTick += dt;
         if (uiTick > 0.2) { uiTick = 0; renderMoveBar(); }
 
-        // Passive energy regen (faster in cities!)
         const inCity = getCityAt(px, py, 0);
-        energy = Math.min(maxEnergy, energy + (inCity ? 18 : 7.5) * dt);
-        if (inCity) hp = Math.min(maxHp, hp + 9 * dt);
+        energy = Math.min(maxEnergy, energy + (inCity ? 16 : 8) * dt);
 
-        // Movement (WASD / Arrows / Drag) + Pounce Lunge
-        if (pounceT > 0) {
-          pounceT -= dt;
-          px += pounceVx * dt; py += pounceVy * dt;
+        if (lungeT > 0) {
+          lungeT -= dt;
+          px += lungeVx * dt; py += lungeVy * dt;
+          const mv2 = moves[1];
           for (let i = npcs.length - 1; i >= 0; i--) {
-            if (Math.hypot(npcs[i].x - px, npcs[i].y - py) < 48 + npcs[i].cfg.r) {
-              damageNpc(npcs[i], i, 38, 300, 1.1);
-              pounceT = 0; break;
+            if (Math.hypot(npcs[i].x - px, npcs[i].y - py) < 50 + npcs[i].cfg.r) {
+              damageNpc(npcs[i], i, mv2.dmg, 310, 1.1);
+              lungeT = 0; break;
             }
           }
         } else {
@@ -646,104 +754,124 @@ window.HH.WILDWORLD = (() => {
           const ml = Math.hypot(mx, my);
           if (ml > 0) {
             const inWater = isInRiver(px, py);
-            const waterMult = inWater ? (sp.id === 'otter' ? 1.38 : 0.72) : 1;
-            const speed = 250 * sp.stats.speed * waterMult * (surgeT > 0 ? 1.28 : 1);
+            const waterMult = inWater ? ((sp.id === 'otter' || sp.id === 'croc' || sp.id === 'eagle') ? 1.35 : 0.72) : 1;
+            const speed = 265 * sp.stats.speed * waterMult * (surgeT > 0 ? 1.28 : 1);
             px += (mx / ml) * speed * dt;
             py += (my / ml) * speed * dt;
             if (Math.abs(mx) > 0.08) facing = mx > 0 ? 1 : -1;
             runT += dt * 14;
           }
         }
-        px = Math.max(55, Math.min(WORLD_W - 55, px));
-        py = Math.max(55, Math.min(WORLD_H - 55, py));
+        px = Math.max(60, Math.min(WORLD_W - 60, px));
+        py = Math.max(60, Math.min(WORLD_H - 60, py));
 
-        // Active Tail Spin shredder!
         if (spinT > 0) {
           spinT -= dt;
+          const mv4 = moves[3];
           for (let i = npcs.length - 1; i >= 0; i--) {
-            if (Math.hypot(npcs[i].x - px, npcs[i].y - py) < 105 + npcs[i].cfg.r && npcs[i].flash <= 0) {
-              damageNpc(npcs[i], i, 26, 260, 0.45);
+            if (Math.hypot(npcs[i].x - px, npcs[i].y - py) < 108 + npcs[i].cfg.r && npcs[i].flash <= 0) {
+              damageNpc(npcs[i], i, mv4.dmg, 270, 0.45);
             }
           }
         }
 
-        // Biome transition & City/Landmark discovery banners!
+        // Biome transition & Discovery banners
         const curBiome = getBiome(px, py);
         if (curBiome !== lastBiome) {
           lastBiome = curBiome;
-          const bNames = { jungle: '🌴 ENTERED LUSH JUNGLE', arctic: '❄️ ENTERED FROZEN ARCTIC', desert: '🏜️ ENTERED SCORCHING DESERT', meadow: '🌿 ENTERED HEARTLAND MEADOW' };
+          const bNames = { jungle: '🌴 ENTERED 3D LUSH JUNGLE', arctic: '❄️ ENTERED 3D FROZEN ARCTIC', desert: '🏜️ ENTERED 3D SCORCHING DESERT', meadow: '🌿 ENTERED HEARTLAND MEADOW' };
           showBanner(bNames[curBiome], 2.5);
         }
         CITIES.forEach(c => {
           if (getCityAt(px, py, 10) === c && !discovered.has(c.id)) {
             discovered.add(c.id);
-            showBanner(`🏘️ DISCOVERED HUMAN CITY: ${c.name.toUpperCase()}! (+40 XP)`, 3.6);
-            gainXp(40, px, py);
+            showBanner(`🏘️ DISCOVERED HUMAN CITY: ${c.name.toUpperCase()}! Watch out for City Guards! (+40 XP)`, 3.8);
+            gainXp(40);
           }
-          // Step inside cozy Home Den to rest & set as Home!
-          if (Math.hypot(px - c.denX, py - c.denY) < 42) {
-            if (homeCityId !== c.id || hp < maxHp - 2 || energy < maxEnergy - 5) {
-              homeCityId = c.id; hp = maxHp; energy = maxEnergy;
-              A.perfect();
-              wp.ring(c.denX, c.denY, '#4ade80', 80, 0.4);
-              wp.text(c.denX, c.denY - 30, `🏠 HOME DEN RESTED!`, '#4ade80', 16);
-            }
+          if (Math.hypot(px - c.denX, py - c.denY) < 42 && (homeCityId !== c.id || energy < maxEnergy - 10)) {
+            homeCityId = c.id; energy = maxEnergy; A.perfect();
+            wp.ring(c.denX, c.denY, '#4ade80', 80, 0.4);
+            wp.text(c.denX, c.denY - 30, '🏠 HOME SET · ENERGY FULL!', '#4ade80', 15);
           }
         });
         LANDMARKS.forEach(lm => {
-          if (!discovered.has(lm.id) && Math.hypot(px - lm.x, py - lm.y) < 120) {
+          if (!discovered.has(lm.id) && Math.hypot(px - lm.x, py - lm.y) < 140) {
             discovered.add(lm.id);
-            showBanner(`${lm.icon} DISCOVERED LANDMARK: ${lm.name.toUpperCase()}! (+55 XP)`, 3.8);
-            gainXp(55, px, py);
+            showBanner(`${lm.icon} DISCOVERED 3D LANDMARK: ${lm.name.toUpperCase()}! (+55 XP)`, 3.8);
+            gainXp(55);
           }
         });
 
-        // Collect Food Snacks
-        for (let i = foods.length - 1; i >= 0; i--) {
-          const fd = foods[i];
-          if (Math.hypot(fd.x - px, fd.y - py) < 36) {
-            const healMult = sp.id === 'otter' ? 1.3 : 1;
-            hp = Math.min(maxHp, hp + Math.round(fd.heal * healMult));
-            energy = Math.min(maxEnergy, energy + fd.energy);
-            snacksEaten++; A.coin();
-            wp.text(fd.x, fd.y - 18, `${fd.icon} +HP +XP`, '#4ade80', 14);
-            gainXp(fd.xp, fd.x, fd.y);
-            foods.splice(i, 1);
+        // Eat Dropped Meat (PRIMARY HEALTH BAR HEALER!)
+        for (let i = meats.length - 1; i >= 0; i--) {
+          const mt = meats[i];
+          if (Math.hypot(mt.x - px, mt.y - py) < 38) {
+            const healAmt = Math.round(mt.heal * (sp.id === 'otter' ? 1.3 : 1));
+            hp = Math.min(maxHp, hp + healAmt);
+            energy = Math.min(maxEnergy, energy + 25);
+            meatEaten++; A.perfect();
+            wp.burst(mt.x, mt.y, '#4ade80', 12, 140, 0.35);
+            wp.text(mt.x, mt.y - 22, `🍖 +${healAmt} HEALTH!`, '#4ade80', 17);
+            meats.splice(i, 1);
           }
         }
-        if (foods.length < 75) {
-          const fx = 120 + Math.random() * (WORLD_W - 240), fy = 120 + Math.random() * (WORLD_H - 240);
-          if (!getCityAt(fx, fy, 15)) spawnFood(fx, fy, getBiome(fx, fy));
+
+        // Collect Wild Berries/Fish (Energy & small XP — Meat is for big Health heals!)
+        for (let i = berries.length - 1; i >= 0; i--) {
+          const br = berries[i];
+          if (Math.hypot(br.x - px, br.y - py) < 34) {
+            energy = Math.min(maxEnergy, energy + 28);
+            A.coin();
+            wp.text(br.x, br.y - 18, `${br.icon} +ENERGY +8 XP`, '#38bdf8', 13);
+            gainXp(8);
+            berries.splice(i, 1);
+          }
         }
 
-        // Update Friendly Walking City Humans!
+        // Update City Humans (Guards & Provoked Citizens chase & hit your Health Bar!)
         for (const h of humans) {
           if (h.bubbleT > 0) h.bubbleT -= dt;
-          if (h.snackCd > 0) h.snackCd -= dt;
+          if (h.angryT > 0) h.angryT -= dt;
+          if (h.atkCd > 0) h.atkCd -= dt;
           const dP = Math.hypot(px - h.x, py - h.y);
-          if (dP < 95 && h.bubbleT <= 0 && !humans.some(o => o.bubbleT > 0)) {
-            h.say = humanLines[Math.floor(Math.random() * humanLines.length)];
-            h.bubbleT = 3.2;
-            if (h.snackCd <= 0) {
-              h.snackCd = 12;
-              foods.push({ x: h.x + (px - h.x) * 0.45, y: h.y + (py - h.y) * 0.45, icon: '🍖', heal: 30, energy: 35, xp: 15 });
-              A.pop();
+          const isHostile = (h.guard && dP < 165) || h.angryT > 0;
+
+          if (isHostile && dP < 240) {
+            if (h.bubbleT <= 0 && !humans.some(o => o.bubbleT > 0)) {
+              h.say = guardLines[Math.floor(Math.random() * guardLines.length)];
+              h.bubbleT = 2.6;
+            }
+            // Chase player inside/near city & hit Health Bar!
+            const spd = h.guard ? 128 : 112;
+            h.x += ((px - h.x) / (dP || 1)) * spd * dt;
+            h.y += ((py - h.y) / (dP || 1)) * spd * dt;
+            if (dP < 34 && h.atkCd <= 0) {
+              h.atkCd = 1.2;
+              takeDamage(Math.round((h.guard ? 14 : 10) * diffMult), h.guard ? 'City Guard' : 'Angry Human');
+            }
+          } else {
+            if (dP < 95 && h.bubbleT <= 0 && !humans.some(o => o.bubbleT > 0)) {
+              h.say = citizenLines[Math.floor(Math.random() * citizenLines.length)];
+              h.bubbleT = 3.0;
+            }
+            h.waitT -= dt;
+            if (h.waitT <= 0) {
+              h.waitT = 2.0 + Math.random() * 2.5;
+              h.tx = h.city.x + (Math.random() - 0.5) * (h.city.w - 64);
+              h.ty = h.city.y + (Math.random() - 0.5) * (h.city.h - 64);
+            }
+            const dh = Math.hypot(h.tx - h.x, h.ty - h.y);
+            if (dh > 6) {
+              h.x += ((h.tx - h.x) / dh) * 44 * dt;
+              h.y += ((h.ty - h.y) / dh) * 44 * dt;
             }
           }
-          h.waitT -= dt;
-          if (h.waitT <= 0) {
-            h.waitT = 2.0 + Math.random() * 2.5;
-            h.tx = h.city.x + (Math.random() - 0.5) * (h.city.w - 60);
-            h.ty = h.city.y + (Math.random() - 0.5) * (h.city.h - 60);
-          }
-          const dh = Math.hypot(h.tx - h.x, h.ty - h.y);
-          if (dh > 6) {
-            h.x += ((h.tx - h.x) / dh) * 44 * dt;
-            h.y += ((h.ty - h.y) / dh) * 44 * dt;
-          }
+          // Keep humans near their own city
+          h.x = Math.max(h.city.x - h.city.w * 0.75, Math.min(h.city.x + h.city.w * 0.75, h.x));
+          h.y = Math.max(h.city.y - h.city.h * 0.75, Math.min(h.city.y + h.city.h * 0.75, h.y));
         }
 
-        // Update Wild NPC Animals (Hostile Predators & Peaceful Critters!)
+        // Update Wild NPC Animals
         for (const n of npcs) {
           if (n.flash > 0) n.flash -= dt;
           if (n.stunT > 0) n.stunT -= dt;
@@ -751,16 +879,14 @@ window.HH.WILDWORLD = (() => {
           n.vx *= Math.pow(0.02, dt); n.vy *= Math.pow(0.02, dt);
 
           const dP = Math.hypot(px - n.x, py - n.y);
-          const aggroR = n.cfg.boss ? 360 : 250;
+          const aggroR = n.cfg.boss ? 380 : 265;
           let ax = 0, ay = 0;
 
           if (n.stunT <= 0) {
             if (n.cfg.hostile && !inCity && dP < aggroR) {
-              // Chase player!
               ax = ((px - n.x) / (dP || 1)) * n.cfg.spd * diffMult;
               ay = ((py - n.y) / (dP || 1)) * n.cfg.spd * diffMult;
-            } else if (!n.cfg.hostile && dP < 150) {
-              // Peaceful bunny hops away!
+            } else if (!n.cfg.hostile && dP < 155) {
               ax = -((px - n.x) / (dP || 1)) * n.cfg.spd;
               ay = -((py - n.y) / (dP || 1)) * n.cfg.spd;
             } else {
@@ -775,29 +901,17 @@ window.HH.WILDWORLD = (() => {
             }
           }
           const nx = n.x + (ax + n.vx) * dt, ny = n.y + (ay + n.vy) * dt;
-          // Keep wild hostile predators OUT of the 3 safe human cities!
-          if (!getCityAt(nx, ny, 24)) {
-            n.x = Math.max(80, Math.min(WORLD_W - 80, nx));
-            n.y = Math.max(80, Math.min(WORLD_H - 80, ny));
+          if (!getCityAt(nx, ny, 28)) {
+            n.x = Math.max(85, Math.min(WORLD_W - 85, nx));
+            n.y = Math.max(85, Math.min(WORLD_H - 85, ny));
           } else {
             n.wx = -n.wx; n.wy = -n.wy;
           }
           if (Math.abs(ax) > 8) n.facing = ax > 0 ? 1 : -1;
 
-          // Hostile NPC Attack on Player!
-          if (n.cfg.hostile && !inCity && dP < n.cfg.r + 22 && n.atkCd <= 0 && n.stunT <= 0 && invuln <= 0) {
-            n.atkCd = 1.15; invuln = 0.55;
-            const dmg = Math.round(n.cfg.dmg * diffMult);
-            hp -= dmg; A.bonk(); shake = Math.max(shake, 0.22);
-            wp.burst(px, py, '#ef4444', 14, 190, 0.35);
-            wp.text(px, py - 26, `-${dmg} ${n.cfg.name}!`, '#ef4444', 16);
-            if (hp <= 0) {
-              // Respawn safely at your Home City Den!
-              const hc = CITIES.find(c => c.id === homeCityId) || CITIES[0];
-              px = hc.denX; py = hc.denY + 34; hp = maxHp; energy = maxEnergy; invuln = 2.0;
-              A.warp();
-              showBanner(`🏠 Rescued back to ${hc.name} Den! Rest up & try again!`, 3.8);
-            }
+          if (n.cfg.hostile && !inCity && dP < n.cfg.r + 22 && n.atkCd <= 0 && n.stunT <= 0) {
+            n.atkCd = 1.15;
+            takeDamage(Math.round(n.cfg.dmg * diffMult), n.cfg.name);
           }
         }
 
@@ -814,7 +928,7 @@ window.HH.WILDWORLD = (() => {
         if (shake > 0) ctx.translate((Math.random() - 0.5) * shake * 28, (Math.random() - 0.5) * shake * 22);
         ctx.translate(-camX, -camY);
 
-        // 1. Tile-sampled Seamless Multi-Biome Ground (only draw visible viewport tiles!)
+        // 1. 3D Shaded Biome Ground Tiles (with subtle sunlit depth bevels!)
         const TS = 80;
         const x0 = Math.floor(camX / TS) * TS, y0 = Math.floor(camY / TS) * TS;
         for (let y = y0; y <= camY + H + TS; y += TS) {
@@ -829,251 +943,219 @@ window.HH.WILDWORLD = (() => {
           }
         }
 
-        // 2. Winding Turquoise Jungle-to-Desert River!
-        ctx.strokeStyle = '#0ea5e9'; ctx.lineWidth = 112; ctx.lineCap = 'round';
+        // 2. Winding 3D Recessed River (dark bank rim + shimmering turquoise water!)
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = 'rgba(15,23,42,0.45)'; ctx.lineWidth = 134;
         ctx.beginPath();
-        for (let ry = 240; ry <= 3280; ry += 60) {
-          const rx = 1480 + Math.sin(ry * 0.0028) * 240;
-          if (ry === 240) ctx.moveTo(rx, ry); else ctx.lineTo(rx, ry);
+        for (let ry = 320; ry <= 4980; ry += 70) {
+          const rx = 2220 + Math.sin(ry * 0.0019) * 340;
+          if (ry === 320) ctx.moveTo(rx, ry); else ctx.lineTo(rx, ry);
         }
         ctx.stroke();
-        ctx.strokeStyle = 'rgba(186,230,253,0.45)'; ctx.lineWidth = 6; ctx.setLineDash([24, 28]);
-        ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle = '#0ea5e9'; ctx.lineWidth = 116; ctx.stroke();
+        ctx.strokeStyle = 'rgba(186,230,253,0.48)'; ctx.lineWidth = 6; ctx.setLineDash([24, 28]); ctx.stroke(); ctx.setLineDash([]);
 
-        // 3. Dirt Roads connecting the 3 Tiny Human Cities
+        // 3. Dirt Trails linking the 3 Tiny Cities
         ctx.strokeStyle = 'rgba(120,113,108,0.45)'; ctx.lineWidth = 34;
         ctx.beginPath();
         ctx.moveTo(CITIES[0].x, CITIES[0].y); ctx.lineTo(CITIES[1].x, CITIES[1].y);
         ctx.moveTo(CITIES[0].x, CITIES[0].y); ctx.lineTo(CITIES[2].x, CITIES[2].y);
         ctx.stroke();
 
-        // 4. Wild Landmarks (Jungle Temple, Aurora Lake, Desert Pyramid, River Falls)
-        LANDMARKS.forEach(lm => {
-          if (lm.x < camX - 180 || lm.x > camX + W + 180 || lm.y < camY - 180 || lm.y > camY + H + 180) return;
-          ctx.save(); ctx.translate(lm.x, lm.y);
-          if (lm.id === 'temple') {
-            ctx.fillStyle = '#475569'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 4;
-            G.roundRect(ctx, -78, -58, 156, 116, 10); ctx.fill(); ctx.stroke();
-            ctx.fillStyle = '#16a34a'; G.roundRect(ctx, -56, -38, 112, 76, 8); ctx.fill();
-            ctx.fillStyle = '#facc15'; ctx.font = '900 13px monospace'; ctx.textAlign = 'center'; ctx.fillText('🏛️ JUNGLE TEMPLE', 0, 5);
-          } else if (lm.id === 'pyramid') {
-            ctx.fillStyle = '#f59e0b'; ctx.strokeStyle = '#78350f'; ctx.lineWidth = 4;
-            ctx.beginPath(); ctx.moveTo(0, -82); ctx.lineTo(86, 56); ctx.lineTo(-86, 56); ctx.closePath(); ctx.fill(); ctx.stroke();
-            ctx.fillStyle = '#18181b'; ctx.fillRect(-16, 22, 32, 34);
-          } else if (lm.id === 'icecave') {
-            ctx.fillStyle = '#38bdf8'; ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 5;
-            ctx.beginPath(); ctx.ellipse(0, 0, 95, 65, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          } else {
-            ctx.fillStyle = 'rgba(56,189,248,0.5)'; ctx.beginPath(); ctx.arc(0, 0, 74, 0, Math.PI * 2); ctx.fill();
-          }
-          ctx.restore();
-        });
-
-        // 5. The 3 Tiny Safe Human Cities!
+        // 4. City Ground Plazas (underneath depth-sorted 3D buildings & humans!)
         CITIES.forEach(c => {
-          if (c.x < camX - 260 || c.x > camX + W + 260 || c.y < camY - 220 || c.y > camY + H + 220) return;
-          // Cobblestone Town Square + Safe Border
-          ctx.fillStyle = c.road; ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 4;
+          if (c.x < camX - 280 || c.x > camX + W + 280 || c.y < camY - 240 || c.y > camY + H + 240) return;
+          ctx.fillStyle = '#334155'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 5;
+          G.roundRect(ctx, c.x - c.w / 2, c.y - c.h / 2 + 8, c.w, c.h, 22); ctx.fill();
+          ctx.fillStyle = '#475569'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3.5;
           G.roundRect(ctx, c.x - c.w / 2, c.y - c.h / 2, c.w, c.h, 22); ctx.fill(); ctx.stroke();
-          // Cute Cartoon Houses inside the tiny city!
-          const houses = [[-95, -62], [0, -68], [-98, 48]];
-          houses.forEach(([ox, oy]) => {
-            ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 3;
-            G.roundRect(ctx, c.x + ox - 30, c.y + oy - 18, 60, 42, 6); ctx.fill(); ctx.stroke();
-            ctx.fillStyle = c.roof;
-            ctx.beginPath(); ctx.moveTo(c.x + ox - 36, c.y + oy - 16); ctx.lineTo(c.x + ox, c.y + oy - 42); ctx.lineTo(c.x + ox + 36, c.y + oy - 16); ctx.closePath(); ctx.fill(); ctx.stroke();
-            ctx.fillStyle = '#38bdf8'; ctx.fillRect(c.x + ox - 8, c.y + oy - 4, 16, 14);
-          });
-          // Cozy Claimable Animal Home Den!
-          ctx.fillStyle = homeCityId === c.id ? '#22c55e' : '#eab308';
-          ctx.strokeStyle = '#18181b'; ctx.lineWidth = 3;
+          // 3D Pet Home Den
+          ctx.fillStyle = homeCityId === c.id ? '#22c55e' : '#eab308'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 3;
           G.roundRect(ctx, c.denX - 24, c.denY - 18, 48, 36, 8); ctx.fill(); ctx.stroke();
           ctx.fillStyle = '#18181b'; ctx.beginPath(); ctx.arc(c.denX, c.denY + 12, 11, Math.PI, 0); ctx.fill();
-          ctx.fillStyle = '#ffffff'; ctx.font = '900 10px monospace'; ctx.textAlign = 'center';
-          ctx.fillText(homeCityId === c.id ? '🏠 YOUR HOME' : '🏠 REST DEN', c.denX, c.denY - 24);
-          // City Sign
-          ctx.fillStyle = 'rgba(9,11,18,0.85)'; G.roundRect(ctx, c.x - 86, c.y - c.h / 2 - 22, 172, 22, 7); ctx.fill();
-          ctx.fillStyle = '#4ade80'; ctx.font = '900 11px monospace'; ctx.textAlign = 'center';
-          ctx.fillText(`🏘️ ${c.name.toUpperCase()} (SAFE)`, c.x, c.y - c.h / 2 - 7);
+          ctx.fillStyle = '#fff'; ctx.font = '900 10px monospace'; ctx.textAlign = 'center';
+          ctx.fillText(homeCityId === c.id ? '🏠 YOUR DEN' : '🏠 SET DEN', c.denX, c.denY - 24);
+          ctx.fillStyle = 'rgba(9,11,18,0.86)'; G.roundRect(ctx, c.x - 90, c.y - c.h / 2 - 24, 180, 22, 7); ctx.fill();
+          ctx.fillStyle = '#7dd3fc'; ctx.font = '900 11px monospace';
+          ctx.fillText(`🏘️ ${c.name.toUpperCase()}`, c.x, c.y - c.h / 2 - 9);
         });
 
-        // 6. Visible Environmental Props (Jungle Trees, Arctic Pines/Icebergs, Desert Cacti/Mesas)
+        // 5. Collectible Meats & Wild Berries on Ground
+        for (const mt of meats) {
+          if (mt.x < camX - 40 || mt.x > camX + W + 40 || mt.y < camY - 40 || mt.y > camY + H + 40) continue;
+          const bob = Math.sin(t * 6 + mt.x) * 4;
+          ctx.fillStyle = 'rgba(74,222,128,0.28)'; ctx.beginPath(); ctx.arc(mt.x, mt.y + 4, 18, 0, Math.PI * 2); ctx.fill();
+          ctx.font = '22px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🍖', mt.x, mt.y + bob + 7);
+        }
+        for (const br of berries) {
+          if (br.x < camX - 30 || br.x > camX + W + 30 || br.y < camY - 30 || br.y > camY + H + 30) continue;
+          ctx.font = '18px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(br.icon, br.x, br.y + 6);
+        }
+
+        // 6. TRUE 3D Y-DEPTH SORTED RENDER QUEUE (Walk IN FRONT OF and BEHIND 3D Houses, Trees, Landmarks & Animals!)
+        const queue = [];
+
+        // 3D Houses in visible cities
+        CITIES.forEach(c => {
+          if (c.x < camX - 280 || c.x > camX + W + 280 || c.y < camY - 240 || c.y > camY + H + 240) return;
+          [[-98, -54], [0, -64], [-100, 56]].forEach(([ox, oy]) => {
+            queue.push({ sortY: c.y + oy + 18, draw: () => draw3DHouse(ctx, c.x + ox, c.y + oy, c) });
+          });
+        });
+
+        // 3D Landmarks
+        LANDMARKS.forEach(lm => {
+          if (lm.x < camX - 180 || lm.x > camX + W + 180 || lm.y < camY - 180 || lm.y > camY + H + 180) return;
+          queue.push({
+            sortY: lm.y + 48,
+            draw: () => {
+              ctx.save(); ctx.translate(lm.x, lm.y); ctx.strokeStyle = '#18181b'; ctx.lineWidth = 3.5;
+              if (lm.id === 'pyramid') {
+                // 3D Two-Face Golden Sand Pyramid!
+                ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.moveTo(0, -96); ctx.lineTo(-92, 56); ctx.lineTo(14, 68); ctx.closePath(); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.moveTo(0, -96); ctx.lineTo(14, 68); ctx.lineTo(94, 42); ctx.closePath(); ctx.fill(); ctx.stroke();
+              } else if (lm.id === 'temple') {
+                // 3D Stepped Mayan Jungle Temple!
+                for (let step = 0; step < 3; step++) {
+                  const sw = 150 - step * 34, sh = 32, sy = 36 - step * 28;
+                  ctx.fillStyle = step === 2 ? '#16a34a' : '#475569';
+                  G.roundRect(ctx, -sw / 2, sy - sh, sw, sh, 6); ctx.fill(); ctx.stroke();
+                }
+                ctx.fillStyle = '#facc15'; ctx.font = '900 12px monospace'; ctx.textAlign = 'center'; ctx.fillText('🏛️ TEMPLE', 0, -56);
+              } else if (lm.id === 'icecave') {
+                ctx.fillStyle = '#7dd3fc'; ctx.beginPath(); ctx.moveTo(0, -98); ctx.lineTo(-48, 36); ctx.lineTo(0, 48); ctx.closePath(); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = '#0284c7'; ctx.beginPath(); ctx.moveTo(0, -98); ctx.lineTo(0, 48); ctx.lineTo(52, 28); ctx.closePath(); ctx.fill(); ctx.stroke();
+              } else {
+                ctx.fillStyle = 'rgba(56,189,248,0.55)'; ctx.beginPath(); ctx.ellipse(0, 0, 74, 48, 0, 0, Math.PI * 2); ctx.fill();
+              }
+              ctx.restore();
+            }
+          });
+        });
+
+        // 3D Props
         for (const pr of props) {
-          if (pr.x < camX - 70 || pr.x > camX + W + 70 || pr.y < camY - 70 || pr.y > camY + H + 70) continue;
-          ctx.save(); ctx.translate(pr.x, pr.y); ctx.scale(pr.s, pr.s);
-          ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.6;
-          if (pr.kind === 'jtree' || pr.kind === 'mtree') {
-            ctx.fillStyle = '#78350f'; ctx.fillRect(-6, 0, 12, 20);
-            ctx.fillStyle = pr.kind === 'jtree' ? '#15803d' : '#22c55e';
-            ctx.beginPath(); ctx.arc(0, -8, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          } else if (pr.kind === 'pine') {
-            ctx.fillStyle = '#0f766e';
-            ctx.beginPath(); ctx.moveTo(0, -34); ctx.lineTo(20, 12); ctx.lineTo(-20, 12); ctx.closePath(); ctx.fill(); ctx.stroke();
-            ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(0, -34); ctx.lineTo(9, -12); ctx.lineTo(-9, -12); ctx.closePath(); ctx.fill();
-          } else if (pr.kind === 'iceberg') {
-            ctx.fillStyle = '#38bdf8';
-            ctx.beginPath(); ctx.moveTo(-22, 14); ctx.lineTo(-6, -24); ctx.lineTo(18, -10); ctx.lineTo(24, 14); ctx.closePath(); ctx.fill(); ctx.stroke();
-          } else if (pr.kind === 'cactus') {
-            ctx.fillStyle = '#15803d';
-            G.roundRect(ctx, -6, -24, 12, 36, 5); ctx.fill(); ctx.stroke();
-            G.roundRect(ctx, -16, -14, 10, 8, 3); ctx.fill(); ctx.stroke();
-            G.roundRect(ctx, 6, -8, 10, 8, 3); ctx.fill(); ctx.stroke();
-          } else if (pr.kind === 'mesa') {
-            ctx.fillStyle = '#b45309';
-            G.roundRect(ctx, -26, -16, 52, 32, 8); ctx.fill(); ctx.stroke();
-          } else if (pr.kind === 'snowman') {
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath(); ctx.arc(0, 4, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-            ctx.beginPath(); ctx.arc(0, -10, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          } else if (pr.kind === 'flower') {
-            ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI * 2); ctx.fill();
-          } else {
-            ctx.fillStyle = '#64748b'; ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          }
-          ctx.restore();
+          if (pr.x < camX - 80 || pr.x > camX + W + 80 || pr.y < camY - 80 || pr.y > camY + H + 80) continue;
+          queue.push({ sortY: pr.y + 12, draw: () => draw3DProp(ctx, pr) });
         }
 
-        // 7. Collectible Foods
-        for (const fd of foods) {
-          if (fd.x < camX - 30 || fd.x > camX + W + 30 || fd.y < camY - 30 || fd.y > camY + H + 30) continue;
-          const bob = Math.sin(t * 5 + fd.x) * 3;
-          ctx.font = '19px sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText(fd.icon, fd.x, fd.y + bob + 6);
-        }
-
-        // 8. Friendly Walking City Humans
+        // 3D City Humans
         for (const h of humans) {
-          if (h.x < camX - 80 || h.x > camX + W + 80 || h.y < camY - 80 || h.y > camY + H + 80) continue;
-          AN.drawHuman(ctx, h.x, h.y, h, t);
+          if (h.x < camX - 90 || h.x > camX + W + 90 || h.y < camY - 90 || h.y > camY + H + 90) continue;
+          queue.push({ sortY: h.y + 16, draw: () => AN.drawHuman(ctx, h.x, h.y, h, t) });
         }
 
-        // 9. Wild & Hostile NPC Animals (Same Thick-Outline Cartoon Style!)
+        // 3D Wild NPC Animals
         for (const n of npcs) {
-          if (n.x < camX - 90 || n.x > camX + W + 90 || n.y < camY - 90 || n.y > camY + H + 90) continue;
-          AN.drawAnimal(ctx, n.x, n.y, n.cfg.shape, {
-            bodyCol: n.flash > 0 ? '#ffffff' : n.cfg.col,
-            bellyCol: n.cfg.belly,
-            earCol: n.cfg.col,
-            scale: n.cfg.boss ? 1.55 : n.cfg.r / 22,
-            facing: n.facing,
-            runCycle: t * 11,
-            angry: n.cfg.hostile,
-            boss: n.cfg.boss,
-            nameTag: n.cfg.boss ? n.cfg.name : null,
-            tagCol: '#ef4444'
-          });
-          // HP Bar above hostile wildlife
-          if (n.cfg.hostile && (n.hp < n.maxHp || n.cfg.boss)) {
-            const bw = n.cfg.boss ? 72 : 40;
-            ctx.fillStyle = 'rgba(0,0,0,0.7)'; ctx.fillRect(n.x - bw / 2, n.y - n.cfg.r - 18, bw, 6);
-            ctx.fillStyle = n.cfg.boss ? '#facc15' : '#ef4444';
-            ctx.fillRect(n.x - bw / 2, n.y - n.cfg.r - 18, bw * Math.max(0, n.hp / n.maxHp), 6);
-          }
-          if (n.stunT > 0) {
-            ctx.fillStyle = '#facc15'; ctx.font = '900 13px monospace'; ctx.textAlign = 'center';
-            ctx.fillText('💫STUN', n.x, n.y - n.cfg.r - 22);
-          }
-        }
-
-        // 10. Player Attack Visuals (Scratch Claw Arc & Tail Spin Whirlwind!)
-        if (slashT > 0) {
-          ctx.save(); ctx.translate(px, py); ctx.rotate(slashAng);
-          ctx.strokeStyle = '#facc15'; ctx.lineWidth = 7; ctx.lineCap = 'round';
-          for (const oy of [-12, 0, 12]) {
-            ctx.beginPath(); ctx.arc(16, oy, 46, -0.75, 0.75); ctx.stroke();
-          }
-          ctx.restore();
-        }
-        if (spinT > 0) {
-          ctx.save(); ctx.translate(px, py); ctx.rotate(t * 28);
-          ctx.strokeStyle = '#e879f9'; ctx.lineWidth = 6;
-          ctx.beginPath(); ctx.arc(0, 0, 68, 0, Math.PI * 1.4); ctx.stroke();
-          ctx.beginPath(); ctx.arc(0, 0, 46, Math.PI, Math.PI * 2.4); ctx.stroke();
-          ctx.restore();
-        }
-
-        // 11. Player Cartoon Animal!
-        if (!(invuln > 0 && Math.floor(now / 70) % 2 === 0)) {
-          AN.drawAnimal(ctx, px, py, sp.id, {
-            tintIdx: pref.tintIdx,
-            scale: 1.08,
-            facing,
-            runCycle: runT,
-            surge: surgeT > 0,
-            nameTag: `${pref.name} · LV${level}`,
-            tagCol: '#22c55e'
+          if (n.x < camX - 95 || n.x > camX + W + 95 || n.y < camY - 95 || n.y > camY + H + 95) continue;
+          queue.push({
+            sortY: n.y + 20,
+            draw: () => {
+              AN.drawAnimal(ctx, n.x, n.y, n.cfg.shape, {
+                bodyCol: n.flash > 0 ? '#ffffff' : n.cfg.col,
+                bellyCol: n.cfg.belly, earCol: n.cfg.col,
+                scale: n.cfg.boss ? 1.55 : n.cfg.r / 22,
+                facing: n.facing, runCycle: t * 11, angry: n.cfg.hostile, boss: n.cfg.boss,
+                nameTag: n.cfg.boss ? n.cfg.name : null, tagCol: '#ef4444'
+              });
+              if (n.cfg.hostile && (n.hp < n.maxHp || n.cfg.boss)) {
+                const bw = n.cfg.boss ? 72 : 42;
+                ctx.fillStyle = 'rgba(0,0,0,0.72)'; ctx.fillRect(n.x - bw / 2, n.y - n.cfg.r - 18, bw, 6);
+                ctx.fillStyle = n.cfg.boss ? '#facc15' : '#ef4444';
+                ctx.fillRect(n.x - bw / 2, n.y - n.cfg.r - 18, bw * Math.max(0, n.hp / n.maxHp), 6);
+              }
+            }
           });
         }
+
+        // Player 3D Animal + Slash/Spin FX
+        queue.push({
+          sortY: py + 20,
+          draw: () => {
+            if (slashT > 0) {
+              ctx.save(); ctx.translate(px, py - pz); ctx.rotate(slashAng);
+              ctx.strokeStyle = moves[0].color; ctx.lineWidth = 7; ctx.lineCap = 'round';
+              for (const oy of [-12, 0, 12]) { ctx.beginPath(); ctx.arc(16, oy, 46, -0.75, 0.75); ctx.stroke(); }
+              ctx.restore();
+            }
+            if (spinT > 0) {
+              ctx.save(); ctx.translate(px, py - pz); ctx.rotate(t * 28);
+              ctx.strokeStyle = moves[3].color; ctx.lineWidth = 6;
+              ctx.beginPath(); ctx.arc(0, 0, 68, 0, Math.PI * 1.4); ctx.stroke();
+              ctx.restore();
+            }
+            if (!(invuln > 0 && Math.floor(now / 70) % 2 === 0)) {
+              AN.drawAnimal(ctx, px, py, sp.id, {
+                tintIdx: pref.tintIdx, scale: 1.08, facing, runCycle: runT, z: pz,
+                surge: surgeT > 0, nameTag: `${pref.name} · LV${level}`, tagCol: '#22c55e'
+              });
+            }
+          }
+        });
+
+        queue.sort((a, b) => a.sortY - b.sortY);
+        for (const item of queue) item.draw();
 
         wp.draw(ctx);
         ctx.restore();
 
-        // ==================== HUD OVERLAY ====================
-        // Top-Left Survival Bars (HP, Energy, XP & Biome)
+        // ==================== 3D SURVIVAL HUD ====================
         ctx.save();
-        ctx.fillStyle = 'rgba(9,12,22,0.86)';
-        G.roundRect(ctx, 14, 12, 340, 74, 14); ctx.fill();
-        ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = 'rgba(9,12,22,0.88)';
+        G.roundRect(ctx, 14, 12, 365, 76, 14); ctx.fill();
+        ctx.strokeStyle = hp < maxHp * 0.35 ? '#ef4444' : 'rgba(255,255,255,0.18)'; ctx.lineWidth = hp < maxHp * 0.35 ? 2.5 : 1.5; ctx.stroke();
 
-        const bNow = getBiome(px, py);
-        const cityNow = getCityAt(px, py, 0);
-        const locLabel = cityNow ? `🏘️ ${cityNow.name.toUpperCase()} (SAFE)` : bNow === 'jungle' ? '🌴 LUSH JUNGLE' : bNow === 'arctic' ? '❄️ FROZEN ARCTIC' : bNow === 'desert' ? '🏜️ SCORCHING DESERT' : '🌿 HEARTLAND MEADOW';
+        const bNow = getBiome(px, py), cityNow = getCityAt(px, py, 0);
+        const locLabel = cityNow ? `🏘️ ${cityNow.name.toUpperCase()}` : bNow === 'jungle' ? '🌴 3D JUNGLE' : bNow === 'arctic' ? '❄️ 3D ARCTIC' : bNow === 'desert' ? '🏜️ 3D DESERT' : '🌿 3D MEADOW';
         ctx.fillStyle = '#facc15'; ctx.font = '900 12px ui-monospace, monospace'; ctx.textAlign = 'left';
         ctx.fillText(`${sp.icon} ${pref.name} (LV ${level}) · ${locLabel}`, 26, 30);
 
-        // HP bar
-        ctx.fillStyle = 'rgba(255,255,255,0.14)'; G.roundRect(ctx, 26, 39, 145, 11, 5); ctx.fill();
-        ctx.fillStyle = '#ef4444'; G.roundRect(ctx, 26, 39, 145 * Math.max(0, hp / maxHp), 11, 5); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.font = '900 9px monospace'; ctx.fillText(`HP ${Math.ceil(hp)}/${maxHp}`, 32, 48);
+        // Prominent Red HEALTH BAR
+        ctx.fillStyle = 'rgba(255,255,255,0.14)'; G.roundRect(ctx, 26, 39, 170, 12, 5); ctx.fill();
+        ctx.fillStyle = '#ef4444'; G.roundRect(ctx, 26, 39, 170 * Math.max(0, hp / maxHp), 12, 5); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = '900 9px monospace'; ctx.fillText(`❤️ HEALTH ${Math.ceil(hp)}/${maxHp}`, 32, 48.5);
 
-        // Energy bar
-        ctx.fillStyle = 'rgba(255,255,255,0.14)'; G.roundRect(ctx, 182, 39, 158, 11, 5); ctx.fill();
-        ctx.fillStyle = '#38bdf8'; G.roundRect(ctx, 182, 39, 158 * Math.max(0, energy / maxEnergy), 11, 5); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.fillText(`⚡ EN ${Math.ceil(energy)}`, 188, 48);
+        // Energy Bar
+        ctx.fillStyle = 'rgba(255,255,255,0.14)'; G.roundRect(ctx, 206, 39, 160, 12, 5); ctx.fill();
+        ctx.fillStyle = '#38bdf8'; G.roundRect(ctx, 206, 39, 160 * Math.max(0, energy / maxEnergy), 12, 5); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.fillText(`⚡ EN ${Math.ceil(energy)} · 🍖${meatEaten}`, 212, 48.5);
 
-        // XP bar
-        ctx.fillStyle = 'rgba(255,255,255,0.14)'; G.roundRect(ctx, 26, 56, 314, 10, 5); ctx.fill();
-        ctx.fillStyle = '#22c55e'; G.roundRect(ctx, 26, 56, 314 * Math.min(1, xp / xpNeed), 10, 5); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.fillText(`XP ${xp}/${xpNeed} · KOs ${kills} · Bosses ${bossesSlain}/3`, 32, 64);
+        // XP Bar
+        ctx.fillStyle = 'rgba(255,255,255,0.14)'; G.roundRect(ctx, 26, 58, 340, 10, 5); ctx.fill();
+        ctx.fillStyle = '#22c55e'; G.roundRect(ctx, 26, 58, 340 * Math.min(1, xp / xpNeed), 10, 5); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.fillText(`XP ${xp}/${xpNeed} · KOs ${kills} · Bosses ${bossesSlain}/3`, 32, 66);
 
-        // Top-Center Story / Discovery Banner
         if (bannerT > 0) {
           ctx.fillStyle = 'rgba(10,16,28,0.92)';
-          G.roundRect(ctx, W / 2 - 245, 94, 490, 30, 10); ctx.fill();
+          G.roundRect(ctx, W / 2 - 265, 96, 530, 30, 10); ctx.fill();
           ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2; ctx.stroke();
           ctx.fillStyle = '#fef08a'; ctx.font = '900 12px -apple-system, sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText(bannerText, W / 2, 113);
+          ctx.fillText(bannerText, W / 2, 115);
         }
 
-        // Bottom-Right Clipped Giant-World Minimap (4800x3600!)
+        // Bottom-Right Clipped 7200x5400 World Minimap
         const mw = 160, mh = 120, mx = W - mw - 14, my = H - mh - 14;
         ctx.fillStyle = 'rgba(9,13,24,0.88)';
         G.roundRect(ctx, mx - 4, my - 18, mw + 8, mh + 22, 10); ctx.fill();
         ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 1.5; ctx.stroke();
         ctx.fillStyle = '#7dd3fc'; ctx.font = '900 9px monospace'; ctx.textAlign = 'left';
-        ctx.fillText('WORLD MAP (M)', mx + 3, my - 6);
+        ctx.fillText('3D WORLD MAP (M)', mx + 3, my - 6);
 
         ctx.save(); ctx.beginPath(); ctx.rect(mx, my, mw, mh); ctx.clip();
-        // Biome quadrants
-        ctx.fillStyle = '#15803d'; ctx.fillRect(mx, my, mw * 0.5, mh * 0.62); // Jungle
-        ctx.fillStyle = '#cbd5e1'; ctx.fillRect(mx + mw * 0.5, my, mw * 0.5, mh * 0.62); // Arctic
-        ctx.fillStyle = '#d97706'; ctx.fillRect(mx, my + mh * 0.62, mw, mh * 0.38); // Desert
-        ctx.fillStyle = '#4d7c0f'; ctx.beginPath(); ctx.arc(mx + (2260 / WORLD_W) * mw, my + (1840 / WORLD_H) * mh, 18, 0, Math.PI * 2); ctx.fill();
-        // 3 Tiny Human Cities
+        ctx.fillStyle = '#15803d'; ctx.fillRect(mx, my, mw * 0.5, mh * 0.62);
+        ctx.fillStyle = '#cbd5e1'; ctx.fillRect(mx + mw * 0.5, my, mw * 0.5, mh * 0.62);
+        ctx.fillStyle = '#d97706'; ctx.fillRect(mx, my + mh * 0.62, mw, mh * 0.38);
+        ctx.fillStyle = '#4d7c0f'; ctx.beginPath(); ctx.arc(mx + (3400 / WORLD_W) * mw, my + (2740 / WORLD_H) * mh, 16, 0, Math.PI * 2); ctx.fill();
         CITIES.forEach(c => {
           ctx.fillStyle = '#38bdf8';
-          ctx.fillRect(mx + (c.x / WORLD_W) * mw - 4, my + (c.y / WORLD_H) * mh - 3, 8, 6);
+          ctx.fillRect(mx + (c.x / WORLD_W) * mw - 3.5, my + (c.y / WORLD_H) * mh - 2.5, 7, 5);
         });
-        // Alpha Bosses (red pulsing dots)
         npcs.filter(n => n.cfg.boss).forEach(b => {
           ctx.fillStyle = '#ef4444';
           ctx.beginPath(); ctx.arc(mx + (b.x / WORLD_W) * mw, my + (b.y / WORLD_H) * mh, 4, 0, Math.PI * 2); ctx.fill();
         });
-        // Player dot
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.arc(mx + (px / WORLD_W) * mw, my + (py / WORLD_H) * mh, 4.5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#22c55e';
-        ctx.beginPath(); ctx.arc(mx + (px / WORLD_W) * mw, my + (py / WORLD_H) * mh, 2.8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(mx + (px / WORLD_W) * mw, my + (py / WORLD_H) * mh, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(mx + (px / WORLD_W) * mw, my + (py / WORLD_H) * mh, 2.8, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
         ctx.restore();
       }

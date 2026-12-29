@@ -493,6 +493,111 @@ window.HH.DATA = (() => {
         act4: "BLAST IRON CANNONS (+55) · BOUNCE SPRINGS · DODGE FIREBALLS · CLIMB HIGH!",
         say1: "Magma rising fast — keep climbing!!", say2: "Jump into that Iron Launch Cannon!!", say3: "Winged Boots grabbed — soaring past the lava!"
       }
+    },
+    {
+      id: 'surf', name: 'Tidal Wave Lava-Surfing', tagline: '360° Wave Flips + Shark Smash',
+      shortRule: 'Carve across massive curling volcano-ocean waves! Launch 360° Air-Flips (Space) for ×4 trick combos, fire Turbo-Carve (E) to smash Robo-Sharks (+55), hit Wave Ramps & fly through Tide Rings!',
+      controls: 'W / S or ↑ / ↓ = Carve Wave · Space = 360° Air-Flip · E = Turbo Carve',
+      award: 'Tidal Legend', music: 'action',
+      story: {
+        chapter: "EPISODE 21 · VOLCANO COAST TIDAL SURGE",
+        backstory: "Giant volcano tremors just launched a 60-foot tidal wave toward Hamster Cove — grab your rocket surfboards and shred the crest!",
+        villain: "CAPTAIN ROBO-SHARK",
+        villainSay: "Chomp-ha-ha! My mechanical shark squad and sea mines rule these waves!",
+        stakes: "Chain 360° wave flips & Turbo-Carve through Robo-Sharks to win the Cove Trophy!",
+        location: "VOLCANO COVE · 60-FT TIDAL BREAK",
+        threat: "ROBO-SHARKS & FLOATING SEA MINES",
+        structures: "Curling 3D Wave Ramps · Golden Tide Rings · Pearls · Turbo Carve Boost",
+        act1: "Grab your rocket surfboards! Massive curling ocean waves are rolling past Volcano Cove!",
+        act2: "Dorsal fins spotted! Robo-Sharks and floating Sea Mines just surged onto the wave face!",
+        act3: "ARENA TECH: Hit yellow Wave Ramps for huge 360° Air-Flips (×4!), fly through Tide Rings & Turbo-Carve (E)!",
+        act4: "CHAIN 360° FLIPS (SPACE) · TURBO SMASH SHARKS (E) · GRAB TIDE RINGS (+40)!",
+        say1: "Waxed my turbo board!", say2: "Watch those Robo-Shark fins!!", say3: "Hit that wave ramp for a 360 flip!"
+      }
+    },
+    {
+      id: 'brawler', name: 'Sky-Castle Smash Brawler', tagline: 'Platform Fighter + Ring-Out KOs!',
+      shortRule: 'Smash-Bros-style floating castle platform battle! Double-Jump (Space) across 3 stone sky platforms, Smash-Punch (E/Click) 4 live Rival Hamsters to crank up their % and blast them off-screen (+85 KO!), and grab Golden Hammers!',
+      controls: 'A / D or ← / → = Run · Space = Double-Jump · E / Click = Smash Punch',
+      award: 'Sky-Castle Champ', music: 'boss',
+      story: {
+        chapter: "EPISODE 22 · BATTLE ATOP CLOUD CASTLE",
+        backstory: "High above the clouds floats the ancient Sky-Castle Platform! Four rival fighters just challenged your squad to a Smash Ring-Out Rumble!",
+        villain: "KNIGHT SMASH-CLAW",
+        villainSay: "Once your knockback hits 100%, one uppercut sends you flying straight into the sky!",
+        stakes: "Crank up rivals’ damage % and launch them off the floating castle for +85 KOs!",
+        location: "SKY-CASTLE CITADEL · FLOATING PLATFORMS",
+        threat: "4 RIVAL SMASH BRAWLERS",
+        structures: "4 Floating 3D Stone Platforms · Spawning Golden Mega Hammer · Cloud Abyss",
+        act1: "Welcome to the Sky-Castle floating arena — 4 stone platforms hovering miles above the clouds!",
+        act2: "Four rival brawlers jump in swinging! Every punch builds knockback % until someone flies off-screen!",
+        act3: "ARENA TECH: Climb the top castle ledge to grab the Golden Mega Hammer (+35 & massive launch power)!",
+        act4: "BUILD RIVAL % · GRAB GOLDEN HAMMER · BLAST RIVALS OFF-SCREEN (+85 KO)!",
+        say1: "Double-jumping to the top ledge!", say2: "Grab that Golden Hammer first!!", say3: "100% damage — RING-OUT UPPERCUT!"
+      }
+    },
+    {
+      id: 'sub', name: 'Deep Sea Submarine Hunt', tagline: 'Torpedoes + Electric Eel Boss!',
+      shortRule: 'Pilot a yellow Hamster Battle-Sub into the glowing abyss! Steer (WASD), fire Torpedoes (Space), fire Sonar Pulses (E) to clear Jelly-Mines, scoop Sunken Treasure (+35), and KO the Giant Electric Eel Boss (+130)!',
+      controls: 'WASD / Arrows (or Drag) = Pilot Sub · Space = Torpedo · E = Sonar Blast',
+      award: 'Abyss Captain', music: 'boss',
+      story: {
+        chapter: "EPISODE 23 · TREASURE OF THE GLOWING ABYSS",
+        backstory: "Sonar picked up a sunken treasure fleet at the bottom of Cheddar Trench — guarded by a 100-ft Giant Electric Eel!",
+        villain: "VOLT-EEL LEVIATHAN",
+        villainSay: "BZZZZT!! My electric coils and glowing jelly-mines guard every treasure chest down here!",
+        stakes: "Fire Torpedoes, clear mines with Sonar Pulse & defeat the Electric Eel Boss!",
+        location: "CHEDDAR TRENCH · 5,000 FT DEEP ABYSS",
+        threat: "GIANT ELECTRIC EEL BOSS & JELLY-MINES",
+        structures: "Glowing Coral Arches · Sunken Treasure Chests · Torpedo Tubes · Sonar Pulse",
+        act1: "Dive, dive, dive! Your yellow Hamster Battle-Sub descends into the glowing Cheddar Trench!",
+        act2: "VOLTAGE SPIKE! The Giant Electric Eel Boss slithers out from the sunken shipwreck!",
+        act3: "ARENA TECH: Fire rapid Torpedoes (Space) and blast Sonar Pulses (E) to vaporize jelly-mines!",
+        act4: "FIRE TORPEDOES (SPACE) · SONAR BLAST (E) · KO THE ELECTRIC EEL (+130)!",
+        say1: "Periscope down — torpedoes loaded!", say2: "Giant Electric Eel straight ahead!!", say3: "Fire Sonar Pulse to clear those mines!"
+      }
+    },
+    {
+      id: 'snowboard', name: 'Avalanche Mountain Snowboard', tagline: 'Slalom Gates + Mega Air Flips!',
+      shortRule: 'Carve down Mount Frostbite ahead of a roaring white avalanche! Weave through Slalom Gates (+35), launch off 3D Ice Kickers (Space) for backflips, trigger Nitro Tuck (E) to smash snowballs & pine trees!',
+      controls: 'A / D or ← / → (or Drag) = Carve · Space = Air Flip · E = Nitro Tuck',
+      award: 'Alpine Shredder', music: 'action',
+      story: {
+        chapter: "EPISODE 24 · AVALANCHE ON MOUNT FROSTBITE",
+        backstory: "Someone shouted too loud at the ski lodge — now a gigantic white Avalanche is thundering straight down Mount Frostbite!",
+        villain: "YETI SNOW-KING",
+        villainSay: "ROAR!! Try dodging my rolling giant snowballs while carving through those gates!",
+        stakes: "Outrun the avalanche, carve every Slalom Gate & nail Ice Kicker backflips!",
+        location: "MOUNT FROSTBITE · ALPINE BLACK DIAMOND RUN",
+        threat: "ROARING AVALANCHE & GIANT SNOWBALLS",
+        structures: "Red/Blue Slalom Gates · 3D Ice Jump Kickers · Alpine Pines · Nitro Tuck",
+        act1: "Strap in! A roaring white snow avalanche just broke loose at the top of Mount Frostbite!",
+        act2: "Giant snowballs and icy pine trees block the slope while the avalanche closes in behind you!",
+        act3: "ARENA TECH: Carve straight through Slalom Gates (+35), hit Ice Kickers (+40) & Nitro Tuck (E)!",
+        act4: "CARVE SLALOM GATES (+35) · HIT ICE KICKERS · NITRO TUCK (E)!",
+        say1: "Avalanche behind us — shred fast!!", say2: "Hit that blue Ice Kicker for mega air!", say3: "Nitro Tuck straight through the snowballs!"
+      }
+    },
+    {
+      id: 'spaceball', name: 'Zero-G Galaxy Rocket Soccer', tagline: 'Rocket League in Outer Space!',
+      shortRule: 'Drive a glowing Hover-Kart in Zero-G Space Soccer! Steer (WASD), fire Rocket Boost (Space), unleash Sonic Power-Kick (E) to blast the giant Plasma Ball past 3 live Rival Goalies into the Energy Goal (+100 GOAL!!)!',
+      controls: 'WASD / Arrows (or Drag) = Drive Kart · Space = Rocket Boost · E = Sonic Kick',
+      award: 'Galaxy Striker', music: 'action',
+      story: {
+        chapter: "EPISODE 25 · GALAXY ROCKET SOCCER FINALS",
+        backstory: "Orbiting Saturn’s rings is the Zero-G Galaxy Stadium — where turbo Hover-Karts clash for the Intergalactic Rocket Soccer Cup!",
+        villain: "GOALIE-BOT SQUAD",
+        villainSay: "Triple-goalie defense locked! Not a single Plasma Ball gets past our neon net!",
+        stakes: "Blast past all 3 Rival Goalies and score mega +100 Plasma Goals before time runs out!",
+        location: "ORBITAL SATURN STADIUM · ZERO-G PITCH",
+        threat: "3 LIVE RIVAL HOVER-GOALIES",
+        structures: "Neon Energy Goal Net · Pinball Pitch Walls · Rocket Boost · Sonic Power-Kick",
+        act1: "Welcome to the Zero-G Galaxy Stadium! Turbo Hover-Karts rev up for Rocket Soccer Finals!",
+        act2: "Three rival goalies lock down the neon goal — you’ll need full Rocket Boost to break through!",
+        act3: "ARENA TECH: Charge the Plasma Ball with Rocket Boost (Space) and blast a Sonic Power-Kick (E)!",
+        act4: "ROCKET BOOST (SPACE) · SONIC POWER-KICK (E) · SCORE +100 GALAXY GOALS!",
+        say1: "Rocket boosters warmed up!", say2: "Line up the Sonic Power-Kick!!", say3: "Top corner — GOOOOAAAL!!"
+      }
     }
   ];
 
@@ -518,7 +623,12 @@ window.HH.DATA = (() => {
     { id: 'hex_survivor',  icon: '⬡',  name: 'Hexagon King',    desc: 'Score 250+ in Crumbling Sky-Hexagon Royale!' },
     { id: 'bomb_master',   icon: '💣', name: 'Demolition Ace',  desc: 'Score 250+ in Mega Bomb Maze Showdown!' },
     { id: 'drift_champ',   icon: '🏎️', name: 'Circuit Legend',  desc: 'Score 250+ in Neon Cyber-Circuit Kart Race!' },
-    { id: 'tower_hero',    icon: '🏰', name: 'Tower Conqueror', desc: 'Score 250+ in Dragon Tower Vertical Climb!' }
+    { id: 'tower_hero',    icon: '🏰', name: 'Tower Conqueror', desc: 'Score 250+ in Dragon Tower Vertical Climb!' },
+    { id: 'surf_king',     icon: '🏄', name: 'Tidal Legend',    desc: 'Score 250+ in Tidal Wave Lava-Surfing!' },
+    { id: 'brawl_champ',   icon: '🥊', name: 'Sky-Castle Champ',desc: 'Score 250+ in Sky-Castle Smash Brawler!' },
+    { id: 'sub_captain',   icon: '🚤', name: 'Abyss Captain',   desc: 'Score 250+ in Deep Sea Submarine Hunt!' },
+    { id: 'snow_ace',      icon: '🏂', name: 'Alpine Shredder', desc: 'Score 250+ in Avalanche Mountain Snowboard!' },
+    { id: 'soccer_star',   icon: '⚽', name: 'Galaxy Striker',  desc: 'Score 250+ in Zero-G Galaxy Rocket Soccer!' }
   ];
 
   return { SLOT_COLORS, CLASSES, CONTROLLERS, FUR_COATS, GEAR, SHOP_ITEMS, DEFAULT_ROSTER, GAMES, GAME_BY_ID, TROPHIES };

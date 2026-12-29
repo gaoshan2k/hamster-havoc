@@ -554,6 +554,46 @@ window.HH.CUTSCENE = (() => {
         });
         if (act >= 2) G.drawStarburst(ctx, 560, 220, 64, act === 3 ? 'WINGED BOOTS!' : 'LAVA RISING!', '#facc15');
         drawSquad(335, players.length > 5 ? 0.8 : 1.0, el, (i, fx) => ({ y: 335 - (act === 3 ? at * 155 : Math.abs(Math.sin(el * 5 + i)) * 55) }));
+      } else if (game.id === 'surf') {
+        const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#ea580c'); bg.addColorStop(1, '#0284c7');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#0ea5e9'; ctx.fillRect(0, 260, W, 260);
+        if (act >= 2) {
+          ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.moveTo(640, 340); ctx.lineTo(665, 290); ctx.lineTo(695, 340); ctx.fill();
+        }
+        if (act === 3 && at > 0.35) G.drawStarburst(ctx, 450, 200, 66, '360° WAVE FLIP!', '#facc15');
+        drawSquad(310, players.length > 5 ? 0.8 : 1.0, el, (i) => ({ y: 310 - Math.abs(Math.sin(el * 4 + i)) * 65, facing: 1 }));
+      } else if (game.id === 'brawler') {
+        const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0f172a'); bg.addColorStop(1, '#4c1d95');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#64748b'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 4;
+        G.roundRect(ctx, 140, 375, 620, 26, 8); ctx.fill(); ctx.stroke();
+        G.roundRect(ctx, 320, 235, 260, 18, 6); ctx.fill(); ctx.stroke();
+        if (act === 3 && at > 0.3) G.drawStarburst(ctx, 640, 210, 68, 'RING-OUT KO!', '#facc15');
+        drawSquad(345, players.length > 5 ? 0.8 : 1.0, el, (i) => ({ y: i === 0 ? 205 : 345 }));
+      } else if (game.id === 'sub') {
+        const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#082f49'); bg.addColorStop(1, '#020617');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#eab308'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.ellipse(270, 280, 75, 42, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        if (act >= 2) {
+          ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 26; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(640, 260); ctx.quadraticCurveTo(720, 210, 810, 290); ctx.stroke();
+        }
+        if (act === 3 && at > 0.35) G.drawStarburst(ctx, 640, 230, 64, 'SONAR BLAST!', '#38bdf8');
+        drawSquad(385, players.length > 5 ? 0.8 : 1.0, el);
+      } else if (game.id === 'snowboard') {
+        ctx.fillStyle = '#e2e8f0'; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#ffffff';
+        for (let x = 0; x <= W; x += 60) { ctx.beginPath(); ctx.arc(x, 120 + (act >= 2 ? at * 45 : 0), 45, 0, Math.PI * 2); ctx.fill(); }
+        if (act === 3 && at > 0.35) G.drawStarburst(ctx, 450, 240, 64, 'MEGA AIR!!', '#38bdf8');
+        drawSquad(355, players.length > 5 ? 0.8 : 1.0, el, (i) => ({ y: 355 - Math.abs(Math.sin(el * 5 + i)) * 50 }));
+      } else if (game.id === 'spaceball') {
+        ctx.fillStyle = '#090d1c'; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4; G.roundRect(ctx, 60, 120, W - 120, 290, 20); ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(450 + (act === 3 ? at * 280 : 0), 265, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        if (act === 3 && at > 0.4) G.drawStarburst(ctx, 730, 265, 72, 'GOOOAAL!!', '#22c55e');
+        drawSquad(360, players.length > 5 ? 0.8 : 1.0, el);
       }
 
       // 3-Character Squad Comic Dialogue Bubbles across Acts 1, 2 & 3!

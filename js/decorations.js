@@ -317,6 +317,53 @@ window.HH.DECOR = (() => {
       }
     }
 
+    else if (id === 'surf') {
+      // Setting Tropical Volcano Sun + Silhouetted Palm Islands!
+      ctx.fillStyle = 'rgba(253,224,71,0.85)'; ctx.beginPath(); ctx.arc(W - 150, 128, 44, 0, Math.PI * 2); ctx.fill();
+      drawPalmTree(ctx, 85, 165, t, 0.85, false); drawPalmTree(ctx, W - 85, 165, t, 0.85, false);
+    }
+    else if (id === 'brawler') {
+      // Drifting Sky-Castle Clouds + Fluttering Royal Castle Banners!
+      for (let i = 0; i < 6; i++) {
+        const cx = ((i * 195 + t * 22) % (W + 140)) - 70;
+        ctx.fillStyle = 'rgba(255,255,255,0.12)';
+        ctx.beginPath(); ctx.arc(cx, 120 + (i % 3) * 120, 38, 0, Math.PI * 2); ctx.fill();
+      }
+      drawPennantString(ctx, 40, 76, W - 40, 76, 16, ['#facc15', '#ef4444', '#38bdf8'], t);
+    }
+    else if (id === 'sub') {
+      // Rising Underwater Bubbles + Glowing Coral Reef Silhouettes!
+      for (let i = 0; i < 20; i++) {
+        const bx = (i * 53 + Math.sin(t * 2 + i) * 18) % W;
+        const by = H - ((t * (40 + (i % 4) * 15) + i * 42) % H);
+        ctx.strokeStyle = 'rgba(125,211,252,0.45)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(bx, by, 4 + (i % 4), 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, H - 36, W, 36);
+      for (let x = 40; x < W; x += 110) {
+        ctx.fillStyle = x % 220 === 0 ? '#ec4899' : '#14b8a6';
+        ctx.beginPath(); ctx.arc(x, H - 34, 24, Math.PI, 0); ctx.fill();
+      }
+    }
+    else if (id === 'snowboard') {
+      // Falling Snowflakes + Alpine Ski Lodge Banners!
+      ctx.fillStyle = 'rgba(255,255,255,0.8)';
+      for (let i = 0; i < 26; i++) {
+        const sx = (i * 47 + Math.sin(t * 3 + i) * 20) % W;
+        const sy = (t * 95 + i * 33) % H;
+        ctx.beginPath(); ctx.arc(sx, sy, 3, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    else if (id === 'spaceball') {
+      // Twinkling Deep-Space Stars + Ringed Stadium Planet + Hologram Scoreboard!
+      for (let i = 0; i < 40; i++) {
+        ctx.fillStyle = i % 3 === 0 ? '#38bdf8' : 'rgba(255,255,255,0.5)';
+        ctx.fillRect((i * 89) % W, (i * 61) % H, 2, 2);
+      }
+      ctx.fillStyle = 'rgba(56,189,248,0.12)'; ctx.font = '900 38px monospace'; ctx.textAlign = 'center';
+      ctx.fillText('⚽ GALAXY ARENA ⚽', W / 2, 292);
+    }
+
     ctx.restore();
   }
 
