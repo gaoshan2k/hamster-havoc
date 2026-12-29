@@ -27,7 +27,7 @@ window.HH = window.HH || {};
     difficulty: 'normal',  // 'chill' | 'normal' | 'insane'
     playerCount: 4,
     totalRounds: 4,
-    freeplayGameId: 'tanks',
+    freeplayGameId: 'laserfloor',
     round: 1,
     playlist: [],          // array of game IDs for current match
     turnIdx: 0,            // player index inside current mini-game turn loop
@@ -291,17 +291,20 @@ window.HH = window.HH || {};
     state.board.crownTile = window.HH.BOARD.pickNewCrownTile(-1);
     state.board.turnIdx = 0;
 
-    // Build shuffled playlist of mini-games
+    // Build shuffled playlist of mini-games (put the 10 Simultaneous 2–8P All-Move-At-Once Games FIRST!)
     if (state.mode === 'freeplay') {
       state.playlist = [state.freeplayGameId];
       state.totalRounds = 1;
     } else {
-      const ids = D.GAMES.map(g => g.id);
-      for (let i = ids.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [ids[i], ids[j]] = [ids[j], ids[i]];
+      const simulIds = D.GAMES.filter(g => g.simultaneous).map(g => g.id);
+      const otherIds = D.GAMES.filter(g => !g.simultaneous).map(g => g.id);
+      for (const arr of [simulIds, otherIds]) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
       }
-      state.playlist = ids;
+      state.playlist = [...simulIds, ...otherIds];
     }
 
     const startItemsPool = ['turbo_dice', 'shield', 'magnet', 'double'];
@@ -608,7 +611,7 @@ window.HH = window.HH || {};
               <span class="text-[11px] font-bold text-cyan-300">⚡ 10 NEW Simultaneous 2–8P Live Battles · 🔥 Chaos Events + Fever Mode in ALL 40!</span>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2">
-              ${D.GAMES.map(g => {
+              ${[...D.GAMES.filter(g => g.simultaneous), ...D.GAMES.filter(g => !g.simultaneous)].map(g => {
                 const best = saveData.bestScores[g.id] || 0;
                 const isSimul = !!g.simultaneous;
                 const isGiant = ['tanks', 'zombies', 'derby', 'dogfight', 'mechbrawl', 'cyberdrift'].includes(g.id);

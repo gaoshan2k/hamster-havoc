@@ -126,11 +126,50 @@ window.HH.MINIGAMES = (() => {
     let chaosTriggered = false;
     const multiTouchAct = {};
     const multiTouchSp = {};
-    const multiTouchDir = {};
+    const multiStickVec = {}; // { [playerIdx]: { x: -1..1, y: -1..1, active: bool } }
+    const multiStickPtrs = new Map(); // pointerId -> { idx, el, knob }
+    const multiActPtrs = new Map();   // pointerId -> playerIdx
+    const multiSpPtrs = new Map();    // pointerId -> playerIdx
     const humanSlotOrder = [];
     for (let i = 0; i < state.playerCount; i++) {
       if (!D.CONTROLLERS[state.players[i].ctrlIdx].isBot) humanSlotOrder.push(i);
     }
+
+    function updateMultiStickFromEvent(entry, e) {
+      const r = entry.el.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      const maxR = Math.max(18, r.width * 0.42);
+      let dx = e.clientX - cx;
+      let dy = e.clientY - cy;
+      const dist = Math.hypot(dx, dy);
+      if (dist > maxR) { dx = (dx / dist) * maxR; dy = (dy / dist) * maxR; }
+      multiStickVec[entry.idx] = { x: dx / maxR, y: dy / maxR, active: true };
+      if (entry.knob) entry.knob.style.transform = `translate(${dx}px, ${dy}px)`;
+    }
+
+    function recomputeMultiButtons() {
+      for (const k of Object.keys(multiTouchAct)) multiTouchAct[k] = false;
+      for (const idx of multiActPtrs.values()) multiTouchAct[idx] = true;
+      for (const k of Object.keys(multiTouchSp)) multiTouchSp[k] = false;
+      for (const idx of multiSpPtrs.values()) multiTouchSp[idx] = true;
+    }
+
+    const onWinPM = e => {
+      const st = multiStickPtrs.get(e.pointerId);
+      if (st) updateMultiStickFromEvent(st, e);
+    };
+    const onWinPU = e => {
+      pointer.down = false;
+      const st = multiStickPtrs.get(e.pointerId);
+      if (st) {
+        multiStickPtrs.delete(e.pointerId);
+        multiStickVec[st.idx] = { x: 0, y: 0, active: false };
+        if (st.knob) st.knob.style.transform = 'translate(0px, 0px)';
+      }
+      if (multiActPtrs.delete(e.pointerId)) recomputeMultiButtons();
+      if (multiSpPtrs.delete(e.pointerId)) recomputeMultiButtons();
+    };
 
     function claimPowerOrb() {
       if (!powerOrb || ended || cdTimer > 0) return false;
@@ -196,15 +235,18 @@ window.HH.MINIGAMES = (() => {
       }
     });
     cv.addEventListener('pointermove', e => { updatePointer(e); });
-    const onPU = () => { pointer.down = false; };
-    window.addEventListener('pointerup', onPU);
+    window.addEventListener('pointermove', onWinPM);
+    window.addEventListener('pointerup', onWinPU);
+    window.addEventListener('pointercancel', onWinPU);
 
     let rafId = null;
     let ended = false;
     registerCleanup(() => {
       window.removeEventListener('keydown', onKD);
       window.removeEventListener('keyup', onKU);
-      window.removeEventListener('pointerup', onPU);
+      window.removeEventListener('pointermove', onWinPM);
+      window.removeEventListener('pointerup', onWinPU);
+      window.removeEventListener('pointercancel', onWinPU);
       cancelAnimationFrame(rafId);
     });
 
@@ -236,7 +278,7 @@ window.HH.MINIGAMES = (() => {
       hitstop: (s) => { hitstop = Math.max(hitstop, s); },
       setupMultiControls: (actors, actLabel, spLabel) => {
         const humans = actors.filter(a => !a.isBot);
-        const keyHints = ['WASD · Spc/E', 'Arrows · Ent/RSh', 'IJKL · U/O', 'TFGH · R/Y', 'Auto · 5', 'Auto · 6', 'Auto · 7', 'Auto · 8'];
+        const keyHints = ['WASD · Spc/E', 'Arrows · Ent/RSh', 'IJKL · U/O', 'TFGH · R/Y', 'Stick · 5', 'Stick · 6', 'Stick · 7', 'Stick · 8'];
         if (!humans.length) {
           if (dockLeft) dockLeft.innerHTML = `<span class="text-[11px] font-black text-amber-400">🤖 ALL-NPC BATTLE</span>`;
           if (dockRight) dockRight.innerHTML = `<span class="text-[11px] font-black text-sky-300">LIVE SIMULATION</span>`;
@@ -245,22 +287,21 @@ window.HH.MINIGAMES = (() => {
         const leftHumans = [];
         const rightHumans = [];
         humans.forEach((a, hIdx) => {
-          multiTouchDir[a.idx] = { l: false, r: false, u: false, d: false };
+          multiStickVec[a.idx] = { x: 0, y: 0, active: false };
           if (hIdx % 2 === 0) leftHumans.push({ a, hIdx });
           else rightHumans.push({ a, hIdx });
         });
 
         const buildPad = ({ a, hIdx }, side) => {
           const isRight = side === 'right';
-          const hint = keyHints[hIdx] || 'Touch';
-          const dpadHtml = `
-            <div class="grid grid-cols-3 gap-0.5 shrink-0" style="touch-action:none">
-              <div></div>
-              <button type="button" data-mdir="${a.idx}:u" class="act-btn w-7 h-7 sm:w-8 sm:h-8 rounded-md bg-slate-800/95 border border-white/25 text-[11px] font-black text-white flex items-center justify-center cursor-pointer" style="touch-action:none">▲</button>
-              <div></div>
-              <button type="button" data-mdir="${a.idx}:l" class="act-btn w-7 h-7 sm:w-8 sm:h-8 rounded-md bg-slate-800/95 border border-white/25 text-[11px] font-black text-white flex items-center justify-center cursor-pointer" style="touch-action:none">◀</button>
-              <button type="button" data-mdir="${a.idx}:d" class="act-btn w-7 h-7 sm:w-8 sm:h-8 rounded-md bg-slate-800/95 border border-white/25 text-[11px] font-black text-white flex items-center justify-center cursor-pointer" style="touch-action:none">▼</button>
-              <button type="button" data-mdir="${a.idx}:r" class="act-btn w-7 h-7 sm:w-8 sm:h-8 rounded-md bg-slate-800/95 border border-white/25 text-[11px] font-black text-white flex items-center justify-center cursor-pointer" style="touch-action:none">▶</button>
+          const hint = keyHints[hIdx] || 'Stick';
+          const stickHtml = `
+            <div data-mstick="${a.idx}" class="relative w-[76px] h-[76px] sm:w-[84px] sm:h-[84px] rounded-full bg-slate-900/90 border-2 shrink-0 flex items-center justify-center cursor-grab active:cursor-grabbing" style="border-color:${a.color};touch-action:none">
+              <span class="pointer-events-none absolute top-1 text-[8px] font-black text-white/40">▲</span>
+              <span class="pointer-events-none absolute bottom-1 text-[8px] font-black text-white/40">▼</span>
+              <span class="pointer-events-none absolute left-1.5 text-[8px] font-black text-white/40">◀</span>
+              <span class="pointer-events-none absolute right-1.5 text-[8px] font-black text-white/40">▶</span>
+              <div data-mknob="${a.idx}" class="pointer-events-none w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 border-white shadow-lg flex items-center justify-center text-[10px] font-black text-white" style="background:${a.color};transition:transform 25ms linear">P${a.idx + 1}</div>
             </div>
           `;
           const actBtnsHtml = `
@@ -277,8 +318,8 @@ window.HH.MINIGAMES = (() => {
             </div>
           `;
           return `
-            <div data-side="${side}" data-player-dock="${a.idx}" class="w-full max-w-[390px] flex flex-col sm:flex-row items-center gap-1.5 sm:gap-2 p-1.5 sm:p-2 rounded-xl border-2" style="border-color:${a.color};background:${a.color}18;touch-action:none">
-              ${isRight ? actBtnsHtml + dpadHtml : dpadHtml + actBtnsHtml}
+            <div data-side="${side}" data-player-dock="${a.idx}" class="w-full max-w-[390px] flex flex-col sm:flex-row items-center gap-1.5 sm:gap-2.5 p-1.5 sm:p-2 rounded-xl border-2" style="border-color:${a.color};background:${a.color}18;touch-action:none">
+              ${isRight ? actBtnsHtml + stickHtml : stickHtml + actBtnsHtml}
             </div>
           `;
         };
@@ -287,37 +328,35 @@ window.HH.MINIGAMES = (() => {
         if (dockRight) {
           dockRight.innerHTML = rightHumans.length
             ? rightHumans.map(x => buildPad(x, 'right')).join('')
-            : `<div class="px-2.5 py-2 rounded-xl bg-[var(--muted)] border border-[var(--border)] text-[10px] font-bold text-[var(--muted-foreground)] text-right">🤖 Right Side: Live AI Rivals<br/><span class="text-[#38bdf8]">Set P2 to Human for 2P Opposite Controls!</span></div>`;
+            : `<div class="px-2.5 py-2 rounded-xl bg-[var(--muted)] border border-[var(--border)] text-[10px] font-bold text-[var(--muted-foreground)] text-right">🤖 Right Side: Live AI Rivals<br/><span class="text-[#38bdf8]">Set P2 to Human for 2P Opposite Sticks!</span></div>`;
         }
 
         const wireHost = document.getElementById('mg-touchbar');
+        wireHost?.querySelectorAll('[data-mstick]').forEach(el => {
+          const idx = Number(el.getAttribute('data-mstick'));
+          const knob = el.querySelector(`[data-mknob="${idx}"]`);
+          el.addEventListener('pointerdown', e => {
+            e.preventDefault(); A.unlock();
+            const entry = { idx, el, knob };
+            multiStickPtrs.set(e.pointerId, entry);
+            updateMultiStickFromEvent(entry, e);
+          });
+        });
         wireHost?.querySelectorAll('[data-mact]').forEach(b => {
           const idx = Number(b.getAttribute('data-mact'));
-          const on = e => { e.preventDefault(); A.unlock(); multiTouchAct[idx] = true; };
-          const off = () => { multiTouchAct[idx] = false; };
-          b.addEventListener('pointerdown', on);
-          b.addEventListener('pointerup', off);
-          b.addEventListener('pointercancel', off);
-          b.addEventListener('pointerleave', off);
+          b.addEventListener('pointerdown', e => {
+            e.preventDefault(); A.unlock();
+            multiActPtrs.set(e.pointerId, idx);
+            recomputeMultiButtons();
+          });
         });
         wireHost?.querySelectorAll('[data-msp]').forEach(b => {
           const idx = Number(b.getAttribute('data-msp'));
-          const on = e => { e.preventDefault(); A.unlock(); multiTouchSp[idx] = true; };
-          const off = () => { multiTouchSp[idx] = false; };
-          b.addEventListener('pointerdown', on);
-          b.addEventListener('pointerup', off);
-          b.addEventListener('pointercancel', off);
-          b.addEventListener('pointerleave', off);
-        });
-        wireHost?.querySelectorAll('[data-mdir]').forEach(b => {
-          const [idxStr, dir] = b.getAttribute('data-mdir').split(':');
-          const idx = Number(idxStr);
-          const on = e => { e.preventDefault(); A.unlock(); if (multiTouchDir[idx]) multiTouchDir[idx][dir] = true; };
-          const off = () => { if (multiTouchDir[idx]) multiTouchDir[idx][dir] = false; };
-          b.addEventListener('pointerdown', on);
-          b.addEventListener('pointerup', off);
-          b.addEventListener('pointercancel', off);
-          b.addEventListener('pointerleave', off);
+          b.addEventListener('pointerdown', e => {
+            e.preventDefault(); A.unlock();
+            multiSpPtrs.set(e.pointerId, idx);
+            recomputeMultiButtons();
+          });
         });
       },
       getMultiInput: (actor, dt, aiGoalFn) => {
@@ -338,9 +377,9 @@ window.HH.MINIGAMES = (() => {
         if (actor.isBot) return aiSteer();
 
         const hRank = humanSlotOrder.indexOf(actor.idx);
-        const td = multiTouchDir[actor.idx] || {};
-        let ix = (td.r ? 1 : 0) - (td.l ? 1 : 0);
-        let iy = (td.d ? 1 : 0) - (td.u ? 1 : 0);
+        const sv = multiStickVec[actor.idx] || { x: 0, y: 0, active: false };
+        let ix = sv.active ? sv.x : 0;
+        let iy = sv.active ? sv.y : 0;
         let act = !!multiTouchAct[actor.idx], sp = !!multiTouchSp[actor.idx];
         if (hRank === 0) {
           if (keys.KeyA) ix -= 1; if (keys.KeyD) ix += 1;
@@ -351,7 +390,6 @@ window.HH.MINIGAMES = (() => {
             const dx = pointer.x - actor.x, dy = pointer.y - actor.y, d = Math.hypot(dx, dy);
             if (d > 14) { ix = dx / d; iy = dy / d; }
           }
-          // If only 1 human is playing, allow Arrow keys for P1 too!
           if (humanSlotOrder.length === 1) {
             if (keys.ArrowLeft) ix -= 1; if (keys.ArrowRight) ix += 1;
             if (keys.ArrowUp) iy -= 1; if (keys.ArrowDown) iy += 1;
@@ -372,8 +410,7 @@ window.HH.MINIGAMES = (() => {
           if (keys.KeyR) act = true;
           if (keys.KeyY) sp = true;
         } else {
-          // Humans #5–#8: direct touch D-pad steering if pressed, otherwise smart auto-steer + dedicated 5/6/7/8 & touch buttons!
-          if (!ix && !iy) {
+          if (!sv.active) {
             const st = aiSteer();
             ix = st.ix; iy = st.iy;
           }
