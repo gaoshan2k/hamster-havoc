@@ -425,6 +425,7 @@ window.HH.MINIGAMES_MEGA = (() => {
           ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
         }
 
+        window.HH.DECOR?.draw(ctx, 'ninjadojo', g.W, g.H, performance.now() / 1000);
         // Cherry blossom wind petals
         ctx.fillStyle = 'rgba(249,168,212,0.65)';
         for (const p of petals) { ctx.beginPath(); ctx.ellipse(p.x, p.y, p.s * 1.5, p.s * 0.7, 0.4, 0, Math.PI * 2); ctx.fill(); }
@@ -869,6 +870,7 @@ window.HH.MINIGAMES_MEGA = (() => {
         for (let gy = 0; gy <= MH; gy += 220) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(MW, gy); ctx.stroke(); }
         ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 6; ctx.strokeRect(18, 18, MW - 36, MH - 36);
 
+        window.HH.DECOR?.drawWorld(ctx, 'mechbrawl', MW, MH, performance.now() / 1000);
         // Mech-Repair Helipads & Nuclear Reactor Cooling Towers!
         for (const hp of helipads) {
           ctx.fillStyle = hp.cd <= 0 ? '#0c4a6e' : '#1e293b'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
@@ -1237,6 +1239,7 @@ window.HH.MINIGAMES_MEGA = (() => {
         bg.addColorStop(0, '#0f172a'); bg.addColorStop(0.5, '#1e1b4b'); bg.addColorStop(1, '#312e81');
         ctx.fillStyle = bg; ctx.fillRect(0, 0, g.W, g.H);
 
+        window.HH.DECOR?.draw(ctx, 'lavafloor', g.W, g.H, performance.now() / 1000);
         // Faint preview of the floor underneath for 3D depth!
         if (floor > 1) {
           ctx.save(); ctx.globalAlpha = 0.16;
@@ -1611,6 +1614,7 @@ window.HH.MINIGAMES_MEGA = (() => {
       draw() {
         const ctx = g.ctx;
         ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, g.W, g.H);
+        window.HH.DECOR?.draw(ctx, 'bomber', g.W, g.H, performance.now() / 1000);
         // Dungeon border frame
         ctx.fillStyle = '#334155';
         G.roundRect(ctx, OX - 10, OY - 10, COLS * CELL + 20, ROWS * CELL + 20, 12); ctx.fill();
@@ -1949,6 +1953,7 @@ window.HH.MINIGAMES_MEGA = (() => {
         for (let gx = 0; gx <= MW; gx += 90) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, MH); ctx.stroke(); }
         for (let gy = 0; gy <= MH; gy += 90) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(MW, gy); ctx.stroke(); }
 
+        window.HH.DECOR?.drawWorld(ctx, 'cyberdrift', MW, MH, performance.now() / 1000);
         // Draw Full Looping Neon Racetrack Ribbon!
         const traceLoop = () => {
           ctx.beginPath();
@@ -2296,6 +2301,7 @@ window.HH.MINIGAMES_MEGA = (() => {
           ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(74, y); ctx.moveTo(g.W - 74, y); ctx.lineTo(g.W, y); ctx.stroke();
         }
 
+        window.HH.DECOR?.draw(ctx, 'dragonclimb', g.W, g.H, performance.now() / 1000);
         // World-space Castle Layers
         ctx.save();
         ctx.translate(0, -camY);

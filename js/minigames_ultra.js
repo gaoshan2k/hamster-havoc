@@ -329,6 +329,7 @@ window.HH.MINIGAMES_ULTRA = (() => {
         for (let y = 0; y <= MH; y += 100) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(MW, y); ctx.stroke(); }
         ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 8; ctx.strokeRect(4, 4, MW - 8, MH - 8);
 
+        window.HH.DECOR?.drawWorld(ctx, 'tanks', MW, MH, now / 1000);
         // Shrinking Plasma Storm Ring
         ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 8; ctx.setLineDash([20, 14]);
         ctx.beginPath(); ctx.arc(MW / 2, MH / 2, stormR, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
@@ -714,6 +715,7 @@ window.HH.MINIGAMES_ULTRA = (() => {
         ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 6; ctx.strokeRect(4, 4, MW - 8, MH - 8);
 
         if (supply.active) { ctx.fillStyle = '#eab308'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; G.roundRect(ctx, supply.x - 18, supply.y - 18, 36, 36, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#18181b'; ctx.font = '900 11px monospace'; ctx.textAlign = 'center'; ctx.fillText('LVL+', supply.x, supply.y + 4); }
+        window.HH.DECOR?.drawWorld(ctx, 'zombies', MW, MH, now / 1000);
         // Tesla Coil Towers & Explosive Radioactive Cheese-Vats!
         teslas.forEach(tl => {
           ctx.fillStyle = tl.activeT > 0 ? '#0369a1' : '#1e293b';
@@ -977,6 +979,7 @@ window.HH.MINIGAMES_ULTRA = (() => {
         ctx.beginPath(); ctx.ellipse(MW / 2, MH / 2, MW * 0.42, MH * 0.4, 0, 0, Math.PI * 2); ctx.stroke();
         ctx.strokeStyle = '#f97316'; ctx.lineWidth = 10; ctx.strokeRect(5, 5, MW - 10, MH - 10);
 
+        window.HH.DECOR?.drawWorld(ctx, 'derby', MW, MH, now / 1000);
         // Spinning Crusher Bumper Pillars & Nitro Fuel Depots!
         crushers.forEach(cr => {
           ctx.save(); ctx.translate(cr.x, cr.y); ctx.rotate(now / 260);
@@ -1316,6 +1319,7 @@ window.HH.MINIGAMES_ULTRA = (() => {
           ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2); ctx.arc(c.x + c.r * 0.7, c.y + 8, c.r * 0.72, 0, Math.PI * 2); ctx.fill();
         });
 
+        window.HH.DECOR?.drawWorld(ctx, 'dogfight', MW, MH, now / 1000);
         // Floating Sky-Island Fortresses with Spinning Anti-Air Radar Dishes!
         islands.forEach(isl => {
           ctx.fillStyle = '#15803d'; ctx.strokeStyle = '#78350f'; ctx.lineWidth = 6;

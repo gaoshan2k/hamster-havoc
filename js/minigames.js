@@ -626,6 +626,7 @@ window.HH.MINIGAMES = (() => {
         const bg = ctx.createRadialGradient(cx, cy, 40, cx, cy, 560);
         bg.addColorStop(0, '#161b2e'); bg.addColorStop(1, '#06080f');
         ctx.fillStyle = bg; ctx.fillRect(0, 0, g.W, g.H);
+        window.HH.DECOR?.draw(ctx, 'smash', g.W, g.H, now / 1000);
 
         ctx.fillStyle = 'rgba(255,255,255,0.22)';
         for (let i = 0; i < 28; i++) ctx.fillRect((i * 97) % g.W, (i * 59) % g.H, 2, 2);
@@ -929,6 +930,7 @@ window.HH.MINIGAMES = (() => {
         for (let x = 45; x < g.W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, g.H); ctx.stroke(); }
         for (let y = 60; y < g.H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(g.W, y); ctx.stroke(); }
 
+        window.HH.DECOR?.draw(ctx, 'boss', g.W, g.H, now / 1000);
         // Laser Sweep
         const cyc = (DURATION - timeLeft) % 4.8;
         const lFire = cyc > 2.3 && cyc < 3.9, lWarn = cyc > 1.3 && cyc <= 2.3;
@@ -1210,6 +1212,7 @@ window.HH.MINIGAMES = (() => {
         const bg = ctx.createLinearGradient(0, 0, 0, g.H); bg.addColorStop(0, '#160e16'); bg.addColorStop(1, '#3b150e');
         ctx.fillStyle = bg; ctx.fillRect(0, 0, g.W, g.H);
 
+        window.HH.DECOR?.draw(ctx, 'obby', g.W, g.H, now / 1000);
         // Parallax Volcano Mountains
         ctx.fillStyle = '#261214';
         for (let i = 0; i < 4; i++) {
@@ -1516,6 +1519,7 @@ window.HH.MINIGAMES = (() => {
       draw(now) {
         const ctx = g.ctx;
         ctx.fillStyle = finalLapDone ? '#240f26' : '#111322'; ctx.fillRect(0, 0, g.W, g.H);
+        window.HH.DECOR?.draw(ctx, 'wheel', g.W, g.H, now / 1000);
 
         ctx.fillStyle = skyT > 0 ? 'rgba(56,189,248,0.22)' : 'rgba(56,189,248,0.08)';
         ctx.fillRect(0, SKY_Y - 22, g.W, 44);
@@ -1784,6 +1788,7 @@ window.HH.MINIGAMES = (() => {
       draw(now) {
         const ctx = g.ctx;
         ctx.fillStyle = '#0d1322'; ctx.fillRect(0, 0, g.W, g.H);
+        window.HH.DECOR?.draw(ctx, 'heist', g.W, g.H, now / 1000);
         if (carrying > 0 && Math.floor(now / 320) % 2 === 0) {
           ctx.fillStyle = 'rgba(239,68,68,0.07)'; ctx.fillRect(0, 0, g.W, g.H);
         }
@@ -2114,6 +2119,7 @@ window.HH.MINIGAMES = (() => {
         }
 
         // Ground Skate Deck
+        window.HH.DECOR?.draw(ctx, 'ufo', g.W, g.H, now / 1000);
         ctx.fillStyle = '#1e293b'; ctx.fillRect(0, GROUND_Y + 20, g.W, g.H - GROUND_Y);
         ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
         ctx.beginPath(); ctx.moveTo(0, GROUND_Y + 20); ctx.lineTo(g.W, GROUND_Y + 20); ctx.stroke();

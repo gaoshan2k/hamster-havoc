@@ -286,6 +286,7 @@ window.HH.MINIGAMES_EXTRA = (() => {
           ctx.lineTo(g.W, g.H); ctx.closePath(); ctx.fill();
         }
 
+        window.HH.DECOR?.draw(ctx, 'pirate', g.W, g.H, t);
         // Swirling Ocean Whirlpools + Floating Sea-Fort Cannon Towers!
         whirlpools.forEach(wp => {
           ctx.save(); ctx.translate(wp.x, wp.y); ctx.rotate(t * 3.5);
@@ -622,6 +623,7 @@ window.HH.MINIGAMES_EXTRA = (() => {
         ctx.beginPath(); ctx.arc(g.W / 2, g.H / 2 + 20, 75, 0, Math.PI * 2); ctx.stroke();
 
         if (rune.active) { ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(rune.x, rune.y + Math.sin(now / 160) * 5, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#18181b'; ctx.font = '900 12px monospace'; ctx.textAlign = 'center'; ctx.fillText('⚡', rune.x, rune.y + 5); }
+        window.HH.DECOR?.draw(ctx, 'gladiator', g.W, g.H, now / 1000);
         // Center Retractable Spike Trap Grate + 4 Marble Colosseum Pillars!
         ctx.save();
         ctx.fillStyle = spikesUp > 0 ? '#991b1b' : spikeTimer < 1.1 ? '#7c2d12' : '#334155';
@@ -952,6 +954,7 @@ window.HH.MINIGAMES_EXTRA = (() => {
           ctx.fillRect(sx, sy, 2 + (i % 3), 2);
         }
 
+        window.HH.DECOR?.draw(ctx, 'jetpack', g.W, g.H, t);
         // Glowing Hyper Warp-Ring Gates & Defense Satellite Turrets!
         warpRings.forEach(wr => {
           ctx.strokeStyle = wr.cd <= 0 ? '#38bdf8' : 'rgba(148,163,184,0.35)'; ctx.lineWidth = 6;
@@ -1283,6 +1286,7 @@ window.HH.MINIGAMES_EXTRA = (() => {
         bg.addColorStop(0, '#160b24'); bg.addColorStop(1, '#360c14');
         ctx.fillStyle = bg; ctx.fillRect(0, 0, g.W, g.H);
 
+        window.HH.DECOR?.draw(ctx, 'dungeon', g.W, g.H, now / 1000);
         // Pinball Cabinet Frame
         ctx.fillStyle = '#11131f'; ctx.strokeStyle = '#f97316'; ctx.lineWidth = 6;
         G.roundRect(ctx, LEFT, TOP, RIGHT - LEFT, BOT - TOP, 26); ctx.fill(); ctx.stroke();
