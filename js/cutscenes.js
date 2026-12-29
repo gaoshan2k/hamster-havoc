@@ -594,6 +594,49 @@ window.HH.CUTSCENE = (() => {
         ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(450 + (act === 3 ? at * 280 : 0), 265, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         if (act === 3 && at > 0.4) G.drawStarburst(ctx, 730, 265, 72, 'GOOOAAL!!', '#22c55e');
         drawSquad(360, players.length > 5 ? 0.8 : 1.0, el);
+      } else if (game.id === 'hoverboard') {
+        const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#090720'); bg.addColorStop(1, '#3b0764');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#38bdf8'; G.roundRect(ctx, 110, 315, 680, 14, 7); ctx.fill();
+        ctx.fillStyle = '#a855f7'; G.roundRect(ctx, 210, 225, 480, 12, 6); ctx.fill();
+        if (act >= 2) {
+          ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(680 - at * 180, 200, 22, 0, Math.PI * 2); ctx.fill();
+        }
+        if (act === 3 && at > 0.3) G.drawStarburst(ctx, 480, 200, 68, 'RAIL GRIND ×5!', '#facc15');
+        drawSquad(292, players.length > 5 ? 0.8 : 1.0, el, (i) => ({ y: 292 - Math.abs(Math.sin(el * 4.5 + i)) * 55, facing: 1 }));
+      } else if (game.id === 'wrestling') {
+        ctx.fillStyle = '#0c0a18'; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#1d4ed8'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 6;
+        G.roundRect(ctx, 120, 150, 660, 250, 16); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#facc15'; ctx.font = '900 32px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('⚡ THUNDER CAGE ⚡', W / 2, 280);
+        if (act === 3 && at > 0.3) G.drawStarburst(ctx, 450, 220, 74, 'CAGE SUPLEX!!', '#facc15');
+        drawSquad(345, players.length > 5 ? 0.8 : 1.0, el, (i) => ({ y: 345 - Math.abs(Math.sin(el * 6 + i)) * 48 }));
+      } else if (game.id === 'glider') {
+        const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#431407'); bg.addColorStop(1, '#f97316');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = 'rgba(250,204,21,0.28)'; ctx.fillRect(395, 80, 110, H - 80);
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 7; ctx.beginPath(); ctx.ellipse(640, 250, 18, 42, 0, 0, Math.PI * 2); ctx.stroke();
+        if (act === 3 && at > 0.3) G.drawStarburst(ctx, 640, 210, 68, 'WING NITRO!!', '#facc15');
+        drawSquad(280, players.length > 5 ? 0.8 : 1.0, el, (i) => ({ y: 280 - Math.sin(el * 3.8 + i) * 55, facing: 1 }));
+      } else if (game.id === 'paintball') {
+        ctx.fillStyle = '#090c18'; ctx.fillRect(0, 0, W, H);
+        for (let r = 0; r < 5; r++) for (let c = 0; c < 9; c++) {
+          ctx.fillStyle = (r + c) % 2 === 0 ? 'rgba(56,189,248,0.45)' : 'rgba(244,63,94,0.38)';
+          G.roundRect(ctx, 90 + c * 80, 110 + r * 62, 74, 56, 8); ctx.fill();
+        }
+        if (act === 3 && at > 0.3) G.drawStarburst(ctx, 450, 240, 74, 'PAINT BOMB!!', '#38bdf8');
+        drawSquad(345, players.length > 5 ? 0.8 : 1.0, el);
+      } else if (game.id === 'treasuresub') {
+        const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0c4a6e'); bg.addColorStop(1, '#020617');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#eab308'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.ellipse(450, 140, 64, 34, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 24; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(680, H); ctx.quadraticCurveTo(640, 320, 740, 290); ctx.stroke();
+        ctx.font = '38px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('👑  💰  🦪', 450, 410);
+        if (act === 3 && at > 0.3) G.drawStarburst(ctx, 450, 270, 68, 'SONIC STUN!!', '#38bdf8');
+        drawSquad(355, players.length > 5 ? 0.8 : 1.0, el);
       }
 
       // 3-Character Squad Comic Dialogue Bubbles across Acts 1, 2 & 3!

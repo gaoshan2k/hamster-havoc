@@ -56,6 +56,7 @@ window.HH.MINIGAMES = (() => {
           <div class="flex items-center gap-2 min-w-0">
             <button id="btn-mg-pause" type="button" class="act-btn h-7 px-2.5 rounded-lg bg-[var(--muted)] border border-[var(--border)] text-[11px] font-black cursor-pointer shrink-0">⏸ Pause</button>
             <button id="btn-mg-fs" type="button" class="act-btn h-7 px-2.5 rounded-lg bg-[var(--muted)] border border-[var(--border)] text-[11px] font-black cursor-pointer shrink-0" title="Toggle Fullscreen Arena">⛶ Full</button>
+            <button id="btn-mg-orb" type="button" class="hidden act-btn h-7 px-2.5 rounded-lg bg-gradient-to-r from-[#facc15] to-[#f97316] text-[#18181b] text-[11px] font-black cursor-pointer shrink-0 animate-pulse">⚡ GRAB BONUS! (F)</button>
             <span class="text-[var(--muted-foreground)] font-semibold truncate">${game.controls}</span>
           </div>
           <div id="mg-btns" class="flex items-center gap-1.5 flex-wrap"></div>
@@ -68,6 +69,7 @@ window.HH.MINIGAMES = (() => {
     const ctx = cv.getContext('2d');
     const btnHost = document.getElementById('mg-btns');
     const pauseEl = document.getElementById('mg-pause');
+    const orbBtn = document.getElementById('btn-mg-orb');
     const particles = G.createParticles();
 
     let paused = false;
@@ -87,6 +89,53 @@ window.HH.MINIGAMES = (() => {
     document.getElementById('btn-mg-retry')?.addEventListener('click', () => { A.click(); if (onRetry) onRetry(); });
     document.getElementById('btn-mg-quit')?.addEventListener('click', () => { A.click(); if (onAbort) onAbort(); });
 
+    // Universal Mega-Arcade Upgrade Engine (Applies to ALL 30 Mini-Games!)
+    // 1) Live Fever Streak Multiplier (tracks score momentum & grants bonus points + speed lines!)
+    // 2) Live In-Arena Golden Power-Up Drops (click/tap orb, press F, or tap touchbar button!)
+    let feverMeter = 0;      // 0..100
+    let feverLvl = 0;        // 0=normal, 1=HOT ×1.5, 2=SUPER ×2, 3=🔥 FEVER ×3!
+    let feverBonusPts = 0;
+    let lastRawScore = 0;
+    let feverAnnounced = 0;
+    let powerOrb = null;     // { x, y, kind, icon, label, col, life, maxLife }
+    let orbSpawnCd = 4.8;
+    let orbsGrabbed = 0;
+
+    function claimPowerOrb() {
+      if (!powerOrb || ended || cdTimer > 0) return false;
+      const o = powerOrb;
+      powerOrb = null;
+      orbsGrabbed++;
+      orbBtn?.classList.add('hidden');
+      if (o.kind === 'star') {
+        starTimer = Math.max(starTimer, 4.5);
+        A.star();
+        particles.ring(o.x, o.y, '#facc15', 95, 0.38);
+        particles.text(o.x, o.y - 24, '🌟 MINI-STAR 4.5s!!', '#facc15', 19);
+      } else if (o.kind === 'shield') {
+        shields++;
+        A.shield();
+        particles.ring(o.x, o.y, '#38bdf8', 85, 0.35);
+        particles.text(o.x, o.y - 24, '🛡️ +1 MEGA SHIELD!', '#38bdf8', 18);
+      } else if (o.kind === 'gems') {
+        const pts = Math.round(45 * goldMult);
+        feverBonusPts += pts;
+        A.coin();
+        particles.burst(o.x, o.y, '#facc15', 22, 220);
+        particles.text(o.x, o.y - 24, `💎 JACKPOT +${pts}!`, '#4ade80', 19);
+      } else {
+        feverMeter = 100;
+        const pts = Math.round(30 * goldMult);
+        feverBonusPts += pts;
+        A.perfect();
+        particles.ring(o.x, o.y, '#f97316', 110, 0.4);
+        particles.text(o.x, o.y - 24, `🔥 INSTANT FEVER +${pts}!`, '#facc15', 20);
+      }
+      shake = Math.max(shake, 0.14);
+      return true;
+    }
+    orbBtn?.addEventListener('pointerdown', e => { e.preventDefault(); claimPowerOrb(); });
+
     // Shared input helper (maps client coordinates to logical 900x520 canvas coordinates!)
     const pointer = { x: W / 2, y: H / 2, down: false, active: false };
     function updatePointer(e) {
@@ -100,13 +149,21 @@ window.HH.MINIGAMES = (() => {
       if ((e.code === 'Escape' || e.code === 'KeyP') && !e.repeat && !ended) {
         e.preventDefault(); setPaused(!paused); return;
       }
+      if (e.code === 'KeyF' && !e.repeat && powerOrb) {
+        e.preventDefault(); claimPowerOrb(); return;
+      }
       keys[e.code] = true;
       if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
     };
     const onKU = e => { keys[e.code] = false; };
     window.addEventListener('keydown', onKD);
     window.addEventListener('keyup', onKU);
-    cv.addEventListener('pointerdown', e => { A.unlock(); pointer.down = true; updatePointer(e); });
+    cv.addEventListener('pointerdown', e => {
+      A.unlock(); pointer.down = true; updatePointer(e);
+      if (powerOrb && Math.hypot(pointer.x - powerOrb.x, pointer.y - powerOrb.y) < 54) {
+        claimPowerOrb();
+      }
+    });
     cv.addEventListener('pointermove', e => { updatePointer(e); });
     const onPU = () => { pointer.down = false; };
     window.addEventListener('pointerup', onPU);
@@ -132,11 +189,12 @@ window.HH.MINIGAMES = (() => {
     const api = {
       W, H, ctx, cv, btnHost, particles, keys, pointer,
       player, playerIdx, rivals, color, cls,
-      get moveMult() { return starTimer > 0 ? baseMoveMult * 1.28 : baseMoveMult; },
+      get moveMult() { return (starTimer > 0 ? baseMoveMult * 1.28 : baseMoveMult) * (feverLvl >= 3 ? 1.09 : 1); },
       cdMult, dmgMult, goldMult, diffMult, magnetOn, activeItem, scoreToBeat,
       getShields: () => shields,
       isStarActive: () => starTimer > 0,
       getStarTimer: () => starTimer,
+      getFeverLevel: () => feverLvl,
       shake: (s) => { shake = Math.max(shake, s); },
       hitstop: (s) => { hitstop = Math.max(hitstop, s); },
       tryShield: (x, y) => {
@@ -152,81 +210,116 @@ window.HH.MINIGAMES = (() => {
           particles.text(x, y - 24, 'SHIELD BLOCK!', '#38bdf8', 17);
           return true;
         }
+        feverMeter = Math.max(0, feverMeter - 32);
         player.fails++;
         return false;
       },
       drawHud: (score, timeLeft, totalTime, extraLeft = '') => {
+        // Track live scoring momentum across EVERY mini-game to drive Fever Bonus!
+        if (!ended && cdTimer <= 0 && score > lastRawScore) {
+          const gain = score - lastRawScore;
+          if (gain >= 4) {
+            feverMeter = Math.min(100, feverMeter + Math.min(24, gain * 0.48));
+            if (feverLvl >= 1) {
+              const mult = feverLvl === 3 ? 0.35 : feverLvl === 2 ? 0.20 : 0.10;
+              feverBonusPts += gain * mult;
+            }
+          }
+        }
+        lastRawScore = Math.max(0, score);
+        const totalDisplayScore = Math.floor(score + feverBonusPts);
+
         // Sleek in-canvas arcade HUD bar across top
         ctx.save();
-        ctx.fillStyle = 'rgba(10,12,20,0.82)';
-        G.roundRect(ctx, 14, 12, W - 28, 44, 12); ctx.fill();
-        ctx.strokeStyle = starTimer > 0 ? '#facc15' : 'rgba(255,255,255,0.14)'; ctx.lineWidth = starTimer > 0 ? 2.5 : 1.5; ctx.stroke();
+        ctx.fillStyle = 'rgba(10,12,20,0.86)';
+        G.roundRect(ctx, 14, 10, W - 28, 46, 12); ctx.fill();
+        ctx.strokeStyle = feverLvl >= 3 ? '#facc15' : starTimer > 0 ? '#facc15' : 'rgba(255,255,255,0.16)';
+        ctx.lineWidth = feverLvl >= 3 || starTimer > 0 ? 2.8 : 1.5; ctx.stroke();
 
         // Player tag
         ctx.fillStyle = color;
-        G.roundRect(ctx, 24, 20, 12, 28, 4); ctx.fill();
+        G.roundRect(ctx, 24, 19, 12, 28, 4); ctx.fill();
         ctx.fillStyle = '#ffffff'; ctx.font = '900 15px -apple-system, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-        ctx.fillText(player.name, 44, 34);
+        ctx.fillText(player.name, 44, 33);
 
-        let rx = 44 + ctx.measureText(player.name).width + 12;
+        let rx = 44 + ctx.measureText(player.name).width + 10;
         if (starTimer > 0) {
-          ctx.fillStyle = '#eab308'; G.roundRect(ctx, rx, 22, 66, 24, 6); ctx.fill();
-          ctx.fillStyle = '#18181b'; ctx.font = '900 11px monospace'; ctx.fillText(`🌟${starTimer.toFixed(1)}s`, rx + 6, 34);
-          rx += 72;
+          ctx.fillStyle = '#eab308'; G.roundRect(ctx, rx, 21, 64, 24, 6); ctx.fill();
+          ctx.fillStyle = '#18181b'; ctx.font = '900 11px monospace'; ctx.fillText(`🌟${starTimer.toFixed(1)}s`, rx + 5, 33);
+          rx += 70;
         }
         if (shields > 0) {
-          ctx.fillStyle = '#2563eb'; G.roundRect(ctx, rx, 22, 58, 24, 6); ctx.fill();
-          ctx.fillStyle = '#fff'; ctx.font = '800 12px monospace'; ctx.fillText(`🛡️×${shields}`, rx + 7, 34);
-          rx += 64;
+          ctx.fillStyle = '#2563eb'; G.roundRect(ctx, rx, 21, 56, 24, 6); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = '800 12px monospace'; ctx.fillText(`🛡️×${shields}`, rx + 6, 33);
+          rx += 62;
+        }
+        if (feverLvl >= 1) {
+          const fCol = feverLvl >= 3 ? '#f97316' : feverLvl === 2 ? '#a855f7' : '#0284c7';
+          const fTxt = feverLvl >= 3 ? '🔥FEVER' : feverLvl === 2 ? '⚡HOT×2' : '✨×1.5';
+          ctx.fillStyle = fCol; G.roundRect(ctx, rx, 21, 66, 24, 6); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = '900 11px monospace'; ctx.fillText(fTxt, rx + 5, 33);
+          rx += 72;
         }
         if (activeItem === 'double') {
-          ctx.fillStyle = '#d97706'; G.roundRect(ctx, rx, 22, 52, 24, 6); ctx.fill();
-          ctx.fillStyle = '#fff'; ctx.font = '800 12px monospace'; ctx.fillText('⚡2×', rx + 7, 34);
-          rx += 58;
+          ctx.fillStyle = '#d97706'; G.roundRect(ctx, rx, 21, 48, 24, 6); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = '800 12px monospace'; ctx.fillText('⚡2×', rx + 6, 33);
+          rx += 54;
         }
-        if (extraLeft) {
-          ctx.fillStyle = '#facc15'; ctx.font = '800 13px ui-monospace, monospace';
-          ctx.fillText(extraLeft, rx + 4, 34);
+        if (extraLeft && rx < W / 2 - 125) {
+          ctx.fillStyle = '#facc15'; ctx.font = '800 12px ui-monospace, monospace';
+          ctx.fillText(extraLeft, rx + 4, 33);
         }
 
-        // Center Timer Bar
-        const bw = 220, bx = W / 2 - bw / 2;
-        ctx.fillStyle = 'rgba(255,255,255,0.14)'; G.roundRect(ctx, bx, 26, bw, 14, 7); ctx.fill();
+        // Center Timer Bar + Live Fever Progress Thin Underline
+        const bw = 216, bx = W / 2 - bw / 2;
+        ctx.fillStyle = 'rgba(255,255,255,0.14)'; G.roundRect(ctx, bx, 21, bw, 15, 7); ctx.fill();
         const frac = Math.max(0, Math.min(1, timeLeft / totalTime));
         ctx.fillStyle = timeLeft < 5 ? '#ef4444' : color;
-        G.roundRect(ctx, bx, 26, bw * frac, 14, 7); ctx.fill();
+        G.roundRect(ctx, bx, 21, bw * frac, 15, 7); ctx.fill();
         ctx.fillStyle = '#ffffff'; ctx.font = '900 12px ui-monospace, monospace'; ctx.textAlign = 'center';
-        ctx.fillText(`${Math.max(0, timeLeft).toFixed(1)}s`, W / 2, 33.5);
+        ctx.fillText(`${Math.max(0, timeLeft).toFixed(1)}s`, W / 2, 28.5);
+        // Fever Hype Bar directly underneath timer
+        ctx.fillStyle = 'rgba(255,255,255,0.12)'; G.roundRect(ctx, bx, 41, bw, 6, 3); ctx.fill();
+        ctx.fillStyle = feverLvl >= 3 ? '#facc15' : feverLvl === 2 ? '#c084fc' : '#38bdf8';
+        G.roundRect(ctx, bx, 41, bw * (feverMeter / 100), 6, 3); ctx.fill();
 
         // Right Score + Beat Badge
         ctx.textAlign = 'right';
-        ctx.fillStyle = '#facc15'; ctx.font = '900 20px ui-monospace, monospace';
-        ctx.fillText(`${Math.floor(score)} PTS`, W - 26, 34);
+        ctx.fillStyle = feverLvl >= 3 ? '#fde047' : '#facc15'; ctx.font = '900 20px ui-monospace, monospace';
+        ctx.fillText(`${totalDisplayScore} PTS`, W - 24, 33);
 
         if (scoreToBeat !== null && scoreToBeat !== undefined && scoreToBeat > 0) {
-          const eff = activeItem === 'double' ? Math.floor(score) * 2 : Math.floor(score);
-          const ahead = eff > scoreToBeat;
-          ctx.fillStyle = ahead ? '#22c55e' : '#94a3b8';
+          const eff = activeItem === 'double' ? totalDisplayScore * 2 : totalDisplayScore;
+          const delta = eff - scoreToBeat;
+          ctx.fillStyle = delta > 0 ? '#4ade80' : '#94a3b8';
           ctx.font = '800 12px ui-monospace, monospace';
-          ctx.fillText(ahead ? `AHEAD! (${scoreToBeat})` : `BEAT ${scoreToBeat}`, W - 140, 34);
+          ctx.fillText(delta > 0 ? `+${delta} AHEAD!` : `BEAT ${scoreToBeat}`, W - 142, 33);
         }
         ctx.restore();
       },
       finishGame: (score, detail) => {
         if (ended) return;
         ended = true;
+        orbBtn?.classList.add('hidden');
+        powerOrb = null;
         A.finish();
+        for (let i = 0; i < 4; i++) {
+          particles.burst(180 + i * 180, 260, ['#facc15', '#38bdf8', '#4ade80', '#f472b6'][i], 14, 240);
+        }
         finishBannerT = 1.25;
-        finishPayload = { value: Math.max(0, Math.floor(score)), detail };
+        const totalFinal = Math.max(0, Math.floor(score + feverBonusPts));
+        const bonusNote = feverBonusPts >= 8 ? ` · 🔥+${Math.floor(feverBonusPts)} Fever` : '';
+        finishPayload = { value: totalFinal, detail: `${detail || ''}${bonusNote}` };
       }
     };
 
-    // Instantiate the chosen mini-game module (6 Core + 4 Extra + 4 Ultra + 6 Mega = 20 Games!)
+    // Instantiate the chosen mini-game module (6 Core + 4 Extra + 4 Ultra + 6 Mega + 5 v25 + 5 v30 = 30 Games!)
     let gameCtrl;
     const EX = window.HH.MINIGAMES_EXTRA || {};
     const UL = window.HH.MINIGAMES_ULTRA || {};
     const MG = window.HH.MINIGAMES_MEGA || {};
     const V25 = window.HH.MINIGAMES_V25 || {};
+    const V30 = window.HH.MINIGAMES_V30 || {};
     switch (game.id) {
       case 'smash':       gameCtrl = createBattleBallSmash(api); break;
       case 'boss':        gameCtrl = createRoboCatBoss(api); break;
@@ -253,6 +346,11 @@ window.HH.MINIGAMES = (() => {
       case 'sub':         gameCtrl = V25.createDeepSeaSub(api); break;
       case 'snowboard':   gameCtrl = V25.createAvalancheSnowboard(api); break;
       case 'spaceball':   gameCtrl = V25.createSpaceSoccer(api); break;
+      case 'hoverboard':  gameCtrl = V30.createHoverboardCanyon(api); break;
+      case 'wrestling':   gameCtrl = V30.createThunderWrestling(api); break;
+      case 'glider':      gameCtrl = V30.createVolcanoGlider(api); break;
+      case 'paintball':   gameCtrl = V30.createNeonPaintball(api); break;
+      case 'treasuresub': gameCtrl = V30.createKrakenHeist(api); break;
     }
 
     let lastTs = performance.now();
@@ -276,6 +374,7 @@ window.HH.MINIGAMES = (() => {
         }
         if (cdTimer <= 0) {
           goBannerT = 0.75; A.countdown(true);
+          particles.burst(W / 2, H / 2, '#4ade80', 18, 220);
           if (starTimer > 0) A.star();
         }
         playDt = 0; // freeze actors during countdown
@@ -296,27 +395,97 @@ window.HH.MINIGAMES = (() => {
       if (goBannerT > 0) goBannerT -= rawDt;
       if (playDt > 0) {
         if (starTimer > 0) starTimer = Math.max(0, starTimer - playDt);
+
+        // Update Universal Fever Streak decay & level announcements
+        if (!ended) {
+          feverMeter = Math.max(0, feverMeter - playDt * (feverLvl >= 3 ? 8.5 : 5.5));
+          const nextLvl = feverMeter >= 82 ? 3 : feverMeter >= 52 ? 2 : feverMeter >= 26 ? 1 : 0;
+          if (nextLvl > feverLvl && nextLvl === 3 && feverAnnounced < 3) {
+            feverAnnounced = 3;
+            A.perfect();
+            particles.text(W / 2, 118, '🔥 FEVER MODE ACTIVATED!! 🔥', '#facc15', 22);
+          }
+          if (nextLvl < 2) feverAnnounced = 0;
+          feverLvl = nextLvl;
+
+          // Spawn Live Golden Arcade Power-Up Orbs across ALL 30 mini-games!
+          if (!powerOrb) {
+            orbSpawnCd -= playDt;
+            if (orbSpawnCd <= 0) {
+              orbSpawnCd = 6.2 + Math.random() * 2.2;
+              const kinds = [
+                { kind: 'gems',   icon: '💎', label: '+45',    col: '#4ade80' },
+                { kind: 'star',   icon: '🌟', label: 'STAR',   col: '#facc15' },
+                { kind: 'shield', icon: '🛡️', label: 'SHIELD', col: '#38bdf8' },
+                { kind: 'fever',  icon: '🔥', label: 'FEVER',  col: '#f97316' }
+              ];
+              const pick = kinds[Math.floor(Math.random() * kinds.length)];
+              powerOrb = {
+                ...pick,
+                x: 130 + Math.random() * (W - 260),
+                y: 120 + Math.random() * (H - 210),
+                life: 5.2, maxLife: 5.2
+              };
+              orbBtn?.classList.remove('hidden');
+            }
+          } else {
+            powerOrb.life -= playDt;
+            if (powerOrb.life <= 0) {
+              powerOrb = null;
+              orbBtn?.classList.add('hidden');
+            }
+          }
+        }
+
         gameCtrl.update(playDt, now);
         particles.update(playDt);
       }
 
-      // Render frame with screen shake
+      // Render frame with screen shake + universal Fever/Spotlight FX + Live Golden Orb!
       ctx.save();
       if (shake > 0) ctx.translate((Math.random() - 0.5) * shake * 32, (Math.random() - 0.5) * shake * 26);
       gameCtrl.draw(now);
+      if (window.HH.DECORATIONS && window.HH.DECORATIONS.drawArcadeUpgradeFX) {
+        window.HH.DECORATIONS.drawArcadeUpgradeFX(ctx, W, H, now / 1000, feverLvl);
+      }
+      if (powerOrb) {
+        const t = now / 1000;
+        const bob = Math.sin(t * 7) * 5;
+        const ox = powerOrb.x, oy = powerOrb.y + bob;
+        ctx.save();
+        ctx.strokeStyle = powerOrb.col; ctx.lineWidth = 3.5;
+        ctx.globalAlpha = 0.55 + Math.sin(t * 11) * 0.35;
+        ctx.beginPath(); ctx.arc(ox, oy, 29 + Math.sin(t * 9) * 3, 0, Math.PI * 2); ctx.stroke();
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = 'rgba(15,23,42,0.88)';
+        ctx.beginPath(); ctx.arc(ox, oy, 23, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.font = '20px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(powerOrb.icon, ox, oy - 1);
+        ctx.fillStyle = '#facc15'; ctx.font = '900 9px monospace';
+        ctx.fillText(`CLICK / F · ${powerOrb.label}`, ox, oy + 32);
+        ctx.restore();
+      }
       particles.draw(ctx);
       ctx.restore();
 
       // Countdown / GO / FINISH Arcade Overlays
       if (cdTimer > 0) {
         const num = Math.max(1, Math.ceil(cdTimer / 0.7));
+        const pulse = 1 + ((cdTimer % 0.7) / 0.7) * 0.16;
         ctx.save();
         ctx.fillStyle = 'rgba(0,0,0,0.42)'; ctx.fillRect(0, 0, W, H);
+        ctx.translate(W / 2, H / 2); ctx.scale(pulse, pulse);
         ctx.font = '900 96px -apple-system, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.lineWidth = 10; ctx.strokeStyle = '#09090b'; ctx.strokeText(String(num), W / 2, H / 2);
-        ctx.fillStyle = '#facc15'; ctx.fillText(String(num), W / 2, H / 2);
+        ctx.lineWidth = 10; ctx.strokeStyle = '#09090b'; ctx.strokeText(String(num), 0, 0);
+        ctx.fillStyle = '#facc15'; ctx.fillText(String(num), 0, 0);
+        ctx.restore();
+        ctx.save();
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.font = '800 18px -apple-system, sans-serif'; ctx.fillStyle = '#ffffff';
         ctx.fillText(game.name.toUpperCase(), W / 2, H / 2 + 68);
+        ctx.font = '700 12px monospace'; ctx.fillStyle = '#7dd3fc';
+        ctx.fillText('🔥 SCORE FAST FOR FEVER MODE · CLICK / PRESS [F] TO GRAB GOLDEN BONUS ORBS!', W / 2, H / 2 + 94);
         ctx.restore();
       } else if (goBannerT > 0) {
         ctx.save();

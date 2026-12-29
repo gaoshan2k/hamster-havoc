@@ -6,10 +6,10 @@ window.HH.ANIMALS = (() => {
   // 12 Distinct Playable Animals — every animal unlocks its OWN unique 5 moves (LV 1 to LV 5)!
   const PLAYABLE = [
     {
-      id: 'dog', name: 'Dog', icon: '🐶', title: 'Loyal Pack Runner',
-      desc: 'Fast runner with booming Sonic Bark and pack-lunge power!',
+      id: 'dog', name: 'Dog', icon: '🐶', title: 'Loyal Pack Runner', canPounce: true, pounceMax: 28,
+      desc: 'Fast runner with chargeable Pounce, booming Sonic Bark, and pack-lunge power!',
       baseCoat: '#d97706', belly: '#fef3c7', earCol: '#92400e',
-      stats: { hp: 120, speed: 1.12, atk: 1.06 }, perk: '+12% Speed · Huge Bark Stun',
+      stats: { hp: 120, speed: 1.12, atk: 1.06 }, perk: '⚡ CHARGE POUNCE (28m) · +12% Speed',
       moves: [
         { id: 'm1', key: 'Space', label: 'Paw Swipe',     icon: '🐾', kind: 'melee',  unlockLvl: 1, cd: 0.42, cost: 4,  dmg: 22, color: '#facc15', desc: 'Fast paw swipe right in front of you!' },
         { id: 'm2', key: 'Q',     label: 'Pack Lunge',    icon: '⚡', kind: 'lunge',  unlockLvl: 2, cd: 2.1,  cost: 10, dmg: 38, color: '#38bdf8', desc: 'Rocket lunge forward with stun bite!' },
@@ -19,10 +19,10 @@ window.HH.ANIMALS = (() => {
       ]
     },
     {
-      id: 'cat', name: 'Cat', icon: '🐱', title: 'Shadow Claw Hunter',
-      desc: 'Lightning-fast scratches, high leaps, and razor claw combos!',
+      id: 'cat', name: 'Cat', icon: '🐱', title: 'Shadow Claw Hunter', canPounce: true, pounceMax: 34,
+      desc: 'Lightning-fast scratches, distance-controlled Pounce (34m), and razor claw combos!',
       baseCoat: '#f97316', belly: '#ffedd5', earCol: '#ea580c',
-      stats: { hp: 100, speed: 1.17, atk: 1.20 }, perk: '+20% Claw Power · High Leap',
+      stats: { hp: 100, speed: 1.17, atk: 1.20 }, perk: '⚡ CHARGE POUNCE (34m) · +20% Claw Power',
       moves: [
         { id: 'm1', key: 'Space', label: 'Razor Scratch', icon: '🐾', kind: 'melee',  unlockLvl: 1, cd: 0.36, cost: 4,  dmg: 26, color: '#facc15', desc: 'Twin razor claws slash super fast!' },
         { id: 'm2', key: 'Q',     label: 'Shadow Pounce', icon: '⚡', kind: 'lunge',  unlockLvl: 2, cd: 1.9,  cost: 9,  dmg: 42, color: '#38bdf8', desc: 'High 3D pounce leap slamming onto prey!' },
@@ -45,10 +45,10 @@ window.HH.ANIMALS = (() => {
       ]
     },
     {
-      id: 'fox', name: 'Fox', icon: '🦊', title: 'Clever Trickster',
-      desc: 'Ultra-fast sprinter with quick cooldowns and fiery tail moves!',
+      id: 'fox', name: 'Fox', icon: '🦊', title: 'Clever Trickster', canPounce: true, pounceMax: 30,
+      desc: 'Ultra-fast sprinter with chargeable Pounce (30m), quick cooldowns, and fiery tail moves!',
       baseCoat: '#ea580c', belly: '#fff7ed', earCol: '#1c1917',
-      stats: { hp: 105, speed: 1.19, atk: 1.10 }, perk: '25% Faster Move Cooldowns',
+      stats: { hp: 105, speed: 1.19, atk: 1.10 }, perk: '⚡ CHARGE POUNCE (30m) · 25% Faster CDs',
       moves: [
         { id: 'm1', key: 'Space', label: 'Quick Nip',     icon: '🐾', kind: 'melee',  unlockLvl: 1, cd: 0.34, cost: 4,  dmg: 21, color: '#facc15', desc: 'Snap-fast trickster fang strike!' },
         { id: 'm2', key: 'Q',     label: 'Mirage Dash',   icon: '⚡', kind: 'lunge',  unlockLvl: 2, cd: 1.7,  cost: 9,  dmg: 36, color: '#f97316', desc: 'Blazing sprint dash through foes!' },
@@ -58,10 +58,10 @@ window.HH.ANIMALS = (() => {
       ]
     },
     {
-      id: 'wolf', name: 'Wolf', icon: '🐺', title: 'Timber Apex Stalker',
-      desc: 'Heavy pack predator built to hunt Alpha Bosses!',
+      id: 'wolf', name: 'Wolf', icon: '🐺', title: 'Timber Apex Stalker', canPounce: true, pounceMax: 31,
+      desc: 'Heavy pack predator with chargeable Dire Pounce (31m) built to hunt Alpha Bosses!',
       baseCoat: '#64748b', belly: '#e2e8f0', earCol: '#334155',
-      stats: { hp: 130, speed: 1.11, atk: 1.22 }, perk: '+22% Bite Damage · Boss Hunter',
+      stats: { hp: 130, speed: 1.11, atk: 1.22 }, perk: '⚡ CHARGE POUNCE (31m) · +22% Bite',
       moves: [
         { id: 'm1', key: 'Space', label: 'Fang Bite',     icon: '🦷', kind: 'melee',  unlockLvl: 1, cd: 0.42, cost: 4,  dmg: 27, color: '#facc15', desc: 'Crushing timber wolf chomp!' },
         { id: 'm2', key: 'Q',     label: 'Dire Pounce',   icon: '⚡', kind: 'lunge',  unlockLvl: 2, cd: 2.1,  cost: 10, dmg: 45, color: '#38bdf8', desc: 'Long-range apex leap slam!' },
@@ -84,10 +84,10 @@ window.HH.ANIMALS = (() => {
       ]
     },
     {
-      id: 'jaguar', name: 'Jaguar', icon: '🐆', title: 'Jungle Apex',
-      desc: 'Golden spotted speed demon with the longest pounce in the wild!',
+      id: 'jaguar', name: 'Jaguar', icon: '🐆', title: 'Jungle Apex', canPounce: true, pounceMax: 38,
+      desc: 'Golden spotted speed demon with the longest chargeable Pounce (38m) in the wild!',
       baseCoat: '#eab308', belly: '#fef9c3', earCol: '#713f12',
-      stats: { hp: 112, speed: 1.20, atk: 1.22 }, perk: 'Longest Pounce · +22% Attack',
+      stats: { hp: 112, speed: 1.20, atk: 1.22 }, perk: '⚡ MAX POUNCE (38m) · +22% Attack',
       moves: [
         { id: 'm1', key: 'Space', label: 'Jungle Claw',   icon: '🐾', kind: 'melee',  unlockLvl: 1, cd: 0.36, cost: 4,  dmg: 26, color: '#facc15', desc: 'Rapid spotted predator strike!' },
         { id: 'm2', key: 'Q',     label: 'Canopy Leap',   icon: '⚡', kind: 'lunge',  unlockLvl: 2, cd: 1.9,  cost: 9,  dmg: 46, color: '#22c55e', desc: 'Ultra-long airborne pounce slam!' },
@@ -110,10 +110,10 @@ window.HH.ANIMALS = (() => {
       ]
     },
     {
-      id: 'raccoon', name: 'Raccoon', icon: '🦝', title: 'Midnight Bandit',
-      desc: 'Clever city-edge trickster with smoke clouds & bandit swipes!',
+      id: 'raccoon', name: 'Raccoon', icon: '🦝', title: 'Midnight Bandit', canPounce: true, pounceMax: 27,
+      desc: 'Clever city-edge trickster with chargeable Pounce (27m), smoke clouds & bandit swipes!',
       baseCoat: '#52525b', belly: '#e4e4e7', earCol: '#18181b',
-      stats: { hp: 110, speed: 1.15, atk: 1.12 }, perk: 'Sneaky City Survivor · Fast Spin',
+      stats: { hp: 110, speed: 1.15, atk: 1.12 }, perk: '⚡ CHARGE POUNCE (27m) · City Survivor',
       moves: [
         { id: 'm1', key: 'Space', label: 'Bandit Swipe',  icon: '🐾', kind: 'melee',  unlockLvl: 1, cd: 0.38, cost: 4,  dmg: 23, color: '#a1a1aa', desc: 'Quick masked-bandit claw swipe!' },
         { id: 'm2', key: 'Q',     label: 'Scramble Dash', icon: '⚡', kind: 'lunge',  unlockLvl: 2, cd: 1.9,  cost: 9,  dmg: 38, color: '#a855f7', desc: 'Zips through trouble in a flash!' },
@@ -149,10 +149,10 @@ window.HH.ANIMALS = (() => {
       ]
     },
     {
-      id: 'redpanda', name: 'Red Panda', icon: '🐼', title: 'Bamboo Acrobat',
-      desc: 'Fluffy reddish-orange acrobat with bouncy flips & emerald aura!',
+      id: 'redpanda', name: 'Red Panda', icon: '🐼', title: 'Bamboo Acrobat', canPounce: true, pounceMax: 29,
+      desc: 'Fluffy reddish-orange acrobat with chargeable Pounce (29m), flips & emerald aura!',
       baseCoat: '#c2410c', belly: '#18181b', earCol: '#ffffff',
-      stats: { hp: 112, speed: 1.16, atk: 1.12 }, perk: 'Acrobat Leap · Balanced Fighter',
+      stats: { hp: 112, speed: 1.16, atk: 1.12 }, perk: '⚡ CHARGE POUNCE (29m) · Acrobat Leap',
       moves: [
         { id: 'm1', key: 'Space', label: 'Bamboo Chop',   icon: '🎋', kind: 'melee',  unlockLvl: 1, cd: 0.38, cost: 4,  dmg: 24, color: '#4ade80', desc: 'Crisp martial-arts paw chop!' },
         { id: 'm2', key: 'Q',     label: 'Acrobat Flip',  icon: '⚡', kind: 'lunge',  unlockLvl: 2, cd: 1.9,  cost: 9,  dmg: 40, color: '#f97316', desc: 'High 3D somersault pounce!' },
@@ -214,10 +214,10 @@ window.HH.ANIMALS = (() => {
       ]
     },
     {
-      id: 'lion', name: 'Golden Lion', icon: '🦁', title: 'Canyon King',
-      desc: 'Mighty maned predator with earth-shaking roars & unstoppable pounces!',
+      id: 'lion', name: 'Golden Lion', icon: '🦁', title: 'Canyon King', canPounce: true, pounceMax: 35,
+      desc: 'Mighty maned predator with chargeable Pounce (35m) & earth-shaking roars!',
       baseCoat: '#d97706', belly: '#fef3c7', earCol: '#78350f',
-      stats: { hp: 145, speed: 1.14, atk: 1.26 }, perk: '145 HP · Colossal King Roar',
+      stats: { hp: 145, speed: 1.14, atk: 1.26 }, perk: '⚡ CHARGE POUNCE (35m) · 145 HP',
       moves: [
         { id: 'm1', key: 'Space', label: 'Lion Mauler',   icon: '🐾', kind: 'melee',  unlockLvl: 1, cd: 0.40, cost: 4,  dmg: 29, color: '#f59e0b', desc: 'Crushing heavy lion paw strike!' },
         { id: 'm2', key: 'Q',     label: 'Savanna Leap',  icon: '⚡', kind: 'lunge',  unlockLvl: 2, cd: 2.0,  cost: 10, dmg: 47, color: '#fbbf24', desc: 'Mighty golden canyon pounce!' },
@@ -227,10 +227,10 @@ window.HH.ANIMALS = (() => {
       ]
     },
     {
-      id: 'stag', name: 'Forest Stag', icon: '🦌', title: 'Antlered Sprinter',
-      desc: 'Graceful woodland elk with branching antlers, blazing speed & spirit leaps!',
+      id: 'stag', name: 'Forest Stag', icon: '🦌', title: 'Antlered Sprinter', canPounce: true, pounceMax: 33,
+      desc: 'Graceful woodland elk with chargeable Spirit Leap (33m), antlers & blazing speed!',
       baseCoat: '#92400e', belly: '#fde68a', earCol: '#451a03',
-      stats: { hp: 135, speed: 1.24, atk: 1.15 }, perk: '+24% Sprint · High Antler Leap',
+      stats: { hp: 135, speed: 1.24, atk: 1.15 }, perk: '⚡ CHARGE POUNCE (33m) · +24% Sprint',
       moves: [
         { id: 'm1', key: 'Space', label: 'Antler Gore',   icon: '🦌', kind: 'melee',  unlockLvl: 1, cd: 0.38, cost: 4,  dmg: 25, color: '#4ade80', desc: 'Sweeping branching-antler strike!' },
         { id: 'm2', key: 'Q',     label: 'Forest Charge', icon: '⚡', kind: 'lunge',  unlockLvl: 2, cd: 1.9,  cost: 9,  dmg: 44, color: '#22c55e', desc: 'Unstoppable woodland bull-charge!' },
@@ -240,10 +240,10 @@ window.HH.ANIMALS = (() => {
       ]
     },
     {
-      id: 'dolphin', name: 'Dolphin', icon: '🐬', title: 'Ocean Sonar Speedster', isAquatic: true,
-      desc: 'Fastest underwater diver! Breathes infinitely underwater & blasts enemies with Sonar!',
+      id: 'dolphin', name: 'Dolphin', icon: '🐬', title: 'Ocean Sonar Speedster', isAquatic: true, isOceanOnly: true,
+      desc: 'Fastest underwater diver! Shoots water jets & breathes infinitely in water — suffocates if stranded on land!',
       baseCoat: '#38bdf8', belly: '#e0f2fe', earCol: '#0284c7',
-      stats: { hp: 125, speed: 1.24, atk: 1.15 }, perk: '🫧 NEVER DROWNS · Fastest Ocean Swim',
+      stats: { hp: 125, speed: 1.24, atk: 1.15 }, perk: '🌊 OCEAN ONLY · 💦 Water Jet · Fastest Swim',
       moves: [
         { id: 'm1', key: 'Space', label: 'Tail Whip',     icon: '🐬', kind: 'melee',  unlockLvl: 1, cd: 0.34, cost: 4,  dmg: 25, color: '#38bdf8', desc: 'Lightning underwater fluke slap!' },
         { id: 'm2', key: 'Q',     label: 'Aqua Torpedo',  icon: '🌊', kind: 'lunge',  unlockLvl: 2, cd: 1.75, cost: 9,  dmg: 44, color: '#0ea5e9', desc: 'Jet-speed deep-sea torpedo lunge!' },
@@ -253,10 +253,10 @@ window.HH.ANIMALS = (() => {
       ]
     },
     {
-      id: 'shark', name: 'Great White Shark', icon: '🦈', title: 'Abyssal Apex Predator', isAquatic: true,
-      desc: 'Colossal deep-sea hunter! Infinite underwater breath & razor-jaw ambush power!',
+      id: 'shark', name: 'Great White Shark', icon: '🦈', title: 'Abyssal Apex Predator', isAquatic: true, isOceanOnly: true,
+      desc: 'Colossal deep-sea hunter! Shoots water blasts & rules the ocean — must stay in water or suffocates on land!',
       baseCoat: '#64748b', belly: '#f8fafc', earCol: '#334155',
-      stats: { hp: 160, speed: 1.18, atk: 1.30 }, perk: '🫧 NEVER DROWNS · Highest Bite Power',
+      stats: { hp: 160, speed: 1.18, atk: 1.30 }, perk: '🌊 OCEAN ONLY · 💦 Water Jet · Apex Bite',
       moves: [
         { id: 'm1', key: 'Space', label: 'Jaws Chomp',    icon: '🦈', kind: 'melee',  unlockLvl: 1, cd: 0.38, cost: 4,  dmg: 32, color: '#94a3b8', desc: 'Crushing Great White bite!' },
         { id: 'm2', key: 'Q',     label: 'Torpedo Bite',  icon: '⚡', kind: 'lunge',  unlockLvl: 2, cd: 1.9,  cost: 10, dmg: 52, color: '#38bdf8', desc: 'High-speed underwater shark charge!' },
@@ -266,10 +266,10 @@ window.HH.ANIMALS = (() => {
       ]
     },
     {
-      id: 'turtle', name: 'Sea Turtle', icon: '🐢', title: 'Armored Reef Diver', isAquatic: true,
-      desc: 'Ancient armored ocean voyager! Never drowns & shrugs off deep-sea attacks!',
+      id: 'turtle', name: 'Sea Turtle', icon: '🐢', title: 'Armored Reef Diver', isAquatic: true, isOceanOnly: true,
+      desc: 'Ancient armored ocean voyager! Shoots water jets & rules the sea — suffocates if left too long on dry land!',
       baseCoat: '#15803d', belly: '#fde68a', earCol: '#14532d',
-      stats: { hp: 175, speed: 1.06, atk: 1.14 }, perk: '🫧 NEVER DROWNS · 175 Armored HP',
+      stats: { hp: 175, speed: 1.06, atk: 1.14 }, perk: '🌊 OCEAN ONLY · 💦 Water Jet · 175 HP',
       moves: [
         { id: 'm1', key: 'Space', label: 'Shell Bash',    icon: '🐢', kind: 'melee',  unlockLvl: 1, cd: 0.42, cost: 4,  dmg: 26, color: '#4ade80', desc: 'Heavy armored carapace slam!' },
         { id: 'm2', key: 'Q',     label: 'Current Dash',  icon: '🌊', kind: 'lunge',  unlockLvl: 2, cd: 2.0,  cost: 9,  dmg: 42, color: '#22c55e', desc: 'Rides the ocean jetstream forward!' },
@@ -279,10 +279,10 @@ window.HH.ANIMALS = (() => {
       ]
     },
     {
-      id: 'octopus', name: 'Deep Octopus', icon: '🐙', title: 'Abyssal Ink Trickster', isAquatic: true,
-      desc: 'Eight-armed underwater master! Infinite breath, jet dashes & blinding Ink Clouds!',
+      id: 'octopus', name: 'Deep Octopus', icon: '🐙', title: 'Abyssal Ink Trickster', isAquatic: true, isOceanOnly: true,
+      desc: 'Eight-armed ocean master! Fires pressurized water jets & ink clouds — suffocates if stranded on dry land!',
       baseCoat: '#9333ea', belly: '#e9d5ff', earCol: '#581c87',
-      stats: { hp: 132, speed: 1.18, atk: 1.20 }, perk: '🫧 NEVER DROWNS · Blinding Ink Stun',
+      stats: { hp: 132, speed: 1.18, atk: 1.20 }, perk: '🌊 OCEAN ONLY · 💦 Water Jet · Ink Stun',
       moves: [
         { id: 'm1', key: 'Space', label: 'Tentacle Whip', icon: '🐙', kind: 'melee',  unlockLvl: 1, cd: 0.36, cost: 4,  dmg: 27, color: '#c084fc', desc: 'Multi-arm tentacle lash!' },
         { id: 'm2', key: 'Q',     label: 'Jet Propulsion',icon: '💨', kind: 'lunge',  unlockLvl: 2, cd: 1.85, cost: 9,  dmg: 44, color: '#a855f7', desc: 'Rocket-jet underwater propulsion dash!' },

@@ -142,7 +142,7 @@ window.HH = window.HH || {};
           </div>
 
           <div class="space-y-2 pt-2 border-t border-[var(--border)]">
-            <div class="text-xs font-black uppercase tracking-wider text-[var(--muted-foreground)]">25-Game All-Time High Scores</div>
+            <div class="text-xs font-black uppercase tracking-wider text-[var(--muted-foreground)]">30-Game All-Time High Scores</div>
             <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-1.5">
               ${D.GAMES.map(gm => `
                 <div class="p-2 rounded-lg bg-[var(--muted)] border border-[var(--border)] text-center">
@@ -227,7 +227,7 @@ window.HH = window.HH || {};
     if (state.screen === 'title' || state.screen === 'lobby' || state.screen === 'wildworld') {
       hudEl.classList.add('hidden');
       hudEl.innerHTML = '';
-      if (badgeEl) badgeEl.textContent = state.screen === 'wildworld' ? '🌍 3D WILD WORLD' : '3D WILD WORLD · 25 GAMES';
+      if (badgeEl) badgeEl.textContent = state.screen === 'wildworld' ? '🌍 3D WILD WORLD' : '3D WILD WORLD · 30 GAMES';
       return;
     }
 
@@ -369,21 +369,21 @@ window.HH = window.HH || {};
           <div class="absolute inset-0 pointer-events-none flex flex-col justify-between p-2.5 sm:p-6">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-black/55 border border-white/15 text-[#facc15] text-[9px] sm:text-[11px] font-black tracking-wider uppercase backdrop-blur-sm">
-                3D WILD WORLD + 25 MINI-GAMES
+                3D WILD WORLD + 30 MEGA MINI-GAMES
               </span>
               <span class="hidden sm:inline-flex px-3 py-1 rounded-full bg-black/55 border border-white/15 text-emerald-300 text-[11px] font-black tracking-wider uppercase backdrop-blur-sm">
-                22 3D ANIMALS · 10× WORLD · 🌊 UNDERWATER · ☁️ SKY KINGDOM
+                22 3D ANIMALS · ⚡ POUNCE · 💦 WATER JETS · 🔥 30 FEVER ARENAS
               </span>
             </div>
             <div class="text-center my-auto pb-5 sm:pb-10">
               <div class="hidden sm:inline-block px-3 py-0.5 rounded-md bg-[#22c55e] text-[#052e16] text-[11px] font-black tracking-widest uppercase mb-1.5 shadow">
-                10× REAL-WORLD 3D + UNDERWATER OCEAN + SKY KINGDOM
+                30 UPGRADED MINI-GAMES · REAL 3D CITY · TALL FORESTS · HIGH SKY KINGDOM
               </div>
               <h1 class="text-2xl sm:text-6xl font-black tracking-tight text-white drop-shadow-[0_4px_0_rgba(0,0,0,0.8)]">
                 HAMSTER <span class="text-[#facc15]">HAVOC 3D</span>
               </h1>
               <p class="hidden sm:block mt-1.5 text-sm font-bold text-slate-200 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] max-w-2xl mx-auto">
-                Explore a 10× bigger 2400×1800m 3D world with 9 dense biomes, dive into the Underwater Coral Ocean, or fly to the Sky Kingdom — plus 25 Arcade Mini-Games!
+                Roam towering forests, lush grass &amp; 4 deep lakes, aim chargeable Pounce leaps, shoot Water Jets, or play 30 upgraded Fever-Mode mini-games!
               </p>
             </div>
             <div></div>
@@ -395,23 +395,23 @@ window.HH = window.HH || {};
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-2xl">🌍</span>
-              <span class="text-lg sm:text-xl font-black tracking-tight">10× REAL-WORLD 3D SURVIVAL · 🌊 OCEAN + ☁️ SKY</span>
-              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#facc15] text-[#18181b]">★ 22 ANIMALS · 📱 TOUCH READY</span>
+              <span class="text-lg sm:text-xl font-black tracking-tight">10× REAL-WORLD 3D SURVIVAL · 🏙️ CITY + 🌊 LAKES + ☁️ HIGH SKY</span>
+              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#facc15] text-[#18181b]">★ 22 ANIMALS · ⚡ POUNCE · 💦 WATER JETS</span>
             </div>
             <p class="text-xs sm:text-sm text-white/95 font-semibold leading-snug max-w-3xl">
-              Explore a <strong>10× bigger 2400×1800m</strong> 3D world with <strong>9 dense biomes</strong> (Meadow, Jungle, Arctic, Desert, 🌸 Sakura, 🌋 Volcano, 🌿 Swamp, 🍄 Giant Mushroom Forest &amp; 🎋 Bamboo Valley)! Dive into the <strong>🌊 Underwater Coral Ocean &amp; Atlantis</strong> as an <strong>Otter, Dolphin, Shark, Turtle, Octopus or Croc (NEVER drown!)</strong>, or fly up to the <strong>☁️ Sky Kingdom</strong> as 5 Birds!
+              Explore <strong>towering 14–29m forests</strong>, dense <strong>3D grass &amp; wildflowers</strong>, <strong>4 deep lakes + Coral Ocean</strong> (realistic plunge-in water — no walking on water, and ocean animals suffocate on land!), a <strong>real skyscraper Pawville City</strong>, <strong>chargeable Pounce leaps</strong>, <strong>Water Jets</strong> for aquatic animals, and a massive <strong>11-Island High Sky Kingdom</strong>!
             </p>
           </div>
           <span class="shrink-0 h-10 px-5 rounded-xl bg-[#facc15] text-[#18181b] text-xs sm:text-sm font-black inline-flex items-center justify-center shadow">
-            🌊 PLAY 10× 3D →
+            🐾 PLAY 10× 3D →
           </span>
         </button>
 
         <!-- MINI-GAME PARTY MODES -->
         <div class="space-y-2">
           <div class="flex items-center justify-between px-1">
-            <span class="text-[11px] font-black uppercase tracking-widest text-[var(--muted-foreground)]">🎮 MINI-GAME PARTY MODE (2–8 PLAYERS · 25 ARENAS)</span>
-            <span class="text-[11px] font-bold text-amber-400">5 NEW v25 Games · 4-Act Story Cutscenes + Decorated Arenas</span>
+            <span class="text-[11px] font-black uppercase tracking-widest text-[var(--muted-foreground)]">🎮 MINI-GAME PARTY MODE (2–8 PLAYERS · 30 UPGRADED ARENAS)</span>
+            <span class="text-[11px] font-bold text-amber-400">★ 5 NEW v30 Games · 🔥 Fever Combos + Live Bonus Orbs in ALL 30!</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <button id="go-party" type="button" class="act-btn group text-left p-4 rounded-2xl bg-[#f05228] text-white border-2 border-[#fb923c]/60 shadow-lg cursor-pointer">
@@ -421,29 +421,29 @@ window.HH = window.HH || {};
               </div>
               <div class="mt-2 text-lg font-black tracking-tight">ISLAND PARTY</div>
               <p class="mt-0.5 text-xs text-white/90 font-semibold leading-snug">
-                20-tile Volcano Board with Warp Cannons, Duel tiles, Black Market traps, Crown hunts &amp; 25 mini-games!
+                20-tile Volcano Board with Warp Cannons, Duel tiles, Black Market traps, Crown hunts &amp; 30 upgraded mini-games!
               </p>
             </button>
 
             <button id="go-cup" type="button" class="act-btn group text-left p-4 rounded-2xl bg-[var(--card)] hover:border-[#0fa39f] border-2 border-[var(--border)] shadow-md cursor-pointer">
               <div class="flex items-center justify-between">
                 <span class="text-2xl">🏆</span>
-                <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#0fa39f]/20 text-[#2dd4bf]">3–25 GAMES</span>
+                <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#0fa39f]/20 text-[#2dd4bf]">3–30 GAMES</span>
               </div>
               <div class="mt-2 text-lg font-black tracking-tight text-[var(--foreground)]">QUICK ARCADE CUP</div>
               <p class="mt-0.5 text-xs text-[var(--muted-foreground)] font-semibold leading-snug">
-                Blast straight through 3–25 mini-games back-to-back with Hyper Stars, Mega Shields &amp; shop upgrades!
+                Blast straight through 3–30 Fever-Mode mini-games back-to-back with live Golden Bonus Orbs, Hyper Stars &amp; Shields!
               </p>
             </button>
 
             <button id="go-freeplay" type="button" class="act-btn group text-left p-4 rounded-2xl bg-[var(--card)] hover:border-[#e8a80c] border-2 border-[var(--border)] shadow-md cursor-pointer">
               <div class="flex items-center justify-between">
                 <span class="text-2xl">🎮</span>
-                <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#e8a80c]/20 text-[#facc15]">25 ARENAS</span>
+                <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#e8a80c]/20 text-[#facc15]">30 ARENAS</span>
               </div>
               <div class="mt-2 text-lg font-black tracking-tight text-[var(--foreground)]">FREE PLAY ARENA</div>
               <p class="mt-0.5 text-xs text-[var(--muted-foreground)] font-semibold leading-snug">
-                Pick any of the 25 arenas — Lava Surfing, Sky Brawler, Deep Sea Sub, Avalanche Snowboard, Galaxy Soccer &amp; more!
+                Pick any of the 30 arenas — Hoverboard Grind, Thunder Wrestling, Volcano Glider, Paintball Turf, Kraken Heist &amp; more!
               </p>
             </button>
           </div>
@@ -591,7 +591,7 @@ window.HH = window.HH || {};
             ${state.mode !== 'freeplay' ? `
               <div class="flex items-center gap-1 bg-[var(--muted)] p-1 rounded-xl border border-[var(--border)]">
                 <span class="text-[11px] font-bold text-[var(--muted-foreground)] px-1.5">${state.mode === 'party' ? 'Turns:' : 'Games:'}</span>
-                ${(state.mode === 'party' ? [3, 4, 5, 6] : [3, 5, 10, 25]).map(r => `
+                ${(state.mode === 'party' ? [3, 4, 5, 6] : [3, 5, 10, 30]).map(r => `
                   <button type="button" data-rounds="${r}" class="h-7 w-8 rounded-lg text-xs font-black cursor-pointer ${state.totalRounds === r ? 'bg-[#0fa39f] text-white' : 'text-[var(--foreground)] hover:bg-[var(--card)]'}">
                     ${r}
                   </button>
@@ -604,24 +604,25 @@ window.HH = window.HH || {};
         ${state.mode === 'freeplay' ? `
           <div class="p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
             <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
-              <div class="text-xs font-black uppercase tracking-wider text-[var(--muted-foreground)]">Pick Any of the 25 Mini-Game Arenas</div>
-              <span class="text-[11px] font-bold text-amber-400">★ 5 BRAND-NEW v25 Arenas · 6 GIANT Scrolling Worlds + Radar!</span>
+              <div class="text-xs font-black uppercase tracking-wider text-[var(--muted-foreground)]">Pick Any of the 30 Upgraded Mini-Game Arenas</div>
+              <span class="text-[11px] font-bold text-amber-400">★ 5 BRAND-NEW v30 Games · 🔥 Fever Mode + Bonus Orbs in ALL 30!</span>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2">
               ${D.GAMES.map(g => {
                 const best = saveData.bestScores[g.id] || 0;
                 const isGiant = ['tanks', 'zombies', 'derby', 'dogfight', 'mechbrawl', 'cyberdrift'].includes(g.id);
+                const isV30 = ['hoverboard', 'wrestling', 'glider', 'paintball', 'treasuresub'].includes(g.id);
                 const isNewest = ['surf', 'brawler', 'sub', 'snowboard', 'spaceball'].includes(g.id);
                 const isBrandNew = ['ninjadojo', 'mechbrawl', 'lavafloor', 'bomber', 'cyberdrift', 'dragonclimb'].includes(g.id);
                 const isRevamped = ['wheel', 'ufo'].includes(g.id);
                 return `
-                  <button type="button" data-fpgame="${g.id}" class="act-btn text-left p-2.5 rounded-xl border-2 cursor-pointer transition-all ${state.freeplayGameId === g.id ? 'bg-[#f05228]/15 border-[#f05228]' : isNewest ? 'bg-emerald-500/10 border-emerald-400/50' : 'bg-[var(--muted)] border-[var(--border)]'}">
+                  <button type="button" data-fpgame="${g.id}" class="act-btn text-left p-2.5 rounded-xl border-2 cursor-pointer transition-all ${state.freeplayGameId === g.id ? 'bg-[#f05228]/15 border-[#f05228]' : isV30 ? 'bg-amber-500/12 border-amber-400/60' : isNewest ? 'bg-emerald-500/10 border-emerald-400/40' : 'bg-[var(--muted)] border-[var(--border)]'}">
                     <div class="flex items-center justify-between gap-1">
                       <span class="text-[11px] font-black text-[var(--foreground)] leading-tight">${g.name}</span>
                     </div>
-                    <div class="text-[10px] font-semibold ${isNewest ? 'text-[#4ade80]' : isBrandNew ? 'text-[#facc15]' : isGiant ? 'text-[#38bdf8]' : 'text-[var(--muted-foreground)]'} mt-0.5 leading-tight">${g.tagline}</div>
-                    <div class="mt-1.5 text-[10px] font-mono font-black ${best > 0 ? 'text-amber-400' : isNewest ? 'text-[#4ade80]' : isBrandNew ? 'text-[#facc15]' : isRevamped ? 'text-[#f97316]' : isGiant ? 'text-[#38bdf8]' : 'text-[var(--muted-foreground)]/60'}">
-                      ${best > 0 ? `BEST: ${best}` : isNewest ? '★ NEW v25' : isBrandNew ? (isGiant ? '★ GIANT' : '★ MEGA') : isRevamped ? '🔥 REVAMPED' : isGiant ? '★ GIANT' : 'UPGRADED'}
+                    <div class="text-[10px] font-semibold ${isV30 ? 'text-[#facc15]' : isNewest ? 'text-[#4ade80]' : isBrandNew ? 'text-[#fb923c]' : isGiant ? 'text-[#38bdf8]' : 'text-[var(--muted-foreground)]'} mt-0.5 leading-tight">${g.tagline}</div>
+                    <div class="mt-1.5 text-[10px] font-mono font-black ${best > 0 ? 'text-amber-400' : isV30 ? 'text-[#facc15]' : isNewest ? 'text-[#4ade80]' : isBrandNew ? 'text-[#fb923c]' : isRevamped ? 'text-[#f97316]' : isGiant ? 'text-[#38bdf8]' : 'text-[#7dd3fc]'}">
+                      ${best > 0 ? `BEST: ${best}` : isV30 ? '★ NEW v30' : isNewest ? '🔥 FEVER+' : isBrandNew ? (isGiant ? '★ GIANT' : '★ MEGA') : isRevamped ? '🔥 REVAMPED' : isGiant ? '★ GIANT' : '🔥 FEVER+'}
                     </div>
                   </button>
                 `;
@@ -1088,6 +1089,11 @@ window.HH = window.HH || {};
         if (game.id === 'sub' && finalScore >= 250) unlockTrophy('sub_captain');
         if (game.id === 'snowboard' && finalScore >= 250) unlockTrophy('snow_ace');
         if (game.id === 'spaceball' && finalScore >= 250) unlockTrophy('soccer_star');
+        if (game.id === 'hoverboard' && finalScore >= 250) unlockTrophy('hover_pro');
+        if (game.id === 'wrestling' && finalScore >= 250) unlockTrophy('cage_champ');
+        if (game.id === 'glider' && finalScore >= 250) unlockTrophy('glider_ace');
+        if (game.id === 'paintball' && finalScore >= 250) unlockTrophy('paint_boss');
+        if (game.id === 'treasuresub' && finalScore >= 250) unlockTrophy('kraken_raider');
         if (isNewRecord && finalScore > 0) {
           showToast(`🔥 NEW RECORD: ${finalScore} PTS!`, `${p.name} set a new ${game.name} high score!`, '#4ade80');
         }
@@ -1126,13 +1132,14 @@ window.HH = window.HH || {};
       usedItem = p.items.splice(mIdx, 1)[0];
     }
 
-    // Compute balanced arcade target score across all 25 games & bot skill
+    // Compute balanced arcade target score across all 30 games & bot skill
     const baseByGame = {
       smash: 230, boss: 280, obby: 240, wheel: 290, heist: 260, ufo: 275,
       pirate: 290, gladiator: 280, jetpack: 270, dungeon: 310,
       tanks: 320, zombies: 310, derby: 300, dogfight: 320,
       ninjadojo: 300, mechbrawl: 320, lavafloor: 280, bomber: 290, cyberdrift: 310, dragonclimb: 300,
-      surf: 300, brawler: 310, sub: 305, snowboard: 295, spaceball: 310
+      surf: 300, brawler: 310, sub: 305, snowboard: 295, spaceball: 310,
+      hoverboard: 315, wrestling: 305, glider: 310, paintball: 300, treasuresub: 315
     };
     const mean = baseByGame[game.id] || 250;
     const skillFactor = 0.65 + ctrl.skill * 0.58 + (Math.random() - 0.5) * 0.36;

@@ -598,6 +598,111 @@ window.HH.DATA = (() => {
         act4: "ROCKET BOOST (SPACE) · SONIC POWER-KICK (E) · SCORE +100 GALAXY GOALS!",
         say1: "Rocket boosters warmed up!", say2: "Line up the Sonic Power-Kick!!", say3: "Top corner — GOOOOAAAL!!"
       }
+    },
+    {
+      id: 'hoverboard', name: 'Cyber-Hoverboard Canyon Grind', tagline: 'Neon Sky-Rails + Plasma Boost!',
+      shortRule: 'Shred glowing plasma sky-rails over Neon Canyon! Double-Jump (Space) between multi-tier rails for ×5 Grind Combos, hit green Launch Pads, grab Energy Cells & Boost Rings, and Plasma-Boost (E) through Laser Drones (+65 KO)!',
+      controls: 'Space / W = Double-Jump · S = Fast-Drop · E = Plasma Boost',
+      award: 'Cyber Shredder', music: 'action',
+      story: {
+        chapter: "EPISODE 26 · NEON CANYON RAIL CIRCUIT",
+        backstory: "High above Cyber-City, glowing plasma sky-rails weave through neon canyons! Grab your hoverboard and shred the multi-tier rails before the Laser Drones lock you down!",
+        villain: "DRONE-LORD VOLT",
+        villainSay: "My laser drone patrol owns these sky-rails — one zap and your grind combo is toast!",
+        stakes: "Chain ×5 plasma rail grinds, hit green Launch Pads & smash Laser Drones for +65 KOs!",
+        location: "NEON CANYON · MULTI-TIER SKY-RAIL HIGHWAY",
+        threat: "LASER PATROL DRONES & HIGH-SPEED GAPS",
+        structures: "Glowing Multi-Tier Grind Rails · Green Launch Pads · Boost Rings · Plasma Turbo",
+        act1: "Strap onto your neon hoverboard! Multi-tier plasma rails stretch straight across Cyber-Canyon!",
+        act2: "RED ALERT! Laser Patrol Drones swarm the upper rails to wreck your grind streak!",
+        act3: "ARENA TECH: Snap onto colored rails to build ×5 Grind Combos, hit green Launch Pads, and Plasma-Boost (E) right through drones!",
+        act4: "GRIND SKY-RAILS (×5) · DOUBLE-JUMP (SPACE) · PLASMA SMASH DRONES (E)!",
+        say1: "Hover-jets locked — dropping onto rail one!", say2: "Watch out — Laser Drones dead ahead!", say3: "Plasma Boost engaged — SMASHING THROUGH!!"
+      }
+    },
+    {
+      id: 'wrestling', name: 'Thunder-Cage Mega Wrestling', tagline: 'Rope-Spring Slams + Steel Chairs!',
+      shortRule: 'Step inside the Thunder-Cage Wrestling Ring against 4 live Rival Hamsters! Move (WASD/Drag), bounce off elastic ropes for Flying Elbow Slams (Space), grab Steel Chairs & Title Belts (+75), and unleash Cage Suplex (E)!',
+      controls: 'WASD / Arrows (or Drag) = Move · Space = Rope Elbow Slam · E = Cage Suplex',
+      award: 'Cage Champion', music: 'boss',
+      story: {
+        chapter: "EPISODE 27 · THUNDER-CAGE MAIN EVENT",
+        backstory: "The crowd is roaring inside Thunder-Cage Stadium! Four heavyweight rival wrestlers just stormed the ring to claim the Golden Championship Belt!",
+        villain: "EL SUPLEXO HAMSTER",
+        villainSay: "Nobody survives four-on-one inside my Thunder-Cage — ring the bell!!",
+        stakes: "Spring off elastic ropes for Flying Elbow Slams, grab Steel Chairs & score Pin-Fall KOs!",
+        location: "THUNDER-CAGE STADIUM · HEAVYWEIGHT RING",
+        threat: "4 LIVE RIVAL WRESTLERS & CLOTHESLINE RUSHES",
+        structures: "Elastic Spring-Ropes · Spawning Steel Chairs (×3) · Golden Title Belt (+75) · Turnbuckles",
+        act1: "DING DING DING!! Welcome to the Thunder-Cage Main Event with a roaring stadium crowd!",
+        act2: "Four rival wrestlers charge from every turnbuckle trying to clothesline you across the mat!",
+        act3: "ARENA TECH: Slam near the red ring ropes to launch a Rope-Spring Flying Elbow, grab Steel Chairs, and trigger Cage Suplex (E)!",
+        act4: "SPRING OFF ROPES (SPACE) · GRAB STEEL CHAIRS & BELTS · CAGE SUPLEX (E)!",
+        say1: "The crowd is going wild — let's rumble!", say2: "Bounce off the ropes for a Flying Elbow!", say3: "Grab the Title Belt — CAGE SUPLEX!!"
+      }
+    },
+    {
+      id: 'glider', name: 'Volcano Hang-Glider Ring Dash', tagline: 'Thermal Updrafts + Barrel Rolls!',
+      shortRule: 'Soar on a turbo hang-glider through an erupting Volcano Canyon! Ride golden Thermal Updrafts for bonus altitude & points, swoop through Golden Sky-Rings (×5 streak), Barrel-Roll (Space) through Meteors & fire Wing Nitro (E)!',
+      controls: 'W / S or ↑ / ↓ (or Drag) = Dive / Climb · Space = Barrel-Roll · E = Wing Nitro',
+      award: 'Volcano Ace', music: 'action',
+      story: {
+        chapter: "EPISODE 28 · VOLCANO CANYON SKY RUSH",
+        backstory: "Mount Magma just blew its top, blasting super-heated golden thermals across the sky! Launch your turbo hang-glider and thread the Golden Sky-Rings!",
+        villain: "MAGMA-BAT SWARM",
+        villainSay: "SCREECH!! Falling lava meteors and ash bats fill every inch of this canyon!",
+        stakes: "Ride rising golden Thermal Updrafts, chain ×5 Sky-Rings & shatter meteors!",
+        location: "MOUNT MAGMA CANYON · ERUPTING THERMAL SKIES",
+        threat: "FALLING LAVA METEORS & SWOOPING MAGMA BATS",
+        structures: "Rising Golden Thermal Updrafts · Sequential Sky-Rings · Star Crystals · Wing Nitro",
+        act1: "Leap off the volcano rim! Giant golden thermal columns lift your turbo hang-glider sky-high!",
+        act2: "INCOMING!! Flaming lava meteors rain down while Magma Bats swoop across the canyon!",
+        act3: "ARENA TECH: Ride golden Thermal Updrafts for lift & points, Barrel-Roll (Space) to shatter hazards, and blast Solar Wing Nitro (E)!",
+        act4: "RIDE THERMALS · CHAIN SKY-RINGS (×5) · BARREL-ROLL (SPACE) · NITRO (E)!",
+        say1: "Caught a huge golden thermal updraft!", say2: "Lava meteors incoming — do a Barrel-Roll!!", say3: "Solar Wing Nitro lit — through the rings!"
+      }
+    },
+    {
+      id: 'paintball', name: 'Neon Paintball Turf War', tagline: 'Turf Grid + Paint Turrets + Bombs!',
+      shortRule: 'Claim the neon grid in a fast Splatoon-style Paintball Turf War! Run & paint tiles (WASD/Drag), fire Triple-Splash Blasts (Space) to splat 3 live Rival Painters, capture Center Paint Turrets, and drop Mega Paint-Bombs (E)!',
+      controls: 'WASD / Arrows (or Drag) = Move · Space = Triple-Blast · E = Mega Paint-Bomb',
+      award: 'Turf Picasso', music: 'action',
+      story: {
+        chapter: "EPISODE 29 · NEON SPLASH TURF CHAMPIONSHIP",
+        backstory: "The 84-tile Neon Paintball Arena is spotless — until four paint-blasting hamster crews drop in to cover every inch in glowing neon color!",
+        villain: "CRIMSON SPLAT SQUAD",
+        villainSay: "We're painting the whole stadium red — try keeping up with our triple-splashers!",
+        stakes: "Paint the highest Turf %, capture both Center Paint Turrets & splat rivals for +55!",
+        location: "NEON SPLASH ARENA · 12×7 GLOWING TURF GRID",
+        threat: "3 LIVE RIVAL PAINTERS STEALING YOUR TURF",
+        structures: "84 Paintable Neon Tiles · 2 Capturable Auto-Spray Paint Turrets · Mega Paint-Bombs",
+        act1: "Load your neon paint blasters! Eighty-four glowing arena tiles are waiting to be claimed!",
+        act2: "Three Crimson Rival Painters sprint across the grid spraying enemy paint everywhere!",
+        act3: "ARENA TECH: Step onto the two Center Paint Turrets to flip them to your color (+45!) and detonate Mega Paint-Bombs (E)!",
+        act4: "CAPTURE TURRETS (+45) · TRIPLE-BLAST (SPACE) · MEGA PAINT-BOMB (E)!",
+        say1: "Blasters charged — paint the whole floor!", say2: "Grab both Center Paint Turrets fast!!", say3: "Dropping a Mega Paint-Bomb right now!!"
+      }
+    },
+    {
+      id: 'treasuresub', name: 'Sunken Kraken Gold Heist', tagline: 'Harpoon Claw + Kraken Tentacles!',
+      shortRule: 'Pilot your diving bell over a sunken treasure reef! Move (A/D), launch your extendable Harpoon Claw (Space/Click) to reel in Royal Crowns (+85), Gold Chests & Pearls for ×5 streaks, and fire Sonic Stun (E) at Kraken Tentacles!',
+      controls: 'A / D or ← / → = Pilot Sub · Space / Click = Launch Harpoon · E = Sonic Stun',
+      award: 'Kraken Raider', music: 'boss',
+      story: {
+        chapter: "EPISODE 30 · THE SUNKEN KRAKEN VAULT",
+        backstory: "Beneath Pirate Reef lies the legendary Sunken Kraken Vault overflowing with Royal Crowns and Gold Chests — guarded by sweeping Kraken Tentacles!",
+        villain: "KING KRAKEN",
+        villainSay: "BLUB-ROAR!! My sweeping tentacles and electric jellies guard every single crown down here!",
+        stakes: "Reel in Royal Crowns (+85) & Gold Chests for ×5 streaks and Sonic-Stun the Kraken!",
+        location: "PIRATE REEF ABYSS · SUNKEN KRAKEN VAULT",
+        threat: "SWEEPING KRAKEN TENTACLES & ELECTRIC JELLIES",
+        structures: "Extendable Harpoon Grapple Claw · Royal Crowns (+85) · Gold Chests · Sonic Repulsor",
+        act1: "Lower the yellow diving bell! Royal Crowns, Giant Pearls, and Gold Chests glitter on the seabed!",
+        act2: "TENTACLE ALERT! Giant purple Kraken Tentacles and Electric Jellies sweep across the treasure floor!",
+        act3: "ARENA TECH: Line up the laser sight to reel back-to-back ×5 treasure hauls, and fire Sonic Stun (E) to freeze the Kraken!",
+        act4: "HARPOON CROWNS (+85) · CHAIN ×5 HAULS · SONIC STUN KRAKEN (E)!",
+        say1: "Harpoon winch calibrated — spotting a Royal Crown!", say2: "Watch those sweeping Kraken tentacles!!", say3: "Firing Sonic Stun — reel in the gold!!"
+      }
     }
   ];
 
@@ -628,7 +733,12 @@ window.HH.DATA = (() => {
     { id: 'brawl_champ',   icon: '🥊', name: 'Sky-Castle Champ',desc: 'Score 250+ in Sky-Castle Smash Brawler!' },
     { id: 'sub_captain',   icon: '🚤', name: 'Abyss Captain',   desc: 'Score 250+ in Deep Sea Submarine Hunt!' },
     { id: 'snow_ace',      icon: '🏂', name: 'Alpine Shredder', desc: 'Score 250+ in Avalanche Mountain Snowboard!' },
-    { id: 'soccer_star',   icon: '⚽', name: 'Galaxy Striker',  desc: 'Score 250+ in Zero-G Galaxy Rocket Soccer!' }
+    { id: 'soccer_star',   icon: '⚽', name: 'Galaxy Striker',  desc: 'Score 250+ in Zero-G Galaxy Rocket Soccer!' },
+    { id: 'hover_pro',     icon: '🛹', name: 'Cyber Shredder',  desc: 'Score 250+ in Cyber-Hoverboard Canyon Grind!' },
+    { id: 'cage_champ',    icon: '🥊', name: 'Cage Champion',   desc: 'Score 250+ in Thunder-Cage Mega Wrestling!' },
+    { id: 'glider_ace',    icon: '🪂', name: 'Volcano Ace',     desc: 'Score 250+ in Volcano Hang-Glider Ring Dash!' },
+    { id: 'paint_boss',    icon: '🎨', name: 'Turf Picasso',    desc: 'Score 250+ in Neon Paintball Turf War!' },
+    { id: 'kraken_raider', icon: '🐙', name: 'Kraken Raider',   desc: 'Score 250+ in Sunken Kraken Gold Heist!' }
   ];
 
   return { SLOT_COLORS, CLASSES, CONTROLLERS, FUR_COATS, GEAR, SHOP_ITEMS, DEFAULT_ROSTER, GAMES, GAME_BY_ID, TROPHIES };

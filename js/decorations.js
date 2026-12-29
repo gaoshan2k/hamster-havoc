@@ -363,7 +363,108 @@ window.HH.DECOR = (() => {
       ctx.fillStyle = 'rgba(56,189,248,0.12)'; ctx.font = '900 38px monospace'; ctx.textAlign = 'center';
       ctx.fillText('⚽ GALAXY ARENA ⚽', W / 2, 292);
     }
+    else if (id === 'hoverboard') {
+      // Cyber-City Hologram Moon, Floating Neon Billboards & Laser Searchlights!
+      const moonG = ctx.createRadialGradient(W * 0.78, 125, 10, W * 0.78, 125, 75);
+      moonG.addColorStop(0, 'rgba(250,204,21,0.75)'); moonG.addColorStop(1, 'rgba(244,63,94,0)');
+      ctx.fillStyle = moonG; ctx.beginPath(); ctx.arc(W * 0.78, 125, 75, 0, Math.PI * 2); ctx.fill();
+      for (let i = 0; i < 3; i++) {
+        const bx = 170 + i * 280;
+        const sw = Math.sin(t * 1.6 + i * 2) * 90;
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(56,189,248,0.08)' : 'rgba(168,85,247,0.08)';
+        ctx.beginPath(); ctx.moveTo(bx, H); ctx.lineTo(bx + sw - 45, 50); ctx.lineTo(bx + sw + 45, 50); ctx.closePath(); ctx.fill();
+      }
+    }
+    else if (id === 'wrestling') {
+      // Roaring Stadium Bleacher Crowd + Sweeping Arena Spotlights + Jumbotron Glow!
+      drawCrowdRow(ctx, 110, 82, W - 220, 26, t);
+      drawCrowdRow(ctx, 110, H - 14, W - 220, 26, t + 1.5);
+      for (let i = 0; i < 2; i++) {
+        const sx = i === 0 ? 110 : W - 110;
+        const tx = W / 2 + Math.sin(t * 2.1 + i * 3) * 210;
+        ctx.fillStyle = 'rgba(250,204,21,0.08)';
+        ctx.beginPath(); ctx.moveTo(sx, 50); ctx.lineTo(tx - 65, H); ctx.lineTo(tx + 65, H); ctx.closePath(); ctx.fill();
+      }
+    }
+    else if (id === 'glider') {
+      // Rising Volcano Embers & Ash Plumes!
+      for (let i = 0; i < 24; i++) {
+        const ex = (i * 47 + t * 55) % W;
+        const ey = H - ((t * 95 + i * 39) % H);
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(253,224,71,0.65)' : 'rgba(251,146,60,0.55)';
+        ctx.beginPath(); ctx.arc(ex, ey, 2.5 + (i % 3), 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    else if (id === 'paintball') {
+      // Neon Stadium Paint Banners & Pulsing Corner Spotlights!
+      const cols = ['#38bdf8', '#f43f5e', '#facc15', '#a855f7'];
+      for (let i = 0; i < 4; i++) {
+        ctx.fillStyle = cols[i]; ctx.globalAlpha = 0.14 + Math.sin(t * 4 + i) * 0.05;
+        ctx.beginPath(); ctx.arc(i % 2 === 0 ? 45 : W - 45, i < 2 ? 95 : H - 45, 78, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    else if (id === 'treasuresub') {
+      // Sunbeams piercing Ocean Surface + Rising Bubbles + Swaying Seaweed!
+      for (let i = 0; i < 4; i++) {
+        const rx = 140 + i * 210 + Math.sin(t + i) * 18;
+        ctx.fillStyle = 'rgba(125,211,252,0.06)';
+        ctx.beginPath(); ctx.moveTo(rx - 28, 55); ctx.lineTo(rx + 28, 55); ctx.lineTo(rx + 85, H); ctx.lineTo(rx - 85, H); ctx.closePath(); ctx.fill();
+      }
+      ctx.fillStyle = 'rgba(186,230,253,0.45)';
+      for (let i = 0; i < 18; i++) {
+        const bx = (i * 53 + Math.sin(t * 2 + i) * 14) % W;
+        const by = H - ((t * 48 + i * 31) % (H - 70));
+        ctx.beginPath(); ctx.arc(bx, by, 3 + (i % 3), 0, Math.PI * 2); ctx.fill();
+      }
+    }
 
+    ctx.restore();
+  }
+
+  // Universal Arcade Juice Overlay for ALL 30 Mini-Games (Fever Mode Glow + Speed Lines + Confetti!)
+  function drawArcadeUpgradeFX(ctx, W, H, t, feverLvl) {
+    ctx.save();
+    // Subtle crisp stadium vignette on every arena
+    const vig = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.38, W / 2, H / 2, Math.max(W, H) * 0.68);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, 'rgba(0,0,0,0.22)');
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+
+    if (feverLvl >= 1) {
+      // Dynamic Anime Speed Lines around arena edges during Hype / Fever Streaks!
+      const lineCount = feverLvl >= 3 ? 26 : feverLvl === 2 ? 16 : 10;
+      ctx.strokeStyle = feverLvl >= 3 ? 'rgba(250,204,21,0.34)' : 'rgba(56,189,248,0.22)';
+      ctx.lineWidth = feverLvl >= 3 ? 2.5 : 1.8;
+      for (let i = 0; i < lineCount; i++) {
+        const a = (i / lineCount) * Math.PI * 2 + Math.sin(t * 6 + i) * 0.04;
+        const r1 = 365 + ((t * 320 + i * 47) % 55);
+        const r2 = r1 + 95;
+        ctx.beginPath();
+        ctx.moveTo(W / 2 + Math.cos(a) * r1, H / 2 + Math.sin(a) * r1 * 0.62);
+        ctx.lineTo(W / 2 + Math.cos(a) * r2, H / 2 + Math.sin(a) * r2 * 0.62);
+        ctx.stroke();
+      }
+      // Pulsing Golden Fever Border!
+      if (feverLvl >= 2) {
+        ctx.strokeStyle = feverLvl >= 3
+          ? `rgba(250,204,21,${0.48 + Math.sin(t * 12) * 0.25})`
+          : `rgba(56,189,248,${0.32 + Math.sin(t * 8) * 0.15})`;
+        ctx.lineWidth = feverLvl >= 3 ? 7 : 4;
+        ctx.strokeRect(4, 4, W - 8, H - 8);
+      }
+      // Celebratory floating sparks/confetti in Full FEVER MODE!
+      if (feverLvl >= 3) {
+        const cols = ['#facc15', '#38bdf8', '#4ade80', '#f472b6', '#fb923c'];
+        for (let i = 0; i < 14; i++) {
+          const cx = ((i * 73 + t * 80) % W);
+          const cy = ((t * 120 + i * 51) % (H - 70)) + 60;
+          ctx.fillStyle = cols[i % cols.length];
+          ctx.fillRect(cx, cy, 5, 5);
+        }
+      }
+    }
     ctx.restore();
   }
 
@@ -467,5 +568,5 @@ window.HH.DECOR = (() => {
     ctx.restore();
   }
 
-  return { draw, drawWorld };
+  return { draw, drawWorld, drawArcadeUpgradeFX };
 })();
