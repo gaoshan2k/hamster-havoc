@@ -224,10 +224,10 @@ window.HH = window.HH || {};
   // Live 2–8P Scoreboard HUD Strip
   function renderHud(highlightIdx = -1) {
     if (!hudEl) return;
-    if (state.screen === 'title' || state.screen === 'lobby') {
+    if (state.screen === 'title' || state.screen === 'lobby' || state.screen === 'wildworld') {
       hudEl.classList.add('hidden');
       hudEl.innerHTML = '';
-      if (badgeEl) badgeEl.textContent = '2–8P · 20 GAMES';
+      if (badgeEl) badgeEl.textContent = state.screen === 'wildworld' ? '🌍 WILD WORLD SURVIVAL' : 'WILD WORLD · 20 GAMES';
       return;
     }
 
@@ -341,7 +341,18 @@ window.HH = window.HH || {};
       case 'round_result': renderRoundResultScreen(); break;
       case 'cup_shop':     renderCupShopScreen(); break;
       case 'podium':       renderPodiumScreen(); break;
+      case 'wildworld':    renderWildWorldScreen(); break;
     }
+  }
+
+  function renderWildWorldScreen() {
+    renderHud(-1);
+    if (badgeEl) badgeEl.textContent = '🌍 WILD WORLD SURVIVAL';
+    window.HH.WILDWORLD.mount({
+      container: rootEl,
+      registerCleanup,
+      onExitToTitle: () => goScreen('title')
+    });
   }
 
   // =========================================================================
@@ -358,64 +369,91 @@ window.HH = window.HH || {};
           <div class="absolute inset-0 pointer-events-none flex flex-col justify-between p-2.5 sm:p-6">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-black/55 border border-white/15 text-[#facc15] text-[9px] sm:text-[11px] font-black tracking-wider uppercase backdrop-blur-sm">
-                2–8 PLAYERS · PASS &amp; PLAY + SMART NPCS
+                2 GAME MODES · WILD WORLD + 20 MINI-GAMES
               </span>
               <span class="hidden sm:inline-flex px-3 py-1 rounded-full bg-black/55 border border-white/15 text-emerald-300 text-[11px] font-black tracking-wider uppercase backdrop-blur-sm">
-                8 HAMSTER CLASSES · 20 REAL-TIME GAMES
+                8 WILD ANIMALS · 8 HAMSTER CLASSES
               </span>
             </div>
             <div class="text-center my-auto pb-5 sm:pb-10">
-              <div class="hidden sm:inline-block px-3 py-0.5 rounded-md bg-[#f05228] text-white text-[11px] font-black tracking-widest uppercase mb-1.5 shadow">
-                20-GAME MEGA WIDESCREEN EDITION
+              <div class="hidden sm:inline-block px-3 py-0.5 rounded-md bg-[#22c55e] text-[#052e16] text-[11px] font-black tracking-widest uppercase mb-1.5 shadow">
+                WILD WORLD + 20-GAME MEGA EDITION
               </div>
               <h1 class="text-2xl sm:text-6xl font-black tracking-tight text-white drop-shadow-[0_4px_0_rgba(0,0,0,0.8)]">
                 HAMSTER <span class="text-[#facc15]">HAVOC</span>
               </h1>
               <p class="hidden sm:block mt-1.5 text-sm font-bold text-slate-200 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] max-w-xl mx-auto">
-                20 Deep Arcade Worlds — Ninja Grapple Rooftops, Mecha Kaiju Stomp, Sky-Hexagons, Bomb Maze, Cyber-Circuit Karting, Dragon Tower &amp; 8-Player Island Party!
+                Roam a massive 4800×3600 Wild World as a Dog, Cat, Otter, Wolf, Bear or Hamster — OR battle across 20 Arcade Mini-Games!
               </p>
             </div>
             <div></div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <button id="go-party" type="button" class="act-btn group text-left p-4 rounded-2xl bg-[#f05228] text-white border-2 border-[#fb923c]/60 shadow-lg cursor-pointer">
-            <div class="flex items-center justify-between">
-              <span class="text-2xl">🏝️</span>
-              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-black/25">2–8 PLAYERS</span>
+        <!-- NEW FEATURED MODE: WILD WORLD SURVIVAL -->
+        <button id="go-wildworld" type="button" class="act-btn w-full text-left p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#15803d] via-[#0f766e] to-[#0369a1] text-white border-2 border-[#4ade80]/70 shadow-xl cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-2xl">🌍</span>
+              <span class="text-lg sm:text-xl font-black tracking-tight">WILD WORLD SURVIVAL MODE</span>
+              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#facc15] text-[#18181b]">★ BRAND NEW OPEN WORLD</span>
             </div>
-            <div class="mt-2 text-lg font-black tracking-tight">ISLAND PARTY</div>
-            <p class="mt-0.5 text-xs text-white/90 font-semibold leading-snug">
-              20-tile Volcano Board with Warp Cannons, Duel tiles, Black Market traps, Crown hunts &amp; 20 mini-games!
+            <p class="text-xs sm:text-sm text-white/95 font-semibold leading-snug max-w-3xl">
+              Play as a <strong>Dog, Cat, Otter, Fox, Wolf, Polar Bear, Jaguar, or Hamster</strong>! Explore a giant 4800×3600 map with <strong>Jungle, Arctic &amp; Desert</strong> biomes, live inside <strong>3 tiny Human Cities</strong>, battle hostile NPC animals &amp; unlock <strong>Scratch, Pounce, Wild Roar, Tail Spin &amp; Wild Surge</strong>!
             </p>
-          </button>
+          </div>
+          <span class="shrink-0 h-10 px-5 rounded-xl bg-[#facc15] text-[#18181b] text-xs sm:text-sm font-black inline-flex items-center justify-center shadow">
+            🐾 CHOOSE ANIMAL →
+          </span>
+        </button>
 
-          <button id="go-cup" type="button" class="act-btn group text-left p-4 rounded-2xl bg-[var(--card)] hover:border-[#0fa39f] border-2 border-[var(--border)] shadow-md cursor-pointer">
-            <div class="flex items-center justify-between">
-              <span class="text-2xl">🏆</span>
-              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#0fa39f]/20 text-[#2dd4bf]">3–20 GAMES</span>
-            </div>
-            <div class="mt-2 text-lg font-black tracking-tight text-[var(--foreground)]">QUICK ARCADE CUP</div>
-            <p class="mt-0.5 text-xs text-[var(--muted-foreground)] font-semibold leading-snug">
-              Blast straight through 3–20 mini-games back-to-back with Hyper Stars, Mega Shields &amp; shop upgrades!
-            </p>
-          </button>
+        <!-- MINI-GAME PARTY MODES -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-[11px] font-black uppercase tracking-widest text-[var(--muted-foreground)]">🎮 MINI-GAME PARTY MODE (2–8 PLAYERS · 20 ARENAS)</span>
+            <span class="text-[11px] font-bold text-amber-400">4-Act Story Cutscenes + Decorated Arenas</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button id="go-party" type="button" class="act-btn group text-left p-4 rounded-2xl bg-[#f05228] text-white border-2 border-[#fb923c]/60 shadow-lg cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-2xl">🏝️</span>
+                <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-black/25">2–8 PLAYERS</span>
+              </div>
+              <div class="mt-2 text-lg font-black tracking-tight">ISLAND PARTY</div>
+              <p class="mt-0.5 text-xs text-white/90 font-semibold leading-snug">
+                20-tile Volcano Board with Warp Cannons, Duel tiles, Black Market traps, Crown hunts &amp; 20 mini-games!
+              </p>
+            </button>
 
-          <button id="go-freeplay" type="button" class="act-btn group text-left p-4 rounded-2xl bg-[var(--card)] hover:border-[#e8a80c] border-2 border-[var(--border)] shadow-md cursor-pointer">
-            <div class="flex items-center justify-between">
-              <span class="text-2xl">🎮</span>
-              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#e8a80c]/20 text-[#facc15]">20 ARENAS</span>
-            </div>
-            <div class="mt-2 text-lg font-black tracking-tight text-[var(--foreground)]">FREE PLAY ARENA</div>
-            <p class="mt-0.5 text-xs text-[var(--muted-foreground)] font-semibold leading-snug">
-              Pick any of the 20 arenas immediately — Ninja Rooftops, Mecha Kaiju, Bomb Maze, Kart Combat, Skatepark &amp; more!
-            </p>
-          </button>
+            <button id="go-cup" type="button" class="act-btn group text-left p-4 rounded-2xl bg-[var(--card)] hover:border-[#0fa39f] border-2 border-[var(--border)] shadow-md cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-2xl">🏆</span>
+                <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#0fa39f]/20 text-[#2dd4bf]">3–20 GAMES</span>
+              </div>
+              <div class="mt-2 text-lg font-black tracking-tight text-[var(--foreground)]">QUICK ARCADE CUP</div>
+              <p class="mt-0.5 text-xs text-[var(--muted-foreground)] font-semibold leading-snug">
+                Blast straight through 3–20 mini-games back-to-back with Hyper Stars, Mega Shields &amp; shop upgrades!
+              </p>
+            </button>
+
+            <button id="go-freeplay" type="button" class="act-btn group text-left p-4 rounded-2xl bg-[var(--card)] hover:border-[#e8a80c] border-2 border-[var(--border)] shadow-md cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-2xl">🎮</span>
+                <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#e8a80c]/20 text-[#facc15]">20 ARENAS</span>
+              </div>
+              <div class="mt-2 text-lg font-black tracking-tight text-[var(--foreground)]">FREE PLAY ARENA</div>
+              <p class="mt-0.5 text-xs text-[var(--muted-foreground)] font-semibold leading-snug">
+                Pick any of the 20 arenas immediately — Ninja Rooftops, Mecha Kaiju, Bomb Maze, Kart Combat, Skatepark &amp; more!
+              </p>
+            </button>
+          </div>
         </div>
       </div>
     `;
 
+    document.getElementById('go-wildworld').addEventListener('click', () => {
+      A.unlock(); A.click(); goScreen('wildworld');
+    });
     document.getElementById('go-party').addEventListener('click', () => {
       A.unlock(); A.click(); state.mode = 'party'; state.totalRounds = 4; goScreen('lobby');
     });
