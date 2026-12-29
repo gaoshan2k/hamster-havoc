@@ -4,12 +4,12 @@ A full-featured **3D Cartoon Open-World Animal Survival** + **2–8 Player 25-Ga
 
 **Play Live:** https://gaoshan2k.github.io/hamster-havoc/
 
-## 🌍 Mode 1: 3D Wild World Survival (`7200×5400`)
-- **Cel-Shaded 3D Cartoon Illustration Look:** Thick ink outlines, depth-sorted 3D extruded houses, multi-tier trees, faceted icebergs, red-rock mesas, stepped Jungle Temple, Golden Sand Pyramid, Aurora Crystal Spire, dynamic shrinking drop shadows, and 3D vertical jumping (`Shift`) & pounce arcs!
-- **12 Playable 3D Animals** *(each with its own unique 5-move unlockable kit from Lv1 to Lv5)*:
+## 🌍 Mode 1: Real-World 3D Survival (`720m × 540m` Three.js WebGL Open World)
+- **True Real-Time 3D Engine:** Sculpted continuous heightmap hills, valleys & mountain ranges, procedural PBR ground/bark/brick/timber/adobe/shingle/asphalt textures, animated shimmering 3D river & oasis water, dynamic **Day / Golden Sunset / Moonlit Night** skies with drifting 3D clouds, Arctic Aurora Borealis, biome-aware atmospheric fog, real-time soft 3D shadows (`PCFSoftShadowMap`), and full 360° mouse-drag & keyboard camera orbit!
+- **12 Playable Articulated 3D Animals** *(each with its own unique 5-move unlockable kit from LV1 to LV5)*:
   - **Dog, Cat, Otter, Fox, Wolf, Polar Bear, Jaguar, Hamster, Raccoon, Golden Eagle, River Croc, and Red Panda**
-- **Massive 7200×5400 Open World:** Explore the **Jungle, Arctic, Desert, Sunlit Meadow**, and winding **3D River**, plus **3 tiny 3D Human Cities** (`Pawville Town`, `Frostport Village`, `Oasis Outpost`) with peaceful citizens and protective City Guards.
-- **Health Bar & Hunt-for-Meat Survival:** Watch your Health Bar when wild predators, Alpha Bosses, City Guards, or provoked Humans strike back — hunt wild animals to drop **Meat (`🍖`)** that heals your Health Bar, and forage berries/fish to recharge Energy!
+- **Massive 3D Open World + 3 Tiny Realistic Human Cities:** Explore the **Jungle, Arctic, Desert, Sunlit Meadow**, and winding **3D River**, plus **3 tiny 3D Human Cities** (`Pawville Town`, `Frostport Village`, `Oasis Outpost`) with paved roads, glowing windows, streetlamps, peaceful citizens, and armed City Guards.
+- **Health Bar & Hunt-for-Meat Survival:** Watch your Health Bar when wild predators, Alpha Bosses, City Guards, or provoked Humans strike back — hunt wild animals to drop spinning **3D Meat (`🍖`)** pickups that heal your Health Bar, and forage wild berry bushes to recharge Energy!
 
 ## 🎮 Mode 2: 25-Game Mega Arcade Party (2–8 Players)
 - **5 Brand-New v25 Mini-Games (Games 21–25):**

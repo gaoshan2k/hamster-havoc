@@ -383,27 +383,27 @@ window.HH = window.HH || {};
                 HAMSTER <span class="text-[#facc15]">HAVOC 3D</span>
               </h1>
               <p class="hidden sm:block mt-1.5 text-sm font-bold text-slate-200 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] max-w-2xl mx-auto">
-                Roam a massive 7200×5400 3D cel-shaded Wild World as 12 animals with unique moves &amp; hunt meat to heal — OR battle across 25 Arcade Mini-Games!
+                Explore a real-world 3D open world with sculpted mountains, rivers, Day/Sunset/Night skies &amp; 12 articulated 3D animals — OR battle across 25 Arcade Mini-Games!
               </p>
             </div>
             <div></div>
           </div>
         </div>
 
-        <!-- FEATURED MODE: 3D WILD WORLD SURVIVAL -->
+        <!-- FEATURED MODE: REAL-WORLD 3D WILD WORLD SURVIVAL -->
         <button id="go-wildworld" type="button" class="act-btn w-full text-left p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#15803d] via-[#0f766e] to-[#0369a1] text-white border-2 border-[#4ade80]/70 shadow-xl cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-2xl">🌍</span>
-              <span class="text-lg sm:text-xl font-black tracking-tight">3D WILD WORLD SURVIVAL MODE</span>
-              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#facc15] text-[#18181b]">★ 3D CARTOON OPEN WORLD</span>
+              <span class="text-lg sm:text-xl font-black tracking-tight">REAL-WORLD 3D SURVIVAL MODE</span>
+              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#facc15] text-[#18181b]">★ FULL 3D WEBGL WORLD</span>
             </div>
             <p class="text-xs sm:text-sm text-white/95 font-semibold leading-snug max-w-3xl">
-              Play as <strong>12 3D Animals</strong> (Dog, Cat, Otter, Fox, Wolf, Polar Bear, Jaguar, Hamster, Raccoon, Golden Eagle, River Croc &amp; Red Panda) — <strong>each unlocks 5 unique moves</strong>! Explore a giant <strong>7200×5400 3D</strong> Jungle, Arctic, Desert &amp; 3 tiny Human Cities. Watch your <strong>Health Bar</strong> against wild predators &amp; City Guards, and <strong>hunt animals for 🍖 Meat to heal</strong>!
+              Play in true <strong>real-time 3D</strong> as <strong>12 articulated 3D Animals</strong> (each unlocks 5 unique moves)! Roam sculpted <strong>Jungle, Arctic, Desert &amp; Meadow</strong> mountains, swim 3D rivers, switch <strong>Day / Sunset / Night</strong> skies, explore <strong>3 tiny realistic 3D Human Cities</strong>, survive wild predators &amp; City Guards, and <strong>hunt for 🍖 3D Meat to heal</strong>!
             </p>
           </div>
           <span class="shrink-0 h-10 px-5 rounded-xl bg-[#facc15] text-[#18181b] text-xs sm:text-sm font-black inline-flex items-center justify-center shadow">
-            🐾 PICK 3D ANIMAL →
+            🐾 PLAY REAL 3D →
           </span>
         </button>
 
