@@ -703,6 +703,216 @@ window.HH.DATA = (() => {
         act4: "HARPOON CROWNS (+85) · CHAIN ×5 HAULS · SONIC STUN KRAKEN (E)!",
         say1: "Harpoon winch calibrated — spotting a Royal Crown!", say2: "Watch those sweeping Kraken tentacles!!", say3: "Firing Sonic Stun — reel in the gold!!"
       }
+    },
+    {
+      id: 'laserfloor', name: 'Laser-Grid Bumper Arena', tagline: '2–8P LIVE · Rotating Lasers + Bumpers!', simultaneous: true,
+      shortRule: 'ALL 2–8 PLAYERS AT ONCE! Dodge sweeping laser beams, bounce off pinball Power Bumpers, Dash-Ram rivals into lasers (+45 KO), collect Plasma Gems (+25), and trigger Laser Flip Shockwave (Special)!',
+      controls: 'P1: WASD+Spc/E · P2: Arrows+Enter/RShift · P3: IJKL+U/O · P4: TFGH+R/Y · P5-8: Touch/5-8',
+      award: 'Laser Tactician', music: 'action',
+      story: {
+        chapter: "EPISODE 31 · LIVE 2–8P LASER-GRID SHOWDOWN",
+        backstory: "The Cyber-Arena doors just sealed shut with all 2–8 squad members trapped inside at once! Twin rotating plasma laser beams spin from the central turret!",
+        villain: "OMEGA LASER TURRET",
+        villainSay: "ALL PLAYERS LOCKED IN! Dodge my triple-beam overdrive or get blasted off the scoreboard!",
+        stakes: "ALL 2–8 PLAYERS COMPETE LIVE! Ram rivals into lasers (+45) & grab Plasma Gems (+25)!",
+        location: "CYBER-GRID CORE · 2–8P SIMULTANEOUS ARENA",
+        threat: "SWEEPING TRIPLE LASER BEAMS & RIVAL RAMMERS",
+        structures: "Central Rotating Laser Core · 4 Pinball Power Bumpers · Spawning Plasma Gems · Laser-Flip EMP",
+        act1: "All 2–8 fighters drop into the Cyber-Grid Core AT THE EXACT SAME TIME — no waiting for turns!",
+        act2: "The Omega Laser Turret revs up! Sweeping red plasma beams slice across the entire floor!",
+        act3: "ARENA TECH: Ricochet off 4 blue Power Bumpers, Dash-Ram rivals into beams, and fire Special to REVERSE the laser spin!",
+        act4: "ALL 2–8P LIVE · RAM RIVALS INTO LASERS (+45) · FLIP LASERS · GRAB GEMS!",
+        say1: "Everybody is in at once — pure chaos!", say2: "Whoa — someone just reversed the laser spin!!", say3: "Bumper-ricochet Dash-Ram incoming!!"
+      }
+    },
+    {
+      id: 'hotpotato', name: 'Mega Bomb Tag Royale', tagline: '2–8P LIVE · Pass the Ticking Bomb!', simultaneous: true,
+      shortRule: 'ALL 2–8 PLAYERS AT ONCE! Outrun the Bomb Holder through Teleporter Pads & Speed Belts — or tag a rival to pass the ticking Mega-Bomb (+24) before it explodes (+48 to survivors)!',
+      controls: 'P1: WASD+Spc/E · P2: Arrows+Enter/RShift · P3: IJKL+U/O · P4: TFGH+R/Y · P5-8: Touch/5-8',
+      award: 'Bomb Dodger', music: 'action',
+      story: {
+        chapter: "EPISODE 32 · LIVE 2–8P MEGA BOMB TAG",
+        backstory: "Someone lit a giant cartoon Mega-Bomb inside the Cyber-Warehouse — and now all 2–8 hamsters are playing the most explosive game of tag ever!",
+        villain: "CAPTAIN BOOM-FUSE",
+        villainSay: "TICK... TOCK... Whoever is holding my Mega-Bomb when it hits ZERO goes SKY-HIGH!",
+        stakes: "Tag rivals to dump the bomb (+24), warp through Teleporters & survive every blast (+48)!",
+        location: "CYBER-WAREHOUSE · 2–8P BOMB TAG ZONE",
+        threat: "5-SECOND TICKING MEGA-BOMB & SPEEDY CHASERS",
+        structures: "Paired Warp Teleporter Pads (🌀) · Center Speed Strip · Gold Coins · Random Warp Special",
+        act1: "A sizzling Mega-Bomb just landed in the arena — and ALL 2–8 players scatter at once!",
+        act2: "The bomb holder gets a 14% turbo speed boost — watch your back or you'll get tagged!",
+        act3: "ARENA TECH: Dive into glowing cyan Teleporter Pads (🌀) to escape across the map, or trigger Special for an Emergency Warp!",
+        act4: "DON'T HOLD THE BOMB · TAG RIVALS (+24) · SURVIVE BLASTS (+48)!",
+        say1: "Get that ticking bomb away from me!!", say2: "Diving straight into the Warp Teleporter!", say3: "TAG — YOU'RE IT! RUN!!"
+      }
+    },
+    {
+      id: 'kinghill', name: 'Crown-Hill Volcano King', tagline: '2–8P LIVE · Shifting Golden Hill!', simultaneous: true,
+      shortRule: 'ALL 2–8 PLAYERS AT ONCE! Race to stand inside the shifting Golden Volcano Crown Hill (+34 pts/sec), Body-Slam rivals off the hill (Action), and unleash Volcano Quake Push (Special)!',
+      controls: 'P1: WASD+Spc/E · P2: Arrows+Enter/RShift · P3: IJKL+U/O · P4: TFGH+R/Y · P5-8: Touch/5-8',
+      award: 'Volcano Monarch', music: 'boss',
+      story: {
+        chapter: "EPISODE 33 · LIVE 2–8P CROWN-HILL RUMBLE",
+        backstory: "Deep inside Volcano Caldera, four ancient stone mesas glow with Golden Crown Energy — only the hamsters standing inside the active hill claim the royal score!",
+        villain: "MAGMA KING CRUSHER",
+        villainSay: "Every 7 seconds the Golden Hill shifts — push all 7 rivals off or lose the crown!",
+        stakes: "Hold the shifting Golden Crown Hill (+34/sec) & blast rivals away with Quake Push!",
+        location: "VOLCANO CALDERA · 4-MESA CROWN ARENA",
+        threat: "UP TO 7 RIVAL HAMSTERS BODY-SLAMMING FOR THE HILL",
+        structures: "4 Shifting Golden Crown Mesas · Body-Slam Dash · Volcano Quake Shockwave",
+        act1: "Four glowing stone mesas rise above the volcano! All 2–8 players charge for the Golden Crown!",
+        act2: "Body-slams fly from every side — hold your ground inside the golden ring to stack points fast!",
+        act3: "ARENA TECH: Watch the Hill-Shift timer and unleash Volcano Quake Push (Special) to send an entire crowd flying!",
+        act4: "STAND IN THE GOLDEN HILL (+34/s) · BODY-SLAM RIVALS · QUAKE PUSH!",
+        say1: "That Golden Crown Mesa is MINE!", say2: "The hill just shifted — sprint north!!", say3: "Volcano Quake Push — CLEAR THE HILL!!"
+      }
+    },
+    {
+      id: 'meteors', name: 'Meteor Shower Survival Dome', tagline: '2–8P LIVE · Falling Meteors + Star Pods!', simultaneous: true,
+      shortRule: 'ALL 2–8 PLAYERS AT ONCE! Survive an intensifying meteor storm inside an Orbital Glass Dome! Dodge red impact rings with Dodge-Dash (Action), shove rivals with Shock-Shove (Special), and snag Star Pods (+38)!',
+      controls: 'P1: WASD+Spc/E · P2: Arrows+Enter/RShift · P3: IJKL+U/O · P4: TFGH+R/Y · P5-8: Touch/5-8',
+      award: 'Meteor Survivor', music: 'boss',
+      story: {
+        chapter: "EPISODE 34 · LIVE 2–8P ORBITAL METEOR DOME",
+        backstory: "Asteroid Belt Alpha just collided with the Orbital Hamster Space Dome! Flaming meteors and golden Star-Pods are raining down on all 2–8 players at once!",
+        villain: "ASTRO-COMET SWARM",
+        villainSay: "INCOMING IMPACT! Red target rings lock on faster every second — nowhere to hide!",
+        stakes: "Dodge fiery impacts, shove rivals into craters & grab Golden Star-Pods (+38)!",
+        location: "ORBITAL SPACE DOME · ASTEROID IMPACT ZONE",
+        threat: "ACCELERATING METEOR IMPACTS & SHOCKWAVE SHOVES",
+        structures: "Expanding Impact Target Rings · Dropping Golden Star-Pods · Invincible Dodge-Dash",
+        act1: "WARNING! The Orbital Space Dome roof just cracked open above all 2–8 players!",
+        act2: "Giant flaming meteors lock onto the floor with glowing red impact targets!",
+        act3: "ARENA TECH: Time your invincible Dodge-Dash (Action) out of blast rings and Shock-Shove (Special) rivals off Star-Pods!",
+        act4: "DODGE METEORS · GRAB STAR-PODS (+38) · SHOCK-SHOVE RIVALS!",
+        say1: "Look up — giant flaming meteors!!", say2: "Grab that Golden Star-Pod before P2!", say3: "Dodge-Dash out of the red ring!!"
+      }
+    },
+    {
+      id: 'goldrush', name: 'Diamond Minecart Gold Rush', tagline: '2–8P LIVE · Runaway Minecarts + TNT!', simultaneous: true,
+      shortRule: 'ALL 2–8 PLAYERS AT ONCE! Sprint across 3 roaring iron minecart tracks to collect Diamonds (+48), Rubies (+30) & Gold (+20), dodge runaway Minecarts, and blast TNT (Special) to steal gems from rivals!',
+      controls: 'P1: WASD+Spc/E · P2: Arrows+Enter/RShift · P3: IJKL+U/O · P4: TFGH+R/Y · P5-8: Touch/5-8',
+      award: 'Diamond Baron', music: 'action',
+      story: {
+        chapter: "EPISODE 35 · LIVE 2–8P CRYSTAL CAVERN RUSH",
+        backstory: "Deep beneath Cheddar Mountain lies the glittering Diamond Cavern — three runaway iron minecart tracks thunder right through the richest treasure seam on Earth!",
+        villain: "RUNAWAY MINECART EXPRESS",
+        villainSay: "CHOO-CHOO!! No brakes on Track 1, 2, or 3 — watch out while you dig for diamonds!",
+        stakes: "Mine Diamonds (+48) across 3 live tracks & detonate TNT (Special) to steal rival loot!",
+        location: "CHEDDAR CRYSTAL CAVERN · 3-TRACK MINE",
+        threat: "HIGH-SPEED RUNAWAY MINECARTS & TNT THIEVES",
+        structures: "3 Iron Minecart Tracks · Spawning Diamonds/Rubies/Gold · Pick-Dash · Loot-Stealing TNT",
+        act1: "Diamonds, rubies, and gold nuggets sparkle across the underground Crystal Cavern!",
+        act2: "THREE runaway iron minecarts blast across the tracks at full speed!",
+        act3: "ARENA TECH: Pick-Dash (Action) between minecarts for +48 Diamonds and trigger TNT Blast (Special) to swipe rival points!",
+        act4: "GRAB DIAMONDS (+48) · DODGE MINECARTS · TNT STEAL (SPECIAL)!",
+        say1: "Diamonds everywhere — I'm rich!!", say2: "Watch out — runaway minecart on Track 2!", say3: "TNT Blast — grabbing their gems!!"
+      }
+    },
+    {
+      id: 'dodgeball', name: 'Super-Charged Dodgeball Stadium', tagline: '2–8P LIVE · 5 Ricochet Dodgeballs!', simultaneous: true,
+      shortRule: 'ALL 2–8 PLAYERS AT ONCE! Scoop up any of 5 ricocheting Dodgeballs (including the +75 Golden Super-Ball!), hurl auto-aimed Curve Throws (Action) to KO rivals (+52), and Deflect incoming shots (Special)!',
+      controls: 'P1: WASD+Spc/E · P2: Arrows+Enter/RShift · P3: IJKL+U/O · P4: TFGH+R/Y · P5-8: Touch/5-8',
+      award: 'Dodgeball Ace', music: 'action',
+      story: {
+        chapter: "EPISODE 36 · LIVE 2–8P MEGA DODGEBALL FINALS",
+        backstory: "Five turbo-charged dodgeballs line the center court of Hamster Gym Stadium — including one blazing Golden Super-Ball worth +75 points per hit!",
+        villain: "THE GOLDEN SUPER-BALL",
+        villainSay: "WHAM!! Ricochet off the walls at 660 mph — dodge, duck, dip, or deflect!",
+        stakes: "Hurl ricochet throws (+52 / +75 KO) & land Perfect Deflects (+35) across all 2–8 players!",
+        location: "HAMSTER GYM STADIUM · RICOCHET COURT",
+        threat: "5 LIVE RICOCHETING DODGEBALLS & 7 RIVAL THROWERS",
+        structures: "Ricochet Gym Walls · 4 Turbo Dodgeballs · 1 Golden Super-Ball (+75) · Deflect Shield",
+        act1: "WHISTLE BLOWS! Five glowing dodgeballs wait on center court as all 2–8 players sprint in!",
+        act2: "Balls bounce off every gym wall — one wrong turn and you're smacked across the court!",
+        act3: "ARENA TECH: Grab the center Golden Super-Ball (+75 KO!) and time Special to DEFLECT incoming shots right back (+35)!",
+        act4: "SCOOP BALLS · HURL RICOCHETS (+52/+75) · PERFECT DEFLECT (+35)!",
+        say1: "Going straight for the Golden Super-Ball!", say2: "Watch the wall ricochet!!", say3: "PERFECT DEFLECT — RIGHT BACK AT YA!!"
+      }
+    },
+    {
+      id: 'iceknock', name: 'Slippery Iceberg Knockout', tagline: '2–8P LIVE · Shrinking Slippery Ice!', simultaneous: true,
+      shortRule: 'ALL 2–8 PLAYERS AT ONCE! Drift across a shrinking slippery Arctic Iceberg! Charge Slide-Tackles (Action) and Blizzard Push (Special) to splash rivals into the freezing sea (+62 KO!) and snatch Golden Fish (+32)!',
+      controls: 'P1: WASD+Spc/E · P2: Arrows+Enter/RShift · P3: IJKL+U/O · P4: TFGH+R/Y · P5-8: Touch/5-8',
+      award: 'Arctic Crusher', music: 'boss',
+      story: {
+        chapter: "EPISODE 37 · LIVE 2–8P ARCTIC ICEBERG KNOCKOUT",
+        backstory: "A giant slippery glacier just broke off into the Arctic Sea — and it's shrinking every second while all 2–8 hamsters slide-tackle for survival!",
+        villain: "SHRINKING GLACIER CRACK",
+        villainSay: "CRACK!! The ice melts smaller every second — slide off the edge and you're going swimming!",
+        stakes: "Slide-tackle rivals into the icy sea (+62 Ring-Out!) & grab Golden Fish (+32)!",
+        location: "ARCTIC SEA · SHRINKING FLOATING ICEBERG",
+        threat: "SLIPPERY ICE DRIFT & SHRINKING GLACIER EDGE",
+        structures: "Low-Friction Ice Physics · Shrinking Ring Edge · Golden Fish · Blizzard Push Wave",
+        act1: "All 2–8 players land on a glistening Arctic Iceberg floating in freezing blue seas!",
+        act2: "Careful — zero-traction ice makes every turn a wild drift while the iceberg shrinks!",
+        act3: "ARENA TECH: Chain Slide-Tackles (Action) with Blizzard Push (Special) to launch rivals straight into the splash zone (+62)!",
+        act4: "STAY ON THE ICE · SLIDE-TACKLE RIVALS (+62 KO) · GRAB FISH (+32)!",
+        say1: "Whoa — this ice is SO slippery!!", say2: "The iceberg is shrinking fast!", say3: "Blizzard Push — SPLASH RING-OUT!!"
+      }
+    },
+    {
+      id: 'ghosttag', name: 'Haunted Mansion Lantern Hunt', tagline: '2–8P LIVE · Ghost-Busting Lanterns!', simultaneous: true,
+      shortRule: 'ALL 2–8 PLAYERS AT ONCE! Hunt glowing Ectoplasm Orbs (+28) in a Moonlit Haunted Mansion! Grab the Super Lantern (+55) to bust roaming Ghosts (+50) with Flash-Zap (Action) and Scare-Pulse rivals (Special)!',
+      controls: 'P1: WASD+Spc/E · P2: Arrows+Enter/RShift · P3: IJKL+U/O · P4: TFGH+R/Y · P5-8: Touch/5-8',
+      award: 'Ghost Buster', music: 'boss',
+      story: {
+        chapter: "EPISODE 38 · LIVE 2–8P HAUNTED LANTERN HUNT",
+        backstory: "Midnight strikes at Spooky Hamster Manor! Neon ghosts and glowing ectoplasm orbs drift through the candlelit hall as all 2–8 players rush for the Golden Super Lantern!",
+        villain: "KING PHANTOM BOO",
+        villainSay: "BOOOOO!! Four neon ghosts prowl the manor — grab a Lantern or get spooked!",
+        stakes: "Grab the Golden Super Lantern (+55), bust Ghosts (+50) & scoop Ectoplasm Orbs (+28)!",
+        location: "SPOOKY HAMSTER MANOR · MOONLIT HALL",
+        threat: "4 ROAMING NEON GHOSTS & RIVAL SCARE PULSES",
+        structures: "Glowing Ectoplasm Orbs · Golden Super Lantern · Flash-Zap Beam · Scare-Pulse Wave",
+        act1: "Welcome to Spooky Hamster Manor! Glowing orbs and flickering lanterns light the dark hall!",
+        act2: "Four neon ghosts swoop out from the shadows hunting every player in the room!",
+        act3: "ARENA TECH: Snatch the Golden Super Lantern (🏮) and fire Flash-Zap (Action) to bust ghosts for +50 points each!",
+        act4: "GRAB SUPER LANTERN (+55) · BUST GHOSTS (+50) · SCOOP ORBS (+28)!",
+        say1: "Spooky noises — grab that glowing Lantern!", say2: "Four neon ghosts right behind us!!", say3: "FLASH-ZAP — GHOST BUSTED!!"
+      }
+    },
+    {
+      id: 'sumotrain', name: 'Bullet-Train Rooftop Brawl', tagline: '2–8P LIVE · 300mph Train Rooftops!', simultaneous: true,
+      shortRule: 'ALL 2–8 PLAYERS AT ONCE! Brawl atop 3 speeding 300mph Bullet Train Cars! Grab Turbo Briefcases (+38), Air-Vault (Special) over sweeping Tunnel Warning Signals, and Uppercut-Smash rivals (Action) for +36!',
+      controls: 'P1: WASD+Spc/E · P2: Arrows+Enter/RShift · P3: IJKL+U/O · P4: TFGH+R/Y · P5-8: Touch/5-8',
+      award: 'Express Brawler', music: 'action',
+      story: {
+        chapter: "EPISODE 39 · LIVE 2–8P BULLET-TRAIN SHOWDOWN",
+        backstory: "Hurtling at 300 mph through Neon Mountain Pass, the Mega Bullet Train carries 4 golden Turbo Briefcases — and all 2–8 hamsters just jumped onto the roof!",
+        villain: "EXPRESS SIGNAL GATE",
+        villainSay: "300 MPH EXPRESS! Overhead warning signals sweep the roof — vault high or get flattened!",
+        stakes: "Grab Turbo Briefcases (+38), Uppercut rivals (+36) & Air-Vault over tunnel signals!",
+        location: "NEON MOUNTAIN PASS · 300MPH BULLET TRAIN",
+        threat: "SWEEPING OVERHEAD TUNNEL SIGNALS & 7 RIVAL BRAWLERS",
+        structures: "3 Speeding Bullet Train Cars · Turbo Briefcases · Overhead Signal Gates · Air-Vault",
+        act1: "WHOOSH!! All 2–8 players drop straight onto the roof of the 300 mph Mega Bullet Train!",
+        act2: "RED WARNING! Steel overhead tunnel signals rocket down the train lanes!",
+        act3: "ARENA TECH: Hit Air-Vault (Special) to leap clean over incoming signals and chain Uppercuts (Action) for +36 smash hits!",
+        act4: "VAULT SIGNALS (SPECIAL) · UPPERCUT RIVALS (+36) · GRAB CASES (+38)!",
+        say1: "Hold onto your whiskers — 300 miles an hour!", say2: "Tunnel signal coming fast — AIR VAULT!!", say3: "Uppercut right across Car 2!!"
+      }
+    },
+    {
+      id: 'stargrab', name: 'Galactic Gravity Star-Grab', tagline: '2–8P LIVE · Black-Hole Vortex Arena!', simultaneous: true,
+      shortRule: 'ALL 2–8 PLAYERS AT ONCE! Jet-Boost around a Zero-G orbital arena with a swirling Center Black-Hole! Grab Supernova Stars (+52) & Comet Gems (+26), and fire Tractor-Pulse (Special) to pull stars in & blast rivals!',
+      controls: 'P1: WASD+Spc/E · P2: Arrows+Enter/RShift · P3: IJKL+U/O · P4: TFGH+R/Y · P5-8: Touch/5-8',
+      award: 'Supernova Captain', music: 'action',
+      story: {
+        chapter: "EPISODE 40 · LIVE 2–8P GALACTIC GRAVITY FINALE",
+        backstory: "At the edge of the Milky Way spins the swirling Purple Black-Hole Arena! Supernova Stars drift in zero gravity as all 2–8 players fire jetpacks at once!",
+        villain: "PURPLE GRAVITY VORTEX",
+        villainSay: "GRAVITY PULL ENGAGED! Orbit too close to my center black hole and get warped across space!",
+        stakes: "Vacuum Supernova Stars (+52) with Tractor-Pulse & out-boost all rivals in Zero-G!",
+        location: "ORBITAL VORTEX · ZERO-G STAR ARENA",
+        threat: "SWIRLING CENTER BLACK HOLE & ZERO-G DRIFT",
+        structures: "Center Black-Hole Gravity Well · Supernova Stars (+52) · Jet-Boost · Tractor-Pulse",
+        act1: "ZERO GRAVITY! All 2–8 space-hamsters ignite their jetpacks around the Purple Vortex!",
+        act2: "The center Black Hole pulls everything inward — use Jet-Boost to slingshot around it!",
+        act3: "ARENA TECH: Trigger Tractor-Pulse (Special) to suck nearby Supernova Stars straight to you while blasting rivals away!",
+        act4: "GRAB SUPERNOVAS (+52) · TRACTOR-PULSE (SPECIAL) · AVOID THE BLACK HOLE!",
+        say1: "Zero-G jetpacks online — eyes on the Supernovas!", say2: "Pulling out of the Black Hole gravity well!!", say3: "Tractor-Pulse — ALL THOSE STARS ARE MINE!!"
+      }
     }
   ];
 
@@ -738,7 +948,17 @@ window.HH.DATA = (() => {
     { id: 'cage_champ',    icon: '🥊', name: 'Cage Champion',   desc: 'Score 250+ in Thunder-Cage Mega Wrestling!' },
     { id: 'glider_ace',    icon: '🪂', name: 'Volcano Ace',     desc: 'Score 250+ in Volcano Hang-Glider Ring Dash!' },
     { id: 'paint_boss',    icon: '🎨', name: 'Turf Picasso',    desc: 'Score 250+ in Neon Paintball Turf War!' },
-    { id: 'kraken_raider', icon: '🐙', name: 'Kraken Raider',   desc: 'Score 250+ in Sunken Kraken Gold Heist!' }
+    { id: 'kraken_raider', icon: '🐙', name: 'Kraken Raider',   desc: 'Score 250+ in Sunken Kraken Gold Heist!' },
+    { id: 'laser_ace',     icon: '⚡', name: 'Laser Tactician', desc: 'Score 220+ in Laser-Grid Bumper Arena (2–8P)!' },
+    { id: 'bomb_dodger',   icon: '💣', name: 'Bomb Dodger',     desc: 'Score 220+ in Mega Bomb Tag Royale (2–8P)!' },
+    { id: 'volcano_king',  icon: '👑', name: 'Volcano Monarch', desc: 'Score 220+ in Crown-Hill Volcano King (2–8P)!' },
+    { id: 'meteor_hero',   icon: '☄️', name: 'Meteor Survivor', desc: 'Score 220+ in Meteor Shower Survival Dome (2–8P)!' },
+    { id: 'diamond_baron', icon: '💎', name: 'Diamond Baron',   desc: 'Score 220+ in Diamond Minecart Gold Rush (2–8P)!' },
+    { id: 'dodge_ace',     icon: '🏐', name: 'Dodgeball Ace',   desc: 'Score 220+ in Super-Charged Dodgeball Stadium (2–8P)!' },
+    { id: 'arctic_crush',  icon: '🧊', name: 'Arctic Crusher',  desc: 'Score 220+ in Slippery Iceberg Knockout (2–8P)!' },
+    { id: 'ghost_buster',  icon: '👻', name: 'Ghost Buster',    desc: 'Score 220+ in Haunted Mansion Lantern Hunt (2–8P)!' },
+    { id: 'train_brawler', icon: '🚄', name: 'Express Brawler', desc: 'Score 220+ in Bullet-Train Rooftop Brawl (2–8P)!' },
+    { id: 'star_captain',  icon: '🌌', name: 'Supernova Captain',desc: 'Score 220+ in Galactic Gravity Star-Grab (2–8P)!' }
   ];
 
   return { SLOT_COLORS, CLASSES, CONTROLLERS, FUR_COATS, GEAR, SHOP_ITEMS, DEFAULT_ROSTER, GAMES, GAME_BY_ID, TROPHIES };

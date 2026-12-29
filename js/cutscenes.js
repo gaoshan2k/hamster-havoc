@@ -637,7 +637,150 @@ window.HH.CUTSCENE = (() => {
         ctx.font = '38px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('👑  💰  🦪', 450, 410);
         if (act === 3 && at > 0.3) G.drawStarburst(ctx, 450, 270, 68, 'SONIC STUN!!', '#38bdf8');
         drawSquad(355, players.length > 5 ? 0.8 : 1.0, el);
+      } else if (game.id === 'laserfloor') {
+        ctx.fillStyle = '#090d1c'; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = 'rgba(56,189,248,0.22)'; ctx.lineWidth = 2;
+        for (let x = 60; x < W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+        for (let b = 0; b < 3; b++) {
+          const a = el * 1.4 + (b / 3) * Math.PI * 2;
+          ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 9;
+          ctx.beginPath(); ctx.moveTo(W / 2, H / 2 + 20); ctx.lineTo(W / 2 + Math.cos(a) * 420, H / 2 + 20 + Math.sin(a) * 260); ctx.stroke();
+        }
+        if (act === 3 && at > 0.3) G.drawStarburst(ctx, W / 2, 210, 72, '2–8P LASER FLIP!', '#38bdf8');
+        drawSquad(350, players.length > 5 ? 0.78 : 0.95, el);
+      } else if (game.id === 'hotpotato') {
+        ctx.fillStyle = '#141122'; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = 'rgba(56,189,248,0.25)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(170, 260, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(730, 260, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.font = '52px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('💣', W / 2, 235 - Math.abs(Math.sin(el * 8)) * 30);
+        if (act === 3 && at > 0.3) G.drawStarburst(ctx, W / 2, 200, 72, 'TAG — RUN!!', '#ef4444');
+        drawSquad(355, players.length > 5 ? 0.78 : 0.95, el, (i) => ({ x: 160 + ((i * 145 + el * 85) % 600) }));
+      } else if (game.id === 'kinghill') {
+        const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#2c0b0e'); bg.addColorStop(1, '#7f1d1d');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = 'rgba(250,204,21,0.32)'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.ellipse(W / 2, 345, 220, 75, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.font = '44px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('👑', W / 2, 220 + Math.sin(el * 5) * 10);
+        if (act === 3 && at > 0.3) G.drawStarburst(ctx, W / 2, 205, 74, 'QUAKE PUSH!!', '#facc15');
+        drawSquad(345, players.length > 5 ? 0.78 : 0.95, el);
+      } else if (game.id === 'meteors') {
+        ctx.fillStyle = '#070b18'; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.ellipse(W / 2, 340, 390, 120, 0, 0, Math.PI * 2); ctx.stroke();
+        for (let i = 0; i < 4; i++) {
+          const mx = 180 + i * 180, my = ((el * 260 + i * 130) % 340) + 60;
+          ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.arc(mx, my, 18, 0, Math.PI * 2); ctx.fill();
+        }
+        if (act === 3 && at > 0.3) G.drawStarburst(ctx, W / 2, 210, 70, 'METEOR STORM!', '#f97316');
+        drawSquad(355, players.length > 5 ? 0.78 : 0.95, el);
+      } else if (game.id === 'goldrush') {
+        ctx.fillStyle = '#181024'; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#64748b'; ctx.fillRect(0, 330, W, 16);
+        const cx = ((el * 380) % (W + 140)) - 70;
+        ctx.fillStyle = '#94a3b8'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 4;
+        G.roundRect(ctx, cx - 42, 285, 84, 48, 8); ctx.fill(); ctx.stroke();
+        ctx.font = '34px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('💎   🪙   💎', W / 2, 235);
+        if (act === 3 && at > 0.3) G.drawStarburst(ctx, W / 2, 200, 70, 'TNT STEAL!!', '#facc15');
+        drawSquad(365, players.length > 5 ? 0.78 : 0.95, el);
+      } else if (game.id === 'dodgeball') {
+        ctx.fillStyle = '#1e1b2e'; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 4; ctx.strokeRect(70, 120, W - 140, 290);
+        for (let i = 0; i < 4; i++) {
+          const bx = 200 + ((i * 190 + el * 260) % 520);
+          ctx.fillStyle = i === 0 ? '#facc15' : '#ef4444';
+          ctx.beginPath(); ctx.arc(bx, 235 + Math.sin(el * 6 + i) * 35, 16, 0, Math.PI * 2); ctx.fill();
+        }
+        if (act === 3 && at > 0.3) G.drawStarburst(ctx, W / 2, 210, 72, 'SUPER DEFLECT!', '#facc15');
+        drawSquad(355, players.length > 5 ? 0.78 : 0.95, el);
+      } else if (game.id === 'iceknock') {
+        ctx.fillStyle = '#082f49'; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#bae6fd'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.ellipse(W / 2, 345, 320 - at * 45, 105, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        if (act === 3 && at > 0.3) G.drawStarburst(ctx, W / 2, 205, 72, 'SPLASH KO!!', '#38bdf8');
+        drawSquad(340, players.length > 5 ? 0.78 : 0.95, el);
+      } else if (game.id === 'ghosttag') {
+        ctx.fillStyle = '#0d091a'; ctx.fillRect(0, 0, W, H);
+        ctx.font = '44px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('👻', 240 + Math.sin(el * 3) * 45, 225);
+        ctx.fillText('🏮', W / 2, 215 + Math.sin(el * 5) * 10);
+        ctx.fillText('👻', 660 - Math.sin(el * 3) * 45, 225);
+        if (act === 3 && at > 0.3) G.drawStarburst(ctx, W / 2, 205, 70, 'GHOST BUSTED!', '#facc15');
+        drawSquad(355, players.length > 5 ? 0.78 : 0.95, el);
+      } else if (game.id === 'sumotrain') {
+        const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0f172a'); bg.addColorStop(1, '#312e81');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 5;
+        G.roundRect(ctx, 80, 315, 740, 110, 18); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0284c7'; ctx.fillRect(92, 330, 716, 14);
+        if (act === 3 && at > 0.3) G.drawStarburst(ctx, W / 2, 210, 72, '300 MPH BRAWL!', '#facc15');
+        drawSquad(335, players.length > 5 ? 0.78 : 0.95, el, (i) => ({ y: 335 - Math.abs(Math.sin(el * 5 + i)) * 35 }));
+      } else if (game.id === 'stargrab') {
+        const bg = ctx.createRadialGradient(W / 2, 260, 20, W / 2, 260, 480);
+        bg.addColorStop(0, '#3b0764'); bg.addColorStop(1, '#020617');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.arc(W / 2, 240, 48 + Math.sin(el * 8) * 6, 0, Math.PI * 2); ctx.stroke();
+        ctx.font = '34px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🌟   ✨   🌟', W / 2, 185);
+        if (act === 3 && at > 0.3) G.drawStarburst(ctx, W / 2, 215, 72, 'TRACTOR PULSE!', '#c084fc');
+        drawSquad(350, players.length > 5 ? 0.78 : 0.95, el, (i) => ({ y: 345 - Math.sin(el * 3.5 + i) * 30 }));
       }
+
+      // ENRICHED CINEMA LAYER FOR ALL 40 CUTSCENES!
+      // Sweeping Stadium Spotlights + Act-Specific Anime Speed Lines / Blueprint Grid / Victory Sparkles!
+      ctx.save();
+      for (let i = 0; i < 2; i++) {
+        const sx = i === 0 ? 120 : W - 120;
+        const tx = W / 2 + Math.sin(el * 1.8 + i * 3.1) * 260;
+        ctx.fillStyle = 'rgba(255,255,255,0.045)';
+        ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(tx - 80, H); ctx.lineTo(tx + 80, H); ctx.closePath(); ctx.fill();
+      }
+      if (storyAct === 2) {
+        // Dramatic Red Anime Danger Speed-Lines during Villain Reveal!
+        ctx.strokeStyle = 'rgba(239,68,68,0.28)'; ctx.lineWidth = 2.5;
+        for (let i = 0; i < 18; i++) {
+          const a = (i / 18) * Math.PI * 2 + el * 0.4;
+          ctx.beginPath();
+          ctx.moveTo(W / 2 + Math.cos(a) * 320, H / 2 + Math.sin(a) * 190);
+          ctx.lineTo(W / 2 + Math.cos(a) * 520, H / 2 + Math.sin(a) * 320);
+          ctx.stroke();
+        }
+      } else if (storyAct === 3) {
+        // Cyan Holographic Tactical Blueprint Grid during Arena Tech Intel!
+        ctx.strokeStyle = 'rgba(56,189,248,0.12)'; ctx.lineWidth = 1;
+        for (let gx = 40; gx < W; gx += 60) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+        for (let gy = 40; gy < H; gy += 60) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+      } else if (storyAct === 4) {
+        // Celebratory Golden Sparkles during Final Mission Briefing!
+        const spCols = ['#facc15', '#4ade80', '#38bdf8', '#f472b6'];
+        for (let i = 0; i < 18; i++) {
+          const sx = (i * 59 + el * 65) % W;
+          const sy = (el * 85 + i * 43) % H;
+          ctx.fillStyle = spCols[i % spCols.length];
+          ctx.fillRect(sx, sy, 5, 5);
+        }
+      }
+      // Simultaneous 2–8P LIVE Badge positioned cleanly below the top Act Story Banner!
+      if (game.simultaneous) {
+        ctx.fillStyle = 'rgba(234,179,8,0.95)';
+        G.roundRect(ctx, W - 266, 90, 242, 28, 9); ctx.fill();
+        ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = '#18181b'; ctx.font = '900 11px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(`⚡ ALL ${players.length} PLAYERS LIVE AT ONCE!`, W - 145, 104);
+      }
+      // Bottom Squad Cast Roll Pills so every player sees themselves starring in the episode!
+      const castW = Math.min(102, (W - 60) / players.length - 6);
+      const startCastX = (W - (castW + 6) * players.length) / 2;
+      players.forEach((p, i) => {
+        const cx = startCastX + i * (castW + 6);
+        const sc = D.SLOT_COLORS[i].hex;
+        ctx.fillStyle = 'rgba(10,14,26,0.82)';
+        G.roundRect(ctx, cx, H - 52, castW, 24, 7); ctx.fill();
+        ctx.strokeStyle = sc; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.font = '900 10px -apple-system, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(`P${i + 1} ${p.name.slice(0, 8)}`, cx + castW / 2, H - 40);
+      });
+      ctx.restore();
 
       // 3-Character Squad Comic Dialogue Bubbles across Acts 1, 2 & 3!
       if (storyAct === 1 && storyAt > 0.2) {

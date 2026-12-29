@@ -1,6 +1,6 @@
-# 🐹 Hamster Havoc 3D — 3D Wild World & 30-Game Mega Edition
+# 🐹 Hamster Havoc 3D — 3D Wild World & 40-Game Mega Edition (2–8P Live!)
 
-A full-featured **3D Real-World Open-World Animal Survival** + **2–8 Player 30-Game Fever Arcade Party** video game built in pure HTML5 Canvas, Three.js WebGL & Web Audio!
+A full-featured **3D Real-World Open-World Animal Survival** + **2–8 Player 40-Game Fever Arcade Party** (including **10 Simultaneous 2–8P Live Arenas**) built in pure HTML5 Canvas, Three.js WebGL & Web Audio!
 
 **Play Live:** https://gaoshan2k.github.io/hamster-havoc/
 
@@ -21,14 +21,12 @@ A full-featured **3D Real-World Open-World Animal Survival** + **2–8 Player 30
 - **Bigger REAL 3D Cities:** Explore **Pawville City (`148m × 124m`)** with 10 glass & steel skyscrapers (`18–34m` tall), paved 2×2 multi-lane avenues, raised sidewalks, yellow dashed centerlines, white zebra crosswalks, 4-way traffic lights, storefront cafés with awnings, Central Park Plaza & fountain, **6 moving 3D city cars**, and bustling citizens & guards — plus expanded **Frostport City** & **Oasis City**!
 - **Bigger & Higher Floating Sky Kingdom (`Y = 112m–142m`):** **11 huge floating islands** hovering above a drifting volumetric cloud sea, anchored by a monumental **38m-tall Grand Sky Palace** with 8 marble towers, golden dome, floating sky lake, marble sky bridges, and **4 cascading 110m Sky Waterfalls**!
 
-## 🎮 Mode 2: 30-Game Mega Arcade Party (2–8 Players — ALL 30 UPGRADED!)
-- **Universal Mega-Arcade Upgrades across EVERY Mini-Game:**
-  - **🔥 Live Fever Streak Multiplier (`×1.5` → `×2` → `🔥 FEVER MODE!`):** Rapid scoring fills the HUD Fever meter, unleashing anime speed lines, golden Fever border, floating confetti, +9% speed boost, and live bonus Fever points!
-  - **⚡ Live In-Arena Golden Power-Up Drops:** Glowing **💎 +45 Jackpot, 🌟 4.5s Mini-Star, 🛡️ +1 Shield, and 🔥 Instant Fever** orbs drop directly inside every arena (click/tap orb, press **`F`**, or tap **`⚡ GRAB BONUS!`**)!
-- **5 Brand-New v30 Mini-Games (Games 26–30):**
-  - **Cyber-Hoverboard Canyon Grind** — Shred multi-tier glowing plasma sky-rails for ×5 Grind Combos, hit green Launch Pads & Plasma-Boost through Laser Drones
-  - **Thunder-Cage Mega Wrestling** — Spring off elastic ring ropes for Flying Elbow Slams, grab Steel Chairs & Golden Title Belts, and unleash Cage Suplex KOs
-  - **Volcano Hang-Glider Ring Dash** — Ride rising golden Thermal Updrafts through an erupting canyon, chain ×5 Sky-Rings & Barrel-Roll through Lava Meteors
-  - **Neon Paintball Turf War** — Paint an 84-tile neon grid, capture Center Paint Turrets, Triple-Blast rival painters & detonate Mega Paint-Bombs
-  - **Sunken Kraken Gold Heist** — Launch an extendable Harpoon Grapple Claw to reel in Royal Crowns & Gold Chests while Sonic-Stunning sweeping Kraken Tentacles
-- **Plus 25 Upgraded v25, Mega, Giant-World & Classic Arenas** — **30 4-Act Animated Story Cutscenes**, **30 Decorated Arenas**, **20-Tile Volcano Island Party Board**, **30-Trophy Room**, **Fullscreen Theater Mode (`⛶`)** & **Persistent High Scores**!
+## 🎮 Mode 2: 40-Game Mega Arcade Party (2–8 Players — ALL 40 UPGRADED!)
+- **10 BRAND-NEW Simultaneous 2–8 Player Live Mini-Games (Games 31–40 — ALL 2–8 Players Play at the EXACT Same Time!):**
+  - **Simultaneous Multi-Keyboard + Multi-Touch + Live AI:** P1 (`WASD + Space/E`), P2 (`Arrows + Enter/RShift`), P3 (`IJKL + U/O`), P4 (`TFGH + R/Y`), P5–P8 (`5–8` keys + dedicated color-coded touch buttons), plus live Chill/Pro AI NPCs — with a live **2–8P Rank & Scoreboard HUD**!
+  - **Laser-Grid Bumper Arena**, **Mega Bomb Tag Royale**, **Crown-Hill Volcano King**, **Meteor Shower Survival Dome**, **Diamond Minecart Gold Rush**, **Super-Charged Dodgeball Stadium**, **Slippery Iceberg Knockout**, **Haunted Mansion Lantern Hunt**, **Bullet-Train Rooftop Brawl**, and **Galactic Gravity Star-Grab**!
+- **Universal Mega-Arcade Upgrades across ALL 40 Mini-Games:**
+  - **🔥 Mid-Match Chaos Events (`2× Score Frenzy` & `Hyper Turbo Speed`)** + **Fever Streak Multiplier (`×1.5` → `×2` → `🔥 FEVER!`)** + **Live In-Arena Golden Power-Up Drops**!
+  - **🎬 Enriched 4-Act Story Cutscenes (All 40 Games):** Sweeping spotlights, Act 2 red anime danger speed-lines, Act 3 holographic blueprint grid, Act 4 victory confetti & live squad cast-roll badges!
+  - **🏟️ Enriched Background Decorations (All 40 Arenas):** Animated crowds, floodlights, aurora ribbons, crystal geodes, lava torches, neon skylines, and starfields!
+- **Plus 30 Upgraded v30, v25, Mega, Giant-World & Classic Arenas**, **20-Tile Volcano Island Party Board**, **40-Trophy Room**, **Fullscreen Theater Mode (`⛶`)** & **Persistent High Scores**!

@@ -142,7 +142,7 @@ window.HH = window.HH || {};
           </div>
 
           <div class="space-y-2 pt-2 border-t border-[var(--border)]">
-            <div class="text-xs font-black uppercase tracking-wider text-[var(--muted-foreground)]">30-Game All-Time High Scores</div>
+            <div class="text-xs font-black uppercase tracking-wider text-[var(--muted-foreground)]">40-Game All-Time High Scores</div>
             <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-1.5">
               ${D.GAMES.map(gm => `
                 <div class="p-2 rounded-lg bg-[var(--muted)] border border-[var(--border)] text-center">
@@ -227,7 +227,7 @@ window.HH = window.HH || {};
     if (state.screen === 'title' || state.screen === 'lobby' || state.screen === 'wildworld') {
       hudEl.classList.add('hidden');
       hudEl.innerHTML = '';
-      if (badgeEl) badgeEl.textContent = state.screen === 'wildworld' ? '🌍 3D WILD WORLD' : '3D WILD WORLD · 30 GAMES';
+      if (badgeEl) badgeEl.textContent = state.screen === 'wildworld' ? '🌍 3D WILD WORLD' : '3D WILD WORLD · 40 GAMES';
       return;
     }
 
@@ -369,21 +369,21 @@ window.HH = window.HH || {};
           <div class="absolute inset-0 pointer-events-none flex flex-col justify-between p-2.5 sm:p-6">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-black/55 border border-white/15 text-[#facc15] text-[9px] sm:text-[11px] font-black tracking-wider uppercase backdrop-blur-sm">
-                3D WILD WORLD + 30 MEGA MINI-GAMES
+                3D WILD WORLD + 40 MEGA MINI-GAMES
               </span>
-              <span class="hidden sm:inline-flex px-3 py-1 rounded-full bg-black/55 border border-white/15 text-emerald-300 text-[11px] font-black tracking-wider uppercase backdrop-blur-sm">
-                22 3D ANIMALS · ⚡ POUNCE · 💦 WATER JETS · 🔥 30 FEVER ARENAS
+              <span class="hidden sm:inline-flex px-3 py-1 rounded-full bg-black/55 border border-white/15 text-cyan-300 text-[11px] font-black tracking-wider uppercase backdrop-blur-sm">
+                ⚡ 10 LIVE 2–8P SIMULTANEOUS ARENAS · 🔥 CHAOS EVENTS · 🎬 ENRICHED CUTSCENES
               </span>
             </div>
             <div class="text-center my-auto pb-5 sm:pb-10">
               <div class="hidden sm:inline-block px-3 py-0.5 rounded-md bg-[#22c55e] text-[#052e16] text-[11px] font-black tracking-widest uppercase mb-1.5 shadow">
-                30 UPGRADED MINI-GAMES · REAL 3D CITY · TALL FORESTS · HIGH SKY KINGDOM
+                40 UPGRADED MINI-GAMES · 10 SIMULTANEOUS 2–8P LIVE BATTLES · 3D WILD WORLD
               </div>
               <h1 class="text-2xl sm:text-6xl font-black tracking-tight text-white drop-shadow-[0_4px_0_rgba(0,0,0,0.8)]">
                 HAMSTER <span class="text-[#facc15]">HAVOC 3D</span>
               </h1>
               <p class="hidden sm:block mt-1.5 text-sm font-bold text-slate-200 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] max-w-2xl mx-auto">
-                Roam towering forests, lush grass &amp; 4 deep lakes, aim chargeable Pounce leaps, shoot Water Jets, or play 30 upgraded Fever-Mode mini-games!
+                Play 10 brand-new Simultaneous 2–8 Player Live Mini-Games at the exact same time, explore 40 enriched arenas with Chaos Events &amp; rich cutscenes, or roam our 10× 3D Wild World!
               </p>
             </div>
             <div></div>
@@ -410,8 +410,8 @@ window.HH = window.HH || {};
         <!-- MINI-GAME PARTY MODES -->
         <div class="space-y-2">
           <div class="flex items-center justify-between px-1">
-            <span class="text-[11px] font-black uppercase tracking-widest text-[var(--muted-foreground)]">🎮 MINI-GAME PARTY MODE (2–8 PLAYERS · 30 UPGRADED ARENAS)</span>
-            <span class="text-[11px] font-bold text-amber-400">★ 5 NEW v30 Games · 🔥 Fever Combos + Live Bonus Orbs in ALL 30!</span>
+            <span class="text-[11px] font-black uppercase tracking-widest text-[var(--muted-foreground)]">🎮 MINI-GAME PARTY MODE (2–8 PLAYERS · 40 UPGRADED ARENAS)</span>
+            <span class="text-[11px] font-bold text-cyan-300">★ 10 NEW Simultaneous 2–8P Live Games · 🔥 Chaos Events + Enriched Cutscenes!</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <button id="go-party" type="button" class="act-btn group text-left p-4 rounded-2xl bg-[#f05228] text-white border-2 border-[#fb923c]/60 shadow-lg cursor-pointer">
@@ -421,29 +421,29 @@ window.HH = window.HH || {};
               </div>
               <div class="mt-2 text-lg font-black tracking-tight">ISLAND PARTY</div>
               <p class="mt-0.5 text-xs text-white/90 font-semibold leading-snug">
-                20-tile Volcano Board with Warp Cannons, Duel tiles, Black Market traps, Crown hunts &amp; 30 upgraded mini-games!
+                20-tile Volcano Board with Warp Cannons, Duel tiles, Black Market traps, Crown hunts &amp; 40 upgraded mini-games!
               </p>
             </button>
 
             <button id="go-cup" type="button" class="act-btn group text-left p-4 rounded-2xl bg-[var(--card)] hover:border-[#0fa39f] border-2 border-[var(--border)] shadow-md cursor-pointer">
               <div class="flex items-center justify-between">
                 <span class="text-2xl">🏆</span>
-                <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#0fa39f]/20 text-[#2dd4bf]">3–30 GAMES</span>
+                <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#0fa39f]/20 text-[#2dd4bf]">3–40 GAMES</span>
               </div>
               <div class="mt-2 text-lg font-black tracking-tight text-[var(--foreground)]">QUICK ARCADE CUP</div>
               <p class="mt-0.5 text-xs text-[var(--muted-foreground)] font-semibold leading-snug">
-                Blast straight through 3–30 Fever-Mode mini-games back-to-back with live Golden Bonus Orbs, Hyper Stars &amp; Shields!
+                Blast through 3–40 mini-games back-to-back including 10 simultaneous 2–8P battles, Chaos Events &amp; Fever Mode!
               </p>
             </button>
 
             <button id="go-freeplay" type="button" class="act-btn group text-left p-4 rounded-2xl bg-[var(--card)] hover:border-[#e8a80c] border-2 border-[var(--border)] shadow-md cursor-pointer">
               <div class="flex items-center justify-between">
                 <span class="text-2xl">🎮</span>
-                <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#e8a80c]/20 text-[#facc15]">30 ARENAS</span>
+                <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#0ea5e9]/20 text-[#38bdf8]">40 ARENAS · 2–8P LIVE</span>
               </div>
               <div class="mt-2 text-lg font-black tracking-tight text-[var(--foreground)]">FREE PLAY ARENA</div>
               <p class="mt-0.5 text-xs text-[var(--muted-foreground)] font-semibold leading-snug">
-                Pick any of the 30 arenas — Hoverboard Grind, Thunder Wrestling, Volcano Glider, Paintball Turf, Kraken Heist &amp; more!
+                Pick any of the 40 arenas — including 10 brand-new Simultaneous 2–8P Live Battles: Laser Grid, Bomb Tag, Crown Hill, Dodgeball &amp; more!
               </p>
             </button>
           </div>
@@ -591,7 +591,7 @@ window.HH = window.HH || {};
             ${state.mode !== 'freeplay' ? `
               <div class="flex items-center gap-1 bg-[var(--muted)] p-1 rounded-xl border border-[var(--border)]">
                 <span class="text-[11px] font-bold text-[var(--muted-foreground)] px-1.5">${state.mode === 'party' ? 'Turns:' : 'Games:'}</span>
-                ${(state.mode === 'party' ? [3, 4, 5, 6] : [3, 5, 10, 30]).map(r => `
+                ${(state.mode === 'party' ? [3, 4, 5, 6] : [3, 5, 10, 40]).map(r => `
                   <button type="button" data-rounds="${r}" class="h-7 w-8 rounded-lg text-xs font-black cursor-pointer ${state.totalRounds === r ? 'bg-[#0fa39f] text-white' : 'text-[var(--foreground)] hover:bg-[var(--card)]'}">
                     ${r}
                   </button>
@@ -604,25 +604,26 @@ window.HH = window.HH || {};
         ${state.mode === 'freeplay' ? `
           <div class="p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
             <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
-              <div class="text-xs font-black uppercase tracking-wider text-[var(--muted-foreground)]">Pick Any of the 30 Upgraded Mini-Game Arenas</div>
-              <span class="text-[11px] font-bold text-amber-400">★ 5 BRAND-NEW v30 Games · 🔥 Fever Mode + Bonus Orbs in ALL 30!</span>
+              <div class="text-xs font-black uppercase tracking-wider text-[var(--muted-foreground)]">Pick Any of the 40 Upgraded Mini-Game Arenas</div>
+              <span class="text-[11px] font-bold text-cyan-300">⚡ 10 NEW Simultaneous 2–8P Live Battles · 🔥 Chaos Events + Fever Mode in ALL 40!</span>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2">
               ${D.GAMES.map(g => {
                 const best = saveData.bestScores[g.id] || 0;
+                const isSimul = !!g.simultaneous;
                 const isGiant = ['tanks', 'zombies', 'derby', 'dogfight', 'mechbrawl', 'cyberdrift'].includes(g.id);
                 const isV30 = ['hoverboard', 'wrestling', 'glider', 'paintball', 'treasuresub'].includes(g.id);
                 const isNewest = ['surf', 'brawler', 'sub', 'snowboard', 'spaceball'].includes(g.id);
                 const isBrandNew = ['ninjadojo', 'mechbrawl', 'lavafloor', 'bomber', 'cyberdrift', 'dragonclimb'].includes(g.id);
                 const isRevamped = ['wheel', 'ufo'].includes(g.id);
                 return `
-                  <button type="button" data-fpgame="${g.id}" class="act-btn text-left p-2.5 rounded-xl border-2 cursor-pointer transition-all ${state.freeplayGameId === g.id ? 'bg-[#f05228]/15 border-[#f05228]' : isV30 ? 'bg-amber-500/12 border-amber-400/60' : isNewest ? 'bg-emerald-500/10 border-emerald-400/40' : 'bg-[var(--muted)] border-[var(--border)]'}">
+                  <button type="button" data-fpgame="${g.id}" class="act-btn text-left p-2.5 rounded-xl border-2 cursor-pointer transition-all ${state.freeplayGameId === g.id ? 'bg-[#f05228]/15 border-[#f05228]' : isSimul ? 'bg-cyan-500/12 border-cyan-400/65' : isV30 ? 'bg-amber-500/10 border-amber-400/45' : isNewest ? 'bg-emerald-500/10 border-emerald-400/35' : 'bg-[var(--muted)] border-[var(--border)]'}">
                     <div class="flex items-center justify-between gap-1">
                       <span class="text-[11px] font-black text-[var(--foreground)] leading-tight">${g.name}</span>
                     </div>
-                    <div class="text-[10px] font-semibold ${isV30 ? 'text-[#facc15]' : isNewest ? 'text-[#4ade80]' : isBrandNew ? 'text-[#fb923c]' : isGiant ? 'text-[#38bdf8]' : 'text-[var(--muted-foreground)]'} mt-0.5 leading-tight">${g.tagline}</div>
-                    <div class="mt-1.5 text-[10px] font-mono font-black ${best > 0 ? 'text-amber-400' : isV30 ? 'text-[#facc15]' : isNewest ? 'text-[#4ade80]' : isBrandNew ? 'text-[#fb923c]' : isRevamped ? 'text-[#f97316]' : isGiant ? 'text-[#38bdf8]' : 'text-[#7dd3fc]'}">
-                      ${best > 0 ? `BEST: ${best}` : isV30 ? '★ NEW v30' : isNewest ? '🔥 FEVER+' : isBrandNew ? (isGiant ? '★ GIANT' : '★ MEGA') : isRevamped ? '🔥 REVAMPED' : isGiant ? '★ GIANT' : '🔥 FEVER+'}
+                    <div class="text-[10px] font-semibold ${isSimul ? 'text-[#38bdf8]' : isV30 ? 'text-[#facc15]' : isNewest ? 'text-[#4ade80]' : isBrandNew ? 'text-[#fb923c]' : isGiant ? 'text-[#7dd3fc]' : 'text-[var(--muted-foreground)]'} mt-0.5 leading-tight">${g.tagline}</div>
+                    <div class="mt-1.5 text-[10px] font-mono font-black ${best > 0 ? 'text-amber-400' : isSimul ? 'text-[#38bdf8]' : isV30 ? 'text-[#facc15]' : isNewest ? 'text-[#4ade80]' : isBrandNew ? 'text-[#fb923c]' : isRevamped ? 'text-[#f97316]' : isGiant ? 'text-[#7dd3fc]' : 'text-[#93c5fd]'}">
+                      ${best > 0 ? `BEST: ${best}` : isSimul ? '⚡ 2–8P LIVE NEW' : isV30 ? '★ v30 FEVER+' : isNewest ? '🔥 FEVER+' : isBrandNew ? (isGiant ? '★ GIANT' : '★ MEGA') : isRevamped ? '🔥 REVAMPED' : isGiant ? '★ GIANT' : '🔥 FEVER+'}
                     </div>
                   </button>
                 `;
@@ -908,6 +909,17 @@ window.HH = window.HH || {};
   }
 
   function advanceToCurrentPlayerTurn() {
+    const game = currentGame();
+    if (game && game.simultaneous) {
+      if (state.roundResults.length >= state.playerCount) {
+        goScreen('round_result');
+        return;
+      }
+      state.turnIdx = 0;
+      state.activeItem = null;
+      goScreen('handoff');
+      return;
+    }
     if (state.turnIdx >= state.playerCount) {
       goScreen('round_result');
       return;
@@ -923,10 +935,62 @@ window.HH = window.HH || {};
   }
 
   // =========================================================================
-  // 5. HUMAN TURN HANDOFF + TACTICAL MINI-GAME ITEM EQUIP
+  // 5. HUMAN TURN HANDOFF + SIMULTANEOUS 2–8P READY SCREEN
   // =========================================================================
   function renderHandoffScreen() {
     const game = currentGame();
+    if (game && game.simultaneous) {
+      renderHud(-1);
+      const activePlayers = state.players.slice(0, state.playerCount);
+      let hIdx = 0;
+      const keyGuides = ['WASD + Space / E', 'Arrows + Enter / RShift', 'IJKL + U / O', 'TFGH + R / Y', 'Auto-Steer + Key 5 / Tap', 'Auto-Steer + Key 6 / Tap', 'Auto-Steer + Key 7 / Tap', 'Auto-Steer + Key 8 / Tap'];
+      rootEl.innerHTML = `
+        <div class="rounded-2xl bg-[var(--card)] border-2 border-[#38bdf8] p-5 sm:p-6 shadow-xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="space-y-1">
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-[#38bdf8] text-[#082f49] text-xs font-black">
+                ⚡ SIMULTANEOUS ${state.playerCount}-PLAYER LIVE BATTLE!
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-black tracking-tight">ALL ${state.playerCount} PLAYERS PLAY AT ONCE!</h2>
+              <p class="text-xs sm:text-sm font-semibold text-[var(--muted-foreground)]">
+                <strong class="text-[var(--foreground)]">${game.name}:</strong> ${game.shortRule}
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            ${activePlayers.map((pl, idx) => {
+              const sc = D.SLOT_COLORS[idx];
+              const isBot = D.CONTROLLERS[pl.ctrlIdx].isBot;
+              const guide = isBot ? `🤖 ${D.CONTROLLERS[pl.ctrlIdx].label} (Live AI)` : `🎮 ${keyGuides[hIdx++] || 'Touch Buttons'}`;
+              return `
+                <div class="p-2.5 rounded-xl bg-[var(--muted)] border-2 space-y-1" style="border-color:${sc.hex}">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="text-xs font-black text-white px-1.5 py-0.5 rounded" style="background:${sc.hex}">P${idx + 1}</span>
+                    <span class="text-xs font-black text-[var(--foreground)] truncate">${escapeHtml(pl.name)}</span>
+                  </div>
+                  <div class="text-[10px] font-mono font-bold text-[#7dd3fc]">${guide}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="flex justify-center pt-1">
+            <button id="btn-launch-run" type="button" class="act-btn h-12 px-8 rounded-2xl bg-gradient-to-r from-[#0ea5e9] to-[#22c55e] text-white text-base font-black shadow-lg cursor-pointer flex items-center gap-2.5">
+              <span>⚡ START ${state.playerCount}-PLAYER LIVE MATCH!</span>
+              <span class="kbd-chip hidden sm:inline-flex" style="background:transparent;border-color:currentColor;color:inherit;opacity:0.85">Space</span>
+            </button>
+          </div>
+        </div>
+      `;
+      const launch = () => { A.unlock(); A.click(); goScreen('play'); };
+      document.getElementById('btn-launch-run').addEventListener('click', launch);
+      const onKey = e => { if ((e.code === 'Space' || e.code === 'Enter') && !e.repeat) { e.preventDefault(); launch(); } };
+      window.addEventListener('keydown', onKey);
+      registerCleanup(() => window.removeEventListener('keydown', onKey));
+      return;
+    }
+
     const p = state.players[state.turnIdx];
     const sc = D.SLOT_COLORS[state.turnIdx];
     const cls = D.CLASSES[p.classIdx];
@@ -1039,17 +1103,56 @@ window.HH = window.HH || {};
   }
 
   // =========================================================================
-  // 6. HUMAN REAL-TIME MINI-GAME RUN
+  // 6. HUMAN REAL-TIME MINI-GAME RUN (SINGLE OR SIMULTANEOUS 2–8P!)
   // =========================================================================
   function renderPlayScreen() {
     const game = currentGame();
     const pIdx = state.turnIdx;
     const p = state.players[pIdx];
-    renderHud(pIdx);
+    renderHud(game.simultaneous ? -1 : pIdx);
 
     const bestSoFar = state.roundResults.length
       ? Math.max(...state.roundResults.map(r => r.score))
       : 0;
+
+    function checkGameTrophies(finalScore) {
+      unlockTrophy('first_match');
+      if (finalScore >= 350) unlockTrophy('high_roller');
+      if (finalScore >= 500) unlockTrophy('mega_legend');
+      if (game.id === 'boss' && finalScore >= 200) unlockTrophy('boss_buster');
+      if (game.id === 'pirate' && finalScore >= 200) unlockTrophy('kraken_tamer');
+      if (game.id === 'gladiator' && finalScore >= 200) unlockTrophy('blade_master');
+      if (game.id === 'dungeon' && finalScore >= 250) unlockTrophy('pinball_wiz');
+      if (game.id === 'tanks' && finalScore >= 250) unlockTrophy('tank_ace');
+      if (game.id === 'zombies' && finalScore >= 250) unlockTrophy('zombie_slayer');
+      if (game.id === 'dogfight' && finalScore >= 250) unlockTrophy('sky_ace');
+      if (game.id === 'ninjadojo' && finalScore >= 250) unlockTrophy('shogun_slayer');
+      if (game.id === 'mechbrawl' && finalScore >= 250) unlockTrophy('kaiju_king');
+      if (game.id === 'lavafloor' && finalScore >= 250) unlockTrophy('hex_survivor');
+      if (game.id === 'bomber' && finalScore >= 250) unlockTrophy('bomb_master');
+      if (game.id === 'cyberdrift' && finalScore >= 250) unlockTrophy('drift_champ');
+      if (game.id === 'dragonclimb' && finalScore >= 250) unlockTrophy('tower_hero');
+      if (game.id === 'surf' && finalScore >= 250) unlockTrophy('surf_king');
+      if (game.id === 'brawler' && finalScore >= 250) unlockTrophy('brawl_champ');
+      if (game.id === 'sub' && finalScore >= 250) unlockTrophy('sub_captain');
+      if (game.id === 'snowboard' && finalScore >= 250) unlockTrophy('snow_ace');
+      if (game.id === 'spaceball' && finalScore >= 250) unlockTrophy('soccer_star');
+      if (game.id === 'hoverboard' && finalScore >= 250) unlockTrophy('hover_pro');
+      if (game.id === 'wrestling' && finalScore >= 250) unlockTrophy('cage_champ');
+      if (game.id === 'glider' && finalScore >= 250) unlockTrophy('glider_ace');
+      if (game.id === 'paintball' && finalScore >= 250) unlockTrophy('paint_boss');
+      if (game.id === 'treasuresub' && finalScore >= 250) unlockTrophy('kraken_raider');
+      if (game.id === 'laserfloor' && finalScore >= 220) unlockTrophy('laser_ace');
+      if (game.id === 'hotpotato' && finalScore >= 220) unlockTrophy('bomb_dodger');
+      if (game.id === 'kinghill' && finalScore >= 220) unlockTrophy('volcano_king');
+      if (game.id === 'meteors' && finalScore >= 220) unlockTrophy('meteor_hero');
+      if (game.id === 'goldrush' && finalScore >= 220) unlockTrophy('diamond_baron');
+      if (game.id === 'dodgeball' && finalScore >= 220) unlockTrophy('dodge_ace');
+      if (game.id === 'iceknock' && finalScore >= 220) unlockTrophy('arctic_crush');
+      if (game.id === 'ghosttag' && finalScore >= 220) unlockTrophy('ghost_buster');
+      if (game.id === 'sumotrain' && finalScore >= 220) unlockTrophy('train_brawler');
+      if (game.id === 'stargrab' && finalScore >= 220) unlockTrophy('star_captain');
+    }
 
     window.HH.MINIGAMES.mount({
       container: rootEl,
@@ -1062,38 +1165,38 @@ window.HH = window.HH || {};
       onAbort: () => goScreen('lobby'),
       onRetry: state.mode === 'freeplay' ? () => goScreen('play') : null,
       onFinish: (payload) => {
+        if (payload && Array.isArray(payload.multiResults)) {
+          // Simultaneous 2–8P Live Match Completion — score ALL players at once!
+          let topHumanScore = 0;
+          payload.multiResults.forEach(mr => {
+            const pl = state.players[mr.idx];
+            if (!pl) return;
+            const scVal = Math.max(0, Math.floor(mr.value || 0));
+            const isBot = D.CONTROLLERS[pl.ctrlIdx].isBot;
+            const isNewRecord = !isBot && recordHighScore(game.id, scVal);
+            if (!isBot && scVal > topHumanScore) topHumanScore = scVal;
+            pl.totalScore += scVal;
+            state.roundResults.push({
+              idx: mr.idx,
+              score: scVal,
+              baseScore: scVal,
+              doubled: false,
+              isNewRecord,
+              detail: mr.detail || `${scVal} pts`
+            });
+          });
+          checkGameTrophies(topHumanScore);
+          state.turnIdx = state.playerCount;
+          goScreen('round_result');
+          return;
+        }
+
         const baseScore = Math.max(0, Math.floor(payload.value || 0));
         const doubled = state.activeItem === 'double';
         const finalScore = doubled ? baseScore * 2 : baseScore;
         const isNewRecord = recordHighScore(game.id, finalScore);
 
-        // Unlock Achievement Trophies!
-        unlockTrophy('first_match');
-        if (finalScore >= 350) unlockTrophy('high_roller');
-        if (finalScore >= 500) unlockTrophy('mega_legend');
-        if (game.id === 'boss' && finalScore >= 200) unlockTrophy('boss_buster');
-        if (game.id === 'pirate' && finalScore >= 200) unlockTrophy('kraken_tamer');
-        if (game.id === 'gladiator' && finalScore >= 200) unlockTrophy('blade_master');
-        if (game.id === 'dungeon' && finalScore >= 250) unlockTrophy('pinball_wiz');
-        if (game.id === 'tanks' && finalScore >= 250) unlockTrophy('tank_ace');
-        if (game.id === 'zombies' && finalScore >= 250) unlockTrophy('zombie_slayer');
-        if (game.id === 'dogfight' && finalScore >= 250) unlockTrophy('sky_ace');
-        if (game.id === 'ninjadojo' && finalScore >= 250) unlockTrophy('shogun_slayer');
-        if (game.id === 'mechbrawl' && finalScore >= 250) unlockTrophy('kaiju_king');
-        if (game.id === 'lavafloor' && finalScore >= 250) unlockTrophy('hex_survivor');
-        if (game.id === 'bomber' && finalScore >= 250) unlockTrophy('bomb_master');
-        if (game.id === 'cyberdrift' && finalScore >= 250) unlockTrophy('drift_champ');
-        if (game.id === 'dragonclimb' && finalScore >= 250) unlockTrophy('tower_hero');
-        if (game.id === 'surf' && finalScore >= 250) unlockTrophy('surf_king');
-        if (game.id === 'brawler' && finalScore >= 250) unlockTrophy('brawl_champ');
-        if (game.id === 'sub' && finalScore >= 250) unlockTrophy('sub_captain');
-        if (game.id === 'snowboard' && finalScore >= 250) unlockTrophy('snow_ace');
-        if (game.id === 'spaceball' && finalScore >= 250) unlockTrophy('soccer_star');
-        if (game.id === 'hoverboard' && finalScore >= 250) unlockTrophy('hover_pro');
-        if (game.id === 'wrestling' && finalScore >= 250) unlockTrophy('cage_champ');
-        if (game.id === 'glider' && finalScore >= 250) unlockTrophy('glider_ace');
-        if (game.id === 'paintball' && finalScore >= 250) unlockTrophy('paint_boss');
-        if (game.id === 'treasuresub' && finalScore >= 250) unlockTrophy('kraken_raider');
+        checkGameTrophies(finalScore);
         if (isNewRecord && finalScore > 0) {
           showToast(`🔥 NEW RECORD: ${finalScore} PTS!`, `${p.name} set a new ${game.name} high score!`, '#4ade80');
         }
@@ -1132,14 +1235,16 @@ window.HH = window.HH || {};
       usedItem = p.items.splice(mIdx, 1)[0];
     }
 
-    // Compute balanced arcade target score across all 30 games & bot skill
+    // Compute balanced arcade target score across all 40 games & bot skill
     const baseByGame = {
       smash: 230, boss: 280, obby: 240, wheel: 290, heist: 260, ufo: 275,
       pirate: 290, gladiator: 280, jetpack: 270, dungeon: 310,
       tanks: 320, zombies: 310, derby: 300, dogfight: 320,
       ninjadojo: 300, mechbrawl: 320, lavafloor: 280, bomber: 290, cyberdrift: 310, dragonclimb: 300,
       surf: 300, brawler: 310, sub: 305, snowboard: 295, spaceball: 310,
-      hoverboard: 315, wrestling: 305, glider: 310, paintball: 300, treasuresub: 315
+      hoverboard: 315, wrestling: 305, glider: 310, paintball: 300, treasuresub: 315,
+      laserfloor: 260, hotpotato: 260, kinghill: 260, meteors: 260, goldrush: 260,
+      dodgeball: 260, iceknock: 260, ghosttag: 260, sumotrain: 260, stargrab: 260
     };
     const mean = baseByGame[game.id] || 250;
     const skillFactor = 0.65 + ctrl.skill * 0.58 + (Math.random() - 0.5) * 0.36;

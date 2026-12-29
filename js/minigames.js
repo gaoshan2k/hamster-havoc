@@ -89,9 +89,11 @@ window.HH.MINIGAMES = (() => {
     document.getElementById('btn-mg-retry')?.addEventListener('click', () => { A.click(); if (onRetry) onRetry(); });
     document.getElementById('btn-mg-quit')?.addEventListener('click', () => { A.click(); if (onAbort) onAbort(); });
 
-    // Universal Mega-Arcade Upgrade Engine (Applies to ALL 30 Mini-Games!)
+    // Universal Mega-Arcade Upgrade Engine (Applies to ALL 40 Mini-Games!)
     // 1) Live Fever Streak Multiplier (tracks score momentum & grants bonus points + speed lines!)
     // 2) Live In-Arena Golden Power-Up Drops (click/tap orb, press F, or tap touchbar button!)
+    // 3) Mid-Match CHAOS EVENTS (2x Score Frenzy / Hyper Turbo Speed twist mid-match!)
+    // 4) Simultaneous 2-8P Live Multi-Keyboard + Multi-Touch Engine (for Games 31-40!)
     let feverMeter = 0;      // 0..100
     let feverLvl = 0;        // 0=normal, 1=HOT ×1.5, 2=SUPER ×2, 3=🔥 FEVER ×3!
     let feverBonusPts = 0;
@@ -100,6 +102,16 @@ window.HH.MINIGAMES = (() => {
     let powerOrb = null;     // { x, y, kind, icon, label, col, life, maxLife }
     let orbSpawnCd = 4.8;
     let orbsGrabbed = 0;
+    let matchElapsed = 0;
+    let chaosMode = '';      // '' | 'frenzy' | 'turbo'
+    let chaosTimer = 0;
+    let chaosTriggered = false;
+    const multiTouchAct = {};
+    const multiTouchSp = {};
+    const humanSlotOrder = [];
+    for (let i = 0; i < state.playerCount; i++) {
+      if (!D.CONTROLLERS[state.players[i].ctrlIdx].isBot) humanSlotOrder.push(i);
+    }
 
     function claimPowerOrb() {
       if (!powerOrb || ended || cdTimer > 0) return false;
@@ -149,7 +161,7 @@ window.HH.MINIGAMES = (() => {
       if ((e.code === 'Escape' || e.code === 'KeyP') && !e.repeat && !ended) {
         e.preventDefault(); setPaused(!paused); return;
       }
-      if (e.code === 'KeyF' && !e.repeat && powerOrb) {
+      if (e.code === 'KeyF' && !e.repeat && powerOrb && !game.simultaneous) {
         e.preventDefault(); claimPowerOrb(); return;
       }
       keys[e.code] = true;
@@ -187,16 +199,171 @@ window.HH.MINIGAMES = (() => {
     let hitstop = 0;
 
     const api = {
-      W, H, ctx, cv, btnHost, particles, keys, pointer,
+      W, H, ctx, cv, btnHost, particles, keys, pointer, state,
       player, playerIdx, rivals, color, cls,
-      get moveMult() { return (starTimer > 0 ? baseMoveMult * 1.28 : baseMoveMult) * (feverLvl >= 3 ? 1.09 : 1); },
+      get moveMult() {
+        return (starTimer > 0 ? baseMoveMult * 1.28 : baseMoveMult)
+          * (feverLvl >= 3 ? 1.09 : 1)
+          * (chaosMode === 'turbo' ? 1.20 : 1);
+      },
       cdMult, dmgMult, goldMult, diffMult, magnetOn, activeItem, scoreToBeat,
       getShields: () => shields,
       isStarActive: () => starTimer > 0,
       getStarTimer: () => starTimer,
       getFeverLevel: () => feverLvl,
+      getChaosMode: () => chaosMode,
+      getChaosMult: () => chaosMode === 'frenzy' ? 1.65 : 1.0,
       shake: (s) => { shake = Math.max(shake, s); },
       hitstop: (s) => { hitstop = Math.max(hitstop, s); },
+      setupMultiControls: (actors, actLabel, spLabel) => {
+        const humans = actors.filter(a => !a.isBot);
+        if (!humans.length) {
+          btnHost.innerHTML = `<span class="text-[11px] font-black text-amber-400">🤖 ALL-NPC SIMULTANEOUS BATTLE</span>`;
+          return;
+        }
+        btnHost.innerHTML = humans.map(a => `
+          <div class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-lg border" style="border-color:${a.color}88;background:${a.color}18">
+            <span class="text-[10px] font-black text-white">P${a.idx + 1}</span>
+            <button type="button" data-mact="${a.idx}" class="act-btn h-7 px-2 rounded-md text-[10px] font-black text-white cursor-pointer" style="background:${a.color}">${actLabel}</button>
+            <button type="button" data-msp="${a.idx}" class="act-btn h-7 px-2 rounded-md bg-slate-800 border border-white/25 text-[10px] font-black text-amber-300 cursor-pointer">${spLabel}</button>
+          </div>
+        `).join('');
+        btnHost.querySelectorAll('[data-mact]').forEach(b => {
+          const idx = Number(b.getAttribute('data-mact'));
+          b.addEventListener('pointerdown', e => { e.preventDefault(); multiTouchAct[idx] = true; });
+          b.addEventListener('pointerup', () => { multiTouchAct[idx] = false; });
+          b.addEventListener('pointerleave', () => { multiTouchAct[idx] = false; });
+        });
+        btnHost.querySelectorAll('[data-msp]').forEach(b => {
+          const idx = Number(b.getAttribute('data-msp'));
+          b.addEventListener('pointerdown', e => { e.preventDefault(); multiTouchSp[idx] = true; });
+          b.addEventListener('pointerup', () => { multiTouchSp[idx] = false; });
+          b.addEventListener('pointerleave', () => { multiTouchSp[idx] = false; });
+        });
+      },
+      getMultiInput: (actor, dt, aiGoalFn) => {
+        const aiSteer = () => {
+          const gGoal = aiGoalFn ? aiGoalFn(actor) : { tx: W / 2, ty: H / 2, wantAct: false, wantSp: false };
+          const dx = gGoal.tx - actor.x, dy = gGoal.ty - actor.y, d = Math.hypot(dx, dy);
+          const jitter = actor.isBot ? (1 - actor.skill) * 0.35 : 0;
+          let ix = d > 8 ? dx / d : 0;
+          let iy = d > 8 ? dy / d : 0;
+          if (jitter > 0) {
+            ix += Math.sin(matchElapsed * 4 + actor.idx) * jitter;
+            iy += Math.cos(matchElapsed * 3.5 + actor.idx) * jitter;
+          }
+          const m = Math.hypot(ix, iy);
+          if (m > 1) { ix /= m; iy /= m; }
+          return { ix, iy, act: !!gGoal.wantAct, sp: !!gGoal.wantSp };
+        };
+        if (actor.isBot) return aiSteer();
+
+        const hRank = humanSlotOrder.indexOf(actor.idx);
+        let ix = 0, iy = 0, act = !!multiTouchAct[actor.idx], sp = !!multiTouchSp[actor.idx];
+        if (hRank === 0) {
+          if (keys.KeyA) ix -= 1; if (keys.KeyD) ix += 1;
+          if (keys.KeyW) iy -= 1; if (keys.KeyS) iy += 1;
+          if (keys.Space) act = true;
+          if (keys.KeyE || keys.ShiftLeft) sp = true;
+          if (!ix && !iy && pointer.down) {
+            const dx = pointer.x - actor.x, dy = pointer.y - actor.y, d = Math.hypot(dx, dy);
+            if (d > 14) { ix = dx / d; iy = dy / d; }
+          }
+          // If only 1 human is playing, allow Arrow keys for P1 too!
+          if (humanSlotOrder.length === 1) {
+            if (keys.ArrowLeft) ix -= 1; if (keys.ArrowRight) ix += 1;
+            if (keys.ArrowUp) iy -= 1; if (keys.ArrowDown) iy += 1;
+          }
+        } else if (hRank === 1) {
+          if (keys.ArrowLeft) ix -= 1; if (keys.ArrowRight) ix += 1;
+          if (keys.ArrowUp) iy -= 1; if (keys.ArrowDown) iy += 1;
+          if (keys.Enter || keys.Slash || keys.Numpad0) act = true;
+          if (keys.ShiftRight || keys.Period) sp = true;
+        } else if (hRank === 2) {
+          if (keys.KeyJ) ix -= 1; if (keys.KeyL) ix += 1;
+          if (keys.KeyI) iy -= 1; if (keys.KeyK) iy += 1;
+          if (keys.KeyU) act = true;
+          if (keys.KeyO) sp = true;
+        } else if (hRank === 3) {
+          if (keys.KeyF) ix -= 1; if (keys.KeyH) ix += 1;
+          if (keys.KeyT) iy -= 1; if (keys.KeyG) iy += 1;
+          if (keys.KeyR) act = true;
+          if (keys.KeyY) sp = true;
+        } else {
+          // Humans #5–#8: smart auto-steer toward action + dedicated number key (5/6/7/8) & touch buttons!
+          const st = aiSteer();
+          ix = st.ix; iy = st.iy;
+          const digitCode = `Digit${hRank + 1}`;
+          if (keys[digitCode]) act = true;
+        }
+        const m = Math.hypot(ix, iy);
+        if (m > 1) { ix /= m; iy /= m; }
+        return { ix, iy, act, sp };
+      },
+      drawMultiHud: (actors, timeLeft, totalTime, bannerText = '') => {
+        ctx.save();
+        ctx.fillStyle = 'rgba(10,12,20,0.88)';
+        G.roundRect(ctx, 10, 8, W - 20, 56, 12); ctx.fill();
+        ctx.strokeStyle = chaosMode ? '#facc15' : 'rgba(56,189,248,0.35)';
+        ctx.lineWidth = chaosMode ? 2.5 : 1.5; ctx.stroke();
+
+        // Top row: Live Match Title + Timer Bar + Chaos Event Pill
+        ctx.fillStyle = '#38bdf8'; ctx.font = '900 12px ui-monospace, monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.fillText(bannerText || `⚡ ${actors.length}P LIVE BATTLE`, 22, 22);
+
+        const bw = 200, bx = W / 2 - bw / 2;
+        ctx.fillStyle = 'rgba(255,255,255,0.14)'; G.roundRect(ctx, bx, 14, bw, 15, 7); ctx.fill();
+        const frac = Math.max(0, Math.min(1, timeLeft / totalTime));
+        ctx.fillStyle = timeLeft < 5 ? '#ef4444' : '#22c55e';
+        G.roundRect(ctx, bx, 14, bw * frac, 15, 7); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.font = '900 11px ui-monospace, monospace'; ctx.textAlign = 'center';
+        ctx.fillText(`${Math.max(0, timeLeft).toFixed(1)}s`, W / 2, 21.5);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = chaosMode ? '#facc15' : '#94a3b8'; ctx.font = '900 11px ui-monospace, monospace';
+        ctx.fillText(
+          chaosMode === 'frenzy' ? '🔥 2× SCORE FRENZY!' : chaosMode === 'turbo' ? '⚡ HYPER TURBO SPEED!' : 'ALL PLAYERS LIVE!',
+          W - 22, 22
+        );
+
+        // Bottom row inside HUD: Live 2–8 Player Mini-Scoreboard Strip!
+        const n = actors.length;
+        const maxScore = Math.max(1, ...actors.map(a => a.score));
+        const slotW = (W - 36) / n;
+        for (let i = 0; i < n; i++) {
+          const a = actors[i];
+          const sx = 18 + i * slotW;
+          const isLead = a.score >= maxScore && a.score > 0;
+          ctx.fillStyle = isLead ? 'rgba(250,204,21,0.18)' : 'rgba(255,255,255,0.06)';
+          G.roundRect(ctx, sx, 34, slotW - 5, 24, 6); ctx.fill();
+          ctx.strokeStyle = a.color; ctx.lineWidth = isLead ? 2 : 1.2; ctx.stroke();
+          ctx.fillStyle = a.color; ctx.fillRect(sx + 4, 39, 5, 14);
+          ctx.fillStyle = '#ffffff'; ctx.font = '900 10px -apple-system, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+          const lbl = n <= 4 ? `P${i + 1} ${a.player.name.slice(0, 7)}` : `P${i + 1}`;
+          ctx.fillText(`${isLead ? '👑' : ''}${lbl}`, sx + 12, 46);
+          ctx.fillStyle = '#facc15'; ctx.font = '900 11px ui-monospace, monospace'; ctx.textAlign = 'right';
+          ctx.fillText(`${Math.floor(a.score)}`, sx + slotW - 10, 46);
+        }
+        ctx.restore();
+      },
+      finishSimultaneous: (scoresArr, detailsArr) => {
+        if (ended) return;
+        ended = true;
+        orbBtn?.classList.add('hidden');
+        powerOrb = null;
+        A.finish();
+        for (let i = 0; i < 4; i++) {
+          particles.burst(180 + i * 180, 260, ['#facc15', '#38bdf8', '#4ade80', '#f472b6'][i], 14, 240);
+        }
+        finishBannerT = 1.25;
+        finishPayload = {
+          multiResults: scoresArr.map((val, idx) => ({
+            idx,
+            value: Math.max(0, Math.floor(val || 0)),
+            detail: (detailsArr && detailsArr[idx]) || `${Math.floor(val || 0)} pts`
+          }))
+        };
+      },
       tryShield: (x, y) => {
         if (starTimer > 0) {
           A.star();
@@ -215,15 +382,14 @@ window.HH.MINIGAMES = (() => {
         return false;
       },
       drawHud: (score, timeLeft, totalTime, extraLeft = '') => {
-        // Track live scoring momentum across EVERY mini-game to drive Fever Bonus!
+        // Track live scoring momentum across EVERY mini-game to drive Fever Bonus & Chaos Frenzy!
         if (!ended && cdTimer <= 0 && score > lastRawScore) {
           const gain = score - lastRawScore;
-          if (gain >= 4) {
+          if (gain >= 3) {
             feverMeter = Math.min(100, feverMeter + Math.min(24, gain * 0.48));
-            if (feverLvl >= 1) {
-              const mult = feverLvl === 3 ? 0.35 : feverLvl === 2 ? 0.20 : 0.10;
-              feverBonusPts += gain * mult;
-            }
+            const feverAdd = feverLvl === 3 ? 0.35 : feverLvl === 2 ? 0.20 : feverLvl === 1 ? 0.10 : 0;
+            const chaosAdd = chaosMode === 'frenzy' ? 0.45 : 0;
+            if (feverAdd + chaosAdd > 0) feverBonusPts += gain * (feverAdd + chaosAdd);
           }
         }
         lastRawScore = Math.max(0, score);
@@ -233,8 +399,8 @@ window.HH.MINIGAMES = (() => {
         ctx.save();
         ctx.fillStyle = 'rgba(10,12,20,0.86)';
         G.roundRect(ctx, 14, 10, W - 28, 46, 12); ctx.fill();
-        ctx.strokeStyle = feverLvl >= 3 ? '#facc15' : starTimer > 0 ? '#facc15' : 'rgba(255,255,255,0.16)';
-        ctx.lineWidth = feverLvl >= 3 || starTimer > 0 ? 2.8 : 1.5; ctx.stroke();
+        ctx.strokeStyle = chaosMode || feverLvl >= 3 || starTimer > 0 ? '#facc15' : 'rgba(255,255,255,0.16)';
+        ctx.lineWidth = chaosMode || feverLvl >= 3 || starTimer > 0 ? 2.8 : 1.5; ctx.stroke();
 
         // Player tag
         ctx.fillStyle = color;
@@ -253,7 +419,13 @@ window.HH.MINIGAMES = (() => {
           ctx.fillStyle = '#fff'; ctx.font = '800 12px monospace'; ctx.fillText(`🛡️×${shields}`, rx + 6, 33);
           rx += 62;
         }
-        if (feverLvl >= 1) {
+        if (chaosMode) {
+          ctx.fillStyle = chaosMode === 'frenzy' ? '#eab308' : '#0284c7';
+          G.roundRect(ctx, rx, 21, 68, 24, 6); ctx.fill();
+          ctx.fillStyle = '#18181b'; ctx.font = '900 10px monospace';
+          ctx.fillText(chaosMode === 'frenzy' ? '🔥2×FRZY' : '⚡TURBO', rx + 5, 33);
+          rx += 74;
+        } else if (feverLvl >= 1) {
           const fCol = feverLvl >= 3 ? '#f97316' : feverLvl === 2 ? '#a855f7' : '#0284c7';
           const fTxt = feverLvl >= 3 ? '🔥FEVER' : feverLvl === 2 ? '⚡HOT×2' : '✨×1.5';
           ctx.fillStyle = fCol; G.roundRect(ctx, rx, 21, 66, 24, 6); ctx.fill();
@@ -278,7 +450,6 @@ window.HH.MINIGAMES = (() => {
         G.roundRect(ctx, bx, 21, bw * frac, 15, 7); ctx.fill();
         ctx.fillStyle = '#ffffff'; ctx.font = '900 12px ui-monospace, monospace'; ctx.textAlign = 'center';
         ctx.fillText(`${Math.max(0, timeLeft).toFixed(1)}s`, W / 2, 28.5);
-        // Fever Hype Bar directly underneath timer
         ctx.fillStyle = 'rgba(255,255,255,0.12)'; G.roundRect(ctx, bx, 41, bw, 6, 3); ctx.fill();
         ctx.fillStyle = feverLvl >= 3 ? '#facc15' : feverLvl === 2 ? '#c084fc' : '#38bdf8';
         G.roundRect(ctx, bx, 41, bw * (feverMeter / 100), 6, 3); ctx.fill();
@@ -313,13 +484,14 @@ window.HH.MINIGAMES = (() => {
       }
     };
 
-    // Instantiate the chosen mini-game module (6 Core + 4 Extra + 4 Ultra + 6 Mega + 5 v25 + 5 v30 = 30 Games!)
+    // Instantiate the chosen mini-game module (40 Games Total: 30 Solo/Turn + 10 Simultaneous 2-8P!)
     let gameCtrl;
     const EX = window.HH.MINIGAMES_EXTRA || {};
     const UL = window.HH.MINIGAMES_ULTRA || {};
     const MG = window.HH.MINIGAMES_MEGA || {};
     const V25 = window.HH.MINIGAMES_V25 || {};
     const V30 = window.HH.MINIGAMES_V30 || {};
+    const V40 = window.HH.MINIGAMES_V40 || {};
     switch (game.id) {
       case 'smash':       gameCtrl = createBattleBallSmash(api); break;
       case 'boss':        gameCtrl = createRoboCatBoss(api); break;
@@ -351,6 +523,16 @@ window.HH.MINIGAMES = (() => {
       case 'glider':      gameCtrl = V30.createVolcanoGlider(api); break;
       case 'paintball':   gameCtrl = V30.createNeonPaintball(api); break;
       case 'treasuresub': gameCtrl = V30.createKrakenHeist(api); break;
+      case 'laserfloor':  gameCtrl = V40.createLaserGridArena(api); break;
+      case 'hotpotato':   gameCtrl = V40.createBombTagRoyale(api); break;
+      case 'kinghill':    gameCtrl = V40.createCrownHillKing(api); break;
+      case 'meteors':     gameCtrl = V40.createMeteorDome(api); break;
+      case 'goldrush':    gameCtrl = V40.createMinecartGoldRush(api); break;
+      case 'dodgeball':   gameCtrl = V40.createDodgeballStadium(api); break;
+      case 'iceknock':    gameCtrl = V40.createIcebergKnockout(api); break;
+      case 'ghosttag':    gameCtrl = V40.createHauntedLantern(api); break;
+      case 'sumotrain':   gameCtrl = V40.createBulletTrainBrawl(api); break;
+      case 'stargrab':    gameCtrl = V40.createGalacticStarGrab(api); break;
     }
 
     let lastTs = performance.now();
@@ -396,43 +578,63 @@ window.HH.MINIGAMES = (() => {
       if (playDt > 0) {
         if (starTimer > 0) starTimer = Math.max(0, starTimer - playDt);
 
-        // Update Universal Fever Streak decay & level announcements
         if (!ended) {
-          feverMeter = Math.max(0, feverMeter - playDt * (feverLvl >= 3 ? 8.5 : 5.5));
-          const nextLvl = feverMeter >= 82 ? 3 : feverMeter >= 52 ? 2 : feverMeter >= 26 ? 1 : 0;
-          if (nextLvl > feverLvl && nextLvl === 3 && feverAnnounced < 3) {
-            feverAnnounced = 3;
-            A.perfect();
-            particles.text(W / 2, 118, '🔥 FEVER MODE ACTIVATED!! 🔥', '#facc15', 22);
+          matchElapsed += playDt;
+          // Mid-Match CHAOS EVENT Twist at 12.5s across ALL 40 Mini-Games!
+          if (!chaosTriggered && matchElapsed >= 12.5) {
+            chaosTriggered = true;
+            chaosMode = Math.random() < 0.55 ? 'frenzy' : 'turbo';
+            chaosTimer = 7.0;
+            A.crown(); shake = Math.max(shake, 0.22);
+            particles.ring(W / 2, H / 2, '#facc15', 220, 0.45);
+            particles.text(
+              W / 2, 115,
+              chaosMode === 'frenzy' ? '🔥 CHAOS EVENT: 2× SCORE FRENZY!! 🔥' : '⚡ CHAOS EVENT: HYPER TURBO SPEED!! ⚡',
+              '#facc15', 22
+            );
           }
-          if (nextLvl < 2) feverAnnounced = 0;
-          feverLvl = nextLvl;
+          if (chaosTimer > 0) {
+            chaosTimer -= playDt;
+            if (chaosTimer <= 0) chaosMode = '';
+          }
 
-          // Spawn Live Golden Arcade Power-Up Orbs across ALL 30 mini-games!
-          if (!powerOrb) {
-            orbSpawnCd -= playDt;
-            if (orbSpawnCd <= 0) {
-              orbSpawnCd = 6.2 + Math.random() * 2.2;
-              const kinds = [
-                { kind: 'gems',   icon: '💎', label: '+45',    col: '#4ade80' },
-                { kind: 'star',   icon: '🌟', label: 'STAR',   col: '#facc15' },
-                { kind: 'shield', icon: '🛡️', label: 'SHIELD', col: '#38bdf8' },
-                { kind: 'fever',  icon: '🔥', label: 'FEVER',  col: '#f97316' }
-              ];
-              const pick = kinds[Math.floor(Math.random() * kinds.length)];
-              powerOrb = {
-                ...pick,
-                x: 130 + Math.random() * (W - 260),
-                y: 120 + Math.random() * (H - 210),
-                life: 5.2, maxLife: 5.2
-              };
-              orbBtn?.classList.remove('hidden');
+          // Fever Streak & Golden Bonus Orbs (for Solo/Turn arenas)
+          if (!game.simultaneous) {
+            feverMeter = Math.max(0, feverMeter - playDt * (feverLvl >= 3 ? 8.5 : 5.5));
+            const nextLvl = feverMeter >= 82 ? 3 : feverMeter >= 52 ? 2 : feverMeter >= 26 ? 1 : 0;
+            if (nextLvl > feverLvl && nextLvl === 3 && feverAnnounced < 3) {
+              feverAnnounced = 3;
+              A.perfect();
+              particles.text(W / 2, 118, '🔥 FEVER MODE ACTIVATED!! 🔥', '#facc15', 22);
             }
-          } else {
-            powerOrb.life -= playDt;
-            if (powerOrb.life <= 0) {
-              powerOrb = null;
-              orbBtn?.classList.add('hidden');
+            if (nextLvl < 2) feverAnnounced = 0;
+            feverLvl = nextLvl;
+
+            if (!powerOrb) {
+              orbSpawnCd -= playDt;
+              if (orbSpawnCd <= 0) {
+                orbSpawnCd = 6.2 + Math.random() * 2.2;
+                const kinds = [
+                  { kind: 'gems',   icon: '💎', label: '+45',    col: '#4ade80' },
+                  { kind: 'star',   icon: '🌟', label: 'STAR',   col: '#facc15' },
+                  { kind: 'shield', icon: '🛡️', label: 'SHIELD', col: '#38bdf8' },
+                  { kind: 'fever',  icon: '🔥', label: 'FEVER',  col: '#f97316' }
+                ];
+                const pick = kinds[Math.floor(Math.random() * kinds.length)];
+                powerOrb = {
+                  ...pick,
+                  x: 130 + Math.random() * (W - 260),
+                  y: 120 + Math.random() * (H - 210),
+                  life: 5.2, maxLife: 5.2
+                };
+                orbBtn?.classList.remove('hidden');
+              }
+            } else {
+              powerOrb.life -= playDt;
+              if (powerOrb.life <= 0) {
+                powerOrb = null;
+                orbBtn?.classList.add('hidden');
+              }
             }
           }
         }
@@ -441,12 +643,12 @@ window.HH.MINIGAMES = (() => {
         particles.update(playDt);
       }
 
-      // Render frame with screen shake + universal Fever/Spotlight FX + Live Golden Orb!
+      // Render frame with screen shake + universal Fever/Chaos/Spotlight FX + Live Golden Orb!
       ctx.save();
       if (shake > 0) ctx.translate((Math.random() - 0.5) * shake * 32, (Math.random() - 0.5) * shake * 26);
       gameCtrl.draw(now);
-      if (window.HH.DECORATIONS && window.HH.DECORATIONS.drawArcadeUpgradeFX) {
-        window.HH.DECORATIONS.drawArcadeUpgradeFX(ctx, W, H, now / 1000, feverLvl);
+      if (window.HH.DECOR && window.HH.DECOR.drawArcadeUpgradeFX) {
+        window.HH.DECOR.drawArcadeUpgradeFX(ctx, W, H, now / 1000, feverLvl, chaosMode);
       }
       if (powerOrb) {
         const t = now / 1000;
@@ -482,10 +684,19 @@ window.HH.MINIGAMES = (() => {
         ctx.restore();
         ctx.save();
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.font = '800 18px -apple-system, sans-serif'; ctx.fillStyle = '#ffffff';
-        ctx.fillText(game.name.toUpperCase(), W / 2, H / 2 + 68);
-        ctx.font = '700 12px monospace'; ctx.fillStyle = '#7dd3fc';
-        ctx.fillText('🔥 SCORE FAST FOR FEVER MODE · CLICK / PRESS [F] TO GRAB GOLDEN BONUS ORBS!', W / 2, H / 2 + 94);
+        ctx.font = '900 18px -apple-system, sans-serif'; ctx.fillStyle = '#ffffff';
+        ctx.lineWidth = 4; ctx.strokeStyle = '#09090b'; ctx.strokeText(game.name.toUpperCase(), W / 2, H / 2 + 66);
+        ctx.fillText(game.name.toUpperCase(), W / 2, H / 2 + 66);
+        const hintTxt = game.simultaneous
+          ? `⚡ ALL ${state.playerCount} PLAYERS LIVE AT ONCE! · P1: WASD · P2: ARROWS · P3: IJKL · P4: TFGH`
+          : '🔥 SCORE FAST FOR FEVER MODE · MID-MATCH CHAOS EVENTS · CLICK / [F] FOR BONUS ORBS!';
+        ctx.font = '800 11.5px ui-monospace, monospace';
+        const hw = Math.min(W - 40, ctx.measureText(hintTxt).width + 28);
+        ctx.fillStyle = 'rgba(9,13,28,0.92)';
+        G.roundRect(ctx, W / 2 - hw / 2, H / 2 + 83, hw, 26, 9); ctx.fill();
+        ctx.strokeStyle = 'rgba(56,189,248,0.55)'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = '#7dd3fc';
+        ctx.fillText(hintTxt, W / 2, H / 2 + 96);
         ctx.restore();
       } else if (goBannerT > 0) {
         ctx.save();

@@ -418,19 +418,128 @@ window.HH.DECOR = (() => {
         ctx.beginPath(); ctx.arc(bx, by, 3 + (i % 3), 0, Math.PI * 2); ctx.fill();
       }
     }
+    else if (id === 'laserfloor') {
+      // Cyber-Grid Corner Power Coils + Sweeping Stadium Hologram Beams + Tech Bleachers!
+      for (let i = 0; i < 4; i++) {
+        const cx = i % 2 === 0 ? 48 : W - 48, cy = i < 2 ? 96 : H - 40;
+        ctx.fillStyle = 'rgba(56,189,248,0.16)'; ctx.beginPath(); ctx.arc(cx, cy, 38 + Math.sin(t * 6 + i) * 4, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.stroke();
+      }
+      drawPennantString(ctx, 20, 74, 210, 68, 6, ['#ef4444', '#38bdf8', '#facc15'], t);
+      drawPennantString(ctx, W - 210, 68, W - 20, 74, 6, ['#ef4444', '#38bdf8', '#facc15'], t);
+    }
+    else if (id === 'hotpotato') {
+      // Cyber-Warehouse Caution Stripes, Blinking Hazard Lights & Cheering Balcony Crowd!
+      ctx.fillStyle = 'rgba(250,204,21,0.12)';
+      for (let x = 20; x < W; x += 64) { ctx.fillRect(x, 76, 30, 8); ctx.fillRect(x, H - 16, 30, 8); }
+      drawCrowdRow(ctx, 180, 92, W - 360, 22, t);
+    }
+    else if (id === 'kinghill') {
+      // Glowing Caldera Lava Rim, Flickering Tiki Torches & Rising Volcano Embers!
+      drawTorch(ctx, 56, 130, t, 1.1); drawTorch(ctx, W - 56, 130, t, 1.1);
+      drawTorch(ctx, 56, H - 46, t, 1.1); drawTorch(ctx, W - 56, H - 46, t, 1.1);
+      for (let i = 0; i < 20; i++) {
+        const ex = (i * 53 + Math.sin(t * 2 + i) * 20) % W;
+        const ey = H - ((t * 70 + i * 37) % H);
+        ctx.fillStyle = 'rgba(253,224,71,0.55)'; ctx.beginPath(); ctx.arc(ex, ey, 2.5, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    else if (id === 'meteors') {
+      // Twinkling Deep-Space Stars, Ringed Planet & Space-Station Dome Struts!
+      for (let i = 0; i < 42; i++) {
+        ctx.fillStyle = i % 3 === 0 ? '#7dd3fc' : 'rgba(255,255,255,0.55)';
+        ctx.fillRect((i * 83) % W, (i * 59) % H, 2, 2);
+      }
+      ctx.fillStyle = 'rgba(168,85,247,0.22)'; ctx.beginPath(); ctx.arc(130, 140, 48, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(250,204,21,0.35)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(130, 140, 74, 16, -0.25, 0, Math.PI * 2); ctx.stroke();
+    }
+    else if (id === 'goldrush') {
+      // Crystal Cavern Giant Glowing Amethyst & Cyan Geode Clusters + Mine Lanterns!
+      const crystals = [[44, 120, '#a855f7'], [W - 44, 125, '#38bdf8'], [46, H - 55, '#38bdf8'], [W - 46, H - 55, '#a855f7']];
+      crystals.forEach(([cx, cy, col]) => {
+        ctx.fillStyle = col; ctx.globalAlpha = 0.35;
+        ctx.beginPath(); ctx.moveTo(cx, cy - 34); ctx.lineTo(cx + 18, cy + 12); ctx.lineTo(cx - 18, cy + 12); ctx.closePath(); ctx.fill();
+        ctx.globalAlpha = 1;
+      });
+      drawTorch(ctx, 88, 108, t, 0.9); drawTorch(ctx, W - 88, 108, t, 0.9);
+    }
+    else if (id === 'dodgeball') {
+      // Cheering Gym Bleacher Fans + Waving School Championship Pennants + Spotlights!
+      drawCrowdRow(ctx, 90, 72, W - 180, 26, t);
+      drawCrowdRow(ctx, 90, H - 8, W - 180, 26, t + 1.2);
+      drawPennantString(ctx, 35, 80, 230, 95, 6, ['#f05228', '#facc15', '#38bdf8', '#22c55e'], t);
+      drawPennantString(ctx, W - 230, 95, W - 35, 80, 6, ['#f05228', '#facc15', '#38bdf8', '#22c55e'], t);
+    }
+    else if (id === 'iceknock') {
+      // Northern Lights Aurora Ribbons + Drifting Snowflakes + Floating Mini Icebergs!
+      ctx.fillStyle = 'rgba(52,211,153,0.12)';
+      ctx.beginPath(); ctx.ellipse(240, 110 + Math.sin(t) * 12, 220, 32, -0.1, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(56,189,248,0.12)';
+      ctx.beginPath(); ctx.ellipse(660, 125 + Math.cos(t) * 12, 210, 28, 0.1, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.65)';
+      for (let i = 0; i < 24; i++) {
+        const sx = (i * 49 + Math.sin(t * 2 + i) * 20) % W, sy = (t * 65 + i * 33) % H;
+        ctx.beginPath(); ctx.arc(sx, sy, 2.5, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    else if (id === 'ghosttag') {
+      // Full Moon Glow, Flickering Mansion Candles & Spooky Cobweb Corners!
+      const mg = ctx.createRadialGradient(W - 110, 125, 10, W - 110, 125, 70);
+      mg.addColorStop(0, 'rgba(254,240,138,0.45)'); mg.addColorStop(1, 'rgba(254,240,138,0)');
+      ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(W - 110, 125, 70, 0, Math.PI * 2); ctx.fill();
+      drawTorch(ctx, 52, 130, t, 0.95); drawTorch(ctx, W - 52, 130, t, 0.95);
+      drawTorch(ctx, 52, H - 45, t, 0.95); drawTorch(ctx, W - 52, H - 45, t, 0.95);
+    }
+    else if (id === 'sumotrain') {
+      // Neon Mountain Skyline Silhouettes + Passing Tunnel Arch Pillars + Sparks!
+      ctx.fillStyle = 'rgba(15,23,42,0.55)';
+      for (let i = 0; i < 6; i++) {
+        const mx = ((i * 210 - t * 140) % (W + 240) + W + 240) % (W + 240) - 120;
+        ctx.beginPath(); ctx.moveTo(mx - 90, 155); ctx.lineTo(mx, 68 + (i % 2) * 22); ctx.lineTo(mx + 90, 155); ctx.closePath(); ctx.fill();
+      }
+      ctx.fillStyle = 'rgba(250,204,21,0.55)';
+      for (let i = 0; i < 14; i++) {
+        const spx = W - ((t * 420 + i * 75) % W);
+        ctx.fillRect(spx, 434 + (i % 3) * 8, 12, 2.5);
+      }
+    }
+    else if (id === 'stargrab') {
+      // Deep Galaxy Nebula Glow, Twinkling Starfield & Orbiting Ringed Moons!
+      for (let i = 0; i < 48; i++) {
+        ctx.fillStyle = i % 4 === 0 ? '#c084fc' : i % 3 === 0 ? '#38bdf8' : 'rgba(255,255,255,0.6)';
+        ctx.fillRect((i * 79) % W, (i * 53) % H, 2, 2);
+      }
+      const ox = W / 2 + Math.cos(t * 0.6) * 355, oy = H / 2 + Math.sin(t * 0.6) * 165;
+      ctx.fillStyle = 'rgba(56,189,248,0.35)'; ctx.beginPath(); ctx.arc(ox, oy, 18, 0, Math.PI * 2); ctx.fill();
+    }
 
     ctx.restore();
   }
 
-  // Universal Arcade Juice Overlay for ALL 30 Mini-Games (Fever Mode Glow + Speed Lines + Confetti!)
-  function drawArcadeUpgradeFX(ctx, W, H, t, feverLvl) {
+  // Universal Arcade Juice + Stadium Ambiance Overlay for ALL 40 Mini-Games!
+  function drawArcadeUpgradeFX(ctx, W, H, t, feverLvl, chaosMode = '') {
     ctx.save();
-    // Subtle crisp stadium vignette on every arena
+    // Subtle crisp stadium spotlights + depth vignette on every arena
+    for (let i = 0; i < 2; i++) {
+      const sx = i === 0 ? 85 : W - 85;
+      const tx = W / 2 + Math.sin(t * 1.1 + i * 3.1) * 220;
+      ctx.fillStyle = 'rgba(255,255,255,0.025)';
+      ctx.beginPath(); ctx.moveTo(sx, 55); ctx.lineTo(tx - 65, H); ctx.lineTo(tx + 65, H); ctx.closePath(); ctx.fill();
+    }
     const vig = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.38, W / 2, H / 2, Math.max(W, H) * 0.68);
     vig.addColorStop(0, 'rgba(0,0,0,0)');
     vig.addColorStop(1, 'rgba(0,0,0,0.22)');
     ctx.fillStyle = vig;
     ctx.fillRect(0, 0, W, H);
+
+    // Mid-Match CHAOS EVENT Aura Banner across ALL 40 Mini-Games!
+    if (chaosMode) {
+      const cCol = chaosMode === 'frenzy' ? '#facc15' : chaosMode === 'turbo' ? '#38bdf8' : '#f472b6';
+      ctx.strokeStyle = cCol; ctx.globalAlpha = 0.36 + Math.sin(t * 10) * 0.16; ctx.lineWidth = 5;
+      ctx.strokeRect(5, 5, W - 10, H - 10);
+      ctx.globalAlpha = 1;
+    }
 
     if (feverLvl >= 1) {
       // Dynamic Anime Speed Lines around arena edges during Hype / Fever Streaks!
@@ -446,7 +555,6 @@ window.HH.DECOR = (() => {
         ctx.lineTo(W / 2 + Math.cos(a) * r2, H / 2 + Math.sin(a) * r2 * 0.62);
         ctx.stroke();
       }
-      // Pulsing Golden Fever Border!
       if (feverLvl >= 2) {
         ctx.strokeStyle = feverLvl >= 3
           ? `rgba(250,204,21,${0.48 + Math.sin(t * 12) * 0.25})`
@@ -454,7 +562,6 @@ window.HH.DECOR = (() => {
         ctx.lineWidth = feverLvl >= 3 ? 7 : 4;
         ctx.strokeRect(4, 4, W - 8, H - 8);
       }
-      // Celebratory floating sparks/confetti in Full FEVER MODE!
       if (feverLvl >= 3) {
         const cols = ['#facc15', '#38bdf8', '#4ade80', '#f472b6', '#fb923c'];
         for (let i = 0; i < 14; i++) {
@@ -570,3 +677,4 @@ window.HH.DECOR = (() => {
 
   return { draw, drawWorld, drawArcadeUpgradeFX };
 })();
+window.HH.DECORATIONS = window.HH.DECOR;
