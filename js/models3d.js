@@ -128,46 +128,85 @@ window.HH.MODELS3D = (() => {
     let tailPivot = null;
     let headPivot = new THREE.Group();
 
-    if (speciesId === 'eagle') {
-      // --- ARTICULATED GOLDEN EAGLE ---
-      const torso = new THREE.Mesh(g.sphere, matBody);
-      torso.scale.set(0.48, 0.44, 0.78);
+    const isBird = ['eagle', 'owl', 'toucan', 'falcon', 'phoenix'].includes(speciesId);
+    if (isBird) {
+      // --- ARTICULATED 3D FLYING BIRDS (Eagle, Snowy Owl, Toucan, Falcon, Solar Phoenix) ---
+      const isPhoenix = speciesId === 'phoenix';
+      const isOwl = speciesId === 'owl';
+      const isToucan = speciesId === 'toucan';
+      const isFalcon = speciesId === 'falcon';
+      const matWingTip = isPhoenix
+        ? makeMat('#facc15', { emissive: '#f97316', emissiveIntensity: 0.75, roughness: 0.35 })
+        : matEar;
+
+      const torso = new THREE.Mesh(g.sphere, isPhoenix ? makeMat(bodyCol, { map: tc.fur, emissive: '#991b1b', emissiveIntensity: 0.25 }) : matBody);
+      torso.scale.set(isOwl ? 0.56 : 0.46, isOwl ? 0.50 : 0.42, isFalcon ? 0.88 : 0.78);
       torso.position.set(0, 1.05, 0);
       torso.castShadow = true;
       bodyPivot.add(torso);
 
       const chest = new THREE.Mesh(g.sphere, matBelly);
-      chest.scale.set(0.42, 0.38, 0.52);
-      chest.position.set(0, 0.96, 0.25);
+      chest.scale.set(isOwl ? 0.48 : 0.40, 0.38, 0.52);
+      chest.position.set(0, 0.96, 0.26);
       bodyPivot.add(chest);
 
-      headPivot.position.set(0, 1.38, 0.56);
-      const head = new THREE.Mesh(g.sphere, makeMat('#f8fafc', { map: tc.fur }));
-      head.scale.set(0.32, 0.30, 0.34);
+      headPivot.position.set(0, isOwl ? 1.40 : 1.38, isOwl ? 0.44 : 0.58);
+      const headMat = speciesId === 'eagle' ? makeMat('#f8fafc', { map: tc.fur }) : matBody;
+      const head = new THREE.Mesh(g.sphere, headMat);
+      head.scale.set(isOwl ? 0.40 : 0.32, isOwl ? 0.36 : 0.30, isOwl ? 0.36 : 0.34);
       head.castShadow = true;
       headPivot.add(head);
 
-      const beak = new THREE.Mesh(g.cone, makeMat('#f59e0b', { roughness: 0.35 }));
-      beak.scale.set(0.14, 0.36, 0.14);
-      beak.rotation.x = Math.PI / 2 + 0.18;
-      beak.position.set(0, -0.02, 0.36);
-      headPivot.add(beak);
-      addEyes(headPivot, 0.17, 0.06, 0.22, 0.065, angry);
+      // Species-specific Beak / Crest / Tufts
+      if (isToucan) {
+        // Huge vibrant curved Rainbow Toucan Beak!
+        const b1 = new THREE.Mesh(g.box, makeMat('#f97316', { roughness: 0.3 }));
+        b1.scale.set(0.18, 0.22, 0.68); b1.position.set(0, 0.0, 0.52); headPivot.add(b1);
+        const bTip = new THREE.Mesh(g.cone, makeMat('#facc15', { roughness: 0.3 }));
+        bTip.scale.set(0.14, 0.28, 0.14); bTip.rotation.x = Math.PI / 2 + 0.3; bTip.position.set(0, -0.04, 0.92); headPivot.add(bTip);
+      } else {
+        const beak = new THREE.Mesh(g.cone, makeMat(isFalcon ? '#334155' : '#f59e0b', { roughness: 0.35 }));
+        beak.scale.set(isOwl ? 0.12 : 0.14, isOwl ? 0.24 : 0.36, 0.14);
+        beak.rotation.x = Math.PI / 2 + 0.22;
+        beak.position.set(0, -0.03, isOwl ? 0.34 : 0.36);
+        headPivot.add(beak);
+      }
+
+      if (isOwl) {
+        // Twin Snowy Owl Ear Tufts
+        [-0.26, 0.26].forEach(tx => {
+          const tuft = new THREE.Mesh(g.cone, matBody);
+          tuft.scale.set(0.12, 0.26, 0.10); tuft.position.set(tx, 0.32, 0.04); tuft.rotation.z = tx > 0 ? -0.35 : 0.35;
+          headPivot.add(tuft);
+        });
+      } else if (isPhoenix) {
+        // Blazing Golden Phoenix Head Crest!
+        for (let c = 0; c < 3; c++) {
+          const cr = new THREE.Mesh(g.cone, matWingTip);
+          cr.scale.set(0.08, 0.44 - c * 0.07, 0.08);
+          cr.position.set(0, 0.34 - c * 0.04, -0.05 - c * 0.16);
+          cr.rotation.x = -0.5 - c * 0.2;
+          headPivot.add(cr);
+        }
+      }
+      addEyes(headPivot, isOwl ? 0.20 : 0.17, 0.06, isOwl ? 0.28 : 0.22, isOwl ? 0.085 : 0.065, angry);
       bodyPivot.add(headPivot);
 
-      // Large Articulated Flapping Wings
+      // Large Articulated Flapping Wings (Swept for Falcon, Broad for Eagle/Owl/Phoenix!)
+      const span = isFalcon ? 1.18 : isPhoenix ? 1.25 : 1.08;
       [-1, 1].forEach(side => {
         const wPiv = new THREE.Group();
-        wPiv.position.set(side * 0.4, 1.18, 0.05);
+        wPiv.position.set(side * 0.4, 1.18, 0.06);
         const inner = new THREE.Mesh(g.box, matBody);
-        inner.scale.set(1.05, 0.10, 0.62);
-        inner.position.set(side * 0.52, 0, -0.04);
+        inner.scale.set(span, 0.10, isFalcon ? 0.54 : 0.64);
+        inner.position.set(side * (span * 0.5), 0, isFalcon ? -0.10 : -0.04);
+        inner.rotation.y = isFalcon ? side * -0.22 : 0;
         inner.castShadow = true;
         wPiv.add(inner);
-        const tip = new THREE.Mesh(g.box, matEar);
-        tip.scale.set(0.75, 0.07, 0.46);
-        tip.position.set(side * 1.32, -0.03, -0.14);
-        tip.rotation.y = side * -0.18;
+        const tip = new THREE.Mesh(g.box, matWingTip);
+        tip.scale.set(0.82, 0.07, 0.46);
+        tip.position.set(side * (span + 0.32), -0.02, isFalcon ? -0.30 : -0.14);
+        tip.rotation.y = side * (isFalcon ? -0.36 : -0.18);
         tip.castShadow = true;
         wPiv.add(tip);
         bodyPivot.add(wPiv);
@@ -177,11 +216,22 @@ window.HH.MODELS3D = (() => {
       // Tail feathers & Talons
       tailPivot = new THREE.Group();
       tailPivot.position.set(0, 0.96, -0.72);
-      const tailFan = new THREE.Mesh(g.box, matBody);
-      tailFan.scale.set(0.68, 0.08, 0.64);
-      tailFan.position.set(0, -0.06, -0.28);
-      tailFan.rotation.x = -0.18;
-      tailPivot.add(tailFan);
+      if (isPhoenix) {
+        // 3 Long Flowing Glowing Phoenix Tail Plumes!
+        [-0.22, 0, 0.22].forEach((tx, idx) => {
+          const pl = new THREE.Mesh(g.box, idx === 1 ? matWingTip : matBody);
+          pl.scale.set(0.18, 0.06, 1.45 - Math.abs(tx) * 1.2);
+          pl.position.set(tx, -0.04, -0.68);
+          pl.rotation.y = tx * 0.45;
+          tailPivot.add(pl);
+        });
+      } else {
+        const tailFan = new THREE.Mesh(g.box, matBody);
+        tailFan.scale.set(0.68, 0.08, 0.68);
+        tailFan.position.set(0, -0.06, -0.30);
+        tailFan.rotation.x = -0.18;
+        tailPivot.add(tailFan);
+      }
       bodyPivot.add(tailPivot);
 
       [-0.18, 0.18].forEach(lx => {
@@ -342,14 +392,16 @@ window.HH.MODELS3D = (() => {
     } else {
       // --- REALISTIC 3D ARTICULATED QUADRUPED (Dog, Cat, Otter, Fox, Wolf, Polar Bear, Jaguar, Hamster, Raccoon, Red Panda, Boar, Bunny) ---
       const isBear = speciesId === 'bear';
+      const isLion = speciesId === 'lion';
+      const isStag = speciesId === 'stag';
       const isHamster = speciesId === 'hamster' || speciesId === 'bunny';
       const isOtter = speciesId === 'otter';
-      const isLong = speciesId === 'wolf' || speciesId === 'jaguar' || speciesId === 'fox' || speciesId === 'dog';
+      const isLong = speciesId === 'wolf' || speciesId === 'jaguar' || speciesId === 'fox' || speciesId === 'dog' || isLion || isStag;
 
-      const bodyW = isBear ? 0.76 : isHamster ? 0.56 : isOtter ? 0.46 : 0.52;
-      const bodyH = isBear ? 0.68 : isHamster ? 0.52 : isOtter ? 0.38 : 0.48;
-      const bodyL = isBear ? 1.18 : isHamster ? 0.72 : isOtter ? 1.12 : isLong ? 0.98 : 0.88;
-      const legH  = isBear ? 0.68 : isHamster ? 0.28 : isOtter ? 0.32 : 0.58;
+      const bodyW = isBear ? 0.76 : isLion ? 0.60 : isHamster ? 0.56 : isOtter ? 0.46 : 0.52;
+      const bodyH = isBear ? 0.68 : isLion ? 0.56 : isHamster ? 0.52 : isOtter ? 0.38 : 0.48;
+      const bodyL = isBear ? 1.18 : isLion ? 1.10 : isStag ? 1.05 : isHamster ? 0.72 : isOtter ? 1.12 : isLong ? 0.98 : 0.88;
+      const legH  = isStag ? 0.92 : isBear ? 0.68 : isLion ? 0.66 : isHamster ? 0.28 : isOtter ? 0.32 : 0.58;
       const torsoY = legH + bodyH * 0.65;
 
       // Sculpted Torso + Underbelly
@@ -364,13 +416,59 @@ window.HH.MODELS3D = (() => {
       belly.position.set(0, torsoY - bodyH * 0.22, bodyL * 0.08);
       bodyPivot.add(belly);
 
+      // Stag Graceful Neck
+      if (isStag) {
+        const neck = new THREE.Mesh(g.cyl, matBody);
+        neck.scale.set(0.22, 0.78, 0.24);
+        neck.position.set(0, torsoY + 0.48, bodyL * 0.64);
+        neck.rotation.x = 0.28;
+        neck.castShadow = true;
+        bodyPivot.add(neck);
+      }
+
       // Articulated Neck + Head + Muzzle + Ears
-      headPivot.position.set(0, torsoY + bodyH * 0.38, bodyL * 0.78);
-      const headR = isBear ? 0.48 : isHamster ? 0.42 : 0.38;
+      headPivot.position.set(0, torsoY + (isStag ? 0.92 : bodyH * 0.38), bodyL * 0.78);
+      const headR = isBear ? 0.48 : isLion ? 0.44 : isHamster ? 0.42 : 0.38;
       const head = new THREE.Mesh(g.sphere, matBody);
       head.scale.set(headR * 1.05, headR * 0.96, headR * 1.08);
       head.castShadow = true;
       headPivot.add(head);
+
+      // Lion Majestic 3D Fluffy Mane!
+      if (isLion) {
+        const maneMat = makeMat(earCol, { map: tc.fur, roughness: 0.9 });
+        for (let m = 0; m < 10; m++) {
+          const a = (m / 10) * Math.PI * 2;
+          const tuft = new THREE.Mesh(g.sphere, maneMat);
+          tuft.scale.set(0.28, 0.28, 0.26);
+          tuft.position.set(Math.cos(a) * 0.42, Math.sin(a) * 0.40, -0.14);
+          tuft.castShadow = true;
+          headPivot.add(tuft);
+        }
+      }
+
+      // Forest Stag Sculpted Branching 3D Antlers!
+      if (isStag) {
+        const antMat = makeMat('#d6c6a8', { roughness: 0.7 });
+        [-1, 1].forEach(side => {
+          const main = new THREE.Mesh(g.cyl, antMat);
+          main.scale.set(0.045, 0.88, 0.045);
+          main.position.set(side * 0.26, 0.62, -0.04);
+          main.rotation.z = side * -0.42;
+          main.castShadow = true;
+          headPivot.add(main);
+          const tine1 = new THREE.Mesh(g.cyl, antMat);
+          tine1.scale.set(0.035, 0.44, 0.035);
+          tine1.position.set(side * 0.42, 0.78, 0.14);
+          tine1.rotation.x = 0.55; tine1.rotation.z = side * -0.2;
+          headPivot.add(tine1);
+          const tine2 = new THREE.Mesh(g.cyl, antMat);
+          tine2.scale.set(0.032, 0.38, 0.032);
+          tine2.position.set(side * 0.52, 0.98, -0.04);
+          tine2.rotation.z = side * 0.22;
+          headPivot.add(tine2);
+        });
+      }
 
       // Raccoon Bandit Mask / Red Panda Cheek Patches
       if (speciesId === 'raccoon') {
@@ -527,7 +625,7 @@ window.HH.MODELS3D = (() => {
 
     return {
       root, bodyPivot, headPivot, tailPivot, legs, wings,
-      speciesId, isEagle: speciesId === 'eagle',
+      speciesId, isBird, isEagle: isBird,
       runCycle: 0
     };
   }
@@ -710,7 +808,7 @@ window.HH.MODELS3D = (() => {
   // =========================================================================
   // REAL-TIME 3D PROCEDURAL ANIMATION
   // =========================================================================
-  function animateRig(rig, dt, moveSpeed, zHeight, attackTimer, t) {
+  function animateRig(rig, dt, moveSpeed, zHeight, attackTimer, t, flyPitch = 0, flyBank = 0, climbing = false) {
     const moving = moveSpeed > 0.4;
     if (moving) rig.runCycle += dt * (4.5 + moveSpeed * 0.45);
     const amp = Math.min(0.85, moveSpeed * 0.065);
@@ -732,11 +830,15 @@ window.HH.MODELS3D = (() => {
       }
     }
     if (rig.wings && rig.wings.length) {
-      const flapFreq = zHeight > 0.3 || moving ? 12 : 4.5;
-      const flapAmp = zHeight > 0.3 ? 0.65 : moving ? 0.48 : 0.18;
+      const airborne = zHeight > 0.35;
+      const flapFreq = climbing ? 15.5 : airborne ? (moving ? 9.5 : 11.5) : moving ? 8.5 : 4.2;
+      const flapAmp = climbing ? 0.78 : airborne ? (moving ? 0.34 : 0.56) : moving ? 0.42 : 0.14;
       const fl = Math.sin(t * flapFreq) * flapAmp;
       rig.wings.forEach(w => { w.pivot.rotation.z = w.side * fl; });
-      rig.bodyPivot.position.y = 0.25 + Math.sin(t * 5) * 0.14;
+      rig.bodyPivot.position.y = airborne ? Math.sin(t * 4.5) * 0.16 : 0.12 + Math.sin(t * 4) * 0.06;
+      // Smooth 3D Flight Pitch & Turn Bank!
+      rig.bodyPivot.rotation.x += (flyPitch - rig.bodyPivot.rotation.x) * Math.min(1, dt * 10);
+      rig.bodyPivot.rotation.z += (flyBank - rig.bodyPivot.rotation.z) * Math.min(1, dt * 10);
     } else {
       // Natural running gallop bounce
       rig.bodyPivot.position.y = moving && zHeight < 0.1 ? Math.abs(Math.sin(rig.runCycle)) * 0.16 : 0;

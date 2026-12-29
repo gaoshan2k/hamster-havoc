@@ -4,12 +4,13 @@ A full-featured **3D Cartoon Open-World Animal Survival** + **2–8 Player 25-Ga
 
 **Play Live:** https://gaoshan2k.github.io/hamster-havoc/
 
-## 🌍 Mode 1: Real-World 3D Survival (`720m × 540m` Three.js WebGL Open World)
-- **True Real-Time 3D Engine:** Sculpted continuous heightmap hills, valleys & mountain ranges, procedural PBR ground/bark/brick/timber/adobe/shingle/asphalt textures, animated shimmering 3D river & oasis water, dynamic **Day / Golden Sunset / Moonlit Night** skies with drifting 3D clouds, Arctic Aurora Borealis, biome-aware atmospheric fog, real-time soft 3D shadows (`PCFSoftShadowMap`), and full 360° mouse-drag & keyboard camera orbit!
-- **12 Playable Articulated 3D Animals** *(each with its own unique 5-move unlockable kit from LV1 to LV5)*:
-  - **Dog, Cat, Otter, Fox, Wolf, Polar Bear, Jaguar, Hamster, Raccoon, Golden Eagle, River Croc, and Red Panda**
-- **Massive 3D Open World + 3 Tiny Realistic Human Cities:** Explore the **Jungle, Arctic, Desert, Sunlit Meadow**, and winding **3D River**, plus **3 tiny 3D Human Cities** (`Pawville Town`, `Frostport Village`, `Oasis Outpost`) with paved roads, glowing windows, streetlamps, peaceful citizens, and armed City Guards.
-- **Health Bar & Hunt-for-Meat Survival:** Watch your Health Bar when wild predators, Alpha Bosses, City Guards, or provoked Humans strike back — hunt wild animals to drop spinning **3D Meat (`🍖`)** pickups that heal your Health Bar, and forage wild berry bushes to recharge Energy!
+## 🌍 Mode 1: Real-World 3D Survival + ☁️ Floating Sky Kingdom (`720m × 540m` Three.js WebGL)
+- **Full Multi-Touch Screen & Keyboard Controls:** Floating 360° virtual analog thumbstick, holdable **🪽 Fly Up / ⬇️ Dive / ⬆️ Jump / 🐾 Attack** buttons, and simultaneous multi-touch drag 3D camera orbit!
+- **18 Playable Articulated 3D Animals (90 Unique Unlockable Moves):**
+  - **5 True Flying Birds (Can Fly Freely & Enter the Floating Sky Kingdom!):** **Golden Eagle, Snowy Owl, Jungle Toucan, Peregrine Falcon, and Solar Phoenix**
+  - **13 Land & Water Animals:** **Dog, Cat, Otter, Fox, Wolf, Polar Bear, Jaguar, Hamster, Raccoon, River Croc, Red Panda, Golden Lion, and Forest Stag**
+- **7 Lush Sculpted Ground Biomes + Floating 3D Sky Kingdom:** Explore **Sunlit Meadow, Dense Jungle, Arctic Mountains, Golden Desert, 🌸 Sakura Blossom Highlands, 🌋 Volcanic Obsidian Badlands, and 🌿 Misty Swamp** filled with **520+ trees**, **2,200+ instanced grass tufts, wildflowers, mushrooms & lily pads**, **3 tiny realistic 3D Human Cities**, and soar up Thermal Updrafts to the **7-island Floating Sky Kingdom & Grand Sky Palace**!
+- **Health Bar & Hunt-for-Meat Survival:** Watch your Health Bar against wild predators, 4 Alpha Bosses (including **👑 Sky Sovereign Phoenix**), City Guards & provoked Humans — defeat wild animals to drop spinning **3D Meat (`🍖`)** pickups that heal your Health Bar!
 
 ## 🎮 Mode 2: 25-Game Mega Arcade Party (2–8 Players)
 - **5 Brand-New v25 Mini-Games (Games 21–25):**

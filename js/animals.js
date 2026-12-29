@@ -123,10 +123,10 @@ window.HH.ANIMALS = (() => {
       ]
     },
     {
-      id: 'eagle', name: 'Golden Eagle', icon: '🦅', title: 'Sky Swooper',
-      desc: 'Soars swiftly over rivers & terrain with devastating Sky Dives!',
+      id: 'eagle', name: 'Golden Eagle', icon: '🦅', title: 'Sky Swooper', isBird: true,
+      desc: 'True flying bird! Soar freely up to the Floating Sky Kingdom & Sky Dive onto prey!',
       baseCoat: '#92400e', belly: '#fef3c7', earCol: '#f59e0b',
-      stats: { hp: 105, speed: 1.24, atk: 1.16 }, perk: 'Fastest Flier · Glides Over Water',
+      stats: { hp: 105, speed: 1.24, atk: 1.16 }, perk: '🪽 TRUE FLIGHT · Sky Kingdom Access',
       moves: [
         { id: 'm1', key: 'Space', label: 'Talon Strike',  icon: '🦅', kind: 'melee',  unlockLvl: 1, cd: 0.38, cost: 4,  dmg: 25, color: '#facc15', desc: 'Sharp golden talon slash!' },
         { id: 'm2', key: 'Q',     label: 'Sky Dive',      icon: '⚡', kind: 'lunge',  unlockLvl: 2, cd: 1.9,  cost: 9,  dmg: 44, color: '#38bdf8', desc: 'High-altitude dive-bomb strike!' },
@@ -160,6 +160,84 @@ window.HH.ANIMALS = (() => {
         { id: 'm4', key: 'R',     label: 'Zen Spin',      icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.5,  cost: 15, dmg: 30, color: '#22c55e', desc: 'Fluffy tail cyclone!' },
         { id: 'm5', key: 'F',     label: 'Emerald Surge', icon: '🔥', kind: 'surge',  unlockLvl: 5, cd: 8.2,  cost: 20, dmg: 64, color: '#10b981', desc: 'Radiant bamboo-spirit nova!' }
       ]
+    },
+    {
+      id: 'owl', name: 'Snowy Owl', icon: '🦉', title: 'Silent Sky Hunter', isBird: true,
+      desc: 'Silent Arctic flier that glides through snowstorms & rules the Sky Kingdom by night!',
+      baseCoat: '#f1f5f9', belly: '#ffffff', earCol: '#94a3b8',
+      stats: { hp: 110, speed: 1.22, atk: 1.16 }, perk: '🪽 TRUE FLIGHT · Silent Frost Stun',
+      moves: [
+        { id: 'm1', key: 'Space', label: 'Silent Talon',  icon: '🦉', kind: 'melee',  unlockLvl: 1, cd: 0.36, cost: 4,  dmg: 25, color: '#e0f2fe', desc: 'Whisper-silent icy talon slash!' },
+        { id: 'm2', key: 'Q',     label: 'Frost Swoop',   icon: '❄️', kind: 'lunge',  unlockLvl: 2, cd: 1.85, cost: 9,  dmg: 42, color: '#38bdf8', desc: 'Gliding midnight frost strike!' },
+        { id: 'm3', key: 'E',     label: 'Moon Screech',  icon: '🌙', kind: 'nova',   unlockLvl: 3, cd: 3.5,  cost: 12, dmg: 28, rad: 245, color: '#a5b4fc', desc: 'Echoing moon screech freezes foes!' },
+        { id: 'm4', key: 'R',     label: 'Feather Vortex',icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.4,  cost: 14, dmg: 31, color: '#7dd3fc', desc: 'Swirling blizzard feather cyclone!' },
+        { id: 'm5', key: 'F',     label: 'Aurora Dive',   icon: '✨', kind: 'surge',  unlockLvl: 5, cd: 8.0,  cost: 19, dmg: 68, color: '#2dd4bf', desc: 'Northern lights celestial nova!' }
+      ]
+    },
+    {
+      id: 'toucan', name: 'Jungle Toucan', icon: '🦜', title: 'Tropical Sky Striker', isBird: true,
+      desc: 'Vibrant rainforest flyer with a giant rainbow beak & agile Sky Kingdom loops!',
+      baseCoat: '#18181b', belly: '#facc15', earCol: '#f97316',
+      stats: { hp: 102, speed: 1.25, atk: 1.14 }, perk: '🪽 TRUE FLIGHT · +30% Energy Regen',
+      moves: [
+        { id: 'm1', key: 'Space', label: 'Beak Snap',     icon: '🦜', kind: 'melee',  unlockLvl: 1, cd: 0.34, cost: 3,  dmg: 24, color: '#fb923c', desc: 'Heavy tropical beak slam!' },
+        { id: 'm2', key: 'Q',     label: 'Canopy Dash',   icon: '🌿', kind: 'lunge',  unlockLvl: 2, cd: 1.75, cost: 8,  dmg: 40, color: '#4ade80', desc: 'Darting rainforest jet-swoop!' },
+        { id: 'm3', key: 'E',     label: 'Jungle Squawk', icon: '🔊', kind: 'nova',   unlockLvl: 3, cd: 3.4,  cost: 11, dmg: 25, rad: 230, color: '#facc15', desc: 'Booming canopy squawk shockwave!' },
+        { id: 'm4', key: 'R',     label: 'Rainbow Spin',  icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.2,  cost: 14, dmg: 30, color: '#f43f5e', desc: 'Prismatic feather tornado!' },
+        { id: 'm5', key: 'F',     label: 'Monsoon Gale',  icon: '🌈', kind: 'surge',  unlockLvl: 5, cd: 7.8,  cost: 18, dmg: 64, color: '#22c55e', desc: 'Tropical storm super-surge!' }
+      ]
+    },
+    {
+      id: 'falcon', name: 'Peregrine Falcon', icon: '🦅', title: 'Supersonic Sky Jet', isBird: true,
+      desc: 'Fastest animal on Earth! Rocket-dive from the Sky Kingdom at Mach speed!',
+      baseCoat: '#475569', belly: '#f1f5f9', earCol: '#1e293b',
+      stats: { hp: 98, speed: 1.32, atk: 1.22 }, perk: '🪽 FASTEST FLIER · Supersonic Dive',
+      moves: [
+        { id: 'm1', key: 'Space', label: 'Razor Talon',   icon: '⚔️', kind: 'melee',  unlockLvl: 1, cd: 0.32, cost: 4,  dmg: 26, color: '#38bdf8', desc: 'Lightning-fast falcon strike!' },
+        { id: 'm2', key: 'Q',     label: 'Mach Dive',     icon: '💨', kind: 'lunge',  unlockLvl: 2, cd: 1.65, cost: 9,  dmg: 48, color: '#0ea5e9', desc: 'Supersonic rocket swoop!' },
+        { id: 'm3', key: 'E',     label: 'Sonic Boom',    icon: '💥', kind: 'nova',   unlockLvl: 3, cd: 3.4,  cost: 12, dmg: 29, rad: 250, color: '#60a5fa', desc: 'Sound-barrier shockwave blast!' },
+        { id: 'm4', key: 'R',     label: 'Jet Cyclone',   icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.1,  cost: 14, dmg: 33, color: '#0284c7', desc: 'Turbo slipstream spiral!' },
+        { id: 'm5', key: 'F',     label: 'Sky Sovereign', icon: '⚡', kind: 'surge',  unlockLvl: 5, cd: 7.8,  cost: 19, dmg: 70, color: '#facc15', desc: 'Apex sky-king overdrive!' }
+      ]
+    },
+    {
+      id: 'phoenix', name: 'Solar Phoenix', icon: '🔥', title: 'Volcanic Flame Bird', isBird: true,
+      desc: 'Mythic firebird of the Volcanic Badlands & Sky Kingdom with blazing flame wings!',
+      baseCoat: '#dc2626', belly: '#facc15', earCol: '#f97316',
+      stats: { hp: 118, speed: 1.26, atk: 1.26 }, perk: '🪽 TRUE FLIGHT · Blazing Fire Nova',
+      moves: [
+        { id: 'm1', key: 'Space', label: 'Ember Claw',    icon: '🔥', kind: 'melee',  unlockLvl: 1, cd: 0.36, cost: 4,  dmg: 28, color: '#f97316', desc: 'Scorching flame talon slash!' },
+        { id: 'm2', key: 'Q',     label: 'Flame Swoop',   icon: '☄️', kind: 'lunge',  unlockLvl: 2, cd: 1.85, cost: 9,  dmg: 48, color: '#ef4444', desc: 'Meteor dive wreathed in fire!' },
+        { id: 'm3', key: 'E',     label: 'Solar Flare',   icon: '☀️', kind: 'nova',   unlockLvl: 3, cd: 3.6,  cost: 13, dmg: 32, rad: 250, color: '#facc15', desc: 'Blinding solar ring blasts foes!' },
+        { id: 'm4', key: 'R',     label: 'Fire Tornado',  icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.5,  cost: 15, dmg: 35, color: '#f97316', desc: 'Incinerating wildfire vortex!' },
+        { id: 'm5', key: 'F',     label: 'Supernova',     icon: '💥', kind: 'surge',  unlockLvl: 5, cd: 8.4,  cost: 20, dmg: 76, color: '#fbbf24', desc: 'Legendary phoenix rebirth burst!' }
+      ]
+    },
+    {
+      id: 'lion', name: 'Golden Lion', icon: '🦁', title: 'Canyon King',
+      desc: 'Mighty maned predator with earth-shaking roars & unstoppable pounces!',
+      baseCoat: '#d97706', belly: '#fef3c7', earCol: '#78350f',
+      stats: { hp: 145, speed: 1.14, atk: 1.26 }, perk: '145 HP · Colossal King Roar',
+      moves: [
+        { id: 'm1', key: 'Space', label: 'Lion Mauler',   icon: '🐾', kind: 'melee',  unlockLvl: 1, cd: 0.40, cost: 4,  dmg: 29, color: '#f59e0b', desc: 'Crushing heavy lion paw strike!' },
+        { id: 'm2', key: 'Q',     label: 'Savanna Leap',  icon: '⚡', kind: 'lunge',  unlockLvl: 2, cd: 2.0,  cost: 10, dmg: 47, color: '#fbbf24', desc: 'Mighty golden canyon pounce!' },
+        { id: 'm3', key: 'E',     label: "King's Roar",   icon: '🦁', kind: 'nova',   unlockLvl: 3, cd: 3.8,  cost: 13, dmg: 32, rad: 260, color: '#f97316', desc: 'Thunderous roar stuns all nearby foes!' },
+        { id: 'm4', key: 'R',     label: 'Mane Cyclone',  icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.6,  cost: 15, dmg: 34, color: '#d97706', desc: 'Golden storm claw flurry!' },
+        { id: 'm5', key: 'F',     label: 'Pride Overdrive',icon: '👑', kind: 'surge',  unlockLvl: 5, cd: 8.4,  cost: 20, dmg: 72, color: '#eab308', desc: 'Royal predator aura & mega nova!' }
+      ]
+    },
+    {
+      id: 'stag', name: 'Forest Stag', icon: '🦌', title: 'Antlered Sprinter',
+      desc: 'Graceful woodland elk with branching antlers, blazing speed & spirit leaps!',
+      baseCoat: '#92400e', belly: '#fde68a', earCol: '#451a03',
+      stats: { hp: 135, speed: 1.24, atk: 1.15 }, perk: '+24% Sprint · High Antler Leap',
+      moves: [
+        { id: 'm1', key: 'Space', label: 'Antler Gore',   icon: '🦌', kind: 'melee',  unlockLvl: 1, cd: 0.38, cost: 4,  dmg: 25, color: '#4ade80', desc: 'Sweeping branching-antler strike!' },
+        { id: 'm2', key: 'Q',     label: 'Forest Charge', icon: '⚡', kind: 'lunge',  unlockLvl: 2, cd: 1.9,  cost: 9,  dmg: 44, color: '#22c55e', desc: 'Unstoppable woodland bull-charge!' },
+        { id: 'm3', key: 'E',     label: 'Timber Stomp',  icon: '🌿', kind: 'nova',   unlockLvl: 3, cd: 3.6,  cost: 12, dmg: 28, rad: 235, color: '#84cc16', desc: 'Shockwave hoof stomp shakes the ground!' },
+        { id: 'm4', key: 'R',     label: 'Horn Whirl',    icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.4,  cost: 14, dmg: 31, color: '#10b981', desc: 'Spinning antler windstorm!' },
+        { id: 'm5', key: 'F',     label: 'Spirit Stampede',icon: '🌸', kind: 'surge',  unlockLvl: 5, cd: 8.2,  cost: 19, dmg: 68, color: '#f472b6', desc: 'Sakura forest guardian overdrive!' }
+      ]
     }
   ];
 
@@ -173,22 +251,30 @@ window.HH.ANIMALS = (() => {
     { name: 'Cyber',    body: '#0ea5e9', belly: '#e0f2fe' }
   ];
 
-  // Hostile & Wild NPC Animal Species per Biome
+  // Hostile & Wild NPC Animal Species per Biome (+ New Biomes & Floating Sky Kingdom!)
   const WILD_SPECIES = {
-    croc:     { name: 'Swamp Croc',     biome: 'jungle', col: '#15803d', belly: '#bbf7d0', hp: 58,  dmg: 14, spd: 120, xp: 32, r: 24, hostile: true,  shape: 'croc' },
-    viper:    { name: 'Jungle Viper',   biome: 'jungle', col: '#84cc16', belly: '#ecfccb', hp: 40,  dmg: 12, spd: 150, xp: 24, r: 19, hostile: true,  shape: 'viper' },
-    boar:     { name: 'Wild Boar',      biome: 'jungle', col: '#78350f', belly: '#d6d3d1', hp: 64,  dmg: 16, spd: 132, xp: 34, r: 24, hostile: true,  shape: 'boar' },
-    icewolf:  { name: 'Snow Wolf',      biome: 'arctic', col: '#cbd5e1', belly: '#ffffff', hp: 54,  dmg: 14, spd: 156, xp: 32, r: 22, hostile: true,  shape: 'wolf' },
-    grizzly:  { name: 'Frost Grizzly',  biome: 'arctic', col: '#475569', belly: '#cbd5e1', hp: 84,  dmg: 19, spd: 114, xp: 45, r: 28, hostile: true,  shape: 'bear' },
-    penguin:  { name: 'Rogue Penguin',  biome: 'arctic', col: '#0f172a', belly: '#f8fafc', hp: 38,  dmg: 11, spd: 142, xp: 24, r: 19, hostile: true,  shape: 'penguin' },
-    scorpion: { name: 'Giant Scorpion', biome: 'desert', col: '#b91c1c', belly: '#fca5a5', hp: 60,  dmg: 16, spd: 136, xp: 35, r: 23, hostile: true,  shape: 'scorpion' },
-    coyote:   { name: 'Desert Coyote',  biome: 'desert', col: '#d97706', belly: '#fef3c7', hp: 48,  dmg: 13, spd: 160, xp: 28, r: 21, hostile: true,  shape: 'fox' },
-    komodo:   { name: 'Sand Komodo',    biome: 'desert', col: '#a16207', belly: '#fde047', hp: 74,  dmg: 17, spd: 120, xp: 40, r: 26, hostile: true,  shape: 'croc' },
-    raccoon:  { name: 'Wild Raccoon',   biome: 'meadow', col: '#52525b', belly: '#e4e4e7', hp: 42,  dmg: 11, spd: 138, xp: 24, r: 20, hostile: true,  shape: 'raccoon' },
-    bunny:    { name: 'Meadow Bunny',   biome: 'meadow', col: '#f5f5f4', belly: '#ffffff', hp: 22,  dmg: 0,  spd: 124, xp: 14, r: 15, hostile: false, shape: 'bunny' },
+    croc:     { name: 'Swamp Croc',     biome: 'jungle',   col: '#15803d', belly: '#bbf7d0', hp: 58,  dmg: 14, spd: 120, xp: 32, r: 24, hostile: true,  shape: 'croc' },
+    viper:    { name: 'Jungle Viper',   biome: 'jungle',   col: '#84cc16', belly: '#ecfccb', hp: 40,  dmg: 12, spd: 150, xp: 24, r: 19, hostile: true,  shape: 'viper' },
+    boar:     { name: 'Wild Boar',      biome: 'jungle',   col: '#78350f', belly: '#d6d3d1', hp: 64,  dmg: 16, spd: 132, xp: 34, r: 24, hostile: true,  shape: 'boar' },
+    icewolf:  { name: 'Snow Wolf',      biome: 'arctic',   col: '#cbd5e1', belly: '#ffffff', hp: 54,  dmg: 14, spd: 156, xp: 32, r: 22, hostile: true,  shape: 'wolf' },
+    grizzly:  { name: 'Frost Grizzly',  biome: 'arctic',   col: '#475569', belly: '#cbd5e1', hp: 84,  dmg: 19, spd: 114, xp: 45, r: 28, hostile: true,  shape: 'bear' },
+    penguin:  { name: 'Rogue Penguin',  biome: 'arctic',   col: '#0f172a', belly: '#f8fafc', hp: 38,  dmg: 11, spd: 142, xp: 24, r: 19, hostile: true,  shape: 'penguin' },
+    scorpion: { name: 'Giant Scorpion', biome: 'desert',   col: '#b91c1c', belly: '#fca5a5', hp: 60,  dmg: 16, spd: 136, xp: 35, r: 23, hostile: true,  shape: 'scorpion' },
+    coyote:   { name: 'Desert Coyote',  biome: 'desert',   col: '#d97706', belly: '#fef3c7', hp: 48,  dmg: 13, spd: 160, xp: 28, r: 21, hostile: true,  shape: 'fox' },
+    komodo:   { name: 'Sand Komodo',    biome: 'desert',   col: '#a16207', belly: '#fde047', hp: 74,  dmg: 17, spd: 120, xp: 40, r: 26, hostile: true,  shape: 'croc' },
+    raccoon:  { name: 'Wild Raccoon',   biome: 'meadow',   col: '#52525b', belly: '#e4e4e7', hp: 42,  dmg: 11, spd: 138, xp: 24, r: 20, hostile: true,  shape: 'raccoon' },
+    bunny:    { name: 'Meadow Bunny',   biome: 'meadow',   col: '#f5f5f4', belly: '#ffffff', hp: 22,  dmg: 0,  spd: 124, xp: 14, r: 15, hostile: false, shape: 'bunny' },
+    sakura_fox:{ name: 'Sakura Kitsune',biome: 'sakura',   col: '#f472b6', belly: '#fff1f2', hp: 52,  dmg: 13, spd: 155, xp: 30, r: 21, hostile: true,  shape: 'fox' },
+    sakura_stag:{ name: 'Blossom Stag', biome: 'sakura',   col: '#a16207', belly: '#fef3c7', hp: 56,  dmg: 12, spd: 145, xp: 32, r: 23, hostile: false, shape: 'stag' },
+    lava_drake:{ name: 'Magma Komodo',  biome: 'volcano',  col: '#dc2626', belly: '#fb923c', hp: 82,  dmg: 20, spd: 135, xp: 44, r: 26, hostile: true,  shape: 'croc' },
+    ember_lion:{ name: 'Obsidian Lion', biome: 'volcano',  col: '#991b1b', belly: '#facc15', hp: 78,  dmg: 19, spd: 148, xp: 42, r: 25, hostile: true,  shape: 'lion' },
+    swamp_gator:{ name: 'Bog Alligator',biome: 'swamp',    col: '#166534', belly: '#86efac', hp: 70,  dmg: 17, spd: 124, xp: 38, r: 26, hostile: true,  shape: 'croc' },
+    sky_hawk:  { name: 'Sky Guard Hawk',biome: 'sky',      col: '#38bdf8', belly: '#f8fafc', hp: 56,  dmg: 14, spd: 165, xp: 36, r: 22, hostile: true,  flying: true, shape: 'falcon' },
+    sky_owl:   { name: 'Cloud Owl',     biome: 'sky',      col: '#e0f2fe', belly: '#ffffff', hp: 46,  dmg: 0,  spd: 145, xp: 24, r: 20, hostile: false, flying: true, shape: 'owl' },
     boss_jungle: { name: '👑 KING JUNGLE TIGER', biome: 'jungle', col: '#f97316', belly: '#fef3c7', hp: 230, dmg: 24, spd: 150, xp: 145, r: 38, hostile: true, boss: true, shape: 'cat' },
     boss_arctic: { name: '👑 ARCTIC YETI BEAR',  biome: 'arctic', col: '#e0f2fe', belly: '#ffffff', hp: 270, dmg: 26, spd: 134, xp: 155, r: 42, hostile: true, boss: true, shape: 'bear' },
-    boss_desert: { name: '👑 SCORPION EMPEROR',  biome: 'desert', col: '#dc2626', belly: '#fde047', hp: 250, dmg: 25, spd: 145, xp: 150, r: 40, hostile: true, boss: true, shape: 'scorpion' }
+    boss_desert: { name: '👑 SCORPION EMPEROR',  biome: 'desert', col: '#dc2626', belly: '#fde047', hp: 250, dmg: 25, spd: 145, xp: 150, r: 40, hostile: true, boss: true, shape: 'scorpion' },
+    boss_sky:    { name: '👑 SKY SOVEREIGN PHOENIX', biome: 'sky', col: '#f59e0b', belly: '#fef08a', hp: 260, dmg: 24, spd: 168, xp: 180, r: 40, hostile: true, boss: true, flying: true, shape: 'phoenix' }
   };
 
   // =========================================================================
@@ -258,12 +344,22 @@ window.HH.ANIMALS = (() => {
       ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(-12, -28 + wag * 0.4, 5, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Eagle Flapping 3D Wings!
-    if (speciesId === 'eagle') {
+    // Bird Flapping 3D Wings! (Eagle, Snowy Owl, Toucan, Falcon, Solar Phoenix)
+    const isBirdDraw = ['eagle', 'owl', 'toucan', 'falcon', 'phoenix'].includes(speciesId);
+    if (isBirdDraw) {
       const flap = Math.sin(performance.now() / 85) * 14;
-      ctx.fillStyle = body; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.8;
+      ctx.fillStyle = speciesId === 'phoenix' ? '#f97316' : body; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.8;
       ctx.beginPath(); ctx.ellipse(-18, -4 + flap * 0.5, 16, 8, -0.4 + flap * 0.03, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.ellipse(16, -4 - flap * 0.5, 16, 8, 0.4 - flap * 0.03, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+
+    // Lion Fluffy Mane behind body!
+    if (speciesId === 'lion') {
+      ctx.fillStyle = '#92400e'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.6;
+      for (let i = 0; i < 10; i++) {
+        const a = (i / 10) * Math.PI * 2;
+        ctx.beginPath(); ctx.arc(Math.cos(a) * 19, Math.sin(a) * 18, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
     }
 
     // 3D Bouncy Paws
@@ -309,9 +405,22 @@ window.HH.ANIMALS = (() => {
       ctx.beginPath(); ctx.arc(-9, -1, 5, 0, Math.PI * 2); ctx.arc(14, -1, 5, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Species Ears!
+    // Species Ears / Antlers / Crests!
     ctx.fillStyle = earCol; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.8;
-    if (speciesId === 'dog') {
+    if (speciesId === 'stag') {
+      ctx.strokeStyle = '#451a03'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-7, -15); ctx.lineTo(-15, -31); ctx.moveTo(-11, -23); ctx.lineTo(-5, -28);
+      ctx.moveTo(7, -15); ctx.lineTo(15, -31); ctx.moveTo(11, -23); ctx.lineTo(5, -28);
+      ctx.stroke();
+    } else if (speciesId === 'phoenix') {
+      ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(-6, -15); ctx.lineTo(0, -30); ctx.lineTo(6, -15); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (speciesId === 'owl') {
+      ctx.fillStyle = body;
+      ctx.beginPath(); ctx.moveTo(-14, -14); ctx.lineTo(-18, -24); ctx.lineTo(-7, -17); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(14, -14); ctx.lineTo(18, -24); ctx.lineTo(7, -17); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (speciesId === 'dog') {
       ctx.beginPath(); ctx.ellipse(-17, -4, 7, 13, 0.25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.ellipse(15, -4, 6, 12, -0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     } else if (['cat', 'fox', 'wolf', 'jaguar', 'raccoon', 'redpanda'].includes(speciesId)) {
@@ -325,7 +434,7 @@ window.HH.ANIMALS = (() => {
       ctx.fillStyle = body;
       ctx.beginPath(); ctx.ellipse(-7, -26, 5, 13, -0.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.ellipse(7, -26, 5, 13, 0.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    } else if (['hamster', 'otter', 'bear', 'boar'].includes(speciesId)) {
+    } else if (['hamster', 'otter', 'bear', 'boar', 'lion'].includes(speciesId)) {
       const er = speciesId === 'bear' ? 8 : 6.5;
       ctx.beginPath(); ctx.arc(-14, -14, er, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.arc(14, -14, er, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -343,10 +452,10 @@ window.HH.ANIMALS = (() => {
     }
 
     // Glossy Cartoon Eyes
-    ctx.fillStyle = angry ? '#ef4444' : '#18181b';
-    ctx.beginPath(); ctx.arc(-4, -5, 3.8, 0, Math.PI * 2); ctx.arc(10, -5, 3.8, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath(); ctx.arc(-5, -6.5, 1.4, 0, Math.PI * 2); ctx.arc(9, -6.5, 1.4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = angry ? '#ef4444' : speciesId === 'owl' ? '#facc15' : '#18181b';
+    ctx.beginPath(); ctx.arc(-4, -5, speciesId === 'owl' ? 5 : 3.8, 0, Math.PI * 2); ctx.arc(10, -5, speciesId === 'owl' ? 5 : 3.8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = speciesId === 'owl' ? '#18181b' : '#ffffff';
+    ctx.beginPath(); ctx.arc(-4.5, -5.5, 1.8, 0, Math.PI * 2); ctx.arc(9.5, -5.5, 1.8, 0, Math.PI * 2); ctx.fill();
 
     if (angry) {
       ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.5;
@@ -354,7 +463,10 @@ window.HH.ANIMALS = (() => {
     }
 
     // Snout / Beak / Whiskers
-    if (speciesId === 'penguin' || speciesId === 'eagle') {
+    if (speciesId === 'toucan') {
+      ctx.fillStyle = '#f97316'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(4, -6); ctx.quadraticCurveTo(26, -5, 25, 6); ctx.lineTo(4, 7); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (speciesId === 'penguin' || isBirdDraw) {
       ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.2;
       ctx.beginPath(); ctx.moveTo(2, -2); ctx.lineTo(15, 3); ctx.lineTo(2, 8); ctx.closePath(); ctx.fill(); ctx.stroke();
     } else if (speciesId === 'croc') {
