@@ -1,5 +1,5 @@
 // 10× MASSIVE REAL-WORLD 3D SURVIVAL (2400m × 1800m · Three.js WebGL!)
-// 22 Playable Articulated 3D Animals (5 Flying Birds + 6 Underwater Divers + 11 Land Animals · 110 Unique Moves!),
+// 40 Playable Articulated 3D Animals (15 Pouncers + 8 Sky Fliers + 10 Underwater Divers + 7 Land Titans · 200 Unique Moves!),
 // 9 Ground Biomes (+ Giant Mushroom Forest & Bamboo Valley!) + Deep Coral Ocean (-20m) + Floating 3D Sky Kingdom,
 // Full 3D Underwater Diving & Oxygen/Drowning System (Otter & Water Animals NEVER Drown!),
 // Underwater Creatures + 5 Alpha Bosses, Multi-Touch Joystick/Dive/Fly Controls & 3D Meat Healing!
@@ -25,25 +25,47 @@ window.HH.WILDWORLD = (() => {
       speciesId: 'jaguar',
       tintIdx: 0,
       name: 'Scout',
-      diff: 'wild'
+      diff: 'wild',
+      filter: 'all'
     };
 
     // =========================================================================
-    // 1. 22-ANIMAL 3D SURVIVAL PICKER (5 Birds + 6 Water Divers + 9 Pouncers!)
+    // 1. 40-ANIMAL 3D SURVIVAL PICKER (15 Pouncers + 8 Fliers + 10 Aquatics + 7 Titans!)
     // =========================================================================
     function renderPicker() {
       runLocalCleanups();
       A.setMusicMode('lobby');
       const curSp = AN.PLAYABLE.find(s => s.id === pref.speciesId) || AN.PLAYABLE[0];
+      const allCount = AN.PLAYABLE.length;
+      const pounceCount = AN.PLAYABLE.filter(s => s.canPounce).length;
+      const birdCount = AN.PLAYABLE.filter(s => s.isBird).length;
+      const waterCount = AN.PLAYABLE.filter(s => s.isAquatic).length;
+      const titanCount = AN.PLAYABLE.filter(s => !s.canPounce && !s.isBird && !s.isAquatic).length;
+
+      const filtered = AN.PLAYABLE.filter(sp => {
+        if (pref.filter === 'pounce') return !!sp.canPounce;
+        if (pref.filter === 'bird') return !!sp.isBird;
+        if (pref.filter === 'water') return !!sp.isAquatic;
+        if (pref.filter === 'titan') return !sp.canPounce && !sp.isBird && !sp.isAquatic;
+        return true;
+      });
+
+      const filters = [
+        { id: 'all', label: `🌍 All (${allCount})`, activeCls: 'bg-[#22c55e] text-[#052e16] border-[#4ade80]' },
+        { id: 'pounce', label: `⚡ Pouncers (${pounceCount})`, activeCls: 'bg-amber-400 text-slate-950 border-amber-300' },
+        { id: 'bird', label: `🪽 Fliers (${birdCount})`, activeCls: 'bg-sky-400 text-slate-950 border-sky-300' },
+        { id: 'water', label: `🌊 Water (${waterCount})`, activeCls: 'bg-cyan-400 text-slate-950 border-cyan-300' },
+        { id: 'titan', label: `🐘 Titans & More (${titanCount})`, activeCls: 'bg-emerald-400 text-slate-950 border-emerald-300' }
+      ];
 
       container.innerHTML = `
         <div class="space-y-3">
           <div class="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-[#14532d]/85 via-[#0f766e]/80 to-[#0369a1]/85 border border-emerald-400/40 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div class="text-[11px] font-black uppercase tracking-widest text-sky-300">🌍 10× REAL 3D WORLD · TALL FORESTS · 4 LAKES · BIG CITY · HIGH SKY KINGDOM</div>
-              <h2 class="text-xl sm:text-2xl font-black tracking-tight text-white">Choose Any of 22 Realistic 3D Animals</h2>
+              <div class="text-[11px] font-black uppercase tracking-widest text-sky-300">🌍 10× REAL 3D WORLD · 40 PLAYABLE ANIMALS · 200 UNIQUE MOVES · HIGH SKY KINGDOM</div>
+              <h2 class="text-xl sm:text-2xl font-black tracking-tight text-white">Choose Any of ${allCount} Realistic 3D Animals</h2>
               <p class="text-xs font-semibold text-slate-200 mt-0.5">
-                Pick a <strong class="text-amber-300">⚡ Pounce Animal</strong> (hold P / 🐾 POUNCE to control jump distance!), a <strong class="text-cyan-300">🫧 Water Diver</strong>, or a <strong class="text-sky-300">🪽 Bird</strong> to soar up to the high <strong class="text-amber-300">☁️ Sky Kingdom</strong>!
+                Pick from <strong class="text-amber-300">${pounceCount} ⚡ Pouncers</strong>, <strong class="text-sky-300">${birdCount} 🪽 Sky Fliers</strong> (including Sky Drake!), <strong class="text-cyan-300">${waterCount} 🌊 Water Shooters</strong> (Orca, Manta, Hippo, Penguin &amp; more), or <strong class="text-emerald-300">${titanCount} 🐘 Colossal Titans</strong>!
               </p>
             </div>
             <div class="flex items-center gap-2">
@@ -57,11 +79,24 @@ window.HH.WILDWORLD = (() => {
             </div>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2">
-            ${AN.PLAYABLE.map(sp => {
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${filters.map(f => `
+                <button type="button" data-filter="${f.id}" class="act-btn h-8 px-3 rounded-xl text-[11px] font-black cursor-pointer border transition-all ${pref.filter === f.id ? f.activeCls + ' shadow' : 'bg-[var(--card)] border-[var(--border)] text-[var(--foreground)] hover:border-emerald-400/50'}">
+                  ${f.label}
+                </button>
+              `).join('')}
+            </div>
+            <button id="btn-ww-rand" type="button" class="act-btn h-8 px-3 rounded-xl bg-purple-600/30 border border-purple-400/50 text-purple-200 text-[11px] font-black cursor-pointer hover:bg-purple-600/45">
+              🎲 Random Animal
+            </button>
+          </div>
+
+          <div class="max-h-[42vh] overflow-y-auto pr-1 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2">
+            ${filtered.map(sp => {
               const sel = sp.id === pref.speciesId;
               const styleCls = sel
-                ? 'bg-emerald-500/15 border-[#22c55e] shadow-lg'
+                ? 'bg-emerald-500/20 border-[#22c55e] shadow-lg ring-1 ring-[#22c55e]/60'
                 : sp.isBird
                 ? 'bg-sky-950/35 border-sky-400/35 hover:border-sky-300'
                 : sp.isAquatic
@@ -77,8 +112,10 @@ window.HH.WILDWORLD = (() => {
                       <div class="text-xs font-black text-[var(--foreground)] truncate">${sp.icon} ${sp.name}</div>
                       ${sp.isBird
                         ? `<div class="text-[9px] font-black text-sky-300 truncate">🪽 FLY · HIGH SKY</div>`
+                        : sp.isOceanOnly
+                        ? `<div class="text-[9px] font-black text-cyan-300 truncate">🌊 OCEAN · 💦 SHOOT</div>`
                         : sp.isAquatic
-                        ? `<div class="text-[9px] font-black text-cyan-300 truncate">🫧 DIVE · 💦 SHOOT</div>`
+                        ? `<div class="text-[9px] font-black text-teal-300 truncate">🫧 DIVE · 💦 SHOOT</div>`
                         : sp.canPounce
                         ? `<div class="text-[9px] font-black text-amber-300 truncate">⚡ POUNCE ${sp.pounceMax}m</div>`
                         : `<div class="text-[9px] font-extrabold text-emerald-400 truncate">${sp.title}</div>`}
@@ -97,7 +134,8 @@ window.HH.WILDWORLD = (() => {
               <div class="flex items-center justify-between gap-1">
                 <span class="text-xs font-black uppercase tracking-wider text-[var(--muted-foreground)]">Customize ${curSp.name}</span>
                 ${curSp.isBird ? `<span class="px-2 py-0.5 rounded-md bg-sky-500/20 border border-sky-400/50 text-sky-300 text-[10px] font-black">🪽 TRUE 3D FLIGHT</span>`
-                  : curSp.isAquatic ? `<span class="px-2 py-0.5 rounded-md bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 text-[10px] font-black">🫧 NO DROWN · 💦 WATER SHOT</span>`
+                  : curSp.isOceanOnly ? `<span class="px-2 py-0.5 rounded-md bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 text-[10px] font-black">🌊 OCEAN ONLY · 💦 WATER SHOT</span>`
+                  : curSp.isAquatic ? `<span class="px-2 py-0.5 rounded-md bg-teal-500/20 border border-teal-400/50 text-teal-300 text-[10px] font-black">🫧 AMPHIBIOUS · 💦 WATER SHOT</span>`
                   : curSp.canPounce ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[10px] font-black">⚡ POUNCE UP TO ${curSp.pounceMax}m</span>` : ''}
               </div>
               <div class="flex items-center gap-2">
@@ -148,6 +186,16 @@ window.HH.WILDWORLD = (() => {
       container.querySelectorAll('[data-species]').forEach(b => b.addEventListener('click', () => {
         A.squeak(); pref.speciesId = b.getAttribute('data-species'); renderPicker();
       }));
+      container.querySelectorAll('[data-filter]').forEach(b => b.addEventListener('click', () => {
+        A.click(); pref.filter = b.getAttribute('data-filter'); renderPicker();
+      }));
+      document.getElementById('btn-ww-rand')?.addEventListener('click', () => {
+        A.squeak();
+        const pool = filtered.length ? filtered : AN.PLAYABLE;
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        pref.speciesId = pick.id;
+        renderPicker();
+      });
       container.querySelectorAll('[data-tint]').forEach(b => b.addEventListener('click', () => {
         A.click(); pref.tintIdx = Number(b.getAttribute('data-tint')); renderPicker();
       }));
@@ -335,7 +383,7 @@ window.HH.WILDWORLD = (() => {
               ${isBird ? `<button id="btn-ww-sky" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-sky-500/25 border border-sky-400/60 text-sky-200 text-[11px] font-black cursor-pointer">☁️ Sky Kingdom</button>` : ''}
               <button id="btn-ww-ocean" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-cyan-500/25 border border-cyan-400/60 text-cyan-200 text-[11px] font-black cursor-pointer">🌊 Ocean</button>
               <button id="btn-ww-home" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[11px] font-black cursor-pointer">🏠 Den</button>
-              <button id="btn-ww-swap" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-[var(--muted)] border border-[var(--border)] text-[11px] font-extrabold cursor-pointer">🐾 Animals (22)</button>
+              <button id="btn-ww-swap" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-[var(--muted)] border border-[var(--border)] text-[11px] font-extrabold cursor-pointer">🐾 Animals (${AN.PLAYABLE.length})</button>
               <button id="btn-ww-exit" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-[var(--muted)] border border-[var(--border)] text-[11px] font-extrabold cursor-pointer">Modes</button>
             </div>
             <div id="ww-moves" class="flex items-center gap-1.5 flex-wrap"></div>
@@ -417,17 +465,23 @@ window.HH.WILDWORLD = (() => {
 
       // --- PLAYER 3D RIG & STATE ---
       // Pure sea animals spawn right inside the Pawville Dive Lagoon; land/pounce/birds spawn on the scenic lush meadow ridge overlooking Pawville City skyline!
-      const spawnInWater = ['dolphin', 'shark', 'turtle', 'octopus'].includes(sp.id);
+      const spawnInWater = isOceanOnly;
       const startX = spawnInWater ? GEO.OCEAN_SITES.lagoon.x : (GEO.DEN_POS.x - 10);
       const startZ = spawnInWater ? GEO.OCEAN_SITES.lagoon.z : (GEO.DEN_POS.z - 8);
       const startY = spawnInWater ? -5.0 : (GEO.getHeight(startX, startZ) + (isBird ? 1.2 : 0));
       const startYaw = spawnInWater ? Math.PI * 0.85 : Math.atan2(GEO.CITIES[0].x - startX, GEO.CITIES[0].z - startZ);
 
+      const scaleMap = {
+        elephant: 1.54, orca: 1.52, rhino: 1.40, hippo: 1.38, dragon: 1.36,
+        bear: 1.32, shark: 1.32, giraffe: 1.30, gorilla: 1.30, panda: 1.26, tiger: 1.26,
+        lion: 1.20, mantaray: 1.22, zebra: 1.18, kangaroo: 1.16, snowleopard: 1.16, cheetah: 1.14,
+        hamster: 0.92, rabbit: 0.94, penguin: 0.96
+      };
       const playerRig = M3.createAnimalRig(sp.id, {
         bodyCol: (tint && tint.body) || sp.baseCoat,
         bellyCol: (tint && tint.belly) || sp.belly,
         earCol: sp.earCol,
-        scale: sp.id === 'bear' || sp.id === 'shark' ? 1.32 : sp.id === 'lion' ? 1.2 : sp.id === 'hamster' ? 0.92 : 1.08
+        scale: scaleMap[sp.id] || 1.08
       });
       scene.add(playerRig.root);
 
@@ -804,7 +858,7 @@ window.HH.WILDWORLD = (() => {
         if (isBird) {
           player.vy = 16.5; A.whoosh();
         } else if (player.zHeight <= 0.15 && !player.pounceFlight) {
-          player.vy = (sp.id === 'cat' || sp.id === 'redpanda' || sp.id === 'stag') ? 14.0 : 11.6;
+          player.vy = ['cat', 'redpanda', 'stag', 'kangaroo', 'rabbit', 'cheetah', 'snowleopard'].includes(sp.id) ? 14.2 : 11.6;
           A.hop();
         }
       }

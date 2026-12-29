@@ -290,6 +290,240 @@ window.HH.ANIMALS = (() => {
         { id: 'm4', key: 'R',     label: 'Kraken Whirl',  icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.4,  cost: 15, dmg: 34, color: '#a855f7', desc: '8-tentacle spinning reef storm!' },
         { id: 'm5', key: 'F',     label: 'Abyssal Surge', icon: '🌊', kind: 'surge',  unlockLvl: 5, cd: 8.2,  cost: 20, dmg: 72, color: '#9333ea', desc: 'Summons ancient Kraken power!' }
       ]
+    },
+    {
+      id: 'tiger', name: 'Bengal Tiger', icon: '🐯', title: 'Striped Jungle Titan', canPounce: true, pounceMax: 37,
+      desc: 'Fierce orange-and-black striped apex cat with massive 37m Pounce & roaring claw power!',
+      baseCoat: '#f97316', belly: '#fef3c7', earCol: '#18181b',
+      stats: { hp: 142, speed: 1.18, atk: 1.28 }, perk: '⚡ CHARGE POUNCE (37m) · +28% Attack',
+      moves: [
+        { id: 'm1', key: 'Space', label: 'Tiger Slash',   icon: '🐯', kind: 'melee',  unlockLvl: 1, cd: 0.38, cost: 4,  dmg: 30, color: '#f97316', desc: 'Rending striped-tiger claw slash!' },
+        { id: 'm2', key: 'Q',     label: 'Ambush Pounce', icon: '⚡', kind: 'lunge',  unlockLvl: 2, cd: 1.9,  cost: 9,  dmg: 48, color: '#facc15', desc: 'Explosive jungle leap strike!' },
+        { id: 'm3', key: 'E',     label: 'Thunder Roar',  icon: '🔊', kind: 'nova',   unlockLvl: 3, cd: 3.7,  cost: 13, dmg: 30, rad: 255, color: '#ea580c', desc: 'Jungle-shaking roar stuns predators!' },
+        { id: 'm4', key: 'R',     label: 'Stripe Storm',  icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.5,  cost: 15, dmg: 35, color: '#f59e0b', desc: 'Blazing tiger-claw whirlwind!' },
+        { id: 'm5', key: 'F',     label: 'Apex Emperor',  icon: '🔥', kind: 'surge',  unlockLvl: 5, cd: 8.3,  cost: 20, dmg: 74, color: '#dc2626', desc: 'Ultimate Bengal Tiger overdrive!' }
+      ]
+    },
+    {
+      id: 'cheetah', name: 'Cheetah', icon: '🐆', title: 'Fastest Land Sprinter', canPounce: true, pounceMax: 40,
+      desc: 'Fastest land animal on Earth! 132% top speed & record-breaking 40m chargeable Pounce!',
+      baseCoat: '#facc15', belly: '#fef9c3', earCol: '#451a03',
+      stats: { hp: 102, speed: 1.32, atk: 1.18 }, perk: '⚡ 40m MAX POUNCE · Fastest Land Runner',
+      moves: [
+        { id: 'm1', key: 'Space', label: 'Flash Claw',    icon: '⚡', kind: 'melee',  unlockLvl: 1, cd: 0.30, cost: 3,  dmg: 24, color: '#facc15', desc: 'Supersonic rapid swipe!' },
+        { id: 'm2', key: 'Q',     label: 'Nitro Sprint',  icon: '💨', kind: 'lunge',  unlockLvl: 2, cd: 1.55, cost: 8,  dmg: 44, color: '#38bdf8', desc: 'Mach-speed savanna dash!' },
+        { id: 'm3', key: 'E',     label: 'Sonic Chirp',   icon: '🔊', kind: 'nova',   unlockLvl: 3, cd: 3.2,  cost: 11, dmg: 25, rad: 225, color: '#eab308', desc: 'Shockwave dash-brake stuns foes!' },
+        { id: 'm4', key: 'R',     label: 'Dust Devil',    icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.0,  cost: 14, dmg: 32, color: '#f59e0b', desc: 'High-speed savanna tornado!' },
+        { id: 'm5', key: 'F',     label: 'Warp Blitz',    icon: '⚡', kind: 'surge',  unlockLvl: 5, cd: 7.6,  cost: 19, dmg: 68, color: '#facc15', desc: 'Lightning-fast golden overdrive!' }
+      ]
+    },
+    {
+      id: 'snowleopard', name: 'Snow Leopard', icon: '❄️', title: 'Ghost of the Peaks', canPounce: true, pounceMax: 36,
+      desc: 'Stealthy Arctic mountain stalker with frost-spotted fur & 36m glacial Pounce leaps!',
+      baseCoat: '#cbd5e1', belly: '#ffffff', earCol: '#475569',
+      stats: { hp: 118, speed: 1.22, atk: 1.22 }, perk: '⚡ CHARGE POUNCE (36m) · Frost Crit',
+      moves: [
+        { id: 'm1', key: 'Space', label: 'Ice Claw',      icon: '❄️', kind: 'melee',  unlockLvl: 1, cd: 0.36, cost: 4,  dmg: 27, color: '#7dd3fc', desc: 'Razor frost-tipped swipe!' },
+        { id: 'm2', key: 'Q',     label: 'Peak Pounce',   icon: '⚡', kind: 'lunge',  unlockLvl: 2, cd: 1.85, cost: 9,  dmg: 46, color: '#38bdf8', desc: 'Soaring alpine cliff leap!' },
+        { id: 'm3', key: 'E',     label: 'Frost Snarl',   icon: '🧊', kind: 'nova',   unlockLvl: 3, cd: 3.5,  cost: 12, dmg: 28, rad: 235, color: '#bae6fd', desc: 'Chilling blast freezes attackers!' },
+        { id: 'm4', key: 'R',     label: 'Flurry Spin',   icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.3,  cost: 15, dmg: 33, color: '#60a5fa', desc: 'Swirling mountain snowstorm!' },
+        { id: 'm5', key: 'F',     label: 'Glacier Ghost', icon: '❄️', kind: 'surge',  unlockLvl: 5, cd: 8.1,  cost: 20, dmg: 70, color: '#0ea5e9', desc: 'Legendary alpine phantom surge!' }
+      ]
+    },
+    {
+      id: 'kangaroo', name: 'Kangaroo', icon: '🦘', title: 'Outback Mega-Bouncer', canPounce: true, pounceMax: 39,
+      desc: 'Spring-loaded desert boxer with towering 39m super-hops & knockout Drop-Kicks!',
+      baseCoat: '#b45309', belly: '#fde68a', earCol: '#78350f',
+      stats: { hp: 132, speed: 1.22, atk: 1.20 }, perk: '⚡ 39m MEGA HOP · Heavy Kick KO',
+      moves: [
+        { id: 'm1', key: 'Space', label: 'Boxing Jab',    icon: '🥊', kind: 'melee',  unlockLvl: 1, cd: 0.36, cost: 4,  dmg: 26, color: '#facc15', desc: 'One-two kangaroo boxing combo!' },
+        { id: 'm2', key: 'Q',     label: 'Drop Kick',     icon: '🦘', kind: 'lunge',  unlockLvl: 2, cd: 1.8,  cost: 9,  dmg: 46, color: '#f97316', desc: 'Flying twin-foot drop-kick lunge!' },
+        { id: 'm3', key: 'E',     label: 'Outback Stomp', icon: '💥', kind: 'nova',   unlockLvl: 3, cd: 3.6,  cost: 12, dmg: 29, rad: 240, color: '#d97706', desc: 'Seismic landing shockwave!' },
+        { id: 'm4', key: 'R',     label: 'Tail Whipspin', icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.4,  cost: 14, dmg: 32, color: '#eab308', desc: 'Balanced on tail for a 360° kick spin!' },
+        { id: 'm5', key: 'F',     label: 'Red Dust Fury', icon: '🔥', kind: 'surge',  unlockLvl: 5, cd: 8.2,  cost: 20, dmg: 70, color: '#ea580c', desc: 'Outback champion mega-nova!' }
+      ]
+    },
+    {
+      id: 'gorilla', name: 'Silverback Gorilla', icon: '🦍', title: 'Jungle Brawler King', canPounce: true, pounceMax: 26,
+      desc: 'Colossal 170-HP muscular titan with chest-beating shockwaves & chargeable 26m Ground Slam!',
+      baseCoat: '#27272a', belly: '#94a3b8', earCol: '#18181b',
+      stats: { hp: 170, speed: 1.06, atk: 1.30 }, perk: '⚡ SLAM POUNCE (26m) · 170 HP',
+      moves: [
+        { id: 'm1', key: 'Space', label: 'Titan Smash',   icon: '🦍', kind: 'melee',  unlockLvl: 1, cd: 0.44, cost: 4,  dmg: 32, color: '#a855f7', desc: 'Bone-rattling silverback fist smash!' },
+        { id: 'm2', key: 'Q',     label: 'Knuckle Charge',icon: '💥', kind: 'lunge',  unlockLvl: 2, cd: 2.1,  cost: 10, dmg: 50, color: '#f97316', desc: 'Unstoppable barrel-chest rush!' },
+        { id: 'm3', key: 'E',     label: 'Chest Drum',    icon: '🥁', kind: 'nova',   unlockLvl: 3, cd: 3.8,  cost: 13, dmg: 34, rad: 265, color: '#facc15', desc: 'Booming silverback beat knocks everyone back!' },
+        { id: 'm4', key: 'R',     label: 'Kong Cyclone',  icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.8,  cost: 16, dmg: 36, color: '#ef4444', desc: 'Twin-arm spinning smash hurricane!' },
+        { id: 'm5', key: 'F',     label: 'King of Jungle',icon: '👑', kind: 'surge',  unlockLvl: 5, cd: 8.6,  cost: 20, dmg: 78, color: '#eab308', desc: 'Earthquake mega-slam overdrive!' }
+      ]
+    },
+    {
+      id: 'rabbit', name: 'Shadow Hare', icon: '🐇', title: 'Turbo Meadow Hopper', canPounce: true, pounceMax: 32,
+      desc: 'Hyper-agile long-eared speedster with 32m springy Pounce & rapid cooldown hops!',
+      baseCoat: '#e7e5e4', belly: '#ffffff', earCol: '#fda4af',
+      stats: { hp: 96, speed: 1.28, atk: 1.10 }, perk: '⚡ CHARGE POUNCE (32m) · Ultra Agile',
+      moves: [
+        { id: 'm1', key: 'Space', label: 'Quick Kick',    icon: '🐇', kind: 'melee',  unlockLvl: 1, cd: 0.30, cost: 3,  dmg: 22, color: '#f472b6', desc: 'Rapid lucky-foot thump!' },
+        { id: 'm2', key: 'Q',     label: 'Rocket Hop',    icon: '⚡', kind: 'lunge',  unlockLvl: 2, cd: 1.55, cost: 8,  dmg: 38, color: '#38bdf8', desc: 'High-arcing spring dash!' },
+        { id: 'm3', key: 'E',     label: 'Thump Quake',   icon: '💥', kind: 'nova',   unlockLvl: 3, cd: 3.2,  cost: 11, dmg: 26, rad: 230, color: '#facc15', desc: 'Mighty hind-foot ground thump!' },
+        { id: 'm4', key: 'R',     label: 'Cotton Tornado',icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 3.9,  cost: 13, dmg: 30, color: '#c084fc', desc: 'Dizzying turbo hop whirlwind!' },
+        { id: 'm5', key: 'F',     label: 'Moon Leap',     icon: '🌙', kind: 'surge',  unlockLvl: 5, cd: 7.5,  cost: 18, dmg: 64, color: '#818cf8', desc: 'Celestial speed-hare surge!' }
+      ]
+    },
+    {
+      id: 'elephant', name: 'Elephant', icon: '🐘', title: 'Colossal Trunk Titan',
+      desc: 'Mightiest land giant (195 HP!) with sculpted 3D Trunk, Ivory Tusks & Earthquake Stomp!',
+      baseCoat: '#64748b', belly: '#94a3b8', earCol: '#475569',
+      stats: { hp: 195, speed: 0.96, atk: 1.32 }, perk: '🐘 195 MAX HP · Massive Trunk Smash',
+      moves: [
+        { id: 'm1', key: 'Space', label: 'Trunk Slam',    icon: '🐘', kind: 'melee',  unlockLvl: 1, cd: 0.48, cost: 4,  dmg: 34, color: '#94a3b8', desc: 'Heavy ivory tusk & trunk wallop!' },
+        { id: 'm2', key: 'Q',     label: 'Stampede Rush', icon: '💥', kind: 'lunge',  unlockLvl: 2, cd: 2.3,  cost: 10, dmg: 54, color: '#f59e0b', desc: 'Unstoppable 6-ton bull charge!' },
+        { id: 'm3', key: 'E',     label: 'Trumpet Blast', icon: '🎺', kind: 'nova',   unlockLvl: 3, cd: 3.9,  cost: 13, dmg: 36, rad: 280, color: '#38bdf8', desc: 'Ear-splitting trumpet shockwave!' },
+        { id: 'm4', key: 'R',     label: 'Ivory Cyclone', icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 5.0,  cost: 16, dmg: 38, color: '#eab308', desc: 'Giant spinning tusk sweep!' },
+        { id: 'm5', key: 'F',     label: 'Earthquake',    icon: '🌋', kind: 'surge',  unlockLvl: 5, cd: 8.8,  cost: 20, dmg: 82, color: '#f97316', desc: 'Tectonic titan stomp nova!' }
+      ]
+    },
+    {
+      id: 'rhino', name: 'Armored Rhino', icon: '🦏', title: 'Horned Living Tank',
+      desc: 'Unstoppable 185-HP armored juggernaut with twin 3D nose horns & shattering Horn Charge!',
+      baseCoat: '#57534e', belly: '#a8a29e', earCol: '#292524',
+      stats: { hp: 185, speed: 1.04, atk: 1.30 }, perk: '🦏 185 HP · Armored Horn Charge',
+      moves: [
+        { id: 'm1', key: 'Space', label: 'Horn Uppercut', icon: '🦏', kind: 'melee',  unlockLvl: 1, cd: 0.44, cost: 4,  dmg: 32, color: '#d6d3d1', desc: 'Launches foes skyward on your horn!' },
+        { id: 'm2', key: 'Q',     label: 'Juggernaut Ram',icon: '⚡', kind: 'lunge',  unlockLvl: 2, cd: 2.1,  cost: 10, dmg: 54, color: '#f97316', desc: 'Armored bulldozer ramming charge!' },
+        { id: 'm3', key: 'E',     label: 'Boulder Stomp', icon: '🪨', kind: 'nova',   unlockLvl: 3, cd: 3.8,  cost: 13, dmg: 35, rad: 255, color: '#a8a29e', desc: 'Cracks the earth with shockwaves!' },
+        { id: 'm4', key: 'R',     label: 'Steel Spin',    icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.8,  cost: 16, dmg: 36, color: '#facc15', desc: 'Armored drill-horn whirlwind!' },
+        { id: 'm5', key: 'F',     label: 'Titan Crash',   icon: '💥', kind: 'surge',  unlockLvl: 5, cd: 8.6,  cost: 20, dmg: 80, color: '#ef4444', desc: 'Shattering savanna tank nova!' }
+      ]
+    },
+    {
+      id: 'giraffe', name: 'Giraffe', icon: '🦒', title: 'Sky-Neck Lookout',
+      desc: 'Towering spotted giant with a sky-high 3D neck, huge reach & sweeping Neck Whip!',
+      baseCoat: '#f59e0b', belly: '#fef3c7', earCol: '#78350f',
+      stats: { hp: 148, speed: 1.18, atk: 1.16 }, perk: '🦒 TALLEST ANIMAL · Huge Sweeping Reach',
+      moves: [
+        { id: 'm1', key: 'Space', label: 'Neck Whip',     icon: '🦒', kind: 'melee',  unlockLvl: 1, cd: 0.40, cost: 4,  dmg: 27, color: '#fbbf24', desc: 'Long-range sweeping headbutt!' },
+        { id: 'm2', key: 'Q',     label: 'Strider Gallop',icon: '⚡', kind: 'lunge',  unlockLvl: 2, cd: 1.9,  cost: 9,  dmg: 44, color: '#f59e0b', desc: 'Giant-stride savanna sprint!' },
+        { id: 'm3', key: 'E',     label: 'High Stomp',    icon: '💥', kind: 'nova',   unlockLvl: 3, cd: 3.7,  cost: 12, dmg: 30, rad: 250, color: '#eab308', desc: 'Towering hoof stomp knocks foes back!' },
+        { id: 'm4', key: 'R',     label: 'Canopy Spin',   icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.5,  cost: 15, dmg: 33, color: '#84cc16', desc: 'Sweeping treetop whirlwind!' },
+        { id: 'm5', key: 'F',     label: 'Sun Strider',   icon: '☀️', kind: 'surge',  unlockLvl: 5, cd: 8.2,  cost: 20, dmg: 70, color: '#facc15', desc: 'Radiant savanna giant aura!' }
+      ]
+    },
+    {
+      id: 'panda', name: 'Giant Panda', icon: '🐼', title: 'Kung-Fu Bamboo Master',
+      desc: 'Heavy black-and-white Bamboo Forest champion with Belly Bounce & Rolling Smash!',
+      baseCoat: '#f8fafc', belly: '#ffffff', earCol: '#18181b',
+      stats: { hp: 158, speed: 1.04, atk: 1.22 }, perk: '🐼 158 HP · +30% Meat Heal',
+      moves: [
+        { id: 'm1', key: 'Space', label: 'Kung-Fu Palm',  icon: '🐼', kind: 'melee',  unlockLvl: 1, cd: 0.40, cost: 4,  dmg: 28, color: '#4ade80', desc: 'Powerful bamboo-master palm strike!' },
+        { id: 'm2', key: 'Q',     label: 'Panda Roll',    icon: '⚫', kind: 'lunge',  unlockLvl: 2, cd: 1.95, cost: 9,  dmg: 46, color: '#22c55e', desc: 'Tuck & bowl straight through enemies!' },
+        { id: 'm3', key: 'E',     label: 'Belly Bounce',  icon: '💥', kind: 'nova',   unlockLvl: 3, cd: 3.6,  cost: 12, dmg: 31, rad: 245, color: '#facc15', desc: 'Bouncy seismic belly slam!' },
+        { id: 'm4', key: 'R',     label: 'Wuxi Spin',     icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.5,  cost: 15, dmg: 34, color: '#10b981', desc: 'Unstoppable martial-arts cyclone!' },
+        { id: 'm5', key: 'F',     label: 'Dragon Warrior',icon: '🐉', kind: 'surge',  unlockLvl: 5, cd: 8.4,  cost: 20, dmg: 74, color: '#eab308', desc: 'Golden bamboo chi explosion!' }
+      ]
+    },
+    {
+      id: 'zebra', name: 'Thunder Zebra', icon: '🦓', title: 'Dazzle-Stripe Sprinter',
+      desc: 'Blazing black-and-white striped racer with dazzling speed & twin Hoof Kick!',
+      baseCoat: '#f8fafc', belly: '#ffffff', earCol: '#18181b',
+      stats: { hp: 126, speed: 1.26, atk: 1.15 }, perk: '🦓 +26% Speed · Dazzle Kick',
+      moves: [
+        { id: 'm1', key: 'Space', label: 'Hoof Kick',     icon: '🦓', kind: 'melee',  unlockLvl: 1, cd: 0.36, cost: 4,  dmg: 26, color: '#38bdf8', desc: 'Snappy twin-hoof back kick!' },
+        { id: 'm2', key: 'Q',     label: 'Stripe Bolt',   icon: '⚡', kind: 'lunge',  unlockLvl: 2, cd: 1.75, cost: 9,  dmg: 43, color: '#facc15', desc: 'Blinding gallop dash!' },
+        { id: 'm3', key: 'E',     label: 'Dazzle Flash',  icon: '✨', kind: 'nova',   unlockLvl: 3, cd: 3.4,  cost: 12, dmg: 27, rad: 235, color: '#e2e8f0', desc: 'Hypnotic stripe burst stuns foes!' },
+        { id: 'm4', key: 'R',     label: 'Gallop Storm',  icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.2,  cost: 14, dmg: 31, color: '#38bdf8', desc: 'Spinning hoof whirlwind!' },
+        { id: 'm5', key: 'F',     label: 'Thunder Herd',  icon: '⚡', kind: 'surge',  unlockLvl: 5, cd: 8.0,  cost: 19, dmg: 68, color: '#60a5fa', desc: 'Electric stampede surge!' }
+      ]
+    },
+    {
+      id: 'hawk', name: 'Red-Tail Hawk', icon: '🦅', title: 'Canyon Wing Hunter', isBird: true,
+      desc: 'Sharp-eyed canyon raptor that rules the high thermals & dives from the Sky Kingdom!',
+      baseCoat: '#b45309', belly: '#fef3c7', earCol: '#7f1d1d',
+      stats: { hp: 108, speed: 1.26, atk: 1.20 }, perk: '🪽 TRUE FLIGHT · High Canyon Dive',
+      moves: [
+        { id: 'm1', key: 'Space', label: 'Hawk Claw',     icon: '🦅', kind: 'melee',  unlockLvl: 1, cd: 0.34, cost: 4,  dmg: 26, color: '#f97316', desc: 'Keen canyon talon strike!' },
+        { id: 'm2', key: 'Q',     label: 'Thermal Dive',  icon: '💨', kind: 'lunge',  unlockLvl: 2, cd: 1.75, cost: 9,  dmg: 45, color: '#ef4444', desc: 'Blistering canyon swoop!' },
+        { id: 'm3', key: 'E',     label: 'Raptor Cry',    icon: '🔊', kind: 'nova',   unlockLvl: 3, cd: 3.5,  cost: 12, dmg: 28, rad: 240, color: '#facc15', desc: 'Piercing sky cry stuns prey!' },
+        { id: 'm4', key: 'R',     label: 'Red Cyclone',   icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.2,  cost: 14, dmg: 32, color: '#dc2626', desc: 'Crimson feather storm!' },
+        { id: 'm5', key: 'F',     label: 'Apex Raptor',   icon: '🔥', kind: 'surge',  unlockLvl: 5, cd: 8.0,  cost: 19, dmg: 70, color: '#f97316', desc: 'Sky-king crimson overdrive!' }
+      ]
+    },
+    {
+      id: 'parrot', name: 'Scarlet Macaw', icon: '🦜', title: 'Rainbow Sky Acrobat', isBird: true,
+      desc: 'Bright scarlet, blue & gold tropical flyer with supersonic squawks & rapid sky loops!',
+      baseCoat: '#ef4444', belly: '#facc15', earCol: '#2563eb',
+      stats: { hp: 104, speed: 1.27, atk: 1.15 }, perk: '🪽 TRUE FLIGHT · Fast Sky Loops',
+      moves: [
+        { id: 'm1', key: 'Space', label: 'Macaw Peck',    icon: '🦜', kind: 'melee',  unlockLvl: 1, cd: 0.32, cost: 3,  dmg: 24, color: '#ef4444', desc: 'Snappy scarlet beak strike!' },
+        { id: 'm2', key: 'Q',     label: 'Prism Swoop',   icon: '🌈', kind: 'lunge',  unlockLvl: 2, cd: 1.7,  cost: 8,  dmg: 42, color: '#38bdf8', desc: 'Dazzling rainbow sky dash!' },
+        { id: 'm3', key: 'E',     label: 'Mega Squawk',   icon: '🔊', kind: 'nova',   unlockLvl: 3, cd: 3.3,  cost: 11, dmg: 27, rad: 245, color: '#facc15', desc: 'Echoing jungle squawk blast!' },
+        { id: 'm4', key: 'R',     label: 'Tropical Spin', icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.1,  cost: 14, dmg: 31, color: '#22c55e', desc: 'Vibrant color tornado!' },
+        { id: 'm5', key: 'F',     label: 'Carnival Gale', icon: '✨', kind: 'surge',  unlockLvl: 5, cd: 7.8,  cost: 18, dmg: 66, color: '#ec4899', desc: 'Rainbow hurricane burst!' }
+      ]
+    },
+    {
+      id: 'dragon', name: 'Sky Drake', icon: '🐉', title: 'Winged Sky-Kingdom Dragon', isBird: true,
+      desc: 'Legendary horned flying dragon with glowing flame wings & massive Sky Kingdom dominance!',
+      baseCoat: '#059669', belly: '#fde047', earCol: '#10b981',
+      stats: { hp: 142, speed: 1.25, atk: 1.30 }, perk: '🪽 TRUE FLIGHT · Dragon Flame Nova',
+      moves: [
+        { id: 'm1', key: 'Space', label: 'Dragon Claw',   icon: '🐉', kind: 'melee',  unlockLvl: 1, cd: 0.38, cost: 4,  dmg: 30, color: '#4ade80', desc: 'Razor emerald drake slash!' },
+        { id: 'm2', key: 'Q',     label: 'Meteor Swoop',  icon: '☄️', kind: 'lunge',  unlockLvl: 2, cd: 1.9,  cost: 9,  dmg: 50, color: '#f97316', desc: 'Blazing dragon sky-charge!' },
+        { id: 'm3', key: 'E',     label: 'Flame Breath',  icon: '🔥', kind: 'nova',   unlockLvl: 3, cd: 3.6,  cost: 13, dmg: 34, rad: 265, color: '#ef4444', desc: 'Scorching dragon-fire ring!' },
+        { id: 'm4', key: 'R',     label: 'Wing Tempest',  icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.5,  cost: 15, dmg: 36, color: '#10b981', desc: 'Colossal hurricane wing-spin!' },
+        { id: 'm5', key: 'F',     label: 'Draco Nova',    icon: '💥', kind: 'surge',  unlockLvl: 5, cd: 8.5,  cost: 20, dmg: 80, color: '#facc15', desc: 'Mythic sky-dragon explosion!' }
+      ]
+    },
+    {
+      id: 'orca', name: 'Orca Whale', icon: '🐋', title: 'Apex Ocean Leviathan', isAquatic: true, isOceanOnly: true,
+      desc: 'Colossal 175-HP black-and-white ocean king! Fires massive Water Jets — suffocates on dry land!',
+      baseCoat: '#0f172a', belly: '#f8fafc', earCol: '#1e293b',
+      stats: { hp: 175, speed: 1.22, atk: 1.30 }, perk: '🌊 OCEAN ONLY · 💦 Water Jet · 175 HP',
+      moves: [
+        { id: 'm1', key: 'Space', label: 'Orca Chomp',    icon: '🐋', kind: 'melee',  unlockLvl: 1, cd: 0.40, cost: 4,  dmg: 32, color: '#38bdf8', desc: 'Apex killer-whale jaw slam!' },
+        { id: 'm2', key: 'Q',     label: 'Breach Torpedo',icon: '🌊', kind: 'lunge',  unlockLvl: 2, cd: 1.9,  cost: 10, dmg: 52, color: '#0ea5e9', desc: 'Rocket breach charge through waves!' },
+        { id: 'm3', key: 'E',     label: 'Wave Slam',     icon: '💥', kind: 'nova',   unlockLvl: 3, cd: 3.7,  cost: 13, dmg: 34, rad: 265, color: '#0284c7', desc: 'Colossal fluke slam creates a tidal ring!' },
+        { id: 'm4', key: 'R',     label: 'Pod Vortex',    icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.6,  cost: 16, dmg: 38, color: '#38bdf8', desc: 'Giant swirling ocean cyclone!' },
+        { id: 'm5', key: 'F',     label: 'Leviathan Surge',icon: '🌊', kind: 'surge', unlockLvl: 5, cd: 8.5,  cost: 20, dmg: 80, color: '#0369a1', desc: 'Ultimate ruler of the deep sea!' }
+      ]
+    },
+    {
+      id: 'mantaray', name: 'Manta Ray', icon: '🌊', title: 'Gliding Ocean Wing', isAquatic: true, isOceanOnly: true,
+      desc: 'Graceful wide-winged reef glider! Shoots pressurized Water Jets — must stay in water!',
+      baseCoat: '#0369a1', belly: '#e0f2fe', earCol: '#0c4a6e',
+      stats: { hp: 130, speed: 1.25, atk: 1.16 }, perk: '🌊 OCEAN ONLY · 💦 Water Jet · Wing Glide',
+      moves: [
+        { id: 'm1', key: 'Space', label: 'Wing Slap',     icon: '🌊', kind: 'melee',  unlockLvl: 1, cd: 0.36, cost: 4,  dmg: 25, color: '#38bdf8', desc: 'Wide sweeping manta-wing strike!' },
+        { id: 'm2', key: 'Q',     label: 'Jet Glide',     icon: '💨', kind: 'lunge',  unlockLvl: 2, cd: 1.75, cost: 9,  dmg: 43, color: '#22d3ee', desc: 'Silky high-speed reef torpedo glide!' },
+        { id: 'm3', key: 'E',     label: 'Current Pulse', icon: '⚡', kind: 'nova',   unlockLvl: 3, cd: 3.4,  cost: 12, dmg: 28, rad: 250, color: '#06b6d4', desc: 'Electric reef current stuns predators!' },
+        { id: 'm4', key: 'R',     label: 'Sting Cyclone', icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.3,  cost: 14, dmg: 32, color: '#0ea5e9', desc: 'Whirling ocean-wing spin!' },
+        { id: 'm5', key: 'F',     label: 'Abyssal Glide', icon: '✨', kind: 'surge',  unlockLvl: 5, cd: 8.0,  cost: 19, dmg: 70, color: '#38bdf8', desc: 'Bioluminescent reef-king surge!' }
+      ]
+    },
+    {
+      id: 'penguin', name: 'Emperor Penguin', icon: '🐧', title: 'Arctic Belly-Slider', isAquatic: true,
+      desc: 'Amphibious Arctic diver! Thrives on BOTH ice/land & underwater, belly-slides & shoots Water Jets!',
+      baseCoat: '#0f172a', belly: '#f8fafc', earCol: '#f59e0b',
+      stats: { hp: 122, speed: 1.18, atk: 1.14 }, perk: '🫧 AMPHIBIOUS · 💦 Water Jet · Ice Slide',
+      moves: [
+        { id: 'm1', key: 'Space', label: 'Flipper Slap',  icon: '🐧', kind: 'melee',  unlockLvl: 1, cd: 0.36, cost: 4,  dmg: 24, color: '#38bdf8', desc: 'Snappy frosty flipper slap!' },
+        { id: 'm2', key: 'Q',     label: 'Belly Rocket',  icon: '🧊', kind: 'lunge',  unlockLvl: 2, cd: 1.75, cost: 9,  dmg: 42, color: '#7dd3fc', desc: 'Turbo belly-slide torpedo!' },
+        { id: 'm3', key: 'E',     label: 'Frost Honk',    icon: '❄️', kind: 'nova',   unlockLvl: 3, cd: 3.4,  cost: 12, dmg: 26, rad: 235, color: '#bae6fd', desc: 'Icy colony blast chills foes!' },
+        { id: 'm4', key: 'R',     label: 'Ice Torpedo',   icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.2,  cost: 14, dmg: 31, color: '#0ea5e9', desc: 'Spinning arctic whirlpool!' },
+        { id: 'm5', key: 'F',     label: 'Emperor Surge', icon: '👑', kind: 'surge',  unlockLvl: 5, cd: 8.0,  cost: 19, dmg: 68, color: '#facc15', desc: 'Royal Antarctic blizzard burst!' }
+      ]
+    },
+    {
+      id: 'hippo', name: 'River Hippo', icon: '🦛', title: 'Armored River Colossus', isAquatic: true,
+      desc: 'Colossal 185-HP amphibious river tank! Walks on land, dives deep without drowning & shoots Water Jets!',
+      baseCoat: '#6b7280', belly: '#d1d5db', earCol: '#4b5563',
+      stats: { hp: 185, speed: 1.04, atk: 1.28 }, perk: '🫧 AMPHIBIOUS · 💦 Water Jet · 185 HP',
+      moves: [
+        { id: 'm1', key: 'Space', label: 'Mega Chomp',    icon: '🦛', kind: 'melee',  unlockLvl: 1, cd: 0.44, cost: 4,  dmg: 32, color: '#a855f7', desc: 'Massive tusked river-king chomp!' },
+        { id: 'm2', key: 'Q',     label: 'River Charge',  icon: '🌊', kind: 'lunge',  unlockLvl: 2, cd: 2.1,  cost: 10, dmg: 52, color: '#38bdf8', desc: 'Unstoppable amphibious bulldozer dash!' },
+        { id: 'm3', key: 'E',     label: 'Splash Quake',  icon: '💥', kind: 'nova',   unlockLvl: 3, cd: 3.8,  cost: 13, dmg: 34, rad: 260, color: '#0ea5e9', desc: 'Colossal belly-flop tidal wave!' },
+        { id: 'm4', key: 'R',     label: 'Hippo Whirl',   icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.8,  cost: 16, dmg: 36, color: '#818cf8', desc: 'Heavyweight river spin!' },
+        { id: 'm5', key: 'F',     label: 'River Sovereign',icon: '👑', kind: 'surge', unlockLvl: 5, cd: 8.6,  cost: 20, dmg: 78, color: '#6366f1', desc: 'Ultimate river-titan shockwave!' }
+      ]
     }
   ];
 
@@ -407,11 +641,12 @@ window.HH.ANIMALS = (() => {
       ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(-12, -28 + wag * 0.4, 5, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Bird Flapping 3D Wings! (Eagle, Snowy Owl, Toucan, Falcon, Solar Phoenix)
-    const isBirdDraw = ['eagle', 'owl', 'toucan', 'falcon', 'phoenix'].includes(speciesId);
+    // Bird / Sky Drake Flapping 3D Wings!
+    const isBirdDraw = ['eagle', 'owl', 'toucan', 'falcon', 'phoenix', 'hawk', 'parrot', 'dragon'].includes(speciesId);
     if (isBirdDraw) {
       const flap = Math.sin(performance.now() / 85) * 14;
-      ctx.fillStyle = speciesId === 'phoenix' ? '#f97316' : body; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.8;
+      ctx.fillStyle = speciesId === 'phoenix' ? '#f97316' : speciesId === 'parrot' ? '#2563eb' : speciesId === 'dragon' ? '#10b981' : body;
+      ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.8;
       ctx.beginPath(); ctx.ellipse(-18, -4 + flap * 0.5, 16, 8, -0.4 + flap * 0.03, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.ellipse(16, -4 - flap * 0.5, 16, 8, 0.4 - flap * 0.03, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     }
@@ -425,10 +660,20 @@ window.HH.ANIMALS = (() => {
       }
     }
 
-    // Aquatic Tails / Tentacles / Dorsal Fins for Picker Portraits!
-    if (speciesId === 'dolphin' || speciesId === 'shark') {
+    // Elephant Giant Flapping Ears behind body!
+    if (speciesId === 'elephant') {
+      ctx.fillStyle = earCol; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.ellipse(-20, -2, 13, 17, 0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(18, -2, 11, 15, -0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+
+    // Aquatic Tails / Tentacles / Dorsal Fins / Manta Wings for Picker Portraits!
+    if (speciesId === 'dolphin' || speciesId === 'shark' || speciesId === 'orca') {
       ctx.fillStyle = earCol; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.4;
-      ctx.beginPath(); ctx.moveTo(-4, -14); ctx.lineTo(-10, -32); ctx.lineTo(8, -16); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-4, -14); ctx.lineTo(-10, speciesId === 'orca' ? -36 : -32); ctx.lineTo(8, -16); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (speciesId === 'mantaray') {
+      ctx.fillStyle = body; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(-28, 2); ctx.lineTo(0, -14); ctx.lineTo(28, 2); ctx.lineTo(0, 16); ctx.closePath(); ctx.fill(); ctx.stroke();
     } else if (speciesId === 'octopus') {
       ctx.fillStyle = body; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.2;
       for (let t = -2; t <= 2; t++) {
@@ -445,17 +690,11 @@ window.HH.ANIMALS = (() => {
     ctx.beginPath(); ctx.ellipse(-10 + step, 19, 8.5, 5.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.ellipse(10 - step, 19, 8.5, 5.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
-    // 3D Cel-Shaded Volumetric Body (radial top-left lighting + crisp dark cartoon rim!)
-    const rx = (speciesId === 'croc' || speciesId === 'viper') ? 26 : speciesId === 'bear' ? 24 : 21;
-    const ry = (speciesId === 'croc' || speciesId === 'viper') ? 17 : speciesId === 'bear' ? 23 : 20;
-    const bodyGrad = ctx.createRadialGradient(-7, -9, 4, 0, 2, rx + 8);
-    bodyGrad.addColorStop(0, '#ffffff');
-    bodyGrad.addColorStop(0.18, body);
-    bodyGrad.addColorStop(0.82, body);
-    bodyGrad.addColorStop(1, 'rgba(15,23,42,0.55)');
+    // 3D Cel-Shaded Volumetric Body
+    const rx = (speciesId === 'croc' || speciesId === 'viper') ? 26 : ['bear', 'elephant', 'rhino', 'hippo', 'gorilla', 'panda'].includes(speciesId) ? 24 : 21;
+    const ry = (speciesId === 'croc' || speciesId === 'viper') ? 17 : ['bear', 'elephant', 'rhino', 'hippo', 'gorilla', 'panda'].includes(speciesId) ? 23 : 20;
     ctx.fillStyle = body; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 3.2;
     ctx.beginPath(); ctx.ellipse(0, 2, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
-    // Subtle 3D shading overlay
     ctx.save(); ctx.clip();
     ctx.fillStyle = 'rgba(255,255,255,0.22)';
     ctx.beginPath(); ctx.ellipse(-7, -9, rx * 0.55, ry * 0.42, -0.35, 0, Math.PI * 2); ctx.fill();
@@ -468,12 +707,23 @@ window.HH.ANIMALS = (() => {
     ctx.fillStyle = belly;
     ctx.beginPath(); ctx.ellipse(2, 7, 13, 11, 0, 0, Math.PI * 2); ctx.fill();
 
-    // Species Markings (Jaguar spots, Raccoon bandit mask, Red Panda cheek patches)
-    if (speciesId === 'jaguar') {
-      ctx.fillStyle = '#713f12';
+    // Species Markings (Spots, Stripes, Panda Eye Patches, Orca Eye Patch, Giraffe Patches!)
+    if (['jaguar', 'cheetah', 'snowleopard', 'giraffe'].includes(speciesId)) {
+      ctx.fillStyle = speciesId === 'snowleopard' ? '#475569' : '#713f12';
       for (const [sx, sy] of [[-11, -4], [-8, 8], [12, -5], [-2, -13]]) {
-        ctx.beginPath(); ctx.arc(sx, sy, 3.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(sx, sy, speciesId === 'giraffe' ? 4.2 : 3.2, 0, Math.PI * 2); ctx.fill();
       }
+    } else if (speciesId === 'tiger' || speciesId === 'zebra') {
+      ctx.strokeStyle = '#18181b'; ctx.lineWidth = 3;
+      for (const sx of [-13, -7, 13]) {
+        ctx.beginPath(); ctx.moveTo(sx, -12); ctx.lineTo(sx - 2, 10); ctx.stroke();
+      }
+    } else if (speciesId === 'panda') {
+      ctx.fillStyle = '#18181b';
+      ctx.beginPath(); ctx.ellipse(-4, -5, 6.2, 5.2, -0.2, 0, Math.PI * 2); ctx.ellipse(10, -5, 6.2, 5.2, 0.2, 0, Math.PI * 2); ctx.fill();
+    } else if (speciesId === 'orca') {
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.ellipse(-10, -6, 6, 3.4, -0.25, 0, Math.PI * 2); ctx.fill();
     } else if (speciesId === 'raccoon') {
       ctx.fillStyle = '#18181b';
       window.HH.GFX.roundRect(ctx, -13, -11, 28, 10, 5); ctx.fill();
@@ -482,7 +732,7 @@ window.HH.ANIMALS = (() => {
       ctx.beginPath(); ctx.arc(-9, -1, 5, 0, Math.PI * 2); ctx.arc(14, -1, 5, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Species Ears / Antlers / Crests!
+    // Species Ears / Antlers / Horns / Crests!
     ctx.fillStyle = earCol; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.8;
     if (speciesId === 'stag') {
       ctx.strokeStyle = '#451a03'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
@@ -490,6 +740,14 @@ window.HH.ANIMALS = (() => {
       ctx.moveTo(-7, -15); ctx.lineTo(-15, -31); ctx.moveTo(-11, -23); ctx.lineTo(-5, -28);
       ctx.moveTo(7, -15); ctx.lineTo(15, -31); ctx.moveTo(11, -23); ctx.lineTo(5, -28);
       ctx.stroke();
+    } else if (speciesId === 'giraffe') {
+      ctx.strokeStyle = '#78350f'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(-6, -15); ctx.lineTo(-9, -29); ctx.moveTo(6, -15); ctx.lineTo(9, -29); ctx.stroke();
+      ctx.fillStyle = '#78350f'; ctx.beginPath(); ctx.arc(-9, -29, 3.2, 0, Math.PI * 2); ctx.arc(9, -29, 3.2, 0, Math.PI * 2); ctx.fill();
+    } else if (speciesId === 'dragon') {
+      ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(-12, -14); ctx.lineTo(-19, -31); ctx.lineTo(-4, -16); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(12, -14); ctx.lineTo(19, -31); ctx.lineTo(4, -16); ctx.closePath(); ctx.fill(); ctx.stroke();
     } else if (speciesId === 'phoenix') {
       ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(-6, -15); ctx.lineTo(0, -30); ctx.lineTo(6, -15); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -500,26 +758,37 @@ window.HH.ANIMALS = (() => {
     } else if (speciesId === 'dog') {
       ctx.beginPath(); ctx.ellipse(-17, -4, 7, 13, 0.25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.ellipse(15, -4, 6, 12, -0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    } else if (['cat', 'fox', 'wolf', 'jaguar', 'raccoon', 'redpanda'].includes(speciesId)) {
+    } else if (['cat', 'fox', 'wolf', 'jaguar', 'raccoon', 'redpanda', 'tiger', 'cheetah', 'snowleopard', 'zebra'].includes(speciesId)) {
       const h = speciesId === 'fox' ? 16 : 13;
       ctx.beginPath(); ctx.moveTo(-15, -12); ctx.lineTo(-17, -15 - h); ctx.lineTo(-4, -16); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(4, -16); ctx.lineTo(17, -15 - h); ctx.lineTo(15, -12); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#fda4af';
       ctx.beginPath(); ctx.moveTo(-13, -14); ctx.lineTo(-14, -12 - h * 0.65); ctx.lineTo(-7, -15); ctx.closePath(); ctx.fill();
       ctx.beginPath(); ctx.moveTo(7, -15); ctx.lineTo(14, -12 - h * 0.65); ctx.lineTo(13, -14); ctx.closePath(); ctx.fill();
-    } else if (speciesId === 'bunny') {
+    } else if (speciesId === 'bunny' || speciesId === 'rabbit' || speciesId === 'kangaroo') {
       ctx.fillStyle = body;
       ctx.beginPath(); ctx.ellipse(-7, -26, 5, 13, -0.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.ellipse(7, -26, 5, 13, 0.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    } else if (['hamster', 'otter', 'bear', 'boar', 'lion'].includes(speciesId)) {
-      const er = speciesId === 'bear' ? 8 : 6.5;
+    } else if (['hamster', 'otter', 'bear', 'boar', 'lion', 'panda', 'gorilla', 'hippo', 'rhino'].includes(speciesId)) {
+      const er = ['bear', 'panda', 'gorilla'].includes(speciesId) ? 8 : 6.5;
       ctx.beginPath(); ctx.arc(-14, -14, er, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.arc(14, -14, er, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#fda4af';
       ctx.beginPath(); ctx.arc(-14, -14, er * 0.5, 0, Math.PI * 2); ctx.arc(14, -14, er * 0.5, 0, Math.PI * 2); ctx.fill();
     }
 
-    if (speciesId === 'boar') {
+    // Special Front Features (Elephant Trunk & Tusks, Rhino Horn, Boar Tusks, Hippo Snout!)
+    if (speciesId === 'elephant') {
+      ctx.strokeStyle = '#18181b'; ctx.lineWidth = 8.5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(6, 2); ctx.quadraticCurveTo(22, 10, 18, 22); ctx.stroke();
+      ctx.strokeStyle = body; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(6, 2); ctx.quadraticCurveTo(22, 10, 18, 22); ctx.stroke();
+      ctx.fillStyle = '#fefce8'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(12, 4); ctx.lineTo(24, 1); ctx.lineTo(16, 10); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (speciesId === 'rhino') {
+      ctx.fillStyle = '#e7e5e4'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(8, 2); ctx.lineTo(25, -12); ctx.lineTo(18, 6); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (speciesId === 'boar' || speciesId === 'hippo') {
       ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(14, 4); ctx.lineTo(24, -4); ctx.lineTo(18, 9); ctx.closePath(); ctx.fill(); ctx.stroke();
     } else if (speciesId === 'scorpion') {
@@ -540,22 +809,22 @@ window.HH.ANIMALS = (() => {
     }
 
     // Snout / Beak / Whiskers
-    if (speciesId === 'toucan') {
+    if (speciesId === 'toucan' || speciesId === 'parrot') {
       ctx.fillStyle = '#f97316'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.2;
       ctx.beginPath(); ctx.moveTo(4, -6); ctx.quadraticCurveTo(26, -5, 25, 6); ctx.lineTo(4, 7); ctx.closePath(); ctx.fill(); ctx.stroke();
-    } else if (speciesId === 'penguin' || isBirdDraw) {
+    } else if (speciesId === 'penguin' || (isBirdDraw && speciesId !== 'dragon')) {
       ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.2;
       ctx.beginPath(); ctx.moveTo(2, -2); ctx.lineTo(15, 3); ctx.lineTo(2, 8); ctx.closePath(); ctx.fill(); ctx.stroke();
-    } else if (speciesId === 'croc') {
+    } else if (speciesId === 'croc' || speciesId === 'dragon') {
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(10, 4, 4, 5); ctx.fillRect(16, 4, 4, 5);
-    } else {
-      ctx.fillStyle = speciesId === 'hamster' ? '#f472b6' : '#18181b';
+    } else if (speciesId !== 'elephant') {
+      ctx.fillStyle = ['hamster', 'rabbit', 'bunny'].includes(speciesId) ? '#f472b6' : '#18181b';
       ctx.beginPath(); ctx.ellipse(4, 1, 4.2, 3, 0, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(1.5, 4, 3, 0, Math.PI * 0.85); ctx.stroke();
       ctx.beginPath(); ctx.arc(6.5, 4, 3, Math.PI * 0.15, Math.PI); ctx.stroke();
-      if (['cat', 'otter', 'hamster', 'jaguar'].includes(speciesId)) {
+      if (['cat', 'otter', 'hamster', 'jaguar', 'tiger', 'cheetah', 'snowleopard'].includes(speciesId)) {
         ctx.strokeStyle = 'rgba(24,24,27,0.6)'; ctx.lineWidth = 1.4;
         ctx.beginPath();
         ctx.moveTo(-10, 1); ctx.lineTo(-19, -1); ctx.moveTo(-10, 4); ctx.lineTo(-19, 5);

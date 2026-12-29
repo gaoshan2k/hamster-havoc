@@ -399,7 +399,7 @@ window.HH = window.HH || {};
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-2xl">🌍</span>
               <span class="text-lg sm:text-xl font-black tracking-tight">10× REAL-WORLD 3D SURVIVAL · 🏙️ CITY + 🌊 LAKES + ☁️ HIGH SKY</span>
-              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#facc15] text-[#18181b]">★ 22 ANIMALS · ⚡ POUNCE · 💦 WATER JETS</span>
+              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#facc15] text-[#18181b]">★ 40 ANIMALS · ⚡ POUNCE · 💦 WATER JETS</span>
             </div>
             <p class="text-xs sm:text-sm text-white/95 font-semibold leading-snug max-w-3xl">
               Explore <strong>towering 14–29m forests</strong>, dense <strong>3D grass &amp; wildflowers</strong>, <strong>4 deep lakes + Coral Ocean</strong> (realistic plunge-in water — no walking on water, and ocean animals suffocate on land!), a <strong>real skyscraper Pawville City</strong>, <strong>chargeable Pounce leaps</strong>, <strong>Water Jets</strong> for aquatic animals, and a massive <strong>11-Island High Sky Kingdom</strong>!
