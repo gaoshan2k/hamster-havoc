@@ -32,10 +32,10 @@ window.HH.ANIMALS = (() => {
       ]
     },
     {
-      id: 'otter', name: 'Otter', icon: '🦦', title: 'River Torpedo',
-      desc: 'Zooms rapidly across 3D rivers and heals extra from Meat!',
+      id: 'otter', name: 'Otter', icon: '🦦', title: 'River Torpedo', isAquatic: true,
+      desc: 'True water animal! Dive deep underwater without drowning & heal extra from Meat!',
       baseCoat: '#854d0e', belly: '#fde68a', earCol: '#713f12',
-      stats: { hp: 115, speed: 1.12, atk: 1.06 }, perk: 'Super River Swim · +30% Meat Heal',
+      stats: { hp: 115, speed: 1.14, atk: 1.08 }, perk: '🫧 NEVER DROWNS · +30% Meat Heal',
       moves: [
         { id: 'm1', key: 'Space', label: 'Tail Slap',     icon: '🐾', kind: 'melee',  unlockLvl: 1, cd: 0.42, cost: 4,  dmg: 22, color: '#facc15', desc: 'Heavy splashing tail slap!' },
         { id: 'm2', key: 'Q',     label: 'River Torpedo', icon: '🌊', kind: 'lunge',  unlockLvl: 2, cd: 2.0,  cost: 9,  dmg: 38, color: '#0ea5e9', desc: 'Hydro-boost torpedo slide across land or water!' },
@@ -136,10 +136,10 @@ window.HH.ANIMALS = (() => {
       ]
     },
     {
-      id: 'croc', name: 'River Croc', icon: '🐊', title: 'Armored Jaw Snapper',
-      desc: 'Scaled swamp powerhouse with Death Roll & armored HP!',
+      id: 'croc', name: 'River Croc', icon: '🐊', title: 'Armored Jaw Snapper', isAquatic: true,
+      desc: 'Armored underwater hunter! Dive deep without drowning & unleash Death Roll!',
       baseCoat: '#15803d', belly: '#bbf7d0', earCol: '#14532d',
-      stats: { hp: 150, speed: 1.02, atk: 1.24 }, perk: '150 Max HP · Fast River Swim',
+      stats: { hp: 150, speed: 1.04, atk: 1.24 }, perk: '🫧 NEVER DROWNS · 150 Max HP',
       moves: [
         { id: 'm1', key: 'Space', label: 'Jaw Chomp',     icon: '🦷', kind: 'melee',  unlockLvl: 1, cd: 0.44, cost: 4,  dmg: 29, color: '#4ade80', desc: 'Bone-crunching alligator snap!' },
         { id: 'm2', key: 'Q',     label: 'Swamp Lunge',   icon: '⚡', kind: 'lunge',  unlockLvl: 2, cd: 2.2,  cost: 10, dmg: 46, color: '#22c55e', desc: 'Explosive river ambush lunge!' },
@@ -238,6 +238,58 @@ window.HH.ANIMALS = (() => {
         { id: 'm4', key: 'R',     label: 'Horn Whirl',    icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.4,  cost: 14, dmg: 31, color: '#10b981', desc: 'Spinning antler windstorm!' },
         { id: 'm5', key: 'F',     label: 'Spirit Stampede',icon: '🌸', kind: 'surge',  unlockLvl: 5, cd: 8.2,  cost: 19, dmg: 68, color: '#f472b6', desc: 'Sakura forest guardian overdrive!' }
       ]
+    },
+    {
+      id: 'dolphin', name: 'Dolphin', icon: '🐬', title: 'Ocean Sonar Speedster', isAquatic: true,
+      desc: 'Fastest underwater diver! Breathes infinitely underwater & blasts enemies with Sonar!',
+      baseCoat: '#38bdf8', belly: '#e0f2fe', earCol: '#0284c7',
+      stats: { hp: 125, speed: 1.24, atk: 1.15 }, perk: '🫧 NEVER DROWNS · Fastest Ocean Swim',
+      moves: [
+        { id: 'm1', key: 'Space', label: 'Tail Whip',     icon: '🐬', kind: 'melee',  unlockLvl: 1, cd: 0.34, cost: 4,  dmg: 25, color: '#38bdf8', desc: 'Lightning underwater fluke slap!' },
+        { id: 'm2', key: 'Q',     label: 'Aqua Torpedo',  icon: '🌊', kind: 'lunge',  unlockLvl: 2, cd: 1.75, cost: 9,  dmg: 44, color: '#0ea5e9', desc: 'Jet-speed deep-sea torpedo lunge!' },
+        { id: 'm3', key: 'E',     label: 'Sonar Echo',    icon: '📡', kind: 'nova',   unlockLvl: 3, cd: 3.4,  cost: 12, dmg: 28, rad: 255, color: '#22d3ee', desc: 'Underwater sonar pulse stuns sea foes!' },
+        { id: 'm4', key: 'R',     label: 'Hydro Spiral',  icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.2,  cost: 14, dmg: 32, color: '#06b6d4', desc: 'Spinning corkscrew water vortex!' },
+        { id: 'm5', key: 'F',     label: 'Ocean Surge',   icon: '🌊', kind: 'surge',  unlockLvl: 5, cd: 8.0,  cost: 19, dmg: 68, color: '#0284c7', desc: 'Colossal ocean-wave shockwave!' }
+      ]
+    },
+    {
+      id: 'shark', name: 'Great White Shark', icon: '🦈', title: 'Abyssal Apex Predator', isAquatic: true,
+      desc: 'Colossal deep-sea hunter! Infinite underwater breath & razor-jaw ambush power!',
+      baseCoat: '#64748b', belly: '#f8fafc', earCol: '#334155',
+      stats: { hp: 160, speed: 1.18, atk: 1.30 }, perk: '🫧 NEVER DROWNS · Highest Bite Power',
+      moves: [
+        { id: 'm1', key: 'Space', label: 'Jaws Chomp',    icon: '🦈', kind: 'melee',  unlockLvl: 1, cd: 0.38, cost: 4,  dmg: 32, color: '#94a3b8', desc: 'Crushing Great White bite!' },
+        { id: 'm2', key: 'Q',     label: 'Torpedo Bite',  icon: '⚡', kind: 'lunge',  unlockLvl: 2, cd: 1.9,  cost: 10, dmg: 52, color: '#38bdf8', desc: 'High-speed underwater shark charge!' },
+        { id: 'm3', key: 'E',     label: 'Fin Quake',     icon: '🌊', kind: 'nova',   unlockLvl: 3, cd: 3.7,  cost: 13, dmg: 32, rad: 245, color: '#0ea5e9', desc: 'Shockwave tail slam rocks the reef!' },
+        { id: 'm4', key: 'R',     label: 'Maelstrom Spin',icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.6,  cost: 16, dmg: 38, color: '#0284c7', desc: 'Sharknado spinning jaw frenzy!' },
+        { id: 'm5', key: 'F',     label: 'Megalodon Fury',icon: '🔥', kind: 'surge',  unlockLvl: 5, cd: 8.5,  cost: 20, dmg: 78, color: '#ef4444', desc: 'Ancient ocean-king apex surge!' }
+      ]
+    },
+    {
+      id: 'turtle', name: 'Sea Turtle', icon: '🐢', title: 'Armored Reef Diver', isAquatic: true,
+      desc: 'Ancient armored ocean voyager! Never drowns & shrugs off deep-sea attacks!',
+      baseCoat: '#15803d', belly: '#fde68a', earCol: '#14532d',
+      stats: { hp: 175, speed: 1.06, atk: 1.14 }, perk: '🫧 NEVER DROWNS · 175 Armored HP',
+      moves: [
+        { id: 'm1', key: 'Space', label: 'Shell Bash',    icon: '🐢', kind: 'melee',  unlockLvl: 1, cd: 0.42, cost: 4,  dmg: 26, color: '#4ade80', desc: 'Heavy armored carapace slam!' },
+        { id: 'm2', key: 'Q',     label: 'Current Dash',  icon: '🌊', kind: 'lunge',  unlockLvl: 2, cd: 2.0,  cost: 9,  dmg: 42, color: '#22c55e', desc: 'Rides the ocean jetstream forward!' },
+        { id: 'm3', key: 'E',     label: 'Bubble Pulse',  icon: '🫧', kind: 'nova',   unlockLvl: 3, cd: 3.6,  cost: 12, dmg: 28, rad: 240, color: '#38bdf8', desc: 'Giant bubble wave knocks foes away!' },
+        { id: 'm4', key: 'R',     label: 'Reef Spin',     icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.5,  cost: 15, dmg: 34, color: '#10b981', desc: 'Invincible spinning armored shell!' },
+        { id: 'm5', key: 'F',     label: 'Tidal Titan',   icon: '🌊', kind: 'surge',  unlockLvl: 5, cd: 8.4,  cost: 20, dmg: 70, color: '#0ea5e9', desc: 'Unbreakable deep-sea guardian aura!' }
+      ]
+    },
+    {
+      id: 'octopus', name: 'Deep Octopus', icon: '🐙', title: 'Abyssal Ink Trickster', isAquatic: true,
+      desc: 'Eight-armed underwater master! Infinite breath, jet dashes & blinding Ink Clouds!',
+      baseCoat: '#9333ea', belly: '#e9d5ff', earCol: '#581c87',
+      stats: { hp: 132, speed: 1.18, atk: 1.20 }, perk: '🫧 NEVER DROWNS · Blinding Ink Stun',
+      moves: [
+        { id: 'm1', key: 'Space', label: 'Tentacle Whip', icon: '🐙', kind: 'melee',  unlockLvl: 1, cd: 0.36, cost: 4,  dmg: 27, color: '#c084fc', desc: 'Multi-arm tentacle lash!' },
+        { id: 'm2', key: 'Q',     label: 'Jet Propulsion',icon: '💨', kind: 'lunge',  unlockLvl: 2, cd: 1.85, cost: 9,  dmg: 44, color: '#a855f7', desc: 'Rocket-jet underwater propulsion dash!' },
+        { id: 'm3', key: 'E',     label: 'Ink Cloud',     icon: '🖤', kind: 'nova',   unlockLvl: 3, cd: 3.5,  cost: 12, dmg: 29, rad: 255, color: '#7e22ce', desc: 'Huge ink blast stuns nearby predators!' },
+        { id: 'm4', key: 'R',     label: 'Kraken Whirl',  icon: '🌀', kind: 'spin',   unlockLvl: 4, cd: 4.4,  cost: 15, dmg: 34, color: '#a855f7', desc: '8-tentacle spinning reef storm!' },
+        { id: 'm5', key: 'F',     label: 'Abyssal Surge', icon: '🌊', kind: 'surge',  unlockLvl: 5, cd: 8.2,  cost: 20, dmg: 72, color: '#9333ea', desc: 'Summons ancient Kraken power!' }
+      ]
     }
   ];
 
@@ -251,7 +303,7 @@ window.HH.ANIMALS = (() => {
     { name: 'Cyber',    body: '#0ea5e9', belly: '#e0f2fe' }
   ];
 
-  // Hostile & Wild NPC Animal Species per Biome (+ New Biomes & Floating Sky Kingdom!)
+  // Hostile & Wild NPC Animal Species per Biome (+ Mushroom, Bamboo, Floating Sky Kingdom & Underwater Ocean!)
   const WILD_SPECIES = {
     croc:     { name: 'Swamp Croc',     biome: 'jungle',   col: '#15803d', belly: '#bbf7d0', hp: 58,  dmg: 14, spd: 120, xp: 32, r: 24, hostile: true,  shape: 'croc' },
     viper:    { name: 'Jungle Viper',   biome: 'jungle',   col: '#84cc16', belly: '#ecfccb', hp: 40,  dmg: 12, spd: 150, xp: 24, r: 19, hostile: true,  shape: 'viper' },
@@ -269,12 +321,23 @@ window.HH.ANIMALS = (() => {
     lava_drake:{ name: 'Magma Komodo',  biome: 'volcano',  col: '#dc2626', belly: '#fb923c', hp: 82,  dmg: 20, spd: 135, xp: 44, r: 26, hostile: true,  shape: 'croc' },
     ember_lion:{ name: 'Obsidian Lion', biome: 'volcano',  col: '#991b1b', belly: '#facc15', hp: 78,  dmg: 19, spd: 148, xp: 42, r: 25, hostile: true,  shape: 'lion' },
     swamp_gator:{ name: 'Bog Alligator',biome: 'swamp',    col: '#166534', belly: '#86efac', hp: 70,  dmg: 17, spd: 124, xp: 38, r: 26, hostile: true,  shape: 'croc' },
+    spore_boar:{ name: 'Glowing Spore Boar', biome: 'mushroom', col: '#a855f7', belly: '#2dd4bf', hp: 66, dmg: 16, spd: 138, xp: 36, r: 24, hostile: true, shape: 'boar' },
+    glow_fox:  { name: 'Toadstool Fox', biome: 'mushroom', col: '#ec4899', belly: '#fef08a', hp: 50,  dmg: 13, spd: 158, xp: 30, r: 21, hostile: true,  shape: 'fox' },
+    bamboo_panda:{ name: 'Bamboo Panda',biome: 'bamboo',   col: '#18181b', belly: '#ffffff', hp: 78,  dmg: 15, spd: 122, xp: 38, r: 26, hostile: false, shape: 'bear' },
+    bamboo_tiger:{ name: 'Jade Tiger',  biome: 'bamboo',   col: '#ea580c', belly: '#fef3c7', hp: 72,  dmg: 18, spd: 154, xp: 40, r: 24, hostile: true,  shape: 'jaguar' },
+    // Underwater Creatures (Swim in 3D inside Deep River & Coral Ocean!)
+    reef_fish:  { name: 'Tropical Reef Fish', biome: 'ocean', col: '#f59e0b', belly: '#fef08a', hp: 24, dmg: 0,  spd: 135, xp: 16, r: 16, hostile: false, aquatic: true, shape: 'fish' },
+    jellyfish:  { name: 'Electric Jellyfish', biome: 'ocean', col: '#ec4899', belly: '#38bdf8', hp: 44, dmg: 15, spd: 86,  xp: 28, r: 20, hostile: true,  aquatic: true, shape: 'jellyfish' },
+    manta:      { name: 'Giant Manta Ray',    biome: 'ocean', col: '#0284c7', belly: '#e0f2fe', hp: 64, dmg: 12, spd: 145, xp: 34, r: 25, hostile: false, aquatic: true, shape: 'manta' },
+    wild_shark: { name: 'Reef Shark',         biome: 'ocean', col: '#64748b', belly: '#f1f5f9', hp: 86, dmg: 20, spd: 155, xp: 46, r: 27, hostile: true,  aquatic: true, shape: 'shark' },
+    sea_octopus:{ name: 'Deep Sea Octopus',   biome: 'ocean', col: '#7e22ce', belly: '#e9d5ff', hp: 74, dmg: 17, spd: 128, xp: 40, r: 24, hostile: true,  aquatic: true, shape: 'octopus' },
     sky_hawk:  { name: 'Sky Guard Hawk',biome: 'sky',      col: '#38bdf8', belly: '#f8fafc', hp: 56,  dmg: 14, spd: 165, xp: 36, r: 22, hostile: true,  flying: true, shape: 'falcon' },
     sky_owl:   { name: 'Cloud Owl',     biome: 'sky',      col: '#e0f2fe', belly: '#ffffff', hp: 46,  dmg: 0,  spd: 145, xp: 24, r: 20, hostile: false, flying: true, shape: 'owl' },
     boss_jungle: { name: '👑 KING JUNGLE TIGER', biome: 'jungle', col: '#f97316', belly: '#fef3c7', hp: 230, dmg: 24, spd: 150, xp: 145, r: 38, hostile: true, boss: true, shape: 'cat' },
     boss_arctic: { name: '👑 ARCTIC YETI BEAR',  biome: 'arctic', col: '#e0f2fe', belly: '#ffffff', hp: 270, dmg: 26, spd: 134, xp: 155, r: 42, hostile: true, boss: true, shape: 'bear' },
     boss_desert: { name: '👑 SCORPION EMPEROR',  biome: 'desert', col: '#dc2626', belly: '#fde047', hp: 250, dmg: 25, spd: 145, xp: 150, r: 40, hostile: true, boss: true, shape: 'scorpion' },
-    boss_sky:    { name: '👑 SKY SOVEREIGN PHOENIX', biome: 'sky', col: '#f59e0b', belly: '#fef08a', hp: 260, dmg: 24, spd: 168, xp: 180, r: 40, hostile: true, boss: true, flying: true, shape: 'phoenix' }
+    boss_sky:    { name: '👑 SKY SOVEREIGN PHOENIX', biome: 'sky', col: '#f59e0b', belly: '#fef08a', hp: 260, dmg: 24, spd: 168, xp: 180, r: 40, hostile: true, boss: true, flying: true, shape: 'phoenix' },
+    boss_ocean:  { name: '👑 KRAKEN LEVIATHAN',  biome: 'ocean', col: '#7c3aed', belly: '#38bdf8', hp: 290, dmg: 26, spd: 148, xp: 190, r: 44, hostile: true, boss: true, aquatic: true, shape: 'octopus' }
   };
 
   // =========================================================================
@@ -360,6 +423,20 @@ window.HH.ANIMALS = (() => {
         const a = (i / 10) * Math.PI * 2;
         ctx.beginPath(); ctx.arc(Math.cos(a) * 19, Math.sin(a) * 18, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       }
+    }
+
+    // Aquatic Tails / Tentacles / Dorsal Fins for Picker Portraits!
+    if (speciesId === 'dolphin' || speciesId === 'shark') {
+      ctx.fillStyle = earCol; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(-4, -14); ctx.lineTo(-10, -32); ctx.lineTo(8, -16); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (speciesId === 'octopus') {
+      ctx.fillStyle = body; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.2;
+      for (let t = -2; t <= 2; t++) {
+        ctx.beginPath(); ctx.ellipse(t * 7, 19 + Math.abs(t) * 1.5, 4, 8, t * 0.22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
+    } else if (speciesId === 'turtle') {
+      ctx.fillStyle = '#166534'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.ellipse(-2, -10, 17, 11, 0, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
     }
 
     // 3D Bouncy Paws

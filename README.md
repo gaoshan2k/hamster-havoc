@@ -4,13 +4,15 @@ A full-featured **3D Cartoon Open-World Animal Survival** + **2–8 Player 25-Ga
 
 **Play Live:** https://gaoshan2k.github.io/hamster-havoc/
 
-## 🌍 Mode 1: Real-World 3D Survival + ☁️ Floating Sky Kingdom (`720m × 540m` Three.js WebGL)
-- **Full Multi-Touch Screen & Keyboard Controls:** Floating 360° virtual analog thumbstick, holdable **🪽 Fly Up / ⬇️ Dive / ⬆️ Jump / 🐾 Attack** buttons, and simultaneous multi-touch drag 3D camera orbit!
-- **18 Playable Articulated 3D Animals (90 Unique Unlockable Moves):**
+## 🌍 Mode 1: 10× Real-World 3D Survival + 🌊 Deep Coral Ocean + ☁️ Sky Kingdom (`2400m × 1800m` Three.js WebGL)
+- **Full Multi-Touch Screen & Keyboard Controls:** Floating 360° virtual analog thumbstick, holdable **🪽 Fly Up / 🤿 Dive / ⬆️ Jump / 🐾 Attack** buttons, and simultaneous multi-touch drag 3D camera orbit!
+- **22 Playable Articulated 3D Animals (110 Unique Unlockable Moves):**
+  - **6 Underwater Divers (NEVER Drown!):** **Otter, River Croc, Dolphin, Great White Shark, Sea Turtle, and Deep Octopus**
   - **5 True Flying Birds (Can Fly Freely & Enter the Floating Sky Kingdom!):** **Golden Eagle, Snowy Owl, Jungle Toucan, Peregrine Falcon, and Solar Phoenix**
-  - **13 Land & Water Animals:** **Dog, Cat, Otter, Fox, Wolf, Polar Bear, Jaguar, Hamster, Raccoon, River Croc, Red Panda, Golden Lion, and Forest Stag**
-- **7 Lush Sculpted Ground Biomes + Floating 3D Sky Kingdom:** Explore **Sunlit Meadow, Dense Jungle, Arctic Mountains, Golden Desert, 🌸 Sakura Blossom Highlands, 🌋 Volcanic Obsidian Badlands, and 🌿 Misty Swamp** filled with **520+ trees**, **2,200+ instanced grass tufts, wildflowers, mushrooms & lily pads**, **3 tiny realistic 3D Human Cities**, and soar up Thermal Updrafts to the **7-island Floating Sky Kingdom & Grand Sky Palace**!
-- **Health Bar & Hunt-for-Meat Survival:** Watch your Health Bar against wild predators, 4 Alpha Bosses (including **👑 Sky Sovereign Phoenix**), City Guards & provoked Humans — defeat wild animals to drop spinning **3D Meat (`🍖`)** pickups that heal your Health Bar!
+  - **11 Land Animals:** **Dog, Cat, Fox, Wolf, Polar Bear, Jaguar, Hamster, Raccoon, Red Panda, Golden Lion, and Forest Stag**
+- **10× Larger World (`2400m × 1800m`) with 9 Dense Biomes + Deep Coral Ocean + Floating Sky Kingdom:**
+  - Explore **Sunlit Meadow, Dense Jungle, Arctic Mountains, Giant Golden Desert, 🌸 Sakura Highlands, 🌋 Volcanic Badlands, 🌿 Misty Swamp, 🍄 Giant Glowing Mushroom Forest, and 🎋 Emerald Bamboo Valley** packed with **2,500+ trees**, **800+ saguaro cacti**, **1,100+ bamboo stalks**, **340+ giant toadstools**, and **4,600+ grass tufts & wildflowers**!
+  - Dive down to **`-20m` underwater** into the **🌊 Deep Coral Ocean** with **1,850+ colorful 3D corals & kelp**, a **Sunken Pirate Shipwreck**, **Underwater Atlantis Ruins**, underwater creatures (Reef Fish, Glowing Jellyfish, Manta Rays, Reef Sharks, Giant Octopuses) & the **👑 Kraken Leviathan** (5th Alpha Boss)! Non-water animals use a live **🫧 Oxygen Bar** underwater while Water Animals breathe infinitely!
 
 ## 🎮 Mode 2: 25-Game Mega Arcade Party (2–8 Players)
 - **5 Brand-New v25 Mini-Games (Games 21–25):**

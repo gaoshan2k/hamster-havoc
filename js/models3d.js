@@ -299,6 +299,142 @@ window.HH.MODELS3D = (() => {
         bodyPivot.add(lp);
         legs.push({ pivot: lp, phase: ph });
       });
+    } else if (speciesId === 'dolphin' || speciesId === 'shark' || speciesId === 'fish') {
+      // --- STREAMLINED 3D DOLPHIN / GREAT WHITE SHARK / REEF FISH ---
+      const isShark = speciesId === 'shark';
+      const isFish = speciesId === 'fish';
+      const torso = new THREE.Mesh(g.sphere, matBody);
+      torso.scale.set(isFish ? 0.30 : isShark ? 0.56 : 0.46, isFish ? 0.46 : isShark ? 0.52 : 0.44, isFish ? 0.72 : isShark ? 1.55 : 1.38);
+      torso.position.set(0, 0.78, 0);
+      torso.castShadow = true;
+      bodyPivot.add(torso);
+
+      const belly = new THREE.Mesh(g.sphere, matBelly);
+      belly.scale.set(isFish ? 0.24 : isShark ? 0.48 : 0.40, 0.32, isFish ? 0.62 : 1.25);
+      belly.position.set(0, 0.62, 0.08);
+      bodyPivot.add(belly);
+
+      // Iconic Dorsal Fin!
+      const dorsal = new THREE.Mesh(g.cone, isShark ? matEar : matBody);
+      dorsal.scale.set(0.10, isShark ? 0.76 : isFish ? 0.36 : 0.52, isShark ? 0.46 : 0.36);
+      dorsal.rotation.x = -0.35;
+      dorsal.position.set(0, 1.28, -0.05);
+      bodyPivot.add(dorsal);
+
+      // Pectoral Side Flippers
+      [-1, 1].forEach(side => {
+        const fin = new THREE.Mesh(g.box, matEar);
+        fin.scale.set(isShark ? 0.78 : 0.58, 0.08, 0.36);
+        fin.position.set(side * (isShark ? 0.64 : 0.48), 0.64, 0.22);
+        fin.rotation.y = side * -0.35; fin.rotation.z = side * -0.25;
+        bodyPivot.add(fin);
+      });
+
+      // Head / Snout / Eyes
+      headPivot.position.set(0, 0.78, isFish ? 0.52 : isShark ? 1.22 : 1.12);
+      if (speciesId === 'dolphin') {
+        const rostrum = new THREE.Mesh(g.cyl, matBody);
+        rostrum.scale.set(0.14, 0.55, 0.14); rostrum.rotation.x = Math.PI / 2; rostrum.position.set(0, -0.06, 0.36);
+        headPivot.add(rostrum);
+      } else if (isShark) {
+        const snout = new THREE.Mesh(g.cone, matBody);
+        snout.scale.set(0.38, 0.68, 0.34); snout.rotation.x = Math.PI / 2; snout.position.set(0, 0.02, 0.32);
+        headPivot.add(snout);
+        const teeth = new THREE.Mesh(g.box, makeMat('#ffffff'));
+        teeth.scale.set(0.42, 0.10, 0.18); teeth.position.set(0, -0.16, 0.18);
+        headPivot.add(teeth);
+      }
+      addEyes(headPivot, isFish ? 0.22 : 0.32, 0.10, 0.05, isFish ? 0.08 : 0.075, angry || isShark);
+      bodyPivot.add(headPivot);
+
+      // Sweeping Tail Fin / Flukes!
+      tailPivot = new THREE.Group();
+      tailPivot.position.set(0, 0.78, isFish ? -0.64 : -1.28);
+      const tStem = new THREE.Mesh(g.cone, matBody);
+      tStem.scale.set(0.26, 0.78, 0.22); tStem.rotation.x = -Math.PI / 2; tStem.position.set(0, 0, -0.32);
+      tailPivot.add(tStem);
+      const fluke = new THREE.Mesh(g.box, matEar);
+      if (speciesId === 'dolphin') {
+        fluke.scale.set(0.95, 0.08, 0.36);
+      } else {
+        fluke.scale.set(0.10, 0.96, 0.42);
+      }
+      fluke.position.set(0, 0, -0.72);
+      tailPivot.add(fluke);
+      bodyPivot.add(tailPivot);
+    } else if (speciesId === 'turtle') {
+      // --- ARMORED 3D SEA TURTLE ---
+      const shell = new THREE.Mesh(g.sphere, matBody);
+      shell.scale.set(0.84, 0.46, 1.02); shell.position.set(0, 0.66, 0); shell.castShadow = true;
+      bodyPivot.add(shell);
+      const plastron = new THREE.Mesh(g.sphere, matBelly);
+      plastron.scale.set(0.76, 0.22, 0.92); plastron.position.set(0, 0.46, 0);
+      bodyPivot.add(plastron);
+
+      headPivot.position.set(0, 0.56, 1.04);
+      const hd = new THREE.Mesh(g.sphere, makeMat('#22c55e', { map: tc.fur }));
+      hd.scale.set(0.28, 0.24, 0.34); hd.castShadow = true; headPivot.add(hd);
+      addEyes(headPivot, 0.16, 0.08, 0.22, 0.065, angry);
+      bodyPivot.add(headPivot);
+
+      // 4 Sweeping Sea Turtle Flippers!
+      [[-0.78, 0.54, 0.48, 0, -1], [0.78, 0.54, 0.48, Math.PI, 1], [-0.64, 0.50, -0.62, Math.PI, -1], [0.64, 0.50, -0.62, 0, 1]]
+        .forEach(([lx, ly, lz, ph, side]) => {
+          const lp = new THREE.Group(); lp.position.set(lx, ly, lz);
+          const fl = new THREE.Mesh(g.box, makeMat('#16a34a'));
+          fl.scale.set(0.68, 0.10, 0.32); fl.position.set(side * 0.28, -0.06, 0);
+          lp.add(fl); bodyPivot.add(lp); legs.push({ pivot: lp, phase: ph });
+        });
+    } else if (speciesId === 'octopus') {
+      // --- 8-TENTACLE DEEP-SEA OCTOPUS / KRAKEN LEVIATHAN ---
+      const mantle = new THREE.Mesh(g.sphere, matBody);
+      mantle.scale.set(0.68, 0.78, 0.72); mantle.position.set(0, 1.25, -0.05); mantle.castShadow = true;
+      bodyPivot.add(mantle);
+      headPivot.position.set(0, 0.88, 0.38);
+      addEyes(headPivot, 0.26, 0.12, 0.26, 0.095, angry || isBoss);
+      bodyPivot.add(headPivot);
+
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        const tp = new THREE.Group();
+        tp.position.set(Math.cos(a) * 0.42, 0.68, Math.sin(a) * 0.42);
+        const tent = new THREE.Mesh(g.cone, i % 2 ? matBody : matEar);
+        tent.scale.set(0.16, 1.25, 0.16);
+        tent.rotation.x = Math.PI - 0.52;
+        tent.rotation.z = Math.cos(a) * -0.45;
+        tent.position.set(Math.cos(a) * 0.32, -0.42, Math.sin(a) * 0.32);
+        tp.add(tent);
+        bodyPivot.add(tp);
+        legs.push({ pivot: tp, phase: i * 0.8 });
+      }
+    } else if (speciesId === 'jellyfish') {
+      // --- BIOLUMINESCENT GLOWING JELLYFISH ---
+      const bell = new THREE.Mesh(
+        new THREE.SphereGeometry(0.75, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.58),
+        makeMat(bodyCol, { emissive: bodyCol, emissiveIntensity: 0.65, roughness: 0.2 })
+      );
+      bell.position.y = 1.25; bodyPivot.add(bell);
+      const glowMat = makeMat(bellyCol, { emissive: bellyCol, emissiveIntensity: 0.8 });
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        const tp = new THREE.Group(); tp.position.set(Math.cos(a) * 0.34, 1.1, Math.sin(a) * 0.34);
+        const tMesh = new THREE.Mesh(g.cyl, glowMat);
+        tMesh.scale.set(0.05, 1.15, 0.05); tMesh.position.y = -0.58; tp.add(tMesh);
+        bodyPivot.add(tp); legs.push({ pivot: tp, phase: i * 1.1 });
+      }
+    } else if (speciesId === 'manta') {
+      // --- GIANT GLIDING MANTA RAY ---
+      const body = new THREE.Mesh(g.sphere, matBody);
+      body.scale.set(0.75, 0.18, 0.95); body.position.set(0, 0.85, 0); bodyPivot.add(body);
+      [-1, 1].forEach(side => {
+        const wp = new THREE.Group(); wp.position.set(side * 0.55, 0.85, 0.05);
+        const wing = new THREE.Mesh(g.cone, matBody);
+        wing.scale.set(0.85, 1.45, 0.14); wing.rotation.z = side * -Math.PI / 2; wing.position.set(side * 0.68, 0, 0);
+        wp.add(wing); bodyPivot.add(wp); wings.push({ pivot: wp, side });
+      });
+      tailPivot = new THREE.Group(); tailPivot.position.set(0, 0.82, -0.9);
+      const whip = new THREE.Mesh(g.cyl, matEar); whip.scale.set(0.04, 1.4, 0.04); whip.rotation.x = Math.PI / 2; whip.position.z = -0.7;
+      tailPivot.add(whip); bodyPivot.add(tailPivot);
     } else if (speciesId === 'scorpion') {
       // --- GIANT DESERT SCORPION / EMPEROR ---
       const torso = new THREE.Mesh(g.sphere, matBody);

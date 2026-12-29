@@ -372,18 +372,18 @@ window.HH = window.HH || {};
                 3D WILD WORLD + 25 MINI-GAMES
               </span>
               <span class="hidden sm:inline-flex px-3 py-1 rounded-full bg-black/55 border border-white/15 text-emerald-300 text-[11px] font-black tracking-wider uppercase backdrop-blur-sm">
-                18 3D ANIMALS · 5 FLYING BIRDS · ☁️ SKY KINGDOM · 25 ARENAS
+                22 3D ANIMALS · 10× WORLD · 🌊 UNDERWATER · ☁️ SKY KINGDOM
               </span>
             </div>
             <div class="text-center my-auto pb-5 sm:pb-10">
               <div class="hidden sm:inline-block px-3 py-0.5 rounded-md bg-[#22c55e] text-[#052e16] text-[11px] font-black tracking-widest uppercase mb-1.5 shadow">
-                REAL-WORLD 3D + SKY KINGDOM + 25-GAME EDITION
+                10× REAL-WORLD 3D + UNDERWATER OCEAN + SKY KINGDOM
               </div>
               <h1 class="text-2xl sm:text-6xl font-black tracking-tight text-white drop-shadow-[0_4px_0_rgba(0,0,0,0.8)]">
                 HAMSTER <span class="text-[#facc15]">HAVOC 3D</span>
               </h1>
               <p class="hidden sm:block mt-1.5 text-sm font-bold text-slate-200 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] max-w-2xl mx-auto">
-                Fly to the Floating Sky Kingdom as 5 3D Birds, roam 7 lush biomes with touch controls &amp; 18 articulated 3D animals — OR battle across 25 Arcade Mini-Games!
+                Explore a 10× bigger 2400×1800m 3D world with 9 dense biomes, dive into the Underwater Coral Ocean, or fly to the Sky Kingdom — plus 25 Arcade Mini-Games!
               </p>
             </div>
             <div></div>
@@ -395,15 +395,15 @@ window.HH = window.HH || {};
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-2xl">🌍</span>
-              <span class="text-lg sm:text-xl font-black tracking-tight">REAL-WORLD 3D SURVIVAL + ☁️ SKY KINGDOM</span>
-              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#facc15] text-[#18181b]">★ 18 ANIMALS · 📱 TOUCH READY</span>
+              <span class="text-lg sm:text-xl font-black tracking-tight">10× REAL-WORLD 3D SURVIVAL · 🌊 OCEAN + ☁️ SKY</span>
+              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#facc15] text-[#18181b]">★ 22 ANIMALS · 📱 TOUCH READY</span>
             </div>
             <p class="text-xs sm:text-sm text-white/95 font-semibold leading-snug max-w-3xl">
-              Play as <strong>18 articulated 3D Animals</strong> (90 unique moves!) including <strong>5 Flying Birds</strong> (Eagle, Snowy Owl, Toucan, Falcon &amp; Solar Phoenix) that can soar into the <strong>☁️ Floating Sky Kingdom</strong>! Explore <strong>7 lush biomes</strong> (Meadow, Jungle, Arctic, Desert, 🌸 Sakura, 🌋 Volcano &amp; 🌿 Swamp) with <strong>Touch-Screen Joystick</strong>, 3 tiny towns, Health Bar combat &amp; 🍖 3D Meat healing!
+              Explore a <strong>10× bigger 2400×1800m</strong> 3D world with <strong>9 dense biomes</strong> (Meadow, Jungle, Arctic, Desert, 🌸 Sakura, 🌋 Volcano, 🌿 Swamp, 🍄 Giant Mushroom Forest &amp; 🎋 Bamboo Valley)! Dive into the <strong>🌊 Underwater Coral Ocean &amp; Atlantis</strong> as an <strong>Otter, Dolphin, Shark, Turtle, Octopus or Croc (NEVER drown!)</strong>, or fly up to the <strong>☁️ Sky Kingdom</strong> as 5 Birds!
             </p>
           </div>
           <span class="shrink-0 h-10 px-5 rounded-xl bg-[#facc15] text-[#18181b] text-xs sm:text-sm font-black inline-flex items-center justify-center shadow">
-            🪽 PLAY REAL 3D →
+            🌊 PLAY 10× 3D →
           </span>
         </button>
 
