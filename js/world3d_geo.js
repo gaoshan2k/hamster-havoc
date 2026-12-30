@@ -1,18 +1,18 @@
-// 5× EVEN BIGGER REAL-WORLD 3D CONTINENT (5400m × 4000m · 10 Ground Biomes + Crystal Canyon + 6 Lakes + Coral Ocean + High Sky Kingdom!)
+// 3× EVEN BIGGER REAL-WORLD 3D CONTINENT (9360m × 6920m = 64.8 km² · 10 Ground Biomes + Deep Coral Ocean + Remote Lost Extinct Island + High Sky Kingdom!)
 // 10× BIGGER PAWVILLE METROPOLIS (440m × 380m!) with Downtown Skyscrapers, 14 Neon Shops, Pawville Grand Zoo & Paw Palace Pet Store!
-// Ultra-Fast Instanced 3D Nature + 360 Stealth Hiding Bushes (Player, Predators & Humans can hide inside!)
+// Ultra-Fast Instanced 3D Climbable Trees + 1,550+ Stealth Hiding Bushes!
 window.HH = window.HH || {};
 
 window.HH.WORLD3D_GEO = (() => {
-  const HALF_W = 2700;  // 5,400m wide (-2700 .. +2700) — 5× BIGGER MAP AREA!
-  const HALF_D = 2000;  // 4,000m deep (-2000 .. +2000)
+  const HALF_W = 4680;  // 9,360m wide (-4680 .. +4680) — 3× BIGGER MAP AREA (64.8 km²)!
+  const HALF_D = 3460;  // 6,920m deep (-3460 .. +3460)
   const WATER_Y = -0.35;
 
-  // 10× BIGGER Pawville Metropolis (440m × 380m = 167,200 m²!) + Expanded Frostport & Oasis Cities!
+  // 10× BIGGER Pawville Metropolis (440m × 380m!) + Expanded Frostport & Oasis Cities!
   const CITIES = [
-    { id: 'pawville',  name: 'Pawville Metropolis', biome: 'meadow', x: 160,  z: -40,  rx: 220, rz: 190, baseH: 2.2 },
-    { id: 'frostport', name: 'Frostport City',      biome: 'arctic', x: 1120, z: -840, rx: 95,  rz: 80,  baseH: 3.6 },
-    { id: 'oasis',     name: 'Oasis City',          biome: 'desert', x: 340,  z: 820,  rx: 95,  rz: 80,  baseH: 2.4 }
+    { id: 'pawville',  name: 'Pawville Metropolis', biome: 'meadow', x: 160,  z: -40,   rx: 220, rz: 190, baseH: 2.2 },
+    { id: 'frostport', name: 'Frostport City',      biome: 'arctic', x: 1940, z: -1450, rx: 105, rz: 88,  baseH: 3.6 },
+    { id: 'oasis',     name: 'Oasis City',          biome: 'desert', x: 580,  z: 1220,  rx: 105, rz: 88,  baseH: 2.4 }
   ];
 
   // Key Pawville Metropolis Districts (Zoo, Pet Store & Shopping Strip!)
@@ -20,85 +20,100 @@ window.HH.WORLD3D_GEO = (() => {
   const PETSTORE_POS = { x: 292, z: 66,   rx: 68, rz: 54 };
   const SHOPS_POS    = { x: 75,  z: 32 };
 
-  // 6 Deep Scenic 3D Lakes across the 5× continent (including Sapphire Crystal Lake!)
+  // 6 Deep Scenic 3D Lakes across the 3× continent
   const LAKES = [
-    { id: 'emerald_lake', name: 'Crystal Emerald Lake',  x: -940,  z: -80,   r: 120, depth: -14.5 },
-    { id: 'glacial_lake', name: 'Frozen Glacial Lake',   x: 1420,  z: -480,  r: 110, depth: -13.5 },
-    { id: 'koi_lake',     name: 'Bamboo Koi Lake',       x: 960,   z: 720,   r: 100, depth: -12.5 },
-    { id: 'oasis_pond',   name: 'Desert Oasis Lake',     x: 540,   z: 820,   r: 52,  depth: -9.5  },
-    { id: 'crystal_lake', name: 'Sapphire Crystal Lake', x: -1820, z: -1280, r: 115, depth: -15.0 },
-    { id: 'bayou_lake',   name: 'Emerald Bayou Lake',    x: -1180, z: 660,   r: 95,  depth: -12.0 }
+    { id: 'emerald_lake', name: 'Crystal Emerald Lake',  x: -1480, z: -120,  r: 145, depth: -14.5 },
+    { id: 'glacial_lake', name: 'Frozen Glacial Lake',   x: 2420,  z: -820,  r: 135, depth: -13.5 },
+    { id: 'koi_lake',     name: 'Bamboo Koi Lake',       x: 1620,  z: 1060,  r: 125, depth: -12.5 },
+    { id: 'oasis_pond',   name: 'Desert Oasis Lake',     x: 820,   z: 1220,  r: 64,  depth: -9.5  },
+    { id: 'crystal_lake', name: 'Sapphire Crystal Lake', x: -3100, z: -2150, r: 140, depth: -15.0 },
+    { id: 'bayou_lake',   name: 'Emerald Bayou Lake',    x: -2020, z: 1080,  r: 118, depth: -12.0 }
   ];
 
   const LANDMARKS = [
-    { id: 'temple',  name: 'Ancient Jungle Ziggurat', biome: 'jungle',  x: -1120, z: -620,  r: 30 },
-    { id: 'spire',   name: 'Arctic Aurora Citadel',   biome: 'arctic',  x: 1620,  z: -1120, r: 28 },
-    { id: 'pyramid', name: 'Great Golden Pyramid',    biome: 'desert',  x: -540,  z: 880,   r: 34 },
-    { id: 'crystal', name: 'Grand Amethyst Citadel',  biome: 'crystal', x: -1560, z: -1020, r: 30 }
+    { id: 'temple',  name: 'Ancient Jungle Ziggurat', biome: 'jungle',  x: -1880, z: -1020, r: 30 },
+    { id: 'spire',   name: 'Arctic Aurora Citadel',   biome: 'arctic',  x: 2780,  z: -1880, r: 28 },
+    { id: 'pyramid', name: 'Great Golden Pyramid',    biome: 'desert',  x: -920,  z: 1280,  r: 34 },
+    { id: 'crystal', name: 'Grand Amethyst Citadel',  biome: 'crystal', x: -2680, z: -1720, r: 30 }
   ];
 
   // Underwater Ocean & Dive Lagoon Landmarks
   const OCEAN_SITES = {
     lagoon:    { x: -290, z: -40,  y: -12 }, // Deep dive lagoon right west of Pawville Metropolis!
-    shipwreck: { x: 260,  z: 1440, y: -15 },
-    atlantis:  { x: -210, z: 1580, y: -18 }
+    shipwreck: { x: 340,  z: 1900, y: -15 },
+    atlantis:  { x: -210, z: 2040, y: -18 }
   };
 
-  // BIGGER & HIGHER FLOATING 3D SKY KINGDOM (11 Huge Floating Islands at Y = 112m–142m!)
+  // REMOTE LOST EXTINCT ISLAND — Far south in the middle of the deep ocean (~1,055m off the mainland coast!)
+  const EXTINCT_ISLAND = {
+    id: 'extinct_island',
+    name: 'Lost Extinct Island',
+    x: -120,
+    z: 2920,
+    r: 245
+  };
+
+  // HIGHER FLOATING 3D SKY KINGDOM (11 Huge Floating Islands soaring at Y = 232m–276m — Double Altitude!)
   const SKY_ISLANDS = [
-    { id: 'palace',  name: 'Grand Sky Palace',     x: 160, z: -40,  y: 118, r: 58, palace: true },
-    { id: 'east_g',  name: 'Sunbeam Terrace',      x: 260, z: -30,  y: 116, r: 32, tree: 'gold' },
-    { id: 'west_g',  name: 'Sakura Cloud Isle',    x: 60,  z: -28,  y: 116, r: 32, tree: 'sakura' },
-    { id: 'north_s', name: 'Aurora Aerie',         x: 162, z: -144, y: 126, r: 34, tree: 'gold' },
-    { id: 'south_s', name: 'Cloudwatch Roost',     x: 158, z: 62,   y: 112, r: 30, tree: 'gold' },
-    { id: 'ne_isle', name: 'Starlight Spire',      x: 256, z: -128, y: 132, r: 28, tree: 'sakura' },
-    { id: 'nw_isle', name: 'Windcrest Sanctuary',  x: 64,  z: -122, y: 130, r: 28, tree: 'gold' },
-    { id: 'se_isle', name: 'Sky Lake Gardens',     x: 250, z: 54,   y: 120, r: 30, tree: 'gold', hasLake: true },
-    { id: 'sw_isle', name: 'Zephyr Citadel',       x: 68,  z: 52,   y: 122, r: 28, tree: 'sakura' },
-    { id: 'high_n',  name: 'Celestial Crown Peak', x: 160, z: -215, y: 142, r: 26, tree: 'gold' },
-    { id: 'far_e',   name: 'Golden Griffin Perch', x: 332, z: -72,  y: 136, r: 24, tree: 'sakura' }
+    { id: 'palace',  name: 'Grand Sky Palace',     x: 160, z: -40,  y: 242, r: 58, palace: true },
+    { id: 'east_g',  name: 'Sunbeam Terrace',      x: 260, z: -30,  y: 238, r: 32, tree: 'gold' },
+    { id: 'west_g',  name: 'Sakura Cloud Isle',    x: 60,  z: -28,  y: 238, r: 32, tree: 'sakura' },
+    { id: 'north_s', name: 'Aurora Aerie',         x: 162, z: -144, y: 252, r: 34, tree: 'gold' },
+    { id: 'south_s', name: 'Cloudwatch Roost',     x: 158, z: 62,   y: 232, r: 30, tree: 'gold' },
+    { id: 'ne_isle', name: 'Starlight Spire',      x: 256, z: -128, y: 260, r: 28, tree: 'sakura' },
+    { id: 'nw_isle', name: 'Windcrest Sanctuary',  x: 64,  z: -122, y: 258, r: 28, tree: 'gold' },
+    { id: 'se_isle', name: 'Sky Lake Gardens',     x: 250, z: 54,   y: 246, r: 30, tree: 'gold', hasLake: true },
+    { id: 'sw_isle', name: 'Zephyr Citadel',       x: 68,  z: 52,   y: 248, r: 28, tree: 'sakura' },
+    { id: 'high_n',  name: 'Celestial Crown Peak', x: 160, z: -215, y: 276, r: 26, tree: 'gold' },
+    { id: 'far_e',   name: 'Golden Griffin Perch', x: 332, z: -72,  y: 268, r: 24, tree: 'sakura' }
   ];
 
-  // 8 Giant Swirling Thermal Wind Updraft Columns reaching up to the 118m+ Sky Kingdom!
+  // 10 Giant Swirling Thermal Wind Updraft Columns reaching up to the 242m+ Sky Kingdom!
   const UPDRAFTS = [
-    { x: 435,   z: 18,    r: 10.5, topY: 138 },
-    { x: -1450, z: 120,   r: 10.5, topY: 138 },
-    { x: 1450,  z: 140,   r: 10.5, topY: 138 },
-    { x: 160,   z: -980,  r: 10.5, topY: 138 },
-    { x: 820,   z: 540,   r: 10.5, topY: 138 },
-    { x: -1520, z: -980,  r: 10.5, topY: 138 },
-    { x: -620,  z: 880,   r: 10.5, topY: 138 },
-    { x: 1580,  z: -1020, r: 10.5, topY: 138 }
+    { x: 435,   z: 18,    r: 11.5, topY: 268 },
+    { x: -2450, z: 180,   r: 11.5, topY: 268 },
+    { x: 2450,  z: 220,   r: 11.5, topY: 268 },
+    { x: 160,   z: -1620, r: 11.5, topY: 268 },
+    { x: 1380,  z: 880,   r: 11.5, topY: 268 },
+    { x: -2620, z: -1640, r: 11.5, topY: 268 },
+    { x: -1020, z: 1260,  r: 11.5, topY: 268 },
+    { x: 2720,  z: -1720, r: 11.5, topY: 268 },
+    { x: 180,   z: 1460,  r: 11.5, topY: 268 },
+    { x: -120,  z: 2740,  r: 11.5, topY: 268 }
   ];
 
   // Scenic Animal Den on the lush meadow ridge overlooking Pawville Metropolis, Pet Store & Skyscrapers!
   const DEN_POS = { x: 428, z: 82 };
 
   function riverX(z) {
-    return -355 + Math.sin(z * 0.0032) * 125 + Math.cos(z * 0.0017) * 65;
+    return -355 + Math.sin(z * 0.0024) * 145 + Math.cos(z * 0.0013) * 75;
   }
 
   function riverHalfWidth(z) {
     const lagoonBoost = Math.exp(-Math.pow((z + 40) / 95, 2)) * 34;
-    const mouthBoost = smoothstep(860, 1260, z) * 95;
-    return 28 + Math.sin(z * 0.007) * 6 + lagoonBoost + mouthBoost;
+    const mouthBoost = smoothstep(1200, 1680, z) * 110;
+    return 28 + Math.sin(z * 0.006) * 6 + lagoonBoost + mouthBoost;
   }
 
   function jungleTribZ(x) {
-    return -380 + (x + 360) * 0.22 + Math.sin(x * 0.007) * 65;
+    return -440 + (x + 360) * 0.22 + Math.sin(x * 0.0045) * 95;
   }
 
   function isInJungleBranch(x, z) {
-    if (x < -2250 || x > riverX(z) + 20) return false;
-    return Math.abs(z - jungleTribZ(x)) < 22;
+    if (x < -3900 || x > riverX(z) + 20) return false;
+    return Math.abs(z - jungleTribZ(x)) < 24;
   }
 
   function oceanCoastZ(x) {
-    return 1160 + Math.sin(x * 0.0026) * 95 + Math.cos(x * 0.0054) * 48;
+    return 1620 + Math.sin(x * 0.0018) * 115 + Math.cos(x * 0.0038) * 58;
+  }
+
+  function isOnExtinctIsland(x, z) {
+    return Math.hypot(x - EXTINCT_ISLAND.x, z - EXTINCT_ISLAND.z) < EXTINCT_ISLAND.r - 8;
   }
 
   function isInOcean(x, z) {
-    return z > oceanCoastZ(x);
+    return z > oceanCoastZ(x) && !isOnExtinctIsland(x, z);
   }
 
   function isInRiver(x, z) {
@@ -122,47 +137,48 @@ window.HH.WORLD3D_GEO = (() => {
     return t * t * (3 - 2 * t);
   }
 
-  // 10 Distinct Ground Biomes (+ NEW 💎 Crystal Canyon!) + Deep Coral Ocean!
+  // 10 Distinct Ground Biomes + Deep Coral Ocean + Remote Lost Extinct Island!
   function getBiome(x, z) {
+    if (isOnExtinctIsland(x, z)) return 'extinct';
     if (isInOcean(x, z)) return 'ocean';
 
-    const md = Math.hypot((x - 160) * 0.88, (z + 40) * 1.02) + Math.sin(x * 0.009) * 28 + Math.cos(z * 0.009) * 28;
-    if (md < 470) return 'meadow';
+    const md = Math.hypot((x - 160) * 0.88, (z + 40) * 1.02) + Math.sin(x * 0.007) * 34 + Math.cos(z * 0.007) * 34;
+    if (md < 620) return 'meadow';
 
-    const wWave = Math.sin(z * 0.0052) * 85;
-    const zWave = Math.cos(x * 0.0052) * 70;
+    const wWave = Math.sin(z * 0.0034) * 135;
+    const zWave = Math.cos(x * 0.0034) * 115;
 
-    // NEW BIOME: 💎 CRYSTAL CANYON (Dramatic Far Northwest Geode Highlands!)
-    if (x < -1080 + wWave && z < -540 + zWave) return 'crystal';
+    // 💎 CRYSTAL CANYON (Dramatic Far Northwest Geode Highlands!)
+    if (x < -1820 + wWave && z < -880 + zWave) return 'crystal';
 
-    if (z < -520 + zWave && x > -560 + wWave && x < 620 + wWave) return 'mushroom';
-    if (x > 520 + wWave && x < 1460 + wWave && z > 270 + zWave && z < 1120 + zWave) return 'bamboo';
-    if (x < -1260 + wWave && z > -540 + zWave && z < 560 + zWave) return 'sakura';
-    if (x > 1320 + wWave && z > -480 + zWave && z < 620 + zWave) return 'volcano';
-    if (x < -1060 + wWave && z >= 560 + zWave) return 'swamp';
-    if (z > 460 + Math.sin(x * 0.0038) * 75) return 'desert';
-    if (x < -60 + Math.sin(z * 0.0035) * 90) return 'jungle';
+    if (z < -860 + zWave && x > -960 + wWave && x < 1050 + wWave) return 'mushroom';
+    if (x > 820 + wWave && x < 2450 + wWave && z > 420 + zWave && z < 1580 + zWave) return 'bamboo';
+    if (x < -2100 + wWave && z > -880 + zWave && z < 920 + zWave) return 'sakura';
+    if (x > 2200 + wWave && z > -820 + zWave && z < 1040 + zWave) return 'volcano';
+    if (x < -1780 + wWave && z >= 920 + zWave) return 'swamp';
+    if (z > 700 + Math.sin(x * 0.0024) * 115) return 'desert';
+    if (x < -120 + Math.sin(z * 0.0022) * 130) return 'jungle';
     return 'arctic';
   }
 
   function biomeWeights(x, z) {
     const md = Math.hypot((x - 160) * 0.88, (z + 40) * 1.02);
-    const wMeadow = 1 - smoothstep(420, 540, md);
+    const wMeadow = 1 - smoothstep(540, 720, md);
 
-    const wCrystal = (1 - wMeadow) * (1 - smoothstep(-1180, -980, x)) * (1 - smoothstep(-640, -440, z));
-    const wMushroom = (1 - wMeadow) * (1 - wCrystal) * (1 - smoothstep(-620, -440, z)) * smoothstep(-660, -460, x) * (1 - smoothstep(520, 720, x));
-    const wBamboo = (1 - wMeadow) * smoothstep(440, 620, x) * (1 - smoothstep(1360, 1560, x)) * smoothstep(200, 360, z) * (1 - smoothstep(1040, 1200, z));
-    const wSakura = (1 - wMeadow) * (1 - wCrystal) * (1 - smoothstep(-1360, -1160, x)) * smoothstep(-620, -440, z) * (1 - smoothstep(480, 640, z));
-    const wVolcano = (1 - wMeadow) * smoothstep(1220, 1420, x) * smoothstep(-560, -380, z) * (1 - smoothstep(540, 700, z));
-    const wSwamp = (1 - wMeadow) * (1 - smoothstep(-1160, -960, x)) * smoothstep(480, 640, z);
+    const wCrystal = (1 - wMeadow) * (1 - smoothstep(-1980, -1660, x)) * (1 - smoothstep(-1040, -720, z));
+    const wMushroom = (1 - wMeadow) * (1 - wCrystal) * (1 - smoothstep(-1020, -720, z)) * smoothstep(-1120, -800, x) * (1 - smoothstep(900, 1200, x));
+    const wBamboo = (1 - wMeadow) * smoothstep(680, 960, x) * (1 - smoothstep(2300, 2600, x)) * smoothstep(300, 540, z) * (1 - smoothstep(1460, 1680, z));
+    const wSakura = (1 - wMeadow) * (1 - wCrystal) * (1 - smoothstep(-2260, -1940, x)) * smoothstep(-1020, -740, z) * (1 - smoothstep(780, 1060, z));
+    const wVolcano = (1 - wMeadow) * smoothstep(2040, 2360, x) * smoothstep(-960, -680, z) * (1 - smoothstep(900, 1180, z));
+    const wSwamp = (1 - wMeadow) * (1 - smoothstep(-1940, -1620, x)) * smoothstep(780, 1060, z);
 
     const specialSum = Math.min(1, wMeadow + wCrystal + wMushroom + wBamboo + wSakura + wVolcano + wSwamp);
     const rem = Math.max(0, 1 - specialSum);
 
-    const desertLine = 460 + Math.sin(x * 0.0038) * 75;
-    const wDesertRaw = smoothstep(desertLine - 110, desertLine + 110, z);
-    const jungleLine = -60 + Math.sin(z * 0.0035) * 90;
-    const wJungleRaw = 1 - smoothstep(jungleLine - 110, jungleLine + 110, x);
+    const desertLine = 700 + Math.sin(x * 0.0024) * 115;
+    const wDesertRaw = smoothstep(desertLine - 160, desertLine + 160, z);
+    const jungleLine = -120 + Math.sin(z * 0.0022) * 130;
+    const wJungleRaw = 1 - smoothstep(jungleLine - 160, jungleLine + 160, x);
 
     const wDesert = rem * wDesertRaw;
     const remNorth = rem * (1 - wDesertRaw);
@@ -184,26 +200,26 @@ window.HH.WORLD3D_GEO = (() => {
     };
   }
 
-  // Continuous 3D Elevation (Land Peaks up to +44m, Crystal Canyon Ridges, Underwater Ocean, Rivers & 6 Deep Lakes down to -21m!)
+  // Continuous 3D Elevation (Land Peaks up to +44m, Underwater Ocean down to -21m & Sculpted Lost Extinct Island!)
   function getHeight(x, z) {
     const bw = biomeWeights(x, z);
 
-    const n1 = Math.sin(x * 0.0046) * Math.cos(z * 0.0045) * 7.5;
-    const n2 = Math.sin(x * 0.013 + 1.4) * Math.sin(z * 0.012 - 0.8) * 3.2;
-    const n3 = Math.cos((x + z) * 0.032) * 1.1;
+    const n1 = Math.sin(x * 0.0038) * Math.cos(z * 0.0038) * 7.5;
+    const n2 = Math.sin(x * 0.011 + 1.4) * Math.sin(z * 0.011 - 0.8) * 3.2;
+    const n3 = Math.cos((x + z) * 0.028) * 1.1;
 
     const hMeadow = 2.4 + n1 * 0.32 + n2 * 0.38 + n3 * 0.25;
-    const hJungle = 3.8 + Math.abs(Math.sin(x * 0.0045 + z * 0.0038)) * 11.5 + n2 * 1.1 + n3 * 0.8;
-    const hArctic = 5.2 + Math.pow(Math.max(0, Math.sin(x * 0.0045 - 0.6) * Math.cos(z * 0.0048 + 0.5)), 1.4) * 28.0 + n1 * 0.75 + n2 * 0.9;
-    const dune = Math.sin(x * 0.011 + z * 0.007 + Math.sin(z * 0.005) * 1.8) * 5.2;
+    const hJungle = 3.8 + Math.abs(Math.sin(x * 0.0038 + z * 0.0032)) * 11.5 + n2 * 1.1 + n3 * 0.8;
+    const hArctic = 5.2 + Math.pow(Math.max(0, Math.sin(x * 0.0038 - 0.6) * Math.cos(z * 0.0040 + 0.5)), 1.4) * 28.0 + n1 * 0.75 + n2 * 0.9;
+    const dune = Math.sin(x * 0.009 + z * 0.006 + Math.sin(z * 0.004) * 1.8) * 5.2;
     const hDesert = 3.0 + dune + Math.abs(n1) * 0.45 + n3 * 0.4;
-    const hSakura = 4.2 + Math.sin(x * 0.006) * Math.sin(z * 0.006) * 7.8 + n2 * 0.75;
-    const hVolcano = 5.8 + Math.pow(Math.abs(Math.sin(x * 0.0058 - 0.5) * Math.cos(z * 0.0062)), 1.2) * 22.0 + n3 * 1.2;
+    const hSakura = 4.2 + Math.sin(x * 0.005) * Math.sin(z * 0.005) * 7.8 + n2 * 0.75;
+    const hVolcano = 5.8 + Math.pow(Math.abs(Math.sin(x * 0.0048 - 0.5) * Math.cos(z * 0.0052)), 1.2) * 22.0 + n3 * 1.2;
     const hSwamp = 0.85 + n2 * 0.42 + n3 * 0.25;
-    const hMushroom = 4.5 + Math.sin(x * 0.007 + z * 0.006) * 6.2 + n2 * 0.9;
-    const hBamboo = 3.5 + Math.abs(Math.cos(x * 0.006 - z * 0.005)) * 8.2 + n2 * 0.7;
+    const hMushroom = 4.5 + Math.sin(x * 0.006 + z * 0.005) * 6.2 + n2 * 0.9;
+    const hBamboo = 3.5 + Math.abs(Math.cos(x * 0.005 - z * 0.004)) * 8.2 + n2 * 0.7;
     // Dramatic Stepped Crystal Canyon Mesas & Shimmering Gorges!
-    const canyonRaw = Math.abs(Math.sin(x * 0.0055 - z * 0.0048)) * 18.0 + Math.cos(x * 0.014) * 3.5;
+    const canyonRaw = Math.abs(Math.sin(x * 0.0046 - z * 0.0042)) * 18.0 + Math.cos(x * 0.012) * 3.5;
     const hCrystal = 4.6 + Math.floor(canyonRaw / 4.2) * 3.2 + (canyonRaw % 4.2) * 0.55 + n3 * 0.6;
 
     let h = hMeadow * bw.meadow + hJungle * bw.jungle + hArctic * bw.arctic + hDesert * bw.desert
@@ -211,12 +227,12 @@ window.HH.WORLD3D_GEO = (() => {
           + hMushroom * bw.mushroom + hBamboo * bw.bamboo + hCrystal * bw.crystal;
 
     // Outer perimeter mountains (except Southern Open Coral Ocean coast!)
-    const edgeX = Math.max(0, Math.abs(x) - (HALF_W - 140)) / 140;
-    const edgeNorth = Math.max(0, -z - (HALF_D - 130)) / 130;
+    const edgeX = Math.max(0, Math.abs(x) - (HALF_W - 180)) / 180;
+    const edgeNorth = Math.max(0, -z - (HALF_D - 160)) / 160;
     const edge = Math.max(edgeX, edgeNorth);
     if (edge > 0) {
-      const ridge = 1 + 0.45 * Math.sin(x * 0.024 + z * 0.022);
-      h += edge * edge * 42 * ridge;
+      const ridge = 1 + 0.45 * Math.sin(x * 0.022 + z * 0.020);
+      h += edge * edge * 44 * ridge;
     }
 
     // Flatten expanded City pads cleanly (including 10× Pawville Metropolis!)
@@ -258,12 +274,12 @@ window.HH.WORLD3D_GEO = (() => {
     }
 
     // Carve Jungle River Tributary branching west through Rainforest & Crystal border!
-    if (x > -2300 && x < riverX(z) + 32) {
+    if (x > -3950 && x < riverX(z) + 32) {
       const tbDist = Math.abs(z - jungleTribZ(x));
-      if (tbDist < 40) {
-        const endFade = smoothstep(-2300, -2140, x);
-        const t = (1 - smoothstep(14, 40, tbDist)) * endFade;
-        const bedY = -11.5 + Math.sin(x * 0.018) * 1.6;
+      if (tbDist < 42) {
+        const endFade = smoothstep(-3950, -3720, x);
+        const t = (1 - smoothstep(14, 42, tbDist)) * endFade;
+        const bedY = -11.5 + Math.sin(x * 0.016) * 1.6;
         h = h * (1 - t) + bedY * t;
       }
     }
@@ -272,8 +288,8 @@ window.HH.WORLD3D_GEO = (() => {
     for (let i = 0; i < LAKES.length; i++) {
       const lk = LAKES[i];
       const ld = Math.hypot(x - lk.x, z - lk.z);
-      if (ld < lk.r + 26) {
-        const t = 1 - smoothstep(lk.r * 0.55, lk.r + 26, ld);
+      if (ld < lk.r + 28) {
+        const t = 1 - smoothstep(lk.r * 0.55, lk.r + 28, ld);
         const bed = lk.depth + Math.sin(x * 0.03) * Math.cos(z * 0.03) * 1.5;
         h = h * (1 - t) + bed * t;
       }
@@ -281,10 +297,27 @@ window.HH.WORLD3D_GEO = (() => {
 
     // Carve MASSIVE DEEP CORAL OCEAN along the Southern Coast (down to -21m depth!)
     const coast = oceanCoastZ(x);
-    if (z > coast - 48) {
-      const oT = smoothstep(coast - 48, coast + 110, z);
+    if (z > coast - 52) {
+      const oT = smoothstep(coast - 52, coast + 125, z);
       const seaFloor = -17.8 + Math.sin(x * 0.008) * Math.cos(z * 0.008) * 3.6 + Math.sin(x * 0.025) * 1.2;
       h = h * (1 - oT) + seaFloor * oT;
+    }
+
+    // Sculpt REMOTE LOST EXTINCT ISLAND rising dramatically out of the middle of the deep ocean!
+    const exD = Math.hypot(x - EXTINCT_ISLAND.x, z - EXTINCT_ISLAND.z);
+    if (exD < EXTINCT_ISLAND.r + 85) {
+      const riseT = 1 - smoothstep(EXTINCT_ISLAND.r - 36, EXTINCT_ISLAND.r + 75, exD);
+      const plateau = 4.6 + Math.sin(x * 0.025) * Math.cos(z * 0.025) * 3.0 + Math.cos(x * 0.06) * 0.9;
+      // Prehistoric Volcano Peak + Recessed Lava Caldera on SW half of island
+      const vD = Math.hypot(x - (EXTINCT_ISLAND.x - 28), z - (EXTINCT_ISLAND.z + 36));
+      let volcH = 0;
+      if (vD < 82) {
+        const cone = (1 - smoothstep(14, 82, vD)) * 31.0;
+        const crater = (1 - smoothstep(0, 20, vD)) * 8.5;
+        volcH = Math.max(0, cone - crater);
+      }
+      const islH = plateau + volcH;
+      h = h * (1 - riseT) + islH * riseT;
     }
 
     return h;
@@ -302,7 +335,7 @@ window.HH.WORLD3D_GEO = (() => {
   }
 
   function isInSkyKingdom(x, y, z) {
-    return y >= 98 && Math.hypot(x - 160, z + 45) < 255;
+    return y >= 195 && Math.hypot(x - 160, z + 45) < 285;
   }
 
   function makeRng(seed) {
@@ -483,12 +516,40 @@ window.HH.WORLD3D_GEO = (() => {
     const updraftRings = [];
     const skyWaterfalls = [];
 
-    // Fast O(1) Spatial Hash Grid for Solid Circle + Exact Box Colliders across 5400×4000m!
+    // Fast O(1) Spatial Hash Grid for Solid Circle + Exact Box Colliders across 9360×6920m!
     const CELL = 55;
     const grid = new Map();
     const skyTrains = [];
     const boxColliders = [];
+    const climbTrees = [];
+    const treeGrid = new Map();
     let atlantisCore = null;
+
+    function addClimbTree(x, z, baseY, topY, r, kind = 'decid') {
+      const t = { x, z, baseY, topY, r, kind };
+      climbTrees.push(t);
+      const cx = Math.floor(x / CELL), cz = Math.floor(z / CELL);
+      const key = cx + ',' + cz;
+      let arr = treeGrid.get(key);
+      if (!arr) { arr = []; treeGrid.set(key, arr); }
+      arr.push(t);
+    }
+    function getNearestClimbTree(x, z, maxDist = 4.2) {
+      const cx = Math.floor(x / CELL), cz = Math.floor(z / CELL);
+      let best = null, bestD = maxDist;
+      for (let ox = -1; ox <= 1; ox++) {
+        for (let oz = -1; oz <= 1; oz++) {
+          const arr = treeGrid.get((cx + ox) + ',' + (cz + oz));
+          if (!arr) continue;
+          for (let i = 0; i < arr.length; i++) {
+            const t = arr[i];
+            const d = Math.hypot(x - t.x, z - t.z) - t.r;
+            if (d < bestD) { bestD = d; best = t; }
+          }
+        }
+      }
+      return best;
+    }
 
     function addCollider(x, z, r, maxY = 120) {
       const cx = Math.floor(x / CELL), cz = Math.floor(z / CELL);
@@ -523,7 +584,7 @@ window.HH.WORLD3D_GEO = (() => {
             if (!arr) continue;
             for (let i = 0; i < arr.length; i++) {
               const c = arr[i];
-              if (entY > c.maxY) continue; // High-flying birds soar safely over rooftops!
+              if (entY > c.maxY) continue; // High-flying birds & treetop climbers soar safely above!
               if (c.box) {
                 const minX = c.x - c.hw, maxX = c.x + c.hw;
                 const minZ = c.z - c.hd, maxZ = c.z + c.hd;
@@ -561,8 +622,8 @@ window.HH.WORLD3D_GEO = (() => {
       }
     }
 
-    // 1. SCULPTED 5400m × 4000m 3D TERRAIN + UNDERWATER OCEAN FLOOR
-    const segX = 210, segZ = 160;
+    // 1. SCULPTED 9360m × 6920m 3D TERRAIN (3× BIGGER!) + DEEP OCEAN + LOST EXTINCT ISLAND!
+    const segX = 230, segZ = 175;
     const tGeo = new THREE.PlaneGeometry(HALF_W * 2, HALF_D * 2, segX, segZ);
     tGeo.rotateX(-Math.PI / 2);
 
@@ -586,6 +647,8 @@ window.HH.WORLD3D_GEO = (() => {
     const cBambooJade = new THREE.Color('#22704a');
     const cCrystal = new THREE.Color('#4338ca');
     const cCrystalGlow = new THREE.Color('#06b6d4');
+    const cExtinct = new THREE.Color('#146b42');
+    const cExtinctMoss = new THREE.Color('#34a853');
     const cSand = new THREE.Color('#d2bc88');
     const cSeaFloor = new THREE.Color('#19647e');
     const cDeepSea = new THREE.Color('#0c3852');
@@ -614,6 +677,16 @@ window.HH.WORLD3D_GEO = (() => {
         mCol.b * bw.meadow + cJungle.b * bw.jungle + aCol.b * bw.arctic + dCol.b * bw.desert + sCol.b * bw.sakura + vCol.b * bw.volcano + cSwamp.b * bw.swamp + muCol.b * bw.mushroom + baCol.b * bw.bamboo + crCol.b * bw.crystal
       );
 
+      // Lush Prehistoric Emerald & Volcanic Basalt Coloring on Lost Extinct Island!
+      const extD = Math.hypot(x - EXTINCT_ISLAND.x, z - EXTINCT_ISLAND.z);
+      if (extD < EXTINCT_ISLAND.r + 20) {
+        const exT = 1 - smoothstep(EXTINCT_ISLAND.r - 36, EXTINCT_ISLAND.r + 12, extD);
+        const exCol = cExtinct.clone().lerp(cExtinctMoss, varN * 0.65);
+        if (h > 14) exCol.lerp(cVolcano, smoothstep(14, 24, h) * 0.85);
+        if (h > 25) exCol.lerp(cVolcanoLava, smoothstep(25, 34, h) * 0.55);
+        tmp.lerp(exCol, exT);
+      }
+
       // Sandy beach & underwater reef/ocean seafloor coloring!
       if (h < WATER_Y + 1.5) {
         const shoreT = 1 - smoothstep(WATER_Y - 1.5, WATER_Y + 1.5, h);
@@ -626,8 +699,8 @@ window.HH.WORLD3D_GEO = (() => {
       if (h < WATER_Y - 12.0) {
         tmp.lerp(cDeepSea, smoothstep(WATER_Y - 12.0, WATER_Y - 20.0, h) * 0.75);
       }
-      if (h > 22 && bw.volcano < 0.5 && bw.crystal < 0.5) tmp.lerp(cRock, smoothstep(22, 32, h) * 0.6);
-      if (h > 32 && bw.volcano < 0.5 && bw.crystal < 0.5) tmp.lerp(cArctic, smoothstep(32, 42, h) * 0.85);
+      if (h > 22 && bw.volcano < 0.5 && bw.crystal < 0.5 && extD > EXTINCT_ISLAND.r + 10) tmp.lerp(cRock, smoothstep(22, 32, h) * 0.6);
+      if (h > 32 && bw.volcano < 0.5 && bw.crystal < 0.5 && extD > EXTINCT_ISLAND.r + 10) tmp.lerp(cArctic, smoothstep(32, 42, h) * 0.85);
 
       colors[i * 3] = tmp.r; colors[i * 3 + 1] = tmp.g; colors[i * 3 + 2] = tmp.b;
     }
@@ -652,7 +725,7 @@ window.HH.WORLD3D_GEO = (() => {
     water.receiveShadow = true;
     scene.add(water);
 
-    // 3. SKY DOME + SUN + MOON + STARS + DRIFTING 3D CLOUDS
+    // 3. SKY DOME + SUN + MOON + STARS + MULTI-LAYER DRIFTING 3D CLOUDS (Below High Sky Kingdom!)
     const skyCv = document.createElement('canvas');
     skyCv.width = 16; skyCv.height = 256;
     const skyCtx = skyCv.getContext('2d');
@@ -666,45 +739,46 @@ window.HH.WORLD3D_GEO = (() => {
     paintSkyGrad('#1d4ed8', '#60a5fa', '#dbeafe');
 
     const skyDome = new THREE.Mesh(
-      new THREE.SphereGeometry(980, 24, 16),
+      new THREE.SphereGeometry(1450, 24, 16),
       new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false, depthWrite: false })
     );
     scene.add(skyDome);
 
-    const sunMesh = new THREE.Mesh(new THREE.SphereGeometry(24, 16, 16), new THREE.MeshBasicMaterial({ color: '#fff6c2', fog: false }));
+    const sunMesh = new THREE.Mesh(new THREE.SphereGeometry(28, 16, 16), new THREE.MeshBasicMaterial({ color: '#fff6c2', fog: false }));
     scene.add(sunMesh);
-    const moonMesh = new THREE.Mesh(new THREE.SphereGeometry(15, 16, 16), new THREE.MeshBasicMaterial({ color: '#e2e8f0', fog: false }));
+    const moonMesh = new THREE.Mesh(new THREE.SphereGeometry(18, 16, 16), new THREE.MeshBasicMaterial({ color: '#e2e8f0', fog: false }));
     scene.add(moonMesh);
 
     const starPts = [];
-    for (let i = 0; i < 420; i++) {
-      const th = rng() * Math.PI * 2, ph = Math.acos(0.15 + rng() * 0.85);
-      starPts.push(820 * Math.sin(ph) * Math.cos(th), 820 * Math.cos(ph), 820 * Math.sin(ph) * Math.sin(th));
+    for (let i = 0; i < 480; i++) {
+      const th = rng() * Math.PI * 2, ph = Math.acos(0.12 + rng() * 0.88);
+      starPts.push(1150 * Math.sin(ph) * Math.cos(th), 1150 * Math.cos(ph), 1150 * Math.sin(ph) * Math.sin(th));
     }
     const starGeo = new THREE.BufferGeometry();
     starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPts, 3));
-    const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: '#ffffff', size: 2.8, transparent: true, opacity: 0, fog: false }));
+    const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: '#ffffff', size: 3.0, transparent: true, opacity: 0, fog: false }));
     scene.add(stars);
 
     const clouds = [];
     const cloudMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 1, metalness: 0, transparent: true, opacity: 0.9 });
     const puffGeo = new THREE.SphereGeometry(1, 10, 8);
-    for (let i = 0; i < 92; i++) {
+    for (let i = 0; i < 120; i++) {
       const cg = new THREE.Group();
       const puffs = 3 + Math.floor(rng() * 3);
       for (let p = 0; p < puffs; p++) {
         const m = new THREE.Mesh(puffGeo, cloudMat);
-        const s = 12 + rng() * 14;
+        const s = 14 + rng() * 16;
         m.scale.set(s * 1.45, s * 0.62, s);
-        m.position.set((p - puffs * 0.5) * 12 + rng() * 4, rng() * 3, (rng() - 0.5) * 9);
+        m.position.set((p - puffs * 0.5) * 13 + rng() * 4, rng() * 3.5, (rng() - 0.5) * 10);
         cg.add(m);
       }
-      if (i < 18) {
-        const a = (i / 18) * Math.PI * 2;
-        const rad = 60 + rng() * 175;
-        cg.position.set(160 + Math.cos(a) * rad, 84 + rng() * 16, -40 + Math.sin(a) * rad);
+      if (i < 24) {
+        // Dramatic mid-sky cloud sea billowing beneath the soaring 232–276m Sky Kingdom!
+        const a = (i / 24) * Math.PI * 2;
+        const rad = 55 + rng() * 240;
+        cg.position.set(160 + Math.cos(a) * rad, 148 + rng() * 36, -40 + Math.sin(a) * rad);
       } else {
-        cg.position.set((rng() - 0.5) * (HALF_W * 1.9), 84 + rng() * 28, (rng() - 0.5) * (HALF_D * 1.9));
+        cg.position.set((rng() - 0.5) * (HALF_W * 1.9), 112 + rng() * 68, (rng() - 0.5) * (HALF_D * 1.9));
       }
       cg.userData.speed = 2.0 + rng() * 3.0;
       scene.add(cg); clouds.push(cg);
@@ -2141,7 +2215,79 @@ window.HH.WORLD3D_GEO = (() => {
     }
 
     // =========================================================================
-    // 9. BIGGER & HIGHER FLOATING 3D SKY KINGDOM! (11 Huge Islands at Y = 112–142m!)
+    // 8c. 🦕 LOST EXTINCT ISLAND (Remote Prehistoric Island in the Middle of the Deep Ocean!)
+    // =========================================================================
+    {
+      const eg = new THREE.Group();
+      eg.position.set(EXTINCT_ISLAND.x, 0, EXTINCT_ISLAND.z);
+      const matFossil = new THREE.MeshStandardMaterial({ color: '#e7dec8', roughness: 0.78 });
+      const matAmber = new THREE.MeshStandardMaterial({ color: '#f59e0b', emissive: '#d97706', emissiveIntensity: 0.72, roughness: 0.18, metalness: 0.25, transparent: true, opacity: 0.88 });
+      const matLavaPool = new THREE.MeshStandardMaterial({ color: '#f97316', emissive: '#ea580c', emissiveIntensity: 1.35, roughness: 0.35 });
+      const matSmoke = new THREE.MeshStandardMaterial({ color: '#64748b', transparent: true, opacity: 0.42, roughness: 1.0 });
+      const matBasalt = new THREE.MeshStandardMaterial({ color: '#292524', map: tex.stone, roughness: 0.94 });
+
+      // 1) Prehistoric Volcano Rim & Glowing Lava Caldera Pool at (-28, +36)
+      const vx = -28, vz = 36;
+      const vPeakY = getHeight(EXTINCT_ISLAND.x + vx, EXTINCT_ISLAND.z + vz);
+      const lavaPool = new THREE.Mesh(new THREE.CylinderGeometry(18, 16, 1.4, 20), matLavaPool);
+      lavaPool.position.set(vx, Math.max(24, vPeakY - 1.2), vz); eg.add(lavaPool);
+      const calderaLight = new THREE.PointLight('#f97316', 3.0, 140, 1.3);
+      calderaLight.position.set(vx, Math.max(28, vPeakY + 6), vz); eg.add(calderaLight);
+      for (let i = 0; i < 10; i++) {
+        const a = (i / 10) * Math.PI * 2;
+        const spire = new THREE.Mesh(new THREE.ConeGeometry(4.5 + (i % 3) * 1.4, 14 + (i % 2) * 5, 6), matBasalt);
+        spire.position.set(vx + Math.cos(a) * 23, Math.max(23, vPeakY - 2), vz + Math.sin(a) * 23);
+        eg.add(spire);
+      }
+      // Towering Volcanic Smoke Plume visible from far across the ocean!
+      for (let s = 0; s < 7; s++) {
+        const puff = new THREE.Mesh(puffGeo, matSmoke);
+        const sc = 9 + s * 4.5;
+        puff.scale.set(sc * 1.25, sc * 0.72, sc * 1.1);
+        puff.position.set(vx + s * 7.5, Math.max(36, vPeakY + 14) + s * 15.5, vz - s * 3.5);
+        eg.add(puff);
+      }
+
+      // 2) Monumental Giant 3D Fossil Dinosaur Ribcage Archway welcoming explorers from the North Beach!
+      const ribBaseX = 12, ribBaseZ = -112;
+      const ribY = getHeight(EXTINCT_ISLAND.x + ribBaseX, EXTINCT_ISLAND.z + ribBaseZ);
+      const spineLen = 52;
+      for (let r = 0; r < 9; r++) {
+        const rz = ribBaseZ + (r - 4) * 6.2;
+        const archR = 14.5 - Math.abs(r - 4) * 1.15;
+        const rib = new THREE.Mesh(new THREE.TorusGeometry(archR, 1.05, 8, 18, Math.PI), matFossil);
+        rib.position.set(ribBaseX, ribY + 0.5, rz);
+        eg.add(rib);
+        const vert = new THREE.Mesh(new THREE.BoxGeometry(2.8, 2.6, 3.6), matFossil);
+        vert.position.set(ribBaseX, ribY + archR + 0.8, rz);
+        eg.add(vert);
+      }
+      // Giant Fossil Skull crowning the arch!
+      const skull = new THREE.Mesh(new THREE.BoxGeometry(8.5, 6.2, 13.5), matFossil);
+      skull.position.set(ribBaseX, ribY + 12.5, ribBaseZ - spineLen * 0.55); eg.add(skull);
+      const snout = new THREE.Mesh(new THREE.BoxGeometry(6.0, 4.4, 9.0), matFossil);
+      snout.position.set(ribBaseX, ribY + 11.4, ribBaseZ - spineLen * 0.55 - 9.2); eg.add(snout);
+
+      // 3) 8 Glowing Prehistoric Amber Crystal Spires ringing the central Jurassic Valley!
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2 + 0.3;
+        const rad = 86 + (i % 2) * 34;
+        const ax = Math.cos(a) * rad, az = Math.sin(a) * rad;
+        if (Math.hypot(ax - vx, az - vz) < 42) continue;
+        const ay = getHeight(EXTINCT_ISLAND.x + ax, EXTINCT_ISLAND.z + az);
+        if (ay < WATER_Y + 2) continue;
+        const amber = new THREE.Mesh(new THREE.OctahedronGeometry(4.2, 0), matAmber);
+        amber.scale.set(0.82, 2.85, 0.82);
+        amber.position.set(ax, ay + 6.5, az);
+        amber.rotation.set((i % 2 ? 0.14 : -0.14), a, 0.1);
+        eg.add(amber);
+        addCollider(EXTINCT_ISLAND.x + ax, EXTINCT_ISLAND.z + az, 3.6, ay + 16);
+      }
+      scene.add(eg);
+    }
+
+    // =========================================================================
+    // 9. HIGHER FLOATING 3D SKY KINGDOM! (11 Huge Islands soaring at Y = 232–276m!)
     // =========================================================================
     const matSkyGrass = new THREE.MeshStandardMaterial({ color: '#4ade80', roughness: 0.85 });
     const matSkyRock = new THREE.MeshStandardMaterial({ color: '#94a3b8', map: tex.stone, roughness: 0.9 });
@@ -2171,7 +2317,7 @@ window.HH.WORLD3D_GEO = (() => {
       }
 
       if (isl.palace) {
-        // MONUMENTAL GRAND SKY PALACE (r = 56m island, 38m tall golden cathedral!)
+        // MONUMENTAL GRAND SKY PALACE (r = 58m island, soaring 242m+ above the world!)
         const plaza = new THREE.Mesh(new THREE.CylinderGeometry(44, 46, 0.7, 24), matMarble);
         plaza.position.y = 0.35; plaza.receiveShadow = true; ig.add(plaza);
         const dais = new THREE.Mesh(new THREE.CylinderGeometry(24, 26, 1.4, 20), matMarble);
@@ -2210,10 +2356,10 @@ window.HH.WORLD3D_GEO = (() => {
         const sfWater = new THREE.Mesh(new THREE.CylinderGeometry(4.9, 4.9, 0.2, 16), matSkyWater);
         sfWater.position.set(0, 1.75, 13); ig.add(sfWater);
 
-        // 4 Massive 110m-tall Cascading Sky Waterfalls plunging into the clouds below!
+        // 4 Massive 225m-tall Cascading Sky Waterfalls plunging down through the cloud sea!
         [[-41, 20], [41, 20], [-42, -24], [42, -24]].forEach(([wx, wz]) => {
-          const wf = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 3.8, 110, 10, 1, true), matSkyWater);
-          wf.position.set(wx, -55, wz); ig.add(wf); skyWaterfalls.push(wf);
+          const wf = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 4.6, 225, 10, 1, true), matSkyWater);
+          wf.position.set(wx, -112.5, wz); ig.add(wf); skyWaterfalls.push(wf);
         });
       } else {
         if (isl.hasLake) {
@@ -2257,19 +2403,19 @@ window.HH.WORLD3D_GEO = (() => {
       scene.add(br);
     });
 
-    // Tall Swirling Wind Updraft Columns reaching up to Y = 138m!
+    // Tall Swirling Wind Updraft Columns reaching up to Y = 268m!
     const updraftMat = new THREE.MeshBasicMaterial({ color: '#7dd3fc', transparent: true, opacity: 0.44, side: THREE.DoubleSide });
     UPDRAFTS.forEach(u => {
       const baseH = getHeight(u.x, u.z);
-      for (let k = 0; k < 10; k++) {
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(u.r * (0.65 + (k % 2) * 0.22), 0.28, 6, 20), updraftMat);
-        ring.rotation.x = Math.PI / 2; ring.position.set(u.x, baseH + 3 + k * 13.2, u.z); scene.add(ring);
-        updraftRings.push({ mesh: ring, baseY: baseH + 2, topY: u.topY, speed: 20 + (k % 3) * 3 });
+      for (let k = 0; k < 18; k++) {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(u.r * (0.65 + (k % 2) * 0.22), 0.30, 6, 20), updraftMat);
+        ring.rotation.x = Math.PI / 2; ring.position.set(u.x, baseH + 3 + k * 14.5, u.z); scene.add(ring);
+        updraftRings.push({ mesh: ring, baseY: baseH + 2, topY: u.topY, speed: 30 + (k % 3) * 4 });
       }
     });
 
     // =========================================================================
-    // 10. TOWERING 3D TREES + LUSH GRASS, FERNS, FLOWERS & REEDS (INSTANCED!)
+    // 10. TOWERING 3D CLIMBABLE TREES + LUSH GRASS, FERNS, FLOWERS & REEDS (INSTANCED!)
     // =========================================================================
     const dummy = new THREE.Object3D();
     const colTmp = new THREE.Color();
@@ -2287,8 +2433,8 @@ window.HH.WORLD3D_GEO = (() => {
       return getHeight(x, z) > WATER_Y + 0.55;
     }
 
-    // A) 1,750+ TOWERING FOREST TREES (14–29m tall! Walk beneath lofty canopies!)
-    const maxDecid = 1750;
+    // A) 2,350+ TOWERING CLIMBABLE FOREST TREES (14–30m tall! Koalas, Squirrels, Monkeys & Climbers scramble right up!)
+    const maxDecid = 2350;
     const decTrunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.46, 0.88, 11.2, 7), matBark, maxDecid);
     const decCrown1 = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(4.5, 1), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.86 }), maxDecid);
     const decCrown2 = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(3.6, 1), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.86 }), maxDecid);
@@ -2298,8 +2444,8 @@ window.HH.WORLD3D_GEO = (() => {
     function addDecidTree(x, z, b, scMult = 1.0) {
       if (dIdx >= maxDecid) return;
       const y = getHeight(x, z);
-      const sc = ((b === 'jungle' ? 1.38 : 1.0) + rng() * 0.72) * scMult;
-      const tallFactor = b === 'jungle' ? 1.36 : 1.05;
+      const sc = ((b === 'jungle' || b === 'extinct' ? 1.38 : 1.0) + rng() * 0.72) * scMult;
+      const tallFactor = (b === 'jungle' || b === 'extinct') ? 1.36 : 1.05;
       const trunkH = 11.2 * sc * tallFactor;
       dummy.position.set(x, y + trunkH * 0.48, z);
       dummy.rotation.set(0, rng() * 6.28, 0);
@@ -2318,7 +2464,8 @@ window.HH.WORLD3D_GEO = (() => {
       dummy.updateMatrix();
       decCrown2.setMatrixAt(dIdx, dummy.matrix);
 
-      const cHex = b === 'sakura' ? (rng() < 0.5 ? '#f472b6' : '#fbcfe8')
+      const cHex = b === 'extinct' ? (rng() < 0.5 ? '#047857' : '#15803d')
+        : b === 'sakura' ? (rng() < 0.5 ? '#f472b6' : '#fbcfe8')
         : b === 'jungle' ? (rng() < 0.5 ? '#15803d' : '#1b6e35')
         : b === 'swamp' ? '#3f6212'
         : (rng() < 0.16 ? '#ca8a04' : '#3a8c32');
@@ -2326,20 +2473,22 @@ window.HH.WORLD3D_GEO = (() => {
       decCrown1.setColorAt(dIdx, colTmp);
       colTmp.offsetHSL(0, 0, 0.06);
       decCrown2.setColorAt(dIdx, colTmp);
-      addCollider(x, z, 1.15 * sc);
+      const canopyTop = topY + 3.6 * sc;
+      addCollider(x, z, 1.15 * sc, canopyTop - 1.4);
+      addClimbTree(x, z, y, canopyTop, 1.15 * sc, 'decid');
       dIdx++;
     }
 
-    // B) 900+ TOWERING SNOWY ARCTIC PINE CONIFERS (15–24m tall!)
-    const maxPine = 900;
+    // B) 1,100+ TOWERING SNOWY ARCTIC PINE CONIFERS (15–24m tall!)
+    const maxPine = 1100;
     const pineTrunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.40, 0.72, 7.2, 6), matBark, maxPine);
     const pineBody = new THREE.InstancedMesh(new THREE.ConeGeometry(4.0, 12.2, 7), new THREE.MeshStandardMaterial({ color: '#1d4d3a', roughness: 0.88 }), maxPine);
     const pineSnow = new THREE.InstancedMesh(new THREE.ConeGeometry(2.8, 5.8, 7), matRoofSnow, maxPine);
     pineBody.castShadow = true;
     let pIdx = 0;
 
-    // C) 850+ TALL DESERT SAGUARO CACTI WITH ARMS (8–14m tall!)
-    const maxCacti = 850;
+    // C) 1,050+ TALL DESERT SAGUARO CACTI WITH ARMS (8–14m tall!)
+    const maxCacti = 1050;
     const matCactus = new THREE.MeshStandardMaterial({ color: '#2c7a3e', roughness: 0.82 });
     const cacMain = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.56, 0.64, 9.2, 8), matCactus, maxCacti);
     const cacArmL = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.36, 0.40, 4.0, 7), matCactus, maxCacti);
@@ -2347,27 +2496,27 @@ window.HH.WORLD3D_GEO = (() => {
     cacMain.castShadow = true;
     let cIdx = 0;
 
-    // D) 1,150+ TOWERING BAMBOO VALLEY STALKS (18–28m tall!)
-    const maxBam = 1500;
+    // D) 1,650+ TOWERING BAMBOO VALLEY STALKS (18–28m tall!)
+    const maxBam = 1650;
     const matBamboo = new THREE.MeshStandardMaterial({ color: '#3ca346', roughness: 0.52 });
     const bamMesh = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.28, 0.36, 21.0, 6), matBamboo, maxBam);
     bamMesh.castShadow = true;
     let bIdx = 0;
 
-    // E) 520+ GIANT GLOWING MUSHROOM FOREST TOADSTOOLS (14–25m tall!)
-    const maxMush = 520;
+    // E) 620+ GIANT GLOWING MUSHROOM FOREST TOADSTOOLS (14–25m tall!)
+    const maxMush = 620;
     const mushStems = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.85, 1.35, 13.5, 8), new THREE.MeshStandardMaterial({ color: '#f3e8d2', roughness: 0.85 }), maxMush);
     const mushCaps = new THREE.InstancedMesh(new THREE.SphereGeometry(5.6, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.52), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.5 }), maxMush);
     mushCaps.castShadow = true;
     let mIdx = 0;
 
-    // F) 340+ VOLCANIC OBSIDIAN SPIRES + 320+ GLOWING CRYSTAL CANYON SPIRES + 320 SCENIC BOULDERS!
-    const maxSpire = 340;
+    // F) 420+ VOLCANIC OBSIDIAN SPIRES + 420+ GLOWING CRYSTAL CANYON SPIRES + 380 SCENIC BOULDERS!
+    const maxSpire = 420;
     const spireMesh = new THREE.InstancedMesh(new THREE.ConeGeometry(2.3, 14.5, 6), matObsidian, maxSpire);
     spireMesh.castShadow = true;
     let sIdx = 0;
 
-    const maxCrystal = 320;
+    const maxCrystal = 420;
     const crystalMesh = new THREE.InstancedMesh(
       new THREE.OctahedronGeometry(2.6, 0),
       new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#3b82f6', emissiveIntensity: 0.42, roughness: 0.16, metalness: 0.35 }),
@@ -2376,7 +2525,7 @@ window.HH.WORLD3D_GEO = (() => {
     crystalMesh.castShadow = true;
     let crIdx = 0;
 
-    const maxBoulder = 320;
+    const maxBoulder = 380;
     const boulderMesh = new THREE.InstancedMesh(
       new THREE.DodecahedronGeometry(2.5, 0),
       new THREE.MeshStandardMaterial({ color: '#78716c', roughness: 0.92 }),
@@ -2384,20 +2533,39 @@ window.HH.WORLD3D_GEO = (() => {
     );
     let boIdx = 0;
 
+    // 10 Climbable Meadow Trees right near the Player Den so Koalas & Squirrels can climb immediately!
+    [[22, -6], [28, 18], [-18, 28], [14, -26], [38, -22], [44, 14], [10, 38], [-24, -24], [52, -4], [32, 36]]
+      .forEach(([ox, oz]) => {
+        const tx = DEN_POS.x + ox, tz = DEN_POS.z + oz;
+        if (isClearLand(tx, tz, 4)) addDecidTree(tx, tz, 'meadow', 1.15);
+      });
+
+    // 48 Towering Prehistoric Jungle Trees on Lost Extinct Island!
+    for (let i = 0; i < 160 && dIdx < maxDecid; i++) {
+      const a = rng() * Math.PI * 2;
+      const rad = 46 + rng() * (EXTINCT_ISLAND.r - 72);
+      const tx = EXTINCT_ISLAND.x + Math.cos(a) * rad, tz = EXTINCT_ISLAND.z + Math.sin(a) * rad;
+      if (Math.hypot(tx - (EXTINCT_ISLAND.x - 28), tz - (EXTINCT_ISLAND.z + 36)) < 62) continue;
+      if (Math.hypot(tx - (EXTINCT_ISLAND.x + 12), tz - (EXTINCT_ISLAND.z - 112)) < 36) continue;
+      if (getHeight(tx, tz) < WATER_Y + 2.0) continue;
+      addDecidTree(tx, tz, 'extinct', 1.24);
+      if (dIdx >= 58) break;
+    }
+
     // Scenic Ring of Towering Meadow Trees framing the 10× Pawville Metropolis & Player Den!
-    for (let i = 0; i < 110 && dIdx < maxDecid; i++) {
-      const a = (i / 110) * Math.PI * 2 + rng() * 0.06;
-      const rx = 236 + rng() * 115, rz = 204 + rng() * 105;
+    for (let i = 0; i < 120 && dIdx < maxDecid; i++) {
+      const a = (i / 120) * Math.PI * 2 + rng() * 0.06;
+      const rx = 236 + rng() * 140, rz = 204 + rng() * 130;
       const tx = CITIES[0].x + Math.cos(a) * rx;
       const tz = CITIES[0].z + Math.sin(a) * rz;
       if (!isClearLand(tx, tz, 6)) continue;
       addDecidTree(tx, tz, 'meadow', 1.18);
     }
 
-    // Scatter dense towering biome-authentic flora across the 5× continent (5400m × 4000m!)
-    for (let tries = 0; tries < 13500; tries++) {
-      const x = (rng() - 0.5) * (HALF_W * 2 - 90);
-      const z = (rng() - 0.5) * (HALF_D * 2 - 90);
+    // Scatter dense towering biome-authentic flora across the 3× continent (9360m × 6920m!)
+    for (let tries = 0; tries < 22000; tries++) {
+      const x = (rng() - 0.5) * (HALF_W * 2 - 110);
+      const z = (rng() - 0.5) * (HALF_D * 2 - 110);
       if (!isClearLand(x, z, 5)) continue;
       const b = getBiome(x, z);
       const y = getHeight(x, z);
@@ -2408,7 +2576,10 @@ window.HH.WORLD3D_GEO = (() => {
         pineTrunks.setMatrixAt(pIdx, dummy.matrix);
         dummy.position.set(x, y + 9.6 * sc, z); dummy.updateMatrix(); pineBody.setMatrixAt(pIdx, dummy.matrix);
         dummy.position.set(x, y + 13.6 * sc, z); dummy.updateMatrix(); pineSnow.setMatrixAt(pIdx, dummy.matrix);
-        addCollider(x, z, 1.15 * sc); pIdx++;
+        const pineTop = y + 15.8 * sc;
+        addCollider(x, z, 1.15 * sc, pineTop - 1.5);
+        addClimbTree(x, z, y, pineTop, 1.15 * sc, 'pine');
+        pIdx++;
       } else if (b === 'desert' && cIdx < maxCacti) {
         const sc = 0.85 + rng() * 0.85;
         const rot = rng() * Math.PI * 2;
@@ -2421,11 +2592,16 @@ window.HH.WORLD3D_GEO = (() => {
         addCollider(x, z, 0.95 * sc); cIdx++;
       } else if (b === 'bamboo' && bIdx < maxBam) {
         const sc = 0.82 + rng() * 0.72;
-        dummy.position.set(x, y + 10.0 * sc, z);
+        const bTall = sc * (0.95 + rng() * 0.45);
+        dummy.position.set(x, y + 10.0 * bTall, z);
         dummy.rotation.set((rng() - 0.5) * 0.14, rng() * 6.28, (rng() - 0.5) * 0.14);
-        dummy.scale.set(sc, sc * (0.95 + rng() * 0.45), sc); dummy.updateMatrix();
+        dummy.scale.set(sc, bTall, sc); dummy.updateMatrix();
         bamMesh.setMatrixAt(bIdx, dummy.matrix);
-        if (bIdx % 2 === 0) addCollider(x, z, 0.55 * sc);
+        if (bIdx % 2 === 0) {
+          const bamTop = y + 19.5 * bTall;
+          addCollider(x, z, 0.55 * sc, bamTop - 1.5);
+          addClimbTree(x, z, y, bamTop, 0.75 * sc, 'bamboo');
+        }
         bIdx++;
       } else if (b === 'mushroom' && mIdx < maxMush) {
         const sc = 0.82 + rng() * 1.15;
@@ -2435,7 +2611,10 @@ window.HH.WORLD3D_GEO = (() => {
         mushCaps.setMatrixAt(mIdx, dummy.matrix);
         const mCols = ['#ef4444', '#a855f7', '#06b6d4', '#ec4899', '#f59e0b'];
         colTmp.set(mCols[mIdx % mCols.length]); mushCaps.setColorAt(mIdx, colTmp);
-        addCollider(x, z, 1.5 * sc); mIdx++;
+        const mushTop = y + 16.5 * sc;
+        addCollider(x, z, 1.5 * sc, mushTop - 1.5);
+        addClimbTree(x, z, y, mushTop, 1.5 * sc, 'mushroom');
+        mIdx++;
       } else if (b === 'volcano' && sIdx < maxSpire) {
         const sc = 0.85 + rng() * 1.2;
         dummy.position.set(x, y + 6.8 * sc, z); dummy.rotation.set((rng() - 0.5) * 0.25, rng() * 6.28, (rng() - 0.5) * 0.25);
@@ -2460,9 +2639,9 @@ window.HH.WORLD3D_GEO = (() => {
       }
     }
 
-    // Extra dense Crystal Canyon Spires, Cactus, Bamboo & Giant Mushroom boosts inside their dedicated 5× biomes!
-    for (let i = 0; i < 420 && crIdx < maxCrystal; i++) {
-      const x = -2550 + rng() * 1420, z = -1880 + rng() * 1300;
+    // Extra dense Crystal Canyon Spires, Cactus, Bamboo & Giant Mushroom boosts inside their dedicated 3× biomes!
+    for (let i = 0; i < 620 && crIdx < maxCrystal; i++) {
+      const x = -4450 + rng() * 2550, z = -3320 + rng() * 2400;
       if (!isClearLand(x, z, 5) || getBiome(x, z) !== 'crystal') continue;
       const y = getHeight(x, z), sc = 0.95 + rng() * 1.95;
       dummy.position.set(x, y + 3.6 * sc, z);
@@ -2473,8 +2652,8 @@ window.HH.WORLD3D_GEO = (() => {
       crystalMesh.setColorAt(crIdx, colTmp);
       addCollider(x, z, 1.8 * sc); crIdx++;
     }
-    for (let i = 0; i < 520 && cIdx < maxCacti; i++) {
-      const x = -1050 + rng() * 1950, z = 490 + rng() * 620;
+    for (let i = 0; i < 740 && cIdx < maxCacti; i++) {
+      const x = -1820 + rng() * 3400, z = 720 + rng() * 900;
       if (!isClearLand(x, z, 4) || getBiome(x, z) !== 'desert') continue;
       const y = getHeight(x, z), sc = 0.88 + rng() * 0.85, rot = rng() * 6.28;
       dummy.position.set(x, y + 4.4 * sc, z); dummy.rotation.set(0, rot, 0); dummy.scale.setScalar(sc); dummy.updateMatrix();
@@ -2485,16 +2664,17 @@ window.HH.WORLD3D_GEO = (() => {
       dummy.rotation.set(0, rot, 0.34); dummy.updateMatrix(); cacArmR.setMatrixAt(cIdx, dummy.matrix);
       addCollider(x, z, 0.95 * sc); cIdx++;
     }
-    for (let i = 0; i < 720 && bIdx < maxBam; i++) {
-      const x = 520 + rng() * 920, z = 290 + rng() * 800;
+    for (let i = 0; i < 920 && bIdx < maxBam; i++) {
+      const x = 860 + rng() * 1620, z = 440 + rng() * 1140;
       if (!isClearLand(x, z, 3) || getBiome(x, z) !== 'bamboo') continue;
       const y = getHeight(x, z), sc = 0.82 + rng() * 0.78;
       dummy.position.set(x, y + 10.0 * sc, z); dummy.rotation.set((rng() - 0.5) * 0.14, rng() * 6.28, (rng() - 0.5) * 0.14);
       dummy.scale.set(sc, sc * 1.15, sc); dummy.updateMatrix(); bamMesh.setMatrixAt(bIdx, dummy.matrix);
+      if (bIdx % 3 === 0) addClimbTree(x, z, y, y + 21 * sc, 0.75 * sc, 'bamboo');
       bIdx++;
     }
-    for (let i = 0; i < 320 && mIdx < maxMush; i++) {
-      const x = -540 + rng() * 1120, z = -1880 + rng() * 1300;
+    for (let i = 0; i < 480 && mIdx < maxMush; i++) {
+      const x = -960 + rng() * 1980, z = -3300 + rng() * 2380;
       if (!isClearLand(x, z, 4) || getBiome(x, z) !== 'mushroom') continue;
       const y = getHeight(x, z), sc = 0.88 + rng() * 1.2;
       dummy.position.set(x, y + 6.4 * sc, z); dummy.rotation.set(0, rng() * 6.28, 0); dummy.scale.setScalar(sc); dummy.updateMatrix();
@@ -2502,7 +2682,10 @@ window.HH.WORLD3D_GEO = (() => {
       dummy.position.set(x, y + 12.6 * sc, z); dummy.scale.set(sc * 1.18, sc * 0.78, sc * 1.18); dummy.updateMatrix();
       mushCaps.setMatrixAt(mIdx, dummy.matrix);
       colTmp.set(['#ef4444', '#a855f7', '#06b6d4', '#ec4899', '#f59e0b'][mIdx % 5]); mushCaps.setColorAt(mIdx, colTmp);
-      addCollider(x, z, 1.5 * sc); mIdx++;
+      const mushTop = y + 16.5 * sc;
+      addCollider(x, z, 1.5 * sc, mushTop - 1.5);
+      addClimbTree(x, z, y, mushTop, 1.5 * sc, 'mushroom');
+      mIdx++;
     }
 
     [
@@ -2838,8 +3021,8 @@ window.HH.WORLD3D_GEO = (() => {
       berries.push({ x, y, z, mesh: bg, berryMeshes, cooldown: 0 });
     }
 
-    // 12b. 1,250+ STEALTH HIDING BUSHES ACROSS THE ENTIRE MAP! (Hide from Predators, Guards & Hunters — AND they hide in them too!)
-    const maxHideBush = 1250;
+    // 12b. 1,550+ STEALTH HIDING BUSHES ACROSS THE ENTIRE 3× MAP & LOST EXTINCT ISLAND!
+    const maxHideBush = 1550;
     const hideBushOuter = new THREE.InstancedMesh(
       new THREE.IcosahedronGeometry(2.55, 1),
       new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.88, transparent: true, opacity: 0.86 }),
@@ -2867,8 +3050,8 @@ window.HH.WORLD3D_GEO = (() => {
       dummy.updateMatrix();
       hideBushTop.setMatrixAt(hbIdx, dummy.matrix);
 
-      const outerHex = b === 'crystal' ? '#312e81' : b === 'sakura' ? '#be185d' : b === 'arctic' ? '#334155' : b === 'desert' ? '#4d7c0f' : b === 'mushroom' ? '#4c1d95' : '#14532d';
-      const topHex   = b === 'crystal' ? '#22d3ee' : b === 'sakura' ? '#f472b6' : b === 'arctic' ? '#94a3b8' : b === 'desert' ? '#84cc16' : b === 'mushroom' ? '#2dd4bf' : '#22c55e';
+      const outerHex = b === 'extinct' ? '#065f46' : b === 'crystal' ? '#312e81' : b === 'sakura' ? '#be185d' : b === 'arctic' ? '#334155' : b === 'desert' ? '#4d7c0f' : b === 'mushroom' ? '#4c1d95' : '#14532d';
+      const topHex   = b === 'extinct' ? '#34d399' : b === 'crystal' ? '#22d3ee' : b === 'sakura' ? '#f472b6' : b === 'arctic' ? '#94a3b8' : b === 'desert' ? '#84cc16' : b === 'mushroom' ? '#2dd4bf' : '#22c55e';
       colTmp.set(outerHex); hideBushOuter.setColorAt(hbIdx, colTmp);
       colTmp.set(topHex);   hideBushTop.setColorAt(hbIdx, colTmp);
 
@@ -2898,9 +3081,20 @@ window.HH.WORLD3D_GEO = (() => {
       placeHideBush(bx, bz, false);
     }
 
-    // 3) 1,100+ Stealth Hiding Bushes blanketed across ALL 10 Biomes!
-    for (let i = 0; i < 6500 && hbIdx < maxHideBush; i++) {
-      const x = (rng() - 0.5) * (HALF_W * 2 - 110), z = (rng() - 0.5) * (HALF_D * 2 - 110);
+    // 2b) 42 Prehistoric Stealth Fern-Bushes on Lost Extinct Island!
+    for (let i = 0; i < 160 && hbIdx < maxHideBush; i++) {
+      const a = rng() * Math.PI * 2;
+      const rad = 42 + rng() * (EXTINCT_ISLAND.r - 68);
+      const bx = EXTINCT_ISLAND.x + Math.cos(a) * rad, bz = EXTINCT_ISLAND.z + Math.sin(a) * rad;
+      if (Math.hypot(bx - (EXTINCT_ISLAND.x - 28), bz - (EXTINCT_ISLAND.z + 36)) < 58) continue;
+      if (getHeight(bx, bz) < WATER_Y + 1.4) continue;
+      placeHideBush(bx, bz, false);
+      if (i > 90 && hbIdx > 190) break;
+    }
+
+    // 3) 1,350+ Stealth Hiding Bushes blanketed across ALL 10 Biomes of the 3× Continent!
+    for (let i = 0; i < 8800 && hbIdx < maxHideBush; i++) {
+      const x = (rng() - 0.5) * (HALF_W * 2 - 120), z = (rng() - 0.5) * (HALF_D * 2 - 120);
       if (!isClearLand(x, z, 4)) continue;
       placeHideBush(x, z, false);
     }
@@ -2924,6 +3118,7 @@ window.HH.WORLD3D_GEO = (() => {
       bamboo: new THREE.Color('#8cd1a4'),
       crystal: new THREE.Color('#8ab4f8'),
       ocean: new THREE.Color('#7cc4e8'),
+      extinct: new THREE.Color('#9fd8b5'),
       sky: new THREE.Color('#bae6fd')
     };
     const fogUnderwater = new THREE.Color('#095880');
@@ -3014,13 +3209,13 @@ window.HH.WORLD3D_GEO = (() => {
       if (skyKey !== lastSkyKey) {
         lastSkyKey = skyKey;
         const horiz = dayPhase === 0
-          ? (playerBiome === 'crystal' ? '#c4b5fd' : playerBiome === 'desert' ? '#f5dca8' : playerBiome === 'sakura' ? '#fce7f3' : playerBiome === 'mushroom' ? '#ddd6fe' : playerBiome === 'volcano' ? '#9a5b47' : '#d4ecff')
+          ? (playerBiome === 'extinct' ? '#bbf7d0' : playerBiome === 'crystal' ? '#c4b5fd' : playerBiome === 'desert' ? '#f5dca8' : playerBiome === 'sakura' ? '#fce7f3' : playerBiome === 'mushroom' ? '#ddd6fe' : playerBiome === 'volcano' ? '#9a5b47' : '#d4ecff')
           : skyColors[2];
         paintSkyGrad(skyColors[0], skyColors[1], horiz);
       }
 
       skyDome.position.set(playerPos.x, 0, playerPos.z);
-      const sd = 660;
+      const sd = 820;
       const sx = Math.cos(sunAzim) * Math.cos(sunElev) * sd;
       const sy = Math.sin(sunElev) * sd;
       const sz = Math.sin(sunAzim) * Math.cos(sunElev) * sd;
@@ -3041,7 +3236,7 @@ window.HH.WORLD3D_GEO = (() => {
 
       const targetFog = dayPhase === 2 ? fogNight : dayPhase === 1 ? fogSunset : (fogDayColors[playerBiome] || fogDayColors.meadow);
       fog.color.lerp(targetFog, Math.min(1, dt * 3.0));
-      const targetDens = playerBiome === 'sky' ? 0.00095 : dayPhase === 2 ? 0.0038 : (playerBiome === 'swamp' || playerBiome === 'jungle' ? 0.0032 : 0.0019);
+      const targetDens = playerBiome === 'sky' ? 0.00072 : dayPhase === 2 ? 0.0034 : (playerBiome === 'swamp' || playerBiome === 'jungle' ? 0.0028 : 0.00165);
       fog.density += (targetDens - fog.density) * Math.min(1, dt * 4);
 
       matWindow.emissiveIntensity = 0.14 + nightFactor * 1.1;
@@ -3052,14 +3247,14 @@ window.HH.WORLD3D_GEO = (() => {
     }
 
     return {
-      HALF_W, HALF_D, WATER_Y, CITIES, ZOO_POS, PETSTORE_POS, SHOPS_POS, LAKES, LANDMARKS, OCEAN_SITES, SKY_ISLANDS, UPDRAFTS, DEN_POS,
-      terrain, water, clouds, aurora, berries, shopFoods, hidingBushes, cityCars, skyTrains, boxColliders, resolveCollisions,
-      getHeight, getSkyFloorAt, isInSkyKingdom, getBiome, riverX, riverHalfWidth, jungleTribZ, isInJungleBranch, isInRiver, isInLake, isInOcean, isWaterAt, updateEnvironment
+      HALF_W, HALF_D, WATER_Y, CITIES, ZOO_POS, PETSTORE_POS, SHOPS_POS, LAKES, LANDMARKS, OCEAN_SITES, EXTINCT_ISLAND, SKY_ISLANDS, UPDRAFTS, DEN_POS,
+      terrain, water, clouds, aurora, berries, shopFoods, hidingBushes, climbTrees, getNearestClimbTree, cityCars, skyTrains, boxColliders, resolveCollisions,
+      getHeight, getSkyFloorAt, isInSkyKingdom, isOnExtinctIsland, getBiome, riverX, riverHalfWidth, jungleTribZ, isInJungleBranch, isInRiver, isInLake, isInOcean, isWaterAt, updateEnvironment
     };
   }
 
   return {
-    HALF_W, HALF_D, WATER_Y, CITIES, ZOO_POS, PETSTORE_POS, SHOPS_POS, LAKES, LANDMARKS, OCEAN_SITES, SKY_ISLANDS, UPDRAFTS, DEN_POS,
-    getHeight, getSkyFloorAt, isInSkyKingdom, getBiome, riverX, riverHalfWidth, jungleTribZ, isInJungleBranch, isInRiver, isInLake, isInOcean, isWaterAt, buildWorld
+    HALF_W, HALF_D, WATER_Y, CITIES, ZOO_POS, PETSTORE_POS, SHOPS_POS, LAKES, LANDMARKS, OCEAN_SITES, EXTINCT_ISLAND, SKY_ISLANDS, UPDRAFTS, DEN_POS,
+    getHeight, getSkyFloorAt, isInSkyKingdom, isOnExtinctIsland, getBiome, riverX, riverHalfWidth, jungleTribZ, isInJungleBranch, isInRiver, isInLake, isInOcean, isWaterAt, buildWorld
   };
 })();

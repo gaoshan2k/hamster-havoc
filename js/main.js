@@ -227,7 +227,7 @@ window.HH = window.HH || {};
     if (state.screen === 'title' || state.screen === 'lobby' || state.screen === 'wildworld') {
       hudEl.classList.add('hidden');
       hudEl.innerHTML = '';
-      if (badgeEl) badgeEl.textContent = state.screen === 'wildworld' ? '🌍 5× 3D WILD WORLD · 190 ANIMALS' : '190 ANIMALS · 5× WORLD · 40 GAMES';
+      if (badgeEl) badgeEl.textContent = state.screen === 'wildworld' ? '🌍 3× GIANT 3D WORLD · 240 ANIMALS' : '240 ANIMALS · 3× GIANT WORLD · 40 GAMES';
       return;
     }
 
@@ -372,21 +372,21 @@ window.HH = window.HH || {};
           <div class="absolute inset-0 pointer-events-none flex flex-col justify-between p-2.5 sm:p-6">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-black/55 border border-white/15 text-[#facc15] text-[9px] sm:text-[11px] font-black tracking-wider uppercase backdrop-blur-sm">
-                190 ANIMALS · 5× MEGA 3D WORLD + 40 MINI-GAMES
+                240 LIFELIKE ANIMALS · 3× GIANT 3D WORLD + 40 MINI-GAMES
               </span>
               <span class="hidden sm:inline-flex px-3 py-1 rounded-full bg-black/55 border border-white/15 text-cyan-300 text-[11px] font-black tracking-wider uppercase backdrop-blur-sm">
-                🚆 SKYTRAIN CITY · 🛷 BELLY SLIDE · 🕳️ BURROW &amp; ROLL · 🔱 GIANT ATLANTIS · 🌿 1,250+ BUSHES
+                🦕 LOST EXTINCT ISLAND · 🧗 TREE CLIMBING · 😌 CHILL ANIMALS · ☁️ 276m SKY
               </span>
             </div>
             <div class="text-center my-auto pb-5 sm:pb-10">
               <div class="hidden sm:inline-block px-3 py-0.5 rounded-md bg-[#22c55e] text-[#052e16] text-[11px] font-black tracking-widest uppercase mb-1.5 shadow">
-                190 PLAYABLE 3D ANIMALS · SOLID SKYTRAIN CITY · GIANT 240m ATLANTIS · 40 MINI-GAMES
+                240 LIFELIKE 3D ANIMALS · 3× BIGGER MAP · LOST EXTINCT ISLAND · 276m SKY KINGDOM
               </div>
               <h1 class="text-2xl sm:text-6xl font-black tracking-tight text-white drop-shadow-[0_4px_0_rgba(0,0,0,0.8)]">
                 HAMSTER <span class="text-[#facc15]">HAVOC 3D</span>
               </h1>
               <p class="hidden sm:block mt-1.5 text-sm font-bold text-slate-200 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] max-w-2xl mx-auto">
-                Survive a 5× Bigger 3D Wild World as 190 animals — Belly Slide as Penguins &amp; Seals, Burrow Underground &amp; Curl-Up Roll as Hamsters/Rabbits/Hedgehogs, explore Solid Skytrain Pawville, Giant Atlantis &amp; 1,250+ Stealth Bushes!
+                Roam a 3× Bigger 3D World (64.8 km²) as 240 lifelike animals — Climb Trees as Koalas &amp; Squirrels, meet Chill Neutral animals, survive Stronger Predators, soar to the 276m Sky Kingdom, and discover the remote Lost Extinct Island in the middle of the ocean!
               </p>
             </div>
             <div></div>
@@ -398,15 +398,15 @@ window.HH = window.HH || {};
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-2xl">🌍</span>
-              <span class="text-lg sm:text-xl font-black tracking-tight">5× MEGA 3D SURVIVAL · 🚆 SKYTRAIN CITY + 🔱 GIANT ATLANTIS + 🦁 ZOO</span>
-              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#facc15] text-[#18181b]">★ 190 ANIMALS · 950 MOVES · 🛷 SLIDE · 🕳️ BURROW · 🌿 1,250+ BUSHES</span>
+              <span class="text-lg sm:text-xl font-black tracking-tight">3× GIANT 3D SURVIVAL · 🦕 LOST EXTINCT ISLAND + 🧗 CLIMB TREES + ☁️ 276m SKY</span>
+              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#facc15] text-[#18181b]">★ 240 ANIMALS · 1,200 MOVES · 😌 CHILL · 🔥 STRONGER PREDATORS</span>
             </div>
             <p class="text-xs sm:text-sm text-white/95 font-semibold leading-snug max-w-3xl">
-              Play as <strong>190 articulated 3D animals</strong>! <strong>Belly Slide</strong> fast as Penguins &amp; Seals, <strong>Burrow Underground</strong> &amp; <strong>Curl Up and Roll</strong> as Hamsters, Rabbits &amp; Hedgehogs, explore a <strong>solid-walled Skytrain Pawville Metropolis</strong> (Hospital, Fire Dept, Police HQ, Cinema, Mall, Zoo &amp; Pet Store), dive into a <strong>colossal 240m Underwater Atlantis</strong>, and hide in <strong>1,250+ Stealth Bushes</strong>!
+              Play as <strong>240 lifelike 3D animals</strong>! <strong>Climb Trees</strong> as Koalas &amp; Squirrels to escape <strong>Stronger Predators</strong> (Prey are weaker!), roam with <strong>Abundant Prey &amp; Chill Neutral animals</strong>, soar to the <strong>276m Sky Kingdom</strong>, and cross the deep ocean to find <strong>Lost Extinct Island</strong> &amp; unlock <strong>26 Extinct legends</strong>!
             </p>
           </div>
           <span class="shrink-0 h-10 px-5 rounded-xl bg-[#facc15] text-[#18181b] text-xs sm:text-sm font-black inline-flex items-center justify-center shadow">
-            🐾 PLAY 190-ANIMAL 3D →
+            🐾 PLAY 240-ANIMAL 3D →
           </span>
         </button>
 

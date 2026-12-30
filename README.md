@@ -1,26 +1,21 @@
-# 🐹 Hamster Havoc 3D — 190-Animal 5× Mega 3D Wild World & 40-Game Arcade (2–8P Live!)
+# 🐹 Hamster Havoc 3D — 240-Animal 3× Giant 3D Wild World & 40-Game Arcade (2–8P Live!)
 
-A full-featured **5× Mega 3D Open-World Animal Survival** (**190 Playable 3D Animals · 950 Unique Moves**) + **2–8 Player 40-Game Fever Arcade Party** (including **10 Simultaneous 2–8P Live Arenas**) built in pure HTML5 Canvas, Three.js WebGL & Web Audio!
+A full-featured **3× Bigger 3D Open-World Animal Survival** (**`9360m × 6920m` = `64.8 km²` · 240 Lifelike Playable 3D Animals · 1,200 Unique Moves**) + **2–8 Player 40-Game Fever Arcade Party** (including **10 Simultaneous 2–8P Live Arenas**) built in pure HTML5 Canvas, Three.js WebGL & Web Audio!
 
 **Play Live:** https://gaoshan2k.github.io/hamster-havoc/
 
-## 🌍 Mode 1: 5× Mega 3D Wild World Survival (`5400m × 4000m` = `21.6 km²` Three.js WebGL)
-- **190 Playable Articulated 3D Animals (`950` Unique Unlockable Moves!) + Live Search & Category Filters (`Pouncers`, `Fliers`, `Water`, `Sliders`, `Burrow & Roll`, `Titans`):**
-  - **🛷 Belly-Sliding Penguins & Seals (`Shift`/`V` or `SLIDE`):** Emperor, King, Rockhopper, Adélie & Gentoo Penguins, Harbor, Harp, Leopard, Elephant, Weddell & Fur Seals, Sea Lion, Walrus, Sea Otter, River Otter, Puffin & Platypus drop flat onto their bellies and rocket forward at **`1.85×` speed (`2.20×` on Arctic snow/ice!)** with ice spray trails & slide-tackle knockback!
-  - **🕳️ Burrowing Underground (`C`/`G` or `BURROW`) & 🌀 Curl-Up Rolling (`Shift`/`V` or `ROLL`):** Hamsters (Classic, Golden, Robo), Rabbits (Classic, Dwarf, Arctic Hare, Jackrabbit), Hedgehogs, Armadillos, Pangolins, Prairie Dogs, Groundhogs, Moles, Chipmunks, Squirrels, Guinea Pigs, Chinchillas, Gerbils, Gophers, Wombats, Capybaras, Quokkas, Jerboas, Marmots, Pikas, Echidnas, Honey Badgers, Meerkats, Ferrets, Porcupines & more can dig underground (leaving a moving 3D dirt mound & becoming **100% invisible** to predators & hunters!) AND curl into a spinning 3D ball at **`1.90×` speed** with bowling-ball bash knockback!
-  - **🐾 Agile Pouncers, 🪽 True Flying Sky Rulers (up to `188m` Sky Kingdom), 🌊 Ocean & Atlantean Swimmers (`💦 WATER` jets + land suffocation), & 🦕 Colossal Titans/Dinosaurs** (T-Rex, Triceratops, Stegosaurus, Spinosaurus, Ankylosaurus, Velociraptor, Woolly Mammoth, Megalodon & more)!
-- **🧱 Solid 3D Building Collisions (Zero Wall-Clipping!):**
-  - Exact 3D box colliders (`2-pass` collision resolution) enforced on every building, skyscraper, shop, civic landmark, Zoo perimeter wall, Pet Store, and Atlantis monument so you can never walk, slide, roll, burrow, or swim through walls!
-- **🏙️ Realistic Skytrain Pawville Metropolis (`440m × 380m`), Grand Zoo & Pet Store:**
-  - **Elevated Metro Skytrain Line** with a live moving **4-car 3D Express Skytrain**, **Twin-Skyscraper Glass Skybridge**, **🏥 Pawville General Hospital + Ambulance**, **🚒 Fire Station + Fire Truck**, **🚔 Police HQ + Cruiser**, **🎬 Paw Cinema**, **🛍️ Pawville Mega Mall**, **City Hall**, rooftop water towers, **16 Shops** with collectible treats, and **14 moving 3D vehicles** (strictly outside the Zoo & Pet Store)!
-  - **🦁 Pawville Grand Zoo:** Grand arched entrance, Ticket Plaza, **4 glass-walled themed habitats** (Savanna, Rainforest, Polar, Bamboo) & **16 live 3D Zoo animals**!
-  - **🐾 Paw Palace Pet Store & Adoption Park:** Flagship store, Agility Play Park & **10 live 3D Pet Store animals**!
-- **🔱 Colossal `240m × 220m` Underwater Atlantis Metropolis:**
-  - Grand Poseidon Palace, Golden Trident Spire, rotating glowing crystal core, 4 marble aqueduct causeways with **28 underwater pearl lamps**, West Colosseum, East Royal Golden Treasury (8 chests), North Oracle Temple, South Sea-Gate & 6 Marble Obelisks!
-- **🌿 1,250+ Stealth Hiding Bushes Across All 10 Biomes & Cities:**
-  - Duck inside any leafy **Stealth Bush** across the wilds, Player Den, or Pawville parks/courtyards to turn invisible (`🌿 HIDDEN IN BUSH`) to predators, guards & **🎯 City Tranquilizer Hunters** — while predators, guards & hunters also set **`⚠️ BUSH AMBUSHES!`**
-- **💎 10 Ground Biomes (including Crystal Canyon), 6 Lakes, High Sky Kingdom & 6 Alpha Bosses (`👑 0/6`)!**
-- **Full Multi-Touch Screen & Keyboard Controls:** Floating 360° thumbstick, holdable **🐾 Pounce / 🛷 Slide / 🕳️ Burrow / 🌀 Roll / 💦 Water / 🪽 Fly / 🤿 Dive / ⬆️ Jump / 🐾 Attack** buttons, quick-travel bar (**🏙️ 10× City, 🦁 Zoo, 🐾 Pet Store, 💎 Crystal, ☁️ Sky, 🌊 Ocean, 🏠 Den**), and drag-to-orbit 3D camera!
+## 🌍 Mode 1: 3× Giant 3D Wild World Survival (`9360m × 6920m` = `64.8 km²` Three.js WebGL)
+- **240 Playable Lifelike Articulated 3D Animals (`1,200` Unique Unlockable Moves!) + Live Search & Category Filters (`Climbers`, `Extinct`, `Pouncers`, `Fliers`, `Water`, `Sliders`, `Burrow/Roll`):**
+  - **🦕 Remote Lost Extinct Island & Secret Unlock Gate:** Far south in the middle of the deep ocean (`~1,055m` offshore!) lies **Lost Extinct Island** with a towering volcanic smoke plume, glowing lava caldera, Giant 3D Fossil Dinosaur Ribcage Arch, Amber Spires, 20 wild prehistoric dinosaurs (`Brachiosaurus`, `Triceratops`, `Stegosaurus`, `Dodo`, `T-Rex`, `Spinosaurus`, `Pteranodon`, `Megalodon`, `Plesiosaur`) & the **7th Alpha Boss (`👑 PRIMEVAL OMEGA REX`)**. All **26 Extinct playable animals** stay locked in the picker until you physically discover Lost Extinct Island!
+  - **🧗 Tree Climbing (`T` or hold `🧗 CLIMB`):** **45+ climbing animals** (Koalas, Squirrels, Red Squirrels, Flying Squirrels, Sugar Gliders, Monkeys, Lemurs, Orangutans, Red Pandas, Sloths, Jaguars, Panthers, Chameleons, Tree Frogs, Iguanas & more) scramble vertically up towering tree trunks and perch safely in treetop canopies where ground predators & hunters can't reach them!
+  - **🌿 Abundant Prey + 😌 Chill (Neutral) Animals + 🔥 Stronger Predators + Weaker Prey Mode:**
+    - `195+` wild land animals across all 10 biomes (`~50%` Prey, `~30%` Chill, `~20%` Fierce Predators) plus `50` underwater creatures and `20` Extinct Island dinosaurs!
+    - **😌 Chill Animals** (Capybara, Giraffe, Elephant, Bison, Hippo, Rhino, Gorilla, Walrus, Moose, Camel, Kangaroo, Panda, Yak, Giant Tortoise, Whale) peacefully roam and **never attack you unless you attack them first**, then fight back fiercely!
+    - **🔥 Predators & 7 Alpha Bosses** hit harder (`~1.65×` DMG) and have much higher HP (`~1.75×` HP).
+    - **🌿 Playing as a Prey Animal** spawns you weaker in combat (`0.72×` Max HP, `0.68×` Attack) so stealth bushes, burrows, and tree climbing really matter!
+  - **☁️ Higher Soaring Sky Kingdom (`Y = 232m–276m`, Ceiling `350m`):** Twice as high above a dramatic mid-sky cloud sea with `225m`-tall cascading waterfalls & `268m` thermal updraft columns!
+  - **🐾 Upgraded Lifelike 3D Animal Anatomy:** Custom species-accurate 3D rigs including long-necked Sauropods, flippered Seals & Walruses, Plesiosaurs, Mosasaurus, Triceratops 3-horned frills, Stegosaurus twin plates + thagomizer, Ankylosaurus armor + tail club, Koala oval noses & tufted ears, Squirrel S-curved bushy tails, Bunny pink inner ears & cottonball tails, Hamster chubby cheeks, Shark gill slits & crescent caudal fins, and Panda black saddles!
+  - **🛷 Belly-Sliding Penguins & Seals, 🕳️ Burrowing & 🌀 Rolling Hamsters/Rabbits/Hedgehogs, 🐾 Chargeable Pounce, 💦 Water Jets, 🧱 Solid 3D Buildings, 🚆 Skytrain Pawville Metropolis (Zoo, Pet Store, 16 Shops), 🔱 Colossal 240m Atlantis & 🌿 1,550+ Stealth Hiding Bushes!**
 
 ## 🎮 Mode 2: 40-Game Mega Arcade Party (2–8 Players — ALL 40 UPGRADED!)
 - **10 Simultaneous 2–8 Player Live Mini-Games (Games 31–40):** Opposite-side touch layouts + simultaneous multi-keyboard (`WASD`, `Arrows`, `IJKL`, `TFGH`, `5–8`) + live AI NPCs!
