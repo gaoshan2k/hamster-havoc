@@ -1478,15 +1478,15 @@ window.HH.WILDWORLD = (() => {
       }
       document.getElementById('btn-ww-city')?.addEventListener('click', () => {
         const c = GEO.CITIES[0];
-        warpPlayerTo(c.x - 86, c.z + 36, c.baseH + 0.35 + (isBird ? 1.2 : 0), Math.PI, '🏙️ 10× PAWVILLE METROPOLIS! Watch out for 🎯 Tranquilizer Hunters — hide in 🌿 Bushes & raid 14 Shops!');
+        warpPlayerTo(c.x - 45, c.z + 42, c.baseH + 0.35 + (isBird ? 1.2 : 0), Math.PI * 0.85, '🏙️ 10× PAWVILLE METROPOLIS! Explore City Hall, 16 Shops, Bus Stops & Skyscrapers — watch for 🎯 Tranquilizer Hunters!');
       });
       document.getElementById('btn-ww-zoo')?.addEventListener('click', () => {
         const z = GEO.ZOO_POS, y = GEO.CITIES[0].baseH + 0.35 + (isBird ? 1.2 : 0);
-        warpPlayerTo(z.x - 62, z.z, y, Math.PI / 2, '🦁 PAWVILLE GRAND ZOO! Explore 4 Habitat Enclosures with 16 live 3D Zoo Animals!');
+        warpPlayerTo(z.x - 84, z.z, y, Math.PI / 2, '🦁 PAWVILLE GRAND ZOO! Enter through the Ticket Plaza to visit 4 Glass-Walled Habitats & 16 Live Zoo Animals!');
       });
       document.getElementById('btn-ww-petstore')?.addEventListener('click', () => {
         const p = GEO.PETSTORE_POS, y = GEO.CITIES[0].baseH + 0.35 + (isBird ? 1.2 : 0);
-        warpPlayerTo(p.x, p.z + 48, y, Math.PI, '🐾 PAW PALACE PET STORE! Visit the flagship shop & 10 live 3D Pet Store Animals!');
+        warpPlayerTo(p.x, p.z + 50, y, Math.PI, '🐾 PAW PALACE PET STORE! Visit the Flagship Store, Agility Play Park & 10 Live Pet Store Animals!');
       });
       document.getElementById('btn-ww-crystal')?.addEventListener('click', () => {
         const lm = GEO.LANDMARKS[3];

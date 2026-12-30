@@ -730,54 +730,112 @@ window.HH.WORLD3D_GEO = (() => {
       scene.add(grp); addCollider(x, z, Math.max(w, d) * 0.54 * scale);
     }
 
-    // Modern Glass & Steel Downtown Skyscraper (18m–34m tall!)
-    function buildSkyscraper(x, z, w, d, hTower, matIdx, baseY, hasSpire = true) {
+    // Modern Glass & Steel Downtown Skyscraper (22m–56m tall!) with mullions, canopy, HVAC & optional Helipad!
+    function buildSkyscraper(x, z, w, d, hTower, matIdx, baseY, hasSpire = true, roofSign = null, hasHelipad = false) {
       const grp = new THREE.Group(); grp.position.set(x, baseY, z);
-      // Granite street-level lobby base
-      const lobby = new THREE.Mesh(new THREE.BoxGeometry(w + 0.8, 3.6, d + 0.8), matStone);
-      lobby.position.y = 1.8; lobby.castShadow = true; lobby.receiveShadow = true; grp.add(lobby);
-      // Glowing glass lobby entrance doors
-      const entry = new THREE.Mesh(new THREE.BoxGeometry(w * 0.42, 2.6, d + 1.0), matWindow);
-      entry.position.y = 1.4; grp.add(entry);
+      // Granite street-level lobby base with stone pilasters
+      const lobby = new THREE.Mesh(new THREE.BoxGeometry(w + 1.0, 4.2, d + 1.0), matStone);
+      lobby.position.y = 2.1; lobby.castShadow = true; lobby.receiveShadow = true; grp.add(lobby);
+      // Glowing glass lobby entrance doors + overhanging steel entrance canopy
+      const entry = new THREE.Mesh(new THREE.BoxGeometry(w * 0.48, 3.0, d + 1.15), matWindow);
+      entry.position.y = 1.6; grp.add(entry);
+      const canopy = new THREE.Mesh(new THREE.BoxGeometry(w * 0.58, 0.35, 2.6), matDarkMetal);
+      canopy.position.set(0, 3.35, d / 2 + 1.35); canopy.castShadow = true; grp.add(canopy);
       // Main reflective glass skyscraper shaft
-      const shaft = new THREE.Mesh(new THREE.BoxGeometry(w, hTower, d), matSkyscraperList[matIdx % matSkyscraperList.length]);
-      shaft.position.y = 3.6 + hTower / 2; shaft.castShadow = true; shaft.receiveShadow = true; grp.add(shaft);
-      // Upper stepped setback & rooftop penthouse
-      const stepH = 2.6 + (matIdx % 2) * 1.4;
-      const topBox = new THREE.Mesh(new THREE.BoxGeometry(w * 0.68, stepH, d * 0.68), matDarkMetal);
-      topBox.position.y = 3.6 + hTower + stepH / 2; topBox.castShadow = true; grp.add(topBox);
-      if (hasSpire) {
-        const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.28, 7.2, 6), matDarkMetal);
-        ant.position.y = 3.6 + hTower + stepH + 3.6; grp.add(ant);
-        const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.36, 8, 8), new THREE.MeshBasicMaterial({ color: '#ef4444' }));
-        beacon.position.y = 3.6 + hTower + stepH + 7.2; grp.add(beacon);
+      const shaftMat = matSkyscraperList[matIdx % matSkyscraperList.length];
+      const shaft = new THREE.Mesh(new THREE.BoxGeometry(w, hTower, d), shaftMat);
+      shaft.position.y = 4.2 + hTower / 2; shaft.castShadow = true; shaft.receiveShadow = true; grp.add(shaft);
+      // Vertical steel corner mullions for crisp real-world skyscraper silhouette
+      const mullionGeo = new THREE.BoxGeometry(0.55, hTower + 0.4, 0.55);
+      [[-w / 2, -d / 2], [w / 2, -d / 2], [-w / 2, d / 2], [w / 2, d / 2]].forEach(([mx, mz]) => {
+        const mul = new THREE.Mesh(mullionGeo, matDarkMetal);
+        mul.position.set(mx, 4.2 + hTower / 2, mz); grp.add(mul);
+      });
+      // Mid-height architectural cornice band
+      const midBand = new THREE.Mesh(new THREE.BoxGeometry(w + 0.65, 0.75, d + 0.65), matDarkMetal);
+      midBand.position.y = 4.2 + hTower * 0.55; grp.add(midBand);
+      // Upper stepped setback & rooftop mechanical penthouse + HVAC units
+      const stepH = 3.2 + (matIdx % 2) * 1.8;
+      const topBox = new THREE.Mesh(new THREE.BoxGeometry(w * 0.70, stepH, d * 0.70), matDarkMetal);
+      topBox.position.y = 4.2 + hTower + stepH / 2; topBox.castShadow = true; grp.add(topBox);
+      const hvac = new THREE.Mesh(new THREE.BoxGeometry(w * 0.24, 1.3, d * 0.24), matStone);
+      hvac.position.set(w * 0.24, 4.2 + hTower + 0.65, -d * 0.24); grp.add(hvac);
+      if (hasHelipad) {
+        const padRing = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.34, w * 0.34, 0.22, 18), matDarkMetal);
+        padRing.position.y = 4.2 + hTower + stepH + 0.12; grp.add(padRing);
+        const hBar1 = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.08, w * 0.36), matYellowLine);
+        hBar1.position.set(-w * 0.12, 4.2 + hTower + stepH + 0.26, 0); grp.add(hBar1);
+        const hBar2 = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.08, w * 0.36), matYellowLine);
+        hBar2.position.set(w * 0.12, 4.2 + hTower + stepH + 0.26, 0); grp.add(hBar2);
+        const hMid = new THREE.Mesh(new THREE.BoxGeometry(w * 0.26, 0.08, 0.55), matYellowLine);
+        hMid.position.set(0, 4.2 + hTower + stepH + 0.26, 0); grp.add(hMid);
+      } else if (hasSpire) {
+        const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.32, 8.8, 6), matDarkMetal);
+        ant.position.y = 4.2 + hTower + stepH + 4.4; grp.add(ant);
+        const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.42, 8, 8), new THREE.MeshBasicMaterial({ color: '#ef4444' }));
+        beacon.position.y = 4.2 + hTower + stepH + 8.8; grp.add(beacon);
+      }
+      if (roofSign) {
+        const bSign = makeSignMesh(roofSign.text, roofSign.bg, roofSign.border, w * 0.88, 2.8);
+        bSign.position.set(0, 4.2 + hTower + 1.8, d * 0.36 + 0.25); grp.add(bSign);
       }
       scene.add(grp);
       addCollider(x, z, Math.max(w, d) * 0.56);
     }
 
-    // Brick Apartment Block / Storefront Café with Striped Awning!
-    function buildApartmentShop(x, z, w, d, hBlock, awningCol, rotY, baseY) {
+    // Realistic Multi-Story Brick & Stone Storefront Building with Showcase Window, Double Doors & Cornice!
+    function buildApartmentShop(x, z, w, d, hBlock, awningCol, rotY, baseY, hasPatio = false) {
       const grp = new THREE.Group(); grp.position.set(x, baseY, z); grp.rotation.y = rotY;
+      // Stone kickplate foundation
+      const kick = new THREE.Mesh(new THREE.BoxGeometry(w + 0.4, 0.75, d + 0.4), matStone);
+      kick.position.y = 0.38; kick.receiveShadow = true; grp.add(kick);
       const body = new THREE.Mesh(new THREE.BoxGeometry(w, hBlock, d), matBrick);
       body.position.y = hBlock / 2; body.castShadow = true; body.receiveShadow = true; grp.add(body);
-      const ledge = new THREE.Mesh(new THREE.BoxGeometry(w + 0.5, 0.55, d + 0.5), matStone);
-      ledge.position.y = hBlock + 0.25; grp.add(ledge);
-      // Colorful Shop Awning + Lit Storefront Window
-      const shopWin = new THREE.Mesh(new THREE.BoxGeometry(w * 0.72, 2.3, 0.2), matWindow);
-      shopWin.position.set(0, 1.5, d / 2 + 0.08); grp.add(shopWin);
-      const awning = new THREE.Mesh(
-        new THREE.BoxGeometry(w * 0.84, 0.35, 1.7),
-        new THREE.MeshStandardMaterial({ color: awningCol, roughness: 0.7 })
-      );
-      awning.position.set(0, 3.05, d / 2 + 0.75); awning.rotation.x = 0.25; awning.castShadow = true; grp.add(awning);
-      // Upper apartment windows
-      const floors = Math.max(2, Math.floor((hBlock - 3.5) / 2.8));
-      const winGeo = new THREE.BoxGeometry(1.3, 1.35, 0.16);
+      // Decorative stone roof cornice & rooftop parapet + AC unit
+      const ledge = new THREE.Mesh(new THREE.BoxGeometry(w + 0.75, 0.7, d + 0.75), matStone);
+      ledge.position.y = hBlock + 0.3; ledge.castShadow = true; grp.add(ledge);
+      const parapet = new THREE.Mesh(new THREE.BoxGeometry(w + 0.3, 0.65, d + 0.3), matDarkMetal);
+      parapet.position.y = hBlock + 0.9; grp.add(parapet);
+      const acBox = new THREE.Mesh(new THREE.BoxGeometry(2.1, 1.1, 1.8), matStone);
+      acBox.position.set(w * 0.22, hBlock + 1.1, -d * 0.16); grp.add(acBox);
+      // Recessed warm lit storefront display windows + framed wooden double entrance door
+      const shopFrame = new THREE.Mesh(new THREE.BoxGeometry(w * 0.86, 2.9, 0.25), matDarkMetal);
+      shopFrame.position.set(0, 1.65, d / 2 + 0.04); grp.add(shopFrame);
+      const shopWinL = new THREE.Mesh(new THREE.BoxGeometry(w * 0.28, 2.35, 0.22), matWindow);
+      shopWinL.position.set(-w * 0.26, 1.7, d / 2 + 0.10); grp.add(shopWinL);
+      const shopWinR = new THREE.Mesh(new THREE.BoxGeometry(w * 0.28, 2.35, 0.22), matWindow);
+      shopWinR.position.set(w * 0.26, 1.7, d / 2 + 0.10); grp.add(shopWinR);
+      const shopDoor = new THREE.Mesh(new THREE.BoxGeometry(2.0, 2.5, 0.24), matDoor);
+      shopDoor.position.set(0, 1.5, d / 2 + 0.11); grp.add(shopDoor);
+      // Striped shop awning with front valance skirt
+      const awnMat = new THREE.MeshStandardMaterial({ color: awningCol, roughness: 0.65 });
+      const awning = new THREE.Mesh(new THREE.BoxGeometry(w * 0.88, 0.28, 2.1), awnMat);
+      awning.position.set(0, 3.32, d / 2 + 0.95); awning.rotation.x = 0.26; awning.castShadow = true; grp.add(awning);
+      const valance = new THREE.Mesh(new THREE.BoxGeometry(w * 0.88, 0.42, 0.14), matWhiteStripe);
+      valance.position.set(0, 2.96, d / 2 + 1.94); grp.add(valance);
+      // Sidewalk Café Umbrella Tables out front for restaurants & cafés!
+      if (hasPatio) {
+        [-w * 0.34, w * 0.34].forEach(px => {
+          const tbl = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.12, 10), matMarble);
+          tbl.position.set(px, 1.05, d / 2 + 2.8); grp.add(tbl);
+          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.12, 1.05, 6), matDarkMetal);
+          leg.position.set(px, 0.52, d / 2 + 2.8); grp.add(leg);
+          const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.7, 6), matDarkMetal);
+          pole.position.set(px, 1.5, d / 2 + 2.8); grp.add(pole);
+          const umb = new THREE.Mesh(new THREE.ConeGeometry(1.45, 0.72, 8), awnMat);
+          umb.position.set(px, 2.9, d / 2 + 2.8); umb.castShadow = true; grp.add(umb);
+        });
+      }
+      // Framed upper apartment windows with stone sills
+      const floors = Math.max(2, Math.floor((hBlock - 4.2) / 2.85));
+      const winGeo = new THREE.BoxGeometry(1.45, 1.55, 0.18);
+      const sillGeo = new THREE.BoxGeometry(1.75, 0.22, 0.32);
       for (let fl = 0; fl < floors; fl++) {
-        const wy = 4.6 + fl * 2.7;
-        [-w * 0.28, 0, w * 0.28].forEach(wx => {
+        const wy = 5.4 + fl * 2.8;
+        if (wy > hBlock - 1.1) break;
+        [-w * 0.30, 0, w * 0.30].forEach(wx => {
           const fw = new THREE.Mesh(winGeo, matWindow); fw.position.set(wx, wy, d / 2 + 0.06); grp.add(fw);
+          const fs = new THREE.Mesh(sillGeo, matStone); fs.position.set(wx, wy - 0.82, d / 2 + 0.12); grp.add(fs);
           const bw = new THREE.Mesh(winGeo, matWindow); bw.position.set(wx, wy, -d / 2 - 0.06); grp.add(bw);
         });
       }
@@ -785,57 +843,162 @@ window.HH.WORLD3D_GEO = (() => {
       addCollider(x, z, Math.max(w, d) * 0.54);
     }
 
-    function buildTrafficLight(x, z, baseY) {
-      const grp = new THREE.Group(); grp.position.set(x, baseY, z);
-      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 6.2, 8), matDarkMetal);
-      pole.position.y = 3.1; grp.add(pole);
-      const arm = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.16, 0.16), matDarkMetal);
-      arm.position.set(1.5, 6.0, 0); grp.add(arm);
-      const box = new THREE.Mesh(new THREE.BoxGeometry(0.6, 1.65, 0.55), matDarkMetal);
-      box.position.set(2.6, 5.4, 0); grp.add(box);
+    function buildTrafficLight(x, z, baseY, rotY = 0) {
+      const grp = new THREE.Group(); grp.position.set(x, baseY, z); grp.rotation.y = rotY;
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.19, 6.6, 8), matDarkMetal);
+      pole.position.y = 3.3; grp.add(pole);
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.18, 0.18), matDarkMetal);
+      arm.position.set(2.0, 6.4, 0); grp.add(arm);
+      const box = new THREE.Mesh(new THREE.BoxGeometry(0.65, 1.75, 0.58), matDarkMetal);
+      box.position.set(3.2, 5.7, 0); grp.add(box);
       const cols = ['#ef4444', '#facc15', '#22c55e'];
       cols.forEach((hex, idx) => {
-        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.18, 6, 6), new THREE.MeshBasicMaterial({ color: hex }));
-        bulb.position.set(2.6, 5.85 - idx * 0.45, 0.28); grp.add(bulb);
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.19, 6, 6), new THREE.MeshBasicMaterial({ color: hex }));
+        bulb.position.set(3.2, 6.18 - idx * 0.48, 0.30); grp.add(bulb);
       });
       scene.add(grp);
-      addCollider(x, z, 0.45);
+      addCollider(x, z, 0.42);
     }
 
-    function buildStreetLamp(x, z, baseY = null) {
+    function buildStreetLamp(x, z, baseY = null, doubleArm = false) {
       const grp = new THREE.Group(); grp.position.set(x, baseY !== null ? baseY : getHeight(x, z), z);
-      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.16, 5.4, 8), matDarkMetal);
-      pole.position.y = 2.7; pole.castShadow = true; grp.add(pole);
-      const arm = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.12, 0.12), matDarkMetal);
-      arm.position.set(0.55, 5.3, 0); grp.add(arm);
-      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.3, 8, 8), matLampBulb);
-      bulb.position.set(1.1, 5.15, 0); grp.add(bulb);
-      scene.add(grp); addCollider(x, z, 0.45);
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.32, 0.7, 8), matDarkMetal);
+      base.position.y = 0.35; grp.add(base);
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.16, 5.8, 8), matDarkMetal);
+      pole.position.y = 3.0; pole.castShadow = true; grp.add(pole);
+      const dirs = doubleArm ? [-1, 1] : [1];
+      dirs.forEach(dir => {
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.12, 0.12), matDarkMetal);
+        arm.position.set(dir * 0.6, 5.7, 0); grp.add(arm);
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.32, 8, 8), matLampBulb);
+        bulb.position.set(dir * 1.18, 5.5, 0); grp.add(bulb);
+      });
+      scene.add(grp); addCollider(x, z, 0.42);
     }
 
-    function buildCityCar(colorHex, baseY, loopWaypoints, startT, speed) {
-      const car = new THREE.Group();
-      const bodyMat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.35, metalness: 0.45 });
-      const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.9, 4.4), bodyMat);
-      chassis.position.y = 0.72; chassis.castShadow = true; car.add(chassis);
-      const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.85, 2.3), bodyMat);
-      cabin.position.set(0, 1.5, -0.15); cabin.castShadow = true; car.add(cabin);
-      const wind = new THREE.Mesh(new THREE.BoxGeometry(1.96, 0.62, 1.95), matWindow);
-      wind.position.set(0, 1.52, -0.15); car.add(wind);
-      const wheelGeo = new THREE.CylinderGeometry(0.42, 0.42, 0.32, 10);
-      wheelGeo.rotateZ(Math.PI / 2);
-      [[-1.12, 0.42, 1.35], [1.12, 0.42, 1.35], [-1.12, 0.42, -1.35], [1.12, 0.42, -1.35]].forEach(([wx, wy, wz]) => {
-        const w = new THREE.Mesh(wheelGeo, matDarkMetal); w.position.set(wx, wy, wz); car.add(w);
+    // Real City Street Furniture: Park Benches, Bus Stop Shelters, Fire Hydrants, Mailboxes & Sidewalk Planter Trees!
+    function buildParkBench(x, z, rotY, baseY) {
+      const grp = new THREE.Group(); grp.position.set(x, baseY, z); grp.rotation.y = rotY;
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.16, 0.78), matPlanks);
+      seat.position.set(0, 0.58, 0); grp.add(seat);
+      const back = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.62, 0.14), matPlanks);
+      back.position.set(0, 1.0, -0.34); back.rotation.x = -0.15; grp.add(back);
+      [-1.1, 1.1].forEach(lx => {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.58, 0.72), matDarkMetal);
+        leg.position.set(lx, 0.29, 0); grp.add(leg);
       });
+      scene.add(grp);
+    }
+
+    function buildBusStop(x, z, rotY, baseY) {
+      const grp = new THREE.Group(); grp.position.set(x, baseY, z); grp.rotation.y = rotY;
+      const roof = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.22, 2.2), matDarkMetal);
+      roof.position.set(0, 3.2, 0); roof.castShadow = true; grp.add(roof);
+      const glassMat = new THREE.MeshStandardMaterial({ color: '#bae6fd', transparent: true, opacity: 0.42, roughness: 0.12, metalness: 0.2 });
+      const backGlass = new THREE.Mesh(new THREE.BoxGeometry(4.8, 2.7, 0.12), glassMat);
+      backGlass.position.set(0, 1.75, -0.95); grp.add(backGlass);
+      [[-2.4, -0.95], [2.4, -0.95], [-2.4, 0.95], [2.4, 0.95]].forEach(([px, pz]) => {
+        const p = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 3.2, 6), matDarkMetal);
+        p.position.set(px, 1.6, pz); grp.add(p);
+      });
+      const bench = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.16, 0.65), matPlanks);
+      bench.position.set(0, 0.6, -0.45); grp.add(bench);
+      const signPole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 3.4, 6), matDarkMetal);
+      signPole.position.set(3.0, 1.7, 0.6); grp.add(signPole);
+      const signBoard = makeSignMesh('🚌 BUS', '#0284c7', '#facc15', 1.4, 0.85);
+      signBoard.position.set(3.0, 3.1, 0.6); grp.add(signBoard);
+      scene.add(grp);
+    }
+
+    function buildStreetProp(x, z, kind, baseY) {
+      if (kind === 'hydrant') {
+        const hMat = new THREE.MeshStandardMaterial({ color: '#dc2626', roughness: 0.4 });
+        const b = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.95, 8), hMat);
+        b.position.set(x, baseY + 0.48, z); scene.add(b);
+        const cap = new THREE.Mesh(new THREE.SphereGeometry(0.25, 8, 6), hMat);
+        cap.position.set(x, baseY + 0.98, z); scene.add(cap);
+      } else if (kind === 'mailbox') {
+        const mMat = new THREE.MeshStandardMaterial({ color: '#1d4ed8', roughness: 0.45 });
+        const b = new THREE.Mesh(new THREE.BoxGeometry(0.75, 1.25, 0.68), mMat);
+        b.position.set(x, baseY + 0.65, z); scene.add(b);
+        const top = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.75, 8), mMat);
+        top.rotation.z = Math.PI / 2; top.position.set(x, baseY + 1.28, z); scene.add(top);
+      } else if (kind === 'planter') {
+        const box = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.7, 2.8), matBrick);
+        box.position.set(x, baseY + 0.35, z); scene.add(box);
+        const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.32, 3.8, 7), matBark);
+        tr.position.set(x, baseY + 2.3, z); tr.castShadow = true; scene.add(tr);
+        const cr = new THREE.Mesh(new THREE.IcosahedronGeometry(2.1, 1), new THREE.MeshStandardMaterial({ color: '#22c55e', roughness: 0.85 }));
+        cr.position.set(x, baseY + 4.9, z); cr.castShadow = true; scene.add(cr);
+        addCollider(x, z, 1.25);
+      }
+    }
+
+    // Multi-Type 3D City Vehicles: Sedan, Yellow Taxi, City Bus, Police Cruiser & Hunter Ranger SUV!
+    function createVehicleMesh(colorHex, kind = 'sedan') {
+      const car = new THREE.Group();
+      const bodyMat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.32, metalness: 0.45 });
+      const wheelGeo = new THREE.CylinderGeometry(0.44, 0.44, 0.34, 10);
+      wheelGeo.rotateZ(Math.PI / 2);
       const hlMat = new THREE.MeshBasicMaterial({ color: '#fef08a' });
       const tlMat = new THREE.MeshBasicMaterial({ color: '#ef4444' });
-      [-0.72, 0.72].forEach(lx => {
-        const hl = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.22, 0.1), hlMat); hl.position.set(lx, 0.78, 2.22); car.add(hl);
-        const tl = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.22, 0.1), tlMat); tl.position.set(lx, 0.78, -2.22); car.add(tl);
-      });
-      car.position.y = baseY + 0.22;
+
+      if (kind === 'bus') {
+        const body = new THREE.Mesh(new THREE.BoxGeometry(2.7, 2.55, 8.4), bodyMat);
+        body.position.y = 1.65; body.castShadow = true; car.add(body);
+        const stripe = new THREE.Mesh(new THREE.BoxGeometry(2.76, 0.45, 8.44), matWhiteStripe);
+        stripe.position.y = 1.15; car.add(stripe);
+        const winStrip = new THREE.Mesh(new THREE.BoxGeometry(2.76, 0.95, 7.6), matWindow);
+        winStrip.position.y = 2.15; car.add(winStrip);
+        [[-1.38, 0.45, 2.7], [1.38, 0.45, 2.7], [-1.38, 0.45, -2.7], [1.38, 0.45, -2.7]].forEach(([wx, wy, wz]) => {
+          const w = new THREE.Mesh(wheelGeo, matDarkMetal); w.position.set(wx, wy, wz); car.add(w);
+        });
+        [-0.9, 0.9].forEach(lx => {
+          const hl = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.28, 0.12), hlMat); hl.position.set(lx, 0.95, 4.22); car.add(hl);
+          const tl = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.28, 0.12), tlMat); tl.position.set(lx, 0.95, -4.22); car.add(tl);
+        });
+      } else {
+        const isSuv = kind === 'suv';
+        const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.25, isSuv ? 1.05 : 0.9, isSuv ? 4.8 : 4.4), bodyMat);
+        chassis.position.y = isSuv ? 0.82 : 0.72; chassis.castShadow = true; car.add(chassis);
+        const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.96, isSuv ? 0.98 : 0.84, isSuv ? 3.2 : 2.3), bodyMat);
+        cabin.position.set(0, isSuv ? 1.75 : 1.5, isSuv ? -0.35 : -0.15); cabin.castShadow = true; car.add(cabin);
+        const wind = new THREE.Mesh(new THREE.BoxGeometry(2.02, 0.65, isSuv ? 2.75 : 1.95), matWindow);
+        wind.position.set(0, isSuv ? 1.78 : 1.52, isSuv ? -0.35 : -0.15); car.add(wind);
+        if (kind === 'taxi') {
+          const tSign = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.28, 0.35), new THREE.MeshBasicMaterial({ color: '#fef08a' }));
+          tSign.position.set(0, 2.08, -0.1); car.add(tSign);
+        } else if (kind === 'police') {
+          const lBarR = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.22, 0.3), new THREE.MeshBasicMaterial({ color: '#ef4444' }));
+          lBarR.position.set(-0.35, 2.06, -0.1); car.add(lBarR);
+          const lBarB = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.22, 0.3), new THREE.MeshBasicMaterial({ color: '#3b82f6' }));
+          lBarB.position.set(0.35, 2.06, -0.1); car.add(lBarB);
+        }
+        [[-1.14, 0.44, 1.38], [1.14, 0.44, 1.38], [-1.14, 0.44, -1.38], [1.14, 0.44, -1.38]].forEach(([wx, wy, wz]) => {
+          const w = new THREE.Mesh(wheelGeo, matDarkMetal); w.position.set(wx, wy, wz); car.add(w);
+        });
+        const zEnd = isSuv ? 2.42 : 2.22;
+        [-0.72, 0.72].forEach(lx => {
+          const hl = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.22, 0.1), hlMat); hl.position.set(lx, 0.80, zEnd); car.add(hl);
+          const tl = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.22, 0.1), tlMat); tl.position.set(lx, 0.80, -zEnd); car.add(tl);
+        });
+      }
+      return car;
+    }
+
+    function buildCityCar(colorHex, baseY, loopWaypoints, startT, speed, kind = 'sedan') {
+      const car = createVehicleMesh(colorHex, kind);
+      car.position.y = baseY + 0.24;
       scene.add(car);
-      cityCars.push({ mesh: car, pts: loopWaypoints, seg: startT, speed, baseY: baseY + 0.22 });
+      cityCars.push({ mesh: car, pts: loopWaypoints, seg: startT, speed, baseY: baseY + 0.24 });
+    }
+
+    function placeParkedCar(x, z, rotY, colorHex, baseY, kind = 'sedan') {
+      const car = createVehicleMesh(colorHex, kind);
+      car.position.set(x, baseY + 0.22, z);
+      car.rotation.y = rotY;
+      scene.add(car);
+      addCollider(x, z, kind === 'bus' ? 3.2 : 2.0);
     }
 
     // Floating 3D Neon Signboard Helper for Shops, Pawville Grand Zoo & Paw Palace Pet Store!
@@ -848,7 +1011,7 @@ window.HH.WORLD3D_GEO = (() => {
       ctx.strokeStyle = borderHex; ctx.lineWidth = 14;
       ctx.strokeRect(7, 7, 498, 130);
       ctx.fillStyle = '#ffffff';
-      ctx.font = '900 54px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.font = '900 50px -apple-system, BlinkMacSystemFont, sans-serif';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(text, 256, 74);
       const tx = new THREE.CanvasTexture(cv);
@@ -858,12 +1021,12 @@ window.HH.WORLD3D_GEO = (() => {
       );
     }
 
-    // Walkable Storefront Shop with Glowing Neon Sign & Collectible Snack Crate Out Front!
-    function buildNamedShop(x, z, w, d, hBlock, awningCol, signLabel, rotY, baseY) {
-      buildApartmentShop(x, z, w, d, hBlock, awningCol, rotY, baseY);
+    // Walkable Storefront Shop with Glowing Neon Sign, Sidewalk Patio & Collectible Snack Crate Out Front!
+    function buildNamedShop(x, z, w, d, hBlock, awningCol, signLabel, rotY, baseY, hasPatio = false) {
+      buildApartmentShop(x, z, w, d, hBlock, awningCol, rotY, baseY, hasPatio);
       const sign = makeSignMesh(signLabel, '#0f172a', awningCol, w * 0.92, 2.2);
       const fx = Math.sin(rotY), fz = Math.cos(rotY);
-      sign.position.set(x + fx * (d / 2 + 0.55), baseY + 4.35, z + fz * (d / 2 + 0.55));
+      sign.position.set(x + fx * (d / 2 + 0.55), baseY + 4.45, z + fz * (d / 2 + 0.55));
       sign.rotation.y = rotY;
       scene.add(sign);
 
@@ -882,75 +1045,122 @@ window.HH.WORLD3D_GEO = (() => {
       shopFoods.push({ x: tx, y: baseY + 0.65, z: tz, label: signLabel, mesh: treatGrp, cooldown: 0 });
     }
 
-    // Low Jumpable Rail Fence Helper for Zoo Enclosures & Pet Store Adoption Yard!
-    function buildFenceSegment(x1, z1, x2, z2, baseY, col = '#78522d', isMetal = false) {
+    // Real Tempered-Glass Zoo Exhibit Wall (Stone Base + Clear Viewing Glass + Steel Mullions!)
+    const matZooGlass = new THREE.MeshStandardMaterial({
+      color: '#d8f3ff', roughness: 0.08, metalness: 0.15, transparent: true, opacity: 0.32
+    });
+    function buildZooGlassWall(x1, z1, x2, z2, baseY) {
       const dx = x2 - x1, dz = z2 - z1, len = Math.hypot(dx, dz);
       if (len < 1) return;
       const midX = (x1 + x2) / 2, midZ = (z1 + z2) / 2;
       const ang = Math.atan2(dx, dz);
-      const mat = isMetal ? matDarkMetal : new THREE.MeshStandardMaterial({ color: col, roughness: 0.8 });
-      const rail1 = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.22, len), mat);
-      rail1.position.set(midX, baseY + 1.35, midZ); rail1.rotation.y = ang; scene.add(rail1);
-      const rail2 = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.20, len), mat);
-      rail2.position.set(midX, baseY + 0.68, midZ); rail2.rotation.y = ang; scene.add(rail2);
-      const posts = Math.max(2, Math.floor(len / 5.5));
+      const stoneWall = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.95, len), matStone);
+      stoneWall.position.set(midX, baseY + 0.48, midZ); stoneWall.rotation.y = ang; stoneWall.castShadow = true; scene.add(stoneWall);
+      const glass = new THREE.Mesh(new THREE.BoxGeometry(0.16, 2.05, len), matZooGlass);
+      glass.position.set(midX, baseY + 1.98, midZ); glass.rotation.y = ang; scene.add(glass);
+      const topRail = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.16, len), matDarkMetal);
+      topRail.position.set(midX, baseY + 3.04, midZ); topRail.rotation.y = ang; scene.add(topRail);
+      const posts = Math.max(2, Math.floor(len / 7.5));
+      for (let i = 0; i <= posts; i++) {
+        const f = i / posts;
+        const post = new THREE.Mesh(new THREE.BoxGeometry(0.32, 3.12, 0.32), matDarkMetal);
+        post.position.set(x1 + dx * f, baseY + 1.56, z1 + dz * f); scene.add(post);
+      }
+    }
+
+    // Low Jumpable Rail Fence Helper for Parks & Pet Store Picket Fencing!
+    function buildFenceSegment(x1, z1, x2, z2, baseY, col = '#f8fafc', isMetal = false) {
+      const dx = x2 - x1, dz = z2 - z1, len = Math.hypot(dx, dz);
+      if (len < 1) return;
+      const midX = (x1 + x2) / 2, midZ = (z1 + z2) / 2;
+      const ang = Math.atan2(dx, dz);
+      const mat = isMetal ? matDarkMetal : new THREE.MeshStandardMaterial({ color: col, roughness: 0.72 });
+      const rail1 = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.22, len), mat);
+      rail1.position.set(midX, baseY + 1.32, midZ); rail1.rotation.y = ang; scene.add(rail1);
+      const rail2 = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.20, len), mat);
+      rail2.position.set(midX, baseY + 0.65, midZ); rail2.rotation.y = ang; scene.add(rail2);
+      const posts = Math.max(2, Math.floor(len / 4.2));
       for (let i = 0; i <= posts; i++) {
         const f = i / posts;
         const px = x1 + dx * f, pz = z1 + dz * f;
-        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 1.75, 6), mat);
-        post.position.set(px, baseY + 0.88, pz); scene.add(post);
+        const post = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.65, 0.24), mat);
+        post.position.set(px, baseY + 0.82, pz); scene.add(post);
       }
     }
 
     CITIES.forEach(c => {
       const y = c.baseH;
       if (c.id === 'pawville') {
-        // --- 10× MASSIVE PAWVILLE METROPOLIS (440m × 380m = 167,200 m²!) ---
+        // --- 10× REALISTIC PAWVILLE METROPOLIS (440m × 380m) ---
+        // Raised concrete sidewalk plaza base
         const pad = new THREE.Mesh(new THREE.BoxGeometry(c.rx * 1.98, 0.24, c.rz * 1.98), matSidewalk);
         pad.position.set(c.x, y + 0.08, c.z); pad.receiveShadow = true; scene.add(pad);
 
-        // 4×4 Multi-Lane Paved Asphalt Avenue Grid (dx = -130, -45, +45, +130 | dz = -110, -35, +35, +110)
-        const aveXs = [-130, -45, 45, 130];
+        // STRICTLY DOWNTOWN 3×4 PAVED AVENUE GRID (dx <= +51 so ZERO roads or cars EVER cross the Zoo or Pet Store!)
+        // North-South Avenues: ox = -130 (West Ave), -45 (Main St), +45 (Zoo & Pet Blvd)
+        // East-West Avenues: oz = -110 (North Ave), -35 (Park Ave N), +35 (Park Ave S), +110 (South Ave) — ALL end cleanly at ox = +51!
+        const aveXs = [-130, -45, 45];
         const aveZs = [-110, -35, 35, 110];
+        const ewMin = -c.rx + 4, ewMax = 51.5;
+        const ewLen = ewMax - ewMin, ewMid = (ewMin + ewMax) / 2;
         aveZs.forEach(oz => {
-          const ave = new THREE.Mesh(new THREE.BoxGeometry(c.rx * 1.98, 0.12, 12.0), matAsphalt);
-          ave.position.set(c.x, y + 0.20, c.z + oz); ave.receiveShadow = true; scene.add(ave);
-          for (let lx = -c.rx + 12; lx <= c.rx - 12; lx += 12) {
-            if (aveXs.some(ax => Math.abs(lx - ax) < 8)) continue;
-            const dash = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.03, 0.32), matYellowLine);
+          const ave = new THREE.Mesh(new THREE.BoxGeometry(ewLen, 0.12, 13.0), matAsphalt);
+          ave.position.set(c.x + ewMid, y + 0.20, c.z + oz); ave.receiveShadow = true; scene.add(ave);
+          // Raised crisp concrete curbs cleanly broken at North-South avenue intersections!
+          const curbSpans = [[ewMin, -138], [-122, -53], [-37, 37]];
+          curbSpans.forEach(([x0, x1]) => {
+            const len = x1 - x0, mid = (x0 + x1) / 2;
+            [-6.8, 6.8].forEach(czOff => {
+              const curb = new THREE.Mesh(new THREE.BoxGeometry(len, 0.16, 0.55), matStone);
+              curb.position.set(c.x + mid, y + 0.23, c.z + oz + czOff); scene.add(curb);
+            });
+          });
+          for (let lx = ewMin + 10; lx <= ewMax - 10; lx += 11) {
+            if (aveXs.some(ax => Math.abs(lx - ax) < 8.5)) continue;
+            const dash = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.03, 0.34), matYellowLine);
             dash.position.set(c.x + lx, y + 0.27, c.z + oz); scene.add(dash);
           }
         });
         aveXs.forEach(ox => {
-          const ave = new THREE.Mesh(new THREE.BoxGeometry(12.0, 0.12, c.rz * 1.98), matAsphalt);
+          const ave = new THREE.Mesh(new THREE.BoxGeometry(13.0, 0.12, c.rz * 1.94), matAsphalt);
           ave.position.set(c.x + ox, y + 0.20, c.z); ave.receiveShadow = true; scene.add(ave);
-          for (let lz = -c.rz + 12; lz <= c.rz - 12; lz += 12) {
-            if (aveZs.some(az => Math.abs(lz - az) < 8)) continue;
-            const dash = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.03, 5.5), matYellowLine);
+          for (let lz = -c.rz + 14; lz <= c.rz - 14; lz += 11) {
+            if (aveZs.some(az => Math.abs(lz - az) < 8.5)) continue;
+            const dash = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.03, 5.2), matYellowLine);
             dash.position.set(c.x + ox, y + 0.27, c.z + lz); scene.add(dash);
           }
         });
 
-        // Traffic Lights & Zebra Crosswalks at Key Downtown Intersections!
-        [[-130, -35], [-45, -35], [45, -35], [-45, 35], [45, 35], [130, 35], [-45, -110], [45, 110]].forEach(([ix, iz]) => {
-          for (let k = -3; k <= 3; k++) {
-            const cwN = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.03, 2.5), matWhiteStripe);
-            cwN.position.set(c.x + ix + k * 1.5, y + 0.28, c.z + iz - 7.2); scene.add(cwN);
-            const cwS = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.03, 2.5), matWhiteStripe);
-            cwS.position.set(c.x + ix + k * 1.5, y + 0.28, c.z + iz + 7.2); scene.add(cwS);
-          }
-          buildTrafficLight(c.x + ix - 6.8, c.z + iz - 6.8, y + 0.18);
+        // Traffic Lights & 4-Way Zebra Crosswalks at ALL 12 Downtown Intersections!
+        aveXs.forEach(ix => {
+          aveZs.forEach(iz => {
+            for (let k = -3; k <= 3; k++) {
+              const cwN = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.03, 2.6), matWhiteStripe);
+              cwN.position.set(c.x + ix + k * 1.5, y + 0.28, c.z + iz - 7.8); scene.add(cwN);
+              const cwS = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.03, 2.6), matWhiteStripe);
+              cwS.position.set(c.x + ix + k * 1.5, y + 0.28, c.z + iz + 7.8); scene.add(cwS);
+              const cwW = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.03, 0.95), matWhiteStripe);
+              cwW.position.set(c.x + ix - 7.8, y + 0.28, c.z + iz + k * 1.5); scene.add(cwW);
+              if (ix < 40) {
+                const cwE = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.03, 0.95), matWhiteStripe);
+                cwE.position.set(c.x + ix + 7.8, y + 0.28, c.z + iz + k * 1.5); scene.add(cwE);
+              }
+            }
+            buildTrafficLight(c.x + ix - 7.4, c.z + iz - 7.4, y + 0.18, 0);
+            if (ix === -45 || ix === 45) buildTrafficLight(c.x + ix + 7.4, c.z + iz + 7.4, y + 0.18, Math.PI);
+          });
         });
 
-        // 1) GRAND CENTRAL PARK PLAZA (Center Block: dx -38..+38, dz -28..+28)
-        const parkLawn = new THREE.Mesh(new THREE.BoxGeometry(74, 0.14, 54), matParkGrass);
+        // 1) GRAND CENTRAL PARK PLAZA + PAWVILLE CITY HALL CLOCK TOWER (Center Block: dx -38..+38, dz -27..+27)
+        const parkLawn = new THREE.Mesh(new THREE.BoxGeometry(74, 0.14, 52), matParkGrass);
         parkLawn.position.set(c.x, y + 0.22, c.z); parkLawn.receiveShadow = true; scene.add(parkLawn);
-        const walk1 = new THREE.Mesh(new THREE.BoxGeometry(74, 0.16, 5.2), matMarble);
+        const walk1 = new THREE.Mesh(new THREE.BoxGeometry(74, 0.16, 5.4), matMarble);
         walk1.position.set(c.x, y + 0.23, c.z); scene.add(walk1);
-        const walk2 = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.16, 54), matMarble);
+        const walk2 = new THREE.Mesh(new THREE.BoxGeometry(5.4, 0.16, 52), matMarble);
         walk2.position.set(c.x, y + 0.23, c.z); scene.add(walk2);
 
-        const fg = new THREE.Group(); fg.position.set(c.x, y + 0.25, c.z);
+        // Grand Multi-Tier Central Park Fountain
+        const fg = new THREE.Group(); fg.position.set(c.x, y + 0.25, c.z + 6);
         const basin = new THREE.Mesh(new THREE.CylinderGeometry(5.8, 6.4, 1.2, 16), matMarble);
         basin.position.y = 0.6; basin.castShadow = true; fg.add(basin);
         const fw = new THREE.Mesh(new THREE.CylinderGeometry(5.2, 5.2, 0.15, 16), waterMat);
@@ -961,242 +1171,560 @@ window.HH.WORLD3D_GEO = (() => {
         tier2.position.y = 3.8; fg.add(tier2);
         const topJet = new THREE.Mesh(new THREE.SphereGeometry(0.85, 10, 10), matGold);
         topJet.position.y = 5.4; fg.add(topJet);
-        scene.add(fg); addCollider(c.x, c.z, 6.5);
+        scene.add(fg); addCollider(c.x, c.z + 6, 6.5);
 
-        [[-22, -16], [22, -16], [-22, 16], [22, 16], [-26, 0], [26, 0]].forEach(([bx, bz]) => {
+        // Iconic Pawville City Hall & Clock Tower overlooking Central Park!
+        {
+          const ch = new THREE.Group(); ch.position.set(c.x, y + 0.24, c.z - 15.5);
+          const steps = new THREE.Mesh(new THREE.BoxGeometry(24, 1.2, 13), matMarble);
+          steps.position.y = 0.6; ch.add(steps);
+          const hallBody = new THREE.Mesh(new THREE.BoxGeometry(21, 9.5, 10.5), matMarble);
+          hallBody.position.y = 5.8; hallBody.castShadow = true; hallBody.receiveShadow = true; ch.add(hallBody);
+          for (let col = -3; col <= 3; col++) {
+            const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.62, 8.8, 10), matMarble);
+            pil.position.set(col * 2.8, 5.4, 5.4); pil.castShadow = true; ch.add(pil);
+          }
+          const pediment = new THREE.Mesh(new THREE.ConeGeometry(14.5, 4.2, 4), matStone);
+          pediment.rotation.y = Math.PI / 4; pediment.scale.set(1.1, 1, 0.55); pediment.position.y = 12.6; ch.add(pediment);
+          const clockShaft = new THREE.Mesh(new THREE.BoxGeometry(5.6, 12.0, 5.6), matMarble);
+          clockShaft.position.y = 18.0; clockShaft.castShadow = true; ch.add(clockShaft);
+          const clockFace = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.9, 5.9, 16), new THREE.MeshBasicMaterial({ color: '#fef9c3' }));
+          clockFace.rotation.x = Math.PI / 2; clockFace.position.y = 20.5; ch.add(clockFace);
+          const clockRoof = new THREE.Mesh(new THREE.ConeGeometry(4.3, 6.2, 4), matGold);
+          clockRoof.rotation.y = Math.PI / 4; clockRoof.position.y = 27.0; ch.add(clockRoof);
+          const chSign = makeSignMesh('🏛️ PAWVILLE CITY HALL', '#1e293b', '#facc15', 14.5, 2.2);
+          chSign.position.set(0, 11.1, 5.7); ch.add(chSign);
+          scene.add(ch); addCollider(c.x, c.z - 15.5, 11.0);
+        }
+
+        // Central Park Shade Trees, Benches & Flowerbeds
+        [[-25, -16], [25, -16], [-25, 16], [25, 16], [-29, 0], [29, 0]].forEach(([bx, bz]) => {
           const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.58, 6.5, 7), matBark);
           trunk.position.set(c.x + bx, y + 3.4, c.z + bz); trunk.castShadow = true; scene.add(trunk);
           const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(3.8, 1), new THREE.MeshStandardMaterial({ color: '#22c55e', roughness: 0.85 }));
           crown.position.set(c.x + bx, y + 7.8, c.z + bz); crown.castShadow = true; scene.add(crown);
           addCollider(c.x + bx, c.z + bz, 0.9);
         });
+        [[-12, 14, 0], [12, 14, 0], [-14, 6, Math.PI / 2], [14, 6, -Math.PI / 2], [-18, -6, Math.PI], [18, -6, Math.PI]]
+          .forEach(([bx, bz, rot]) => buildParkBench(c.x + bx, c.z + bz, rot, y + 0.24));
 
-        // 2) 22 TOWERING GLASS & STEEL DOWNTOWN SKYSCRAPERS (22m–48m TALL!)
+        // 2) 26 TOWERING DOWNTOWN SKYSCRAPERS (26m–56m TALL!) WITH MULLIONS, BILLBOARDS & HELIPAD!
         const towers = [
-          [-18, -72, 16, 14, 44, 0, true],  [ 18, -72, 16, 14, 48, 1, true],
-          [-18, -148, 15, 14, 38, 2, true], [ 18, -148, 16, 14, 42, 3, true],
-          [-88, -72, 16, 15, 36, 1, true],  [-88, -148, 16, 15, 32, 0, true],
-          [-172, -72, 16, 14, 34, 3, true], [-172, -148, 15, 14, 28, 2, false],
-          [-172,  0,  16, 15, 40, 0, true], [-88,   -12, 15, 14, 35, 2, true],
-          [-172, 72,  16, 14, 30, 1, true], [-172, 148, 15, 14, 26, 3, false],
-          [-88,  148, 16, 14, 33, 0, true], [-18,  148, 16, 14, 36, 1, true],
-          [ 18,  148, 15, 14, 29, 2, true], [-185, -35, 14, 13, 25, 3, false],
-          [-185,  35, 14, 13, 27, 0, true], [ -55, -148, 14, 13, 30, 1, false],
-          [  0,  -150, 15, 14, 45, 0, true], [-115, -148, 14, 13, 29, 2, false],
-          [-115,  148, 14, 13, 28, 3, false], [ -55, 148, 14, 13, 31, 0, true]
+          [-22, -72, 17, 15, 48, 0, true, { text: '🏙️ PAW CORP', bg: '#0f172a', border: '#38bdf8' }, false],
+          [ 22, -72, 17, 15, 54, 1, false, { text: '📺 SKY NEWS', bg: '#1e1b4b', border: '#facc15' }, true],
+          [-22, -148, 16, 15, 40, 2, true, null, false],
+          [ 22, -148, 17, 15, 45, 3, true, { text: '🦁 ZOO LIVE!', bg: '#14532d', border: '#4ade80' }, false],
+          [-88, -72, 17, 15, 38, 1, true, null, false],
+          [-88, -148, 17, 15, 34, 0, true, null, false],
+          [-172, -72, 16, 15, 36, 3, true, { text: '⚡ MEGA BANK', bg: '#0f172a', border: '#eab308' }, false],
+          [-172, -148, 16, 14, 30, 2, false, null, false],
+          [-172,  0,  17, 16, 44, 0, true, null, false],
+          [-88,  -12, 16, 14, 38, 2, true, null, false],
+          [-172, 72,  16, 15, 33, 1, true, null, false],
+          [-172, 148, 16, 14, 28, 3, false, null, false],
+          [-88,  148, 17, 15, 35, 0, true, null, false],
+          [-22,  148, 17, 15, 40, 1, true, null, false],
+          [ 22,  148, 16, 15, 34, 2, true, null, false],
+          [-188, -35, 14, 14, 27, 3, false, null, false],
+          [-188,  35, 14, 14, 29, 0, true, null, false],
+          [-64, -148, 14, 14, 32, 1, false, null, false],
+          [  0, -150, 16, 15, 50, 0, true, null, false],
+          [-112, -148, 14, 14, 31, 2, false, null, false],
+          [-112,  148, 14, 14, 30, 3, false, null, false],
+          [-64,   148, 14, 14, 33, 0, true, null, false],
+          [  0,   148, 15, 14, 38, 3, true, null, false],
+          [-150, -12, 15, 14, 34, 1, true, null, false],
+          [-150,  14, 15, 14, 30, 2, false, null, false],
+          [ 22,  -12, 14, 14, 42, 0, false, null, false]
         ];
-        towers.forEach(([ox, oz, w, d, ht, mi, sp]) => buildSkyscraper(c.x + ox, c.z + oz, w, d, ht, mi, y + 0.18, sp));
-
-        // 3) BUSTLING SHOPPING DISTRICT — 14 COLORFUL NEON-SIGNED SHOPS + COLLECTIBLE TREATS!
-        const namedShops = [
-          [-88,   14, 13, 11, 13.5, '#ef4444', '🍕 PAW PIZZA',    0],
-          [-68,   14, 13, 11, 12.0, '#f59e0b', '🍔 BURGER BARN',  0],
-          [-108,  14, 13, 11, 12.5, '#ec4899', '🧁 SWEET BAKERY', 0],
-          [-88,   72, 13, 11, 13.0, '#06b6d4', '🍦 ICE CREAM',    Math.PI],
-          [-68,   72, 13, 11, 12.5, '#a855f7', '🧸 TOY WORLD',    Math.PI],
-          [-108,  72, 13, 11, 14.0, '#3b82f6', '🎮 ARCADE MART',  Math.PI],
-          [-18,   72, 13, 11, 12.5, '#10b981', '☕ BEAN CAFE',    Math.PI],
-          [  0,   72, 13, 11, 13.5, '#f97316', '🥩 MEAT MARKET',  Math.PI],
-          [ 18,   72, 13, 11, 12.0, '#0ea5e9', '🐟 FISH MARKET',  Math.PI],
-          [  0,  -72, 14, 11, 14.0, '#22c55e', '👟 GEAR SHOP',    0],
-          [-68,  -72, 13, 11, 13.0, '#eab308', '🏦 PAW BANK',     0],
-          [-108, -72, 13, 11, 12.5, '#8b5cf6', '🎸 MUSIC BOX',    0],
-          [-152,  72, 13, 11, 12.0, '#14b8a6', '🏥 VET CLINIC',   Math.PI],
-          [-152, -72, 13, 11, 12.5, '#f43f5e', '📚 BOOK DEN',     0]
-        ];
-        namedShops.forEach(([ox, oz, w, d, hb, col, label, rot]) =>
-          buildNamedShop(c.x + ox, c.z + oz, w, d, hb, col, label, rot, y + 0.18)
+        // Note: skip [22, -12] if inside Central Park — move it to Downtown North-West [-150, -148] instead!
+        towers[25] = [-150, -148, 15, 14, 36, 0, true, null, false];
+        towers.forEach(([ox, oz, w, d, ht, mi, sp, rSign, heli]) =>
+          buildSkyscraper(c.x + ox, c.z + oz, w, d, ht, mi, y + 0.18, sp, rSign, heli)
         );
 
-        // 4) 🦁 PAWVILLE GRAND ZOO (Northeast Quadrant: around ZOO_POS = 292, -145!)
+        // 3) BUSTLING DOWNTOWN SHOPPING DISTRICT — 16 REAL STOREFRONT SHOPS + PATIO TABLES + COLLECTIBLE TREATS!
+        const namedShops = [
+          [-88,   16, 14, 11, 13.5, '#ef4444', '🍕 PAW PIZZA',    0,       true],
+          [-68,   16, 14, 11, 12.5, '#f59e0b', '🍔 BURGER BARN',  0,       true],
+          [-108,  16, 14, 11, 13.0, '#ec4899', '🧁 SWEET BAKERY', 0,       true],
+          [-88,   72, 14, 11, 13.5, '#06b6d4', '🍦 ICE CREAM',    Math.PI, true],
+          [-68,   72, 14, 11, 12.5, '#a855f7', '🧸 TOY WORLD',    Math.PI, false],
+          [-108,  72, 14, 11, 14.0, '#3b82f6', '🎮 ARCADE MART',  Math.PI, false],
+          [-20,   72, 14, 11, 13.0, '#10b981', '☕ BEAN CAFE',    Math.PI, true],
+          [  0,   72, 14, 11, 13.5, '#f97316', '🥩 MEAT MARKET',  Math.PI, false],
+          [ 20,   72, 14, 11, 12.5, '#0ea5e9', '🐟 FISH MARKET',  Math.PI, false],
+          [  0,  -72, 14, 11, 14.0, '#22c55e', '👟 GEAR SHOP',    0,       false],
+          [-68,  -72, 14, 11, 13.0, '#eab308', '🏦 PAW BANK',     0,       false],
+          [-108, -72, 14, 11, 12.5, '#8b5cf6', '🎸 MUSIC BOX',    0,       false],
+          [-152,  72, 14, 11, 12.5, '#14b8a6', '🏥 VET CLINIC',   Math.PI, false],
+          [-152, -72, 14, 11, 13.0, '#f43f5e', '📚 BOOK DEN',     0,       false],
+          [-20,   92, 14, 11, 12.5, '#facc15', '🌮 TACO FIESTA',  0,       true],
+          [ 20,   92, 14, 11, 13.0, '#ec4899', '🍩 DONUT DEN',    0,       true]
+        ];
+        namedShops.forEach(([ox, oz, w, d, hb, col, label, rot, patio]) =>
+          buildNamedShop(c.x + ox, c.z + oz, w, d, hb, col, label, rot, y + 0.18, patio)
+        );
+
+        // Real City Street Furniture: Bus Stops, Streetlamps, Fire Hydrants, Mailboxes, Benches & Planter Trees!
+        [[-88, 28, 0], [0, 42, Math.PI], [-45 + 9.5, -6, Math.PI / 2], [45 + 9.5, -82, -Math.PI / 2], [45 + 9.5, 105, -Math.PI / 2]]
+          .forEach(([bx, bz, rot]) => buildBusStop(c.x + bx, c.z + bz, rot, y + 0.22));
+
+        [[-130, -72], [-130, 0], [-130, 72], [-45, -72], [-45, 0], [-45, 72], [-45, 145],
+         [45, -145], [45, -72], [45, 0], [45, 72], [45, 145], [-88, -35], [0, -35], [-88, 35], [0, 35]]
+          .forEach(([lx, lz], i) => buildStreetLamp(c.x + lx - 7.8, c.z + lz, y + 0.20, i % 2 === 0));
+
+        [[-54, 27, 'hydrant'], [-36, 43, 'mailbox'], [36, -27, 'hydrant'], [-120, 43, 'hydrant'],
+         [36, 43, 'mailbox'], [-54, -43, 'mailbox'], [-96, 43, 'planter'], [-78, 43, 'planter'],
+         [-16, 43, 'planter'], [16, 43, 'planter'], [-16, -43, 'planter'], [16, -43, 'planter'],
+         [35, -80, 'planter'], [35, 80, 'planter'], [-55, -80, 'planter'], [-55, 80, 'planter']]
+          .forEach(([px, pz, kind]) => buildStreetProp(c.x + px, c.z + pz, kind, y + 0.22));
+
+        // Curbed Visitor Drop-Off & Parking Strip along Zoo & Pet Blvd (x = c.x + 54 = 214, OUTSIDE Zoo & Pet Store!)
+        placeParkedCar(c.x + 55, ZOO_POS.z - 16, 0, '#0284c7', y, 'bus');
+        placeParkedCar(c.x + 55, ZOO_POS.z + 14, 0, '#facc15', y, 'taxi');
+        placeParkedCar(c.x + 55, ZOO_POS.z + 22, 0, '#ef4444', y, 'sedan');
+        placeParkedCar(c.x + 55, PETSTORE_POS.z - 8, 0, '#22c55e', y, 'sedan');
+        placeParkedCar(c.x + 55, PETSTORE_POS.z + 2, 0, '#a855f7', y, 'suv');
+
+        // 4) 🦁 PAWVILLE GRAND ZOO (Northeast Campus: x 220..364, z -208..-82 — ZERO CARS EVER!)
         {
           const zx = ZOO_POS.x, zz = ZOO_POS.z;
-          // Zoo Lush Park Ground & Stone Paths
-          const zooGround = new THREE.Mesh(new THREE.BoxGeometry(144, 0.16, 126), matParkGrass);
+          const zooW = 144, zooD = 126;
+          // Lush Zoo Park Grounds + Paved Stone Promenade & Central Fountain Circle
+          const zooGround = new THREE.Mesh(new THREE.BoxGeometry(zooW, 0.16, zooD), matParkGrass);
           zooGround.position.set(zx, y + 0.22, zz); zooGround.receiveShadow = true; scene.add(zooGround);
-          const zooPathX = new THREE.Mesh(new THREE.BoxGeometry(140, 0.18, 8.5), matStone);
-          zooPathX.position.set(zx, y + 0.24, zz); scene.add(zooPathX);
-          const zooPathZ = new THREE.Mesh(new THREE.BoxGeometry(8.5, 0.18, 122), matStone);
-          zooPathZ.position.set(zx, y + 0.24, zz); scene.add(zooPathZ);
+          const zooPathX = new THREE.Mesh(new THREE.BoxGeometry(zooW - 4, 0.18, 12.0), matStone);
+          zooPathX.position.set(zx, y + 0.25, zz); zooPathX.receiveShadow = true; scene.add(zooPathX);
+          const zooPathZ = new THREE.Mesh(new THREE.BoxGeometry(12.0, 0.18, zooD - 4), matStone);
+          zooPathZ.position.set(zx, y + 0.25, zz); zooPathZ.receiveShadow = true; scene.add(zooPathZ);
+          const plazaCircle = new THREE.Mesh(new THREE.CylinderGeometry(13.5, 13.8, 0.20, 20), matMarble);
+          plazaCircle.position.set(zx, y + 0.26, zz); plazaCircle.receiveShadow = true; scene.add(plazaCircle);
 
-          // Iconic Grand Arched "🦁 PAWVILLE ZOO" Entrance Gate (West & South Gates!)
-          const gateG = new THREE.Group(); gateG.position.set(zx - 68, y + 0.22, zz);
-          [-5.2, 5.2].forEach(gz => {
-            const pil = new THREE.Mesh(new THREE.BoxGeometry(2.2, 9.2, 2.2), matStone);
-            pil.position.set(0, 4.6, gz); pil.castShadow = true; gateG.add(pil);
-            const cap = new THREE.Mesh(new THREE.SphereGeometry(1.3, 8, 8), matGold);
-            cap.position.set(0, 9.6, gz); gateG.add(cap);
+          // Decorative Stone-and-Hedge Zoo Campus Perimeter Wall (with wide West Pedestrian Entrance!)
+          const matHedge = new THREE.MeshStandardMaterial({ color: '#15803d', roughness: 0.9 });
+          function addZooPerimeter(x1, z1, x2, z2) {
+            const dx = x2 - x1, dz = z2 - z1, len = Math.hypot(dx, dz);
+            const mx = (x1 + x2) / 2, mz = (z1 + z2) / 2, ang = Math.atan2(dx, dz);
+            const wall = new THREE.Mesh(new THREE.BoxGeometry(1.1, 2.2, len), matStone);
+            wall.position.set(mx, y + 1.3, mz); wall.rotation.y = ang; wall.castShadow = true; scene.add(wall);
+            const hedge = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.1, len), matHedge);
+            hedge.position.set(mx, y + 2.75, mz); hedge.rotation.y = ang; scene.add(hedge);
+          }
+          const xL = zx - zooW / 2, xR = zx + zooW / 2, zT = zz - zooD / 2, zB = zz + zooD / 2;
+          addZooPerimeter(xL, zT, xR, zT);
+          addZooPerimeter(xL, zB, xR, zB);
+          addZooPerimeter(xR, zT, xR, zB);
+          addZooPerimeter(xL, zT, xL, zz - 9.5);
+          addZooPerimeter(xL, zz + 9.5, xL, zB);
+
+          // Monumental Zoo Main Entrance Gate + Twin Ticket Booths + Zoo Map Kiosk + Overhead Pennants!
+          const gateG = new THREE.Group(); gateG.position.set(xL + 1.5, y + 0.22, zz);
+          [-8.2, 8.2].forEach(gz => {
+            const pil = new THREE.Mesh(new THREE.BoxGeometry(2.8, 10.5, 2.8), matStone);
+            pil.position.set(0, 5.25, gz); pil.castShadow = true; gateG.add(pil);
+            const ped = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.8, 3.4), matMarble);
+            ped.position.set(0, 10.8, gz); gateG.add(ped);
+            const statue = new THREE.Mesh(new THREE.DodecahedronGeometry(1.55, 0), matGold);
+            statue.position.set(0, 12.2, gz); gateG.add(statue);
+            // Striped Zoo Ticket Booth flanking each gate pillar!
+            const booth = new THREE.Mesh(new THREE.BoxGeometry(4.2, 3.8, 4.0), matPlanks);
+            booth.position.set(3.2, 1.9, gz > 0 ? gz + 3.2 : gz - 3.2); booth.castShadow = true; gateG.add(booth);
+            const bWin = new THREE.Mesh(new THREE.BoxGeometry(0.25, 1.6, 2.4), matWindow);
+            bWin.position.set(1.05, 2.3, gz > 0 ? gz + 3.2 : gz - 3.2); gateG.add(bWin);
+            const bRoof = new THREE.Mesh(new THREE.ConeGeometry(3.5, 2.0, 4), new THREE.MeshStandardMaterial({ color: '#16a34a', roughness: 0.7 }));
+            bRoof.rotation.y = Math.PI / 4; bRoof.position.set(3.2, 4.7, gz > 0 ? gz + 3.2 : gz - 3.2); gateG.add(bRoof);
           });
-          const archSign = makeSignMesh('🦁 PAWVILLE GRAND ZOO', '#14532d', '#facc15', 14.5, 3.2);
-          archSign.position.set(0, 8.8, 0); archSign.rotation.y = Math.PI / 2; gateG.add(archSign);
+          const archBeam = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.6, 18.8), matPlanks);
+          archBeam.position.set(0, 9.6, 0); gateG.add(archBeam);
+          const archSign = makeSignMesh('🦁 PAWVILLE GRAND ZOO 🦒', '#14532d', '#facc15', 18.0, 3.4);
+          archSign.position.set(-1.35, 9.8, 0); archSign.rotation.y = -Math.PI / 2; gateG.add(archSign);
+          const archSignBack = makeSignMesh('🦁 PAWVILLE GRAND ZOO 🦒', '#14532d', '#facc15', 18.0, 3.4);
+          archSignBack.position.set(1.35, 9.8, 0); archSignBack.rotation.y = Math.PI / 2; gateG.add(archSignBack);
+          const tktSign = makeSignMesh('🎟️ TICKETS', '#b45309', '#fef08a', 4.4, 1.1);
+          tktSign.position.set(1.1, 3.55, -11.4); tktSign.rotation.y = -Math.PI / 2; gateG.add(tktSign);
           scene.add(gateG);
 
-          // 6 Themed Fenced Zoo Enclosures (Savanna, Jungle, Polar Ice, Outback, Bamboo Panda, Reptile Pond!)
+          // Colorful Overhead Zoo Pennant Bunting Strings along the main promenade!
+          const flagCols = ['#ef4444', '#facc15', '#22c55e', '#38bdf8', '#f97316', '#ec4899'];
+          for (let s = 0; s < 5; s++) {
+            const fx = xL + 16 + s * 16;
+            const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 13.5, 4), matDarkMetal);
+            wire.rotation.x = Math.PI / 2; wire.position.set(fx, y + 6.6, zz); scene.add(wire);
+            for (let k = -5; k <= 5; k++) {
+              const flag = new THREE.Mesh(
+                new THREE.ConeGeometry(0.55, 1.05, 3),
+                new THREE.MeshStandardMaterial({ color: flagCols[(s + k + 12) % flagCols.length], roughness: 0.6 })
+              );
+              flag.rotation.x = Math.PI; flag.position.set(fx, y + 6.1, zz + k * 1.15); scene.add(flag);
+            }
+          }
+
+          // Central Zoo Fountain Plaza + Zoo Map Board + 🍿 Zoo Snacks Kiosk + Visitor Benches!
+          {
+            const zf = new THREE.Group(); zf.position.set(zx, y + 0.3, zz);
+            const zb = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.8, 1.0, 14), matStone);
+            zb.position.y = 0.5; zf.add(zb);
+            const zw = new THREE.Mesh(new THREE.CylinderGeometry(3.7, 3.7, 0.16, 14), waterMat);
+            zw.position.y = 0.96; zf.add(zw);
+            const zp = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.4, 3.2, 10), matMarble);
+            zp.position.y = 2.0; zf.add(zp);
+            const zGlobe = new THREE.Mesh(new THREE.SphereGeometry(1.25, 12, 10), matGold);
+            zGlobe.position.y = 4.2; zf.add(zGlobe);
+            scene.add(zf); addCollider(zx, zz, 4.8);
+
+            // Zoo Map Kiosk just inside main entrance
+            const mapStand = new THREE.Mesh(new THREE.BoxGeometry(0.4, 3.6, 5.2), matPlanks);
+            mapStand.position.set(xL + 14, y + 2.0, zz - 7.8); scene.add(mapStand);
+            const mapBoard = makeSignMesh('🗺️ ZOO MAP · 4 HABITATS', '#0f172a', '#4ade80', 4.8, 2.2);
+            mapBoard.position.set(xL + 14.3, y + 2.6, zz - 7.8); mapBoard.rotation.y = Math.PI / 2; scene.add(mapBoard);
+
+            // 🍿 Zoo Snacks & Souvenir Concession Stand
+            const snack = new THREE.Group(); snack.position.set(xL + 18, y + 0.25, zz + 8.5);
+            const sb = new THREE.Mesh(new THREE.BoxGeometry(6.2, 3.4, 4.2), new THREE.MeshStandardMaterial({ color: '#dc2626', roughness: 0.7 }));
+            sb.position.y = 1.7; sb.castShadow = true; snack.add(sb);
+            const sRoof = new THREE.Mesh(new THREE.ConeGeometry(4.8, 2.2, 4), matGold);
+            sRoof.rotation.y = Math.PI / 4; sRoof.position.y = 4.4; snack.add(sRoof);
+            const sSign = makeSignMesh('🍿 ZOO SNACKS', '#7f1d1d', '#facc15', 5.8, 1.3);
+            sSign.position.set(0, 3.4, -2.2); sSign.rotation.y = Math.PI; snack.add(sSign);
+            scene.add(snack); addCollider(xL + 18, zz + 8.5, 3.4);
+
+            [[-9, -9, Math.PI / 4], [9, -9, -Math.PI / 4], [-9, 9, Math.PI * 0.75], [9, 9, -Math.PI * 0.75]]
+              .forEach(([bx, bz, rot]) => buildParkBench(zx + bx, zz + bz, rot, y + 0.26));
+            [[-12, 0], [12, 0], [0, -12], [0, 12]].forEach(([lx, lz]) => buildStreetLamp(zx + lx, zz + lz, y + 0.24, true));
+          }
+
+          // 4 ULTRA-DETAILED TEMPERED-GLASS ZOO HABITAT EXHIBITS (NOT farm fences!)
           const habitats = [
-            { ox: -36, oz: -34, w: 50, d: 42, floorCol: '#d9a959', label: '🦁 SAVANNA' },
-            { ox:  36, oz: -34, w: 50, d: 42, floorCol: '#1b6e35', label: '🐯 JUNGLE' },
-            { ox: -36, oz:  34, w: 50, d: 42, floorCol: '#dbeafe', label: '🐧 POLAR' },
-            { ox:  36, oz:  34, w: 50, d: 42, floorCol: '#65a30d', label: '🐼 BAMBOO & OUTBACK' }
+            { ox: -36, oz: -34, w: 50, d: 42, floorCol: '#d9a959', label: '🦁 AFRICAN SAVANNA', kind: 'savanna', plaqueSide: 1 },
+            { ox:  36, oz: -34, w: 50, d: 42, floorCol: '#1b6e35', label: '🐯 EMERALD RAINFOREST', kind: 'jungle', plaqueSide: 1 },
+            { ox: -36, oz:  34, w: 50, d: 42, floorCol: '#dbeafe', label: '🐧 ARCTIC GLACIER', kind: 'polar', plaqueSide: -1 },
+            { ox:  36, oz:  34, w: 50, d: 42, floorCol: '#4d7c0f', label: '🐼 BAMBOO & OUTBACK', kind: 'bamboo', plaqueSide: -1 }
           ];
           habitats.forEach(hb => {
             const hx = zx + hb.ox, hz = zz + hb.oz;
+            const hw = hb.w / 2, hd = hb.d / 2;
             const hPad = new THREE.Mesh(
               new THREE.BoxGeometry(hb.w, 0.14, hb.d),
-              new THREE.MeshStandardMaterial({ color: hb.floorCol, roughness: 0.9 })
+              new THREE.MeshStandardMaterial({ color: hb.floorCol, roughness: 0.92 })
             );
-            hPad.position.set(hx, y + 0.25, hz); hPad.receiveShadow = true; scene.add(hPad);
-            // Low jumpable perimeter fences with small open viewing gate gaps!
-            const hw = hb.w / 2, hd = hb.d / 2;
-            buildFenceSegment(hx - hw, hz - hd, hx + hw, hz - hd, y + 0.22, '#78522d', false);
-            buildFenceSegment(hx - hw, hz + hd, hx - 4, hz + hd, y + 0.22, '#78522d', false);
-            buildFenceSegment(hx + 4, hz + hd, hx + hw, hz + hd, y + 0.22, '#78522d', false);
-            buildFenceSegment(hx - hw, hz - hd, hx - hw, hz + hd, y + 0.22, '#78522d', false);
-            buildFenceSegment(hx + hw, hz - hd, hx + hw, hz + hd, y + 0.22, '#78522d', false);
-            // Habitat label plaque
-            const plaque = makeSignMesh(hb.label, '#1e293b', '#4ade80', 9.2, 2.0);
-            plaque.position.set(hx, y + 3.2, hz + hd + 0.4); scene.add(plaque);
-            // Habitat centerpiece prop (Pond / Iceberg / Tree)
-            if (hb.label.includes('POLAR')) {
-              const berg = new THREE.Mesh(new THREE.DodecahedronGeometry(4.8, 0), matIce);
-              berg.position.set(hx, y + 3.2, hz); scene.add(berg);
+            hPad.position.set(hx, y + 0.26, hz); hPad.receiveShadow = true; scene.add(hPad);
+
+            // Real Zoo Tempered-Glass Viewing Walls with Wide Entry Opening Facing Central Promenade!
+            if (hb.plaqueSide > 0) {
+              buildZooGlassWall(hx - hw, hz - hd, hx + hw, hz - hd, y + 0.24);
+              buildZooGlassWall(hx - hw, hz + hd, hx - 5.5, hz + hd, y + 0.24);
+              buildZooGlassWall(hx + 5.5, hz + hd, hx + hw, hz + hd, y + 0.24);
             } else {
-              const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.65, 7.0, 7), matBark);
-              tr.position.set(hx - 10, y + 3.7, hz - 6); scene.add(tr);
-              const cr = new THREE.Mesh(new THREE.IcosahedronGeometry(4.2, 1), new THREE.MeshStandardMaterial({ color: '#16a34a', roughness: 0.85 }));
-              cr.position.set(hx - 10, y + 8.0, hz - 6); scene.add(cr);
-              const pond = new THREE.Mesh(new THREE.CylinderGeometry(6.5, 6.8, 0.25, 14), waterMat);
-              pond.position.set(hx + 10, y + 0.35, hz + 5); scene.add(pond);
+              buildZooGlassWall(hx - hw, hz + hd, hx + hw, hz + hd, y + 0.24);
+              buildZooGlassWall(hx - hw, hz - hd, hx - 5.5, hz - hd, y + 0.24);
+              buildZooGlassWall(hx + 5.5, hz - hd, hx + hw, hz - hd, y + 0.24);
+            }
+            buildZooGlassWall(hx - hw, hz - hd, hx - hw, hz + hd, y + 0.24);
+            buildZooGlassWall(hx + hw, hz - hd, hx + hw, hz + hd, y + 0.24);
+
+            // Wooden Visitor Observation Deck + Habitat Educational Plaque facing Central Walkway!
+            const deckZ = hz + hb.plaqueSide * (hd + 2.4);
+            const deck = new THREE.Mesh(new THREE.BoxGeometry(16, 0.32, 3.8), matPlanks);
+            deck.position.set(hx, y + 0.34, deckZ); deck.receiveShadow = true; scene.add(deck);
+            const plaque = makeSignMesh(hb.label, '#0f172a', '#4ade80', 11.5, 2.2);
+            plaque.position.set(hx, y + 3.8, hz + hb.plaqueSide * (hd + 0.4));
+            if (hb.plaqueSide < 0) plaque.rotation.y = Math.PI;
+            scene.add(plaque);
+
+            // Exhibit-Authentic Multi-Prop Scenery!
+            if (hb.kind === 'savanna') {
+              // Stepped Pride Rock Sandstone Outcrop!
+              const rockBase = new THREE.Mesh(new THREE.DodecahedronGeometry(6.8, 0), matSandstone);
+              rockBase.scale.set(1.5, 0.85, 1.1); rockBase.position.set(hx - 12, y + 3.2, hz - 8); rockBase.castShadow = true; scene.add(rockBase);
+              const rockLedge = new THREE.Mesh(new THREE.BoxGeometry(9.5, 1.6, 4.6), matSandstone);
+              rockLedge.position.set(hx - 8, y + 6.2, hz - 6); rockLedge.rotation.z = 0.14; rockLedge.castShadow = true; scene.add(rockLedge);
+              // Flat-Top African Acacia Trees
+              [[hx + 12, hz - 10], [hx - 14, hz + 9]].forEach(([ax, az]) => {
+                const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.62, 7.5, 7), matBark);
+                tr.position.set(ax, y + 3.9, az); tr.castShadow = true; scene.add(tr);
+                const canopy = new THREE.Mesh(new THREE.CylinderGeometry(5.6, 3.2, 1.6, 10), new THREE.MeshStandardMaterial({ color: '#4d7c0f', roughness: 0.88 }));
+                canopy.position.set(ax, y + 8.0, az); canopy.castShadow = true; scene.add(canopy);
+              });
+              // Savanna Watering Hole + Sun-Bleached Log
+              const pond = new THREE.Mesh(new THREE.CylinderGeometry(7.2, 7.6, 0.28, 16), waterMat);
+              pond.position.set(hx + 8, y + 0.36, hz + 7); scene.add(pond);
+              const log = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.78, 7.5, 8), matBark);
+              log.rotation.z = Math.PI / 2; log.rotation.y = 0.4; log.position.set(hx - 2, y + 0.85, hz + 9); scene.add(log);
+            } else if (hb.kind === 'jungle') {
+              // Stepped Rocky Waterfall cascading into a Turquoise Rainforest Pool!
+              const cliff = new THREE.Mesh(new THREE.DodecahedronGeometry(6.2, 0), matStone);
+              cliff.scale.set(1.3, 1.4, 1.0); cliff.position.set(hx + 12, y + 5.0, hz - 10); cliff.castShadow = true; scene.add(cliff);
+              const fallMat = new THREE.MeshStandardMaterial({ color: '#38bdf8', emissive: '#0284c7', emissiveIntensity: 0.35, transparent: true, opacity: 0.82, roughness: 0.14 });
+              const fall = new THREE.Mesh(new THREE.BoxGeometry(3.8, 8.8, 0.7), fallMat);
+              fall.position.set(hx + 10.5, y + 4.4, hz - 4.8); scene.add(fall);
+              const lagoon = new THREE.Mesh(new THREE.CylinderGeometry(7.8, 8.2, 0.32, 16), waterMat);
+              lagoon.position.set(hx + 9, y + 0.38, hz + 3.5); scene.add(lagoon);
+              // Multi-Tier Lush Rainforest Canopy Trees
+              [[hx - 14, hz - 9, 1.15], [hx - 12, hz + 8, 0.95], [hx + 14, hz + 10, 1.0]].forEach(([tx, tz, sc]) => {
+                const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.45 * sc, 0.7 * sc, 9.0 * sc, 7), matBark);
+                tr.position.set(tx, y + 4.6 * sc, tz); tr.castShadow = true; scene.add(tr);
+                const cr1 = new THREE.Mesh(new THREE.IcosahedronGeometry(4.6 * sc, 1), new THREE.MeshStandardMaterial({ color: '#15803d', roughness: 0.84 }));
+                cr1.position.set(tx, y + 9.4 * sc, tz); cr1.castShadow = true; scene.add(cr1);
+                const cr2 = new THREE.Mesh(new THREE.IcosahedronGeometry(3.3 * sc, 1), new THREE.MeshStandardMaterial({ color: '#22c55e', roughness: 0.84 }));
+                cr2.position.set(tx + 1.4, y + 11.2 * sc, tz - 1.0); scene.add(cr2);
+              });
+            } else if (hb.kind === 'polar') {
+              // Dramatic Sculpted Arctic Glacier Cliff & Ice Arch + Sunken Penguin Swimming Pool!
+              const glacier = new THREE.Mesh(new THREE.DodecahedronGeometry(6.5, 0), matIce);
+              glacier.scale.set(1.4, 1.25, 1.1); glacier.position.set(hx - 12, y + 4.8, hz + 8); glacier.castShadow = true; scene.add(glacier);
+              const spire = new THREE.Mesh(new THREE.ConeGeometry(4.2, 11.5, 6), matIce);
+              spire.position.set(hx - 16, y + 5.9, hz - 4); scene.add(spire);
+              const poolRim = new THREE.Mesh(new THREE.CylinderGeometry(9.6, 10.2, 0.55, 18), matRoofSnow);
+              poolRim.position.set(hx + 7, y + 0.45, hz + 2); scene.add(poolRim);
+              const icePool = new THREE.Mesh(new THREE.CylinderGeometry(8.6, 8.6, 0.42, 18), waterMat);
+              icePool.position.set(hx + 7, y + 0.58, hz + 2); scene.add(icePool);
+              // Floating Ice Floes inside the Penguin Pool!
+              [[hx + 5, hz], [hx + 10, hz + 4.5]].forEach(([fx, fz]) => {
+                const floe = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.4, 0.45, 7), matRoofSnow);
+                floe.position.set(fx, y + 0.72, fz); scene.add(floe);
+              });
+            } else {
+              // Bamboo Grove + Red Japanese Zen Shelter Pagoda + Koi Pond with Arched Bridge!
+              const bamMat = new THREE.MeshStandardMaterial({ color: '#4ade80', roughness: 0.65 });
+              for (let b = 0; b < 18; b++) {
+                const bx = hx - 18 + (b % 6) * 2.6 + (b % 2) * 0.8;
+                const bz = hz - 12 + Math.floor(b / 6) * 3.8;
+                const stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.28, 9.5 + (b % 3) * 2.0, 6), bamMat);
+                stalk.position.set(bx, y + 4.8, bz); stalk.castShadow = true; scene.add(stalk);
+              }
+              // Red Wooden Pagoda Shelter
+              const pag = new THREE.Group(); pag.position.set(hx + 12, y + 0.28, hz + 8);
+              const redW = new THREE.MeshStandardMaterial({ color: '#dc2626', roughness: 0.65 });
+              [[-3.2, -3.2], [3.2, -3.2], [-3.2, 3.2], [3.2, 3.2]].forEach(([px, pz]) => {
+                const p = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.35, 5.2, 8), redW);
+                p.position.set(px, 2.6, pz); pag.add(p);
+              });
+              const r1 = new THREE.Mesh(new THREE.ConeGeometry(6.8, 2.4, 4), matRoofSlate);
+              r1.rotation.y = Math.PI / 4; r1.position.y = 6.2; pag.add(r1);
+              const r2 = new THREE.Mesh(new THREE.ConeGeometry(4.4, 2.0, 4), matRoofRed);
+              r2.rotation.y = Math.PI / 4; r2.position.y = 8.0; pag.add(r2);
+              scene.add(pag);
+              // Koi Pond + Outback Red Rock
+              const koi = new THREE.Mesh(new THREE.CylinderGeometry(6.4, 6.8, 0.28, 14), waterMat);
+              koi.position.set(hx - 2, y + 0.38, hz + 7); scene.add(koi);
+              const outRock = new THREE.Mesh(new THREE.DodecahedronGeometry(4.5, 0), new THREE.MeshStandardMaterial({ color: '#b45309', roughness: 0.9 }));
+              outRock.scale.set(1.4, 0.85, 1.1); outRock.position.set(hx + 11, y + 2.2, hz - 9); scene.add(outRock);
             }
           });
         }
 
-        // 5) 🐾 PAW PALACE PET STORE & ADOPTION PARK (Southeast Quadrant: around PETSTORE_POS = 292, 66!)
+        // 5) 🐾 PAW PALACE PET STORE & AGILITY ADOPTION PARK (Southeast Campus — ZERO CARS EVER!)
         {
           const px = PETSTORE_POS.x, pz = PETSTORE_POS.z;
-          // Bright Flagship Pet Store Building
-          const petBldg = new THREE.Group(); petBldg.position.set(px, y + 0.20, pz - 28);
-          const wall = new THREE.Mesh(new THREE.BoxGeometry(36, 11.5, 18), new THREE.MeshStandardMaterial({ color: '#f97316', roughness: 0.72 }));
-          wall.position.y = 5.75; wall.castShadow = true; wall.receiveShadow = true; petBldg.add(wall);
-          const glass = new THREE.Mesh(new THREE.BoxGeometry(28, 4.8, 0.4), matWindow);
-          glass.position.set(0, 3.0, 9.1); petBldg.add(glass);
-          const awn = new THREE.Mesh(new THREE.BoxGeometry(34, 0.55, 4.2), new THREE.MeshStandardMaterial({ color: '#0ea5e9', roughness: 0.6 }));
-          awn.position.set(0, 6.2, 10.8); awn.rotation.x = 0.24; petBldg.add(awn);
-          const petSign = makeSignMesh('🐾 PAW PALACE PET STORE', '#0284c7', '#facc15', 22, 3.8);
-          petSign.position.set(0, 12.8, 9.2); petBldg.add(petSign);
-          // Giant Golden Rooftop Bone Emblem!
-          const boneBar = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 12, 8), matGold);
-          boneBar.rotation.z = Math.PI / 2; boneBar.position.set(0, 16.5, 0); petBldg.add(boneBar);
-          [[-6, 17.4], [-6, 15.6], [6, 17.4], [6, 15.6]].forEach(([bx, by]) => {
-            const kn = new THREE.Mesh(new THREE.SphereGeometry(1.5, 8, 8), matGold);
+          // Brick Entrance Courtyard & Walkways (no asphalt cutting through!)
+          const petPlaza = new THREE.Mesh(new THREE.BoxGeometry(106, 0.16, 102), matBrick);
+          petPlaza.position.set(px, y + 0.22, pz + 4); petPlaza.receiveShadow = true; scene.add(petPlaza);
+
+          // Boutique Flagship Pet Store Supercenter with Glowing Aquarium & Pet Supply Display Windows!
+          const petBldg = new THREE.Group(); petBldg.position.set(px, y + 0.24, pz - 28);
+          const wall = new THREE.Mesh(new THREE.BoxGeometry(40, 12.2, 19), new THREE.MeshStandardMaterial({ color: '#f97316', roughness: 0.68 }));
+          wall.position.y = 6.1; wall.castShadow = true; wall.receiveShadow = true; petBldg.add(wall);
+          const trim = new THREE.Mesh(new THREE.BoxGeometry(41.2, 1.1, 20.2), matMarble);
+          trim.position.y = 12.4; petBldg.add(trim);
+          // Huge Storefront Display Windows + Visible Interior Aquarium Tank & Colorful Pet Shelves!
+          const glassL = new THREE.Mesh(new THREE.BoxGeometry(12.5, 5.2, 0.45), matWindow);
+          glassL.position.set(-11.2, 3.2, 9.55); petBldg.add(glassL);
+          const aquaGlow = new THREE.Mesh(new THREE.BoxGeometry(11.6, 4.4, 0.2), new THREE.MeshBasicMaterial({ color: '#38bdf8' }));
+          aquaGlow.position.set(-11.2, 3.2, 9.35); petBldg.add(aquaGlow);
+          const glassR = new THREE.Mesh(new THREE.BoxGeometry(12.5, 5.2, 0.45), matWindow);
+          glassR.position.set(11.2, 3.2, 9.55); petBldg.add(glassR);
+          const shelfGlow = new THREE.Mesh(new THREE.BoxGeometry(11.6, 4.4, 0.2), new THREE.MeshBasicMaterial({ color: '#fde68a' }));
+          shelfGlow.position.set(11.2, 3.2, 9.35); petBldg.add(shelfGlow);
+          const petDoors = new THREE.Mesh(new THREE.BoxGeometry(5.6, 4.4, 0.5), matDoor);
+          petDoors.position.set(0, 2.4, 9.55); petBldg.add(petDoors);
+          const awn = new THREE.Mesh(new THREE.BoxGeometry(38, 0.55, 4.6), new THREE.MeshStandardMaterial({ color: '#0ea5e9', roughness: 0.55 }));
+          awn.position.set(0, 6.6, 11.4); awn.rotation.x = 0.22; awn.castShadow = true; petBldg.add(awn);
+          const petSign = makeSignMesh('🐾 PAW PALACE PET STORE 🦴', '#0284c7', '#facc15', 25, 4.0);
+          petSign.position.set(0, 14.2, 9.6); petBldg.add(petSign);
+          // Giant Golden Rooftop Bone + 3D Paw Emblem!
+          const boneBar = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 13.5, 8), matGold);
+          boneBar.rotation.z = Math.PI / 2; boneBar.position.set(0, 18.2, 0); petBldg.add(boneBar);
+          [[-6.8, 19.2], [-6.8, 17.2], [6.8, 19.2], [6.8, 17.2]].forEach(([bx, by]) => {
+            const kn = new THREE.Mesh(new THREE.SphereGeometry(1.65, 8, 8), matGold);
             kn.position.set(bx, by, 0); petBldg.add(kn);
           });
-          scene.add(petBldg); addCollider(px, pz - 28, 17.5);
+          scene.add(petBldg); addCollider(px, pz - 28, 19.5);
 
-          // Outdoor Fenced Pet Adoption & Play Yard right in front of the Pet Store!
+          // Outdoor Fenced Pet Adoption & Agility Play Park!
           const yardLawn = new THREE.Mesh(new THREE.BoxGeometry(92, 0.16, 56), matParkGrass);
-          yardLawn.position.set(px, y + 0.24, pz + 16); yardLawn.receiveShadow = true; scene.add(yardLawn);
-          buildFenceSegment(px - 46, pz - 12, px + 46, pz - 12, y + 0.22, '#f59e0b', false);
-          buildFenceSegment(px - 46, pz + 44, px - 6,  pz + 44, y + 0.22, '#f59e0b', false);
-          buildFenceSegment(px + 6,  pz + 44, px + 46, pz + 44, y + 0.22, '#f59e0b', false);
-          buildFenceSegment(px - 46, pz - 12, px - 46, pz + 44, y + 0.22, '#f59e0b', false);
-          buildFenceSegment(px + 46, pz - 12, px + 46, pz + 44, y + 0.22, '#f59e0b', false);
-          // Cute colorful pet playhouses inside the Adoption Yard!
-          [[-24, 14, '#ef4444'], [0, 22, '#38bdf8'], [24, 14, '#22c55e']].forEach(([hx, hz, hc]) => {
-            const dh = new THREE.Mesh(new THREE.BoxGeometry(4.2, 3.0, 3.8), new THREE.MeshStandardMaterial({ color: hc, roughness: 0.7 }));
-            dh.position.set(px + hx, y + 1.75, pz + hz); dh.castShadow = true; scene.add(dh);
-            const dr = new THREE.Mesh(new THREE.ConeGeometry(3.4, 2.2, 4), matGold);
-            dr.rotation.y = Math.PI / 4; dr.position.set(px + hx, y + 4.3, pz + hz); scene.add(dr);
+          yardLawn.position.set(px, y + 0.26, pz + 16); yardLawn.receiveShadow = true; scene.add(yardLawn);
+          buildFenceSegment(px - 46, pz - 12, px + 46, pz - 12, y + 0.24, '#f8fafc', false);
+          buildFenceSegment(px - 46, pz + 44, px - 8,  pz + 44, y + 0.24, '#f8fafc', false);
+          buildFenceSegment(px + 8,  pz + 44, px + 46, pz + 44, y + 0.24, '#f8fafc', false);
+          buildFenceSegment(px - 46, pz - 12, px - 46, pz + 44, y + 0.24, '#f8fafc', false);
+          buildFenceSegment(px + 46, pz - 12, px + 46, pz + 44, y + 0.24, '#f8fafc', false);
+          // Welcome Arch over Adoption Yard South Gate
+          const yardArch = makeSignMesh('🐶 ADOPTION & PLAY PARK 🐱', '#f59e0b', '#ffffff', 14.0, 2.2);
+          yardArch.position.set(px, y + 4.8, pz + 44); scene.add(yardArch);
+          [-7.5, 7.5].forEach(gx => {
+            const gp = new THREE.Mesh(new THREE.BoxGeometry(0.8, 5.2, 0.8), matWhiteStripe);
+            gp.position.set(px + gx, y + 2.8, pz + 44); scene.add(gp);
           });
+
+          // Pet Agility Course: Red/Blue Jump Hoops, Agility Tunnel, A-Frame Ramp, Cat Towers & Doghouses!
+          const hoopMat1 = new THREE.MeshStandardMaterial({ color: '#ef4444', roughness: 0.4 });
+          const hoopMat2 = new THREE.MeshStandardMaterial({ color: '#0ea5e9', roughness: 0.4 });
+          [[-12, 26, hoopMat1], [-12, 18, hoopMat2]].forEach(([hx, hz, hm]) => {
+            const ring = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.22, 8, 18), hm);
+            ring.position.set(px + hx, y + 2.2, pz + hz); scene.add(ring);
+            const stand = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.35, 0.6), matWhiteStripe);
+            stand.position.set(px + hx, y + 0.42, pz + hz); scene.add(stand);
+          });
+          // Yellow Pet Play Tunnel
+          const tunnel = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.45, 6.2, 12, 1, true), new THREE.MeshStandardMaterial({ color: '#facc15', roughness: 0.5, side: THREE.DoubleSide }));
+          tunnel.rotation.z = Math.PI / 2; tunnel.position.set(px + 12, y + 1.65, pz + 24); scene.add(tunnel);
+          // Multi-Tier Cat Climbing Tree
+          const catBase = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.4, 3.0), new THREE.MeshStandardMaterial({ color: '#a855f7', roughness: 0.85 }));
+          catBase.position.set(px + 28, y + 0.5, pz + 28); scene.add(catBase);
+          const catPost = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.35, 4.8, 8), matSandstone);
+          catPost.position.set(px + 28, y + 2.9, pz + 28); scene.add(catPost);
+          const catPerch = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.3, 0.35, 10), new THREE.MeshStandardMaterial({ color: '#ec4899', roughness: 0.8 }));
+          catPerch.position.set(px + 28, y + 5.3, pz + 28); scene.add(catPerch);
+          // Colorful Doghouses & Drinking Bowls
+          [[-28, 12, '#ef4444'], [0, 14, '#38bdf8'], [28, 12, '#22c55e']].forEach(([hx, hz, hc]) => {
+            const dh = new THREE.Mesh(new THREE.BoxGeometry(4.4, 3.2, 4.0), new THREE.MeshStandardMaterial({ color: hc, roughness: 0.7 }));
+            dh.position.set(px + hx, y + 1.85, pz + hz); dh.castShadow = true; scene.add(dh);
+            const dr = new THREE.Mesh(new THREE.ConeGeometry(3.6, 2.2, 4), matGold);
+            dr.rotation.y = Math.PI / 4; dr.position.set(px + hx, y + 4.4, pz + hz); scene.add(dr);
+            const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.8, 0.35, 10), new THREE.MeshStandardMaterial({ color: '#38bdf8', roughness: 0.3 }));
+            bowl.position.set(px + hx + 2.8, y + 0.45, pz + hz + 2.2); scene.add(bowl);
+          });
+          [[-36, 36], [36, 36]].forEach(([bx, bz]) => buildParkBench(px + bx, pz + bz, Math.PI, y + 0.28));
         }
 
         // 6) Suburban Houses lining the sunny Western & Southern Metropolis Perimeter
         [[-202, -110, Math.PI / 2], [-202, -35, Math.PI / 2], [-202, 35, Math.PI / 2], [-202, 110, Math.PI / 2],
-         [-130, 174, Math.PI], [-45, 174, Math.PI], [45, 174, Math.PI], [130, 174, Math.PI]]
+         [-130, 174, Math.PI], [-45, 174, Math.PI], [45, 174, Math.PI], [192, 174, Math.PI]]
           .forEach(([ox, oz, rot]) => buildHouse(c.x + ox, c.z + oz, 'brick', rot, 1.15, y + 0.18));
 
-        // 7) Streetlamps & Warm Metropolis Evening Lights
-        [[-45, -72], [45, -72], [-45, 0], [45, 0], [-45, 72], [45, 72], [-130, 0], [130, 0], [130, -72], [130, 72]]
-          .forEach(([lx, lz]) => buildStreetLamp(c.x + lx - 7.5, c.z + lz, y + 0.18));
-        [[-130, -35], [0, 0], [130, -105], [130, 66], [-45, 72], [45, -72]].forEach(([lx, lz]) => {
+        // 7) Warm Metropolis Evening Point Lights
+        [[-130, -35], [0, 0], [45, -105], [45, 66], [-45, 72], [45, -72], [132, -105], [132, 66]].forEach(([lx, lz]) => {
           const pt = new THREE.PointLight('#fbbf24', 0.28, 125, 1.3);
           pt.position.set(c.x + lx, y + 18, c.z + lz); scene.add(pt); cityLights.push(pt);
         });
 
-        // 8) 14 MOVING 3D CITY CARS, TAXIS & HUNTER RANGER TRUCKS cruising Pawville Metropolis!
-        const innerLoop = [
+        // 8) 14 MOVING 3D CITY VEHICLES (Buses, Yellow Taxis, Police Cruisers, Hunter SUVs & Sedans!)
+        // ALL strictly on Downtown Avenues (dx: -133..+48, dz: -113..+113) — GUARANTEED ZERO CARS IN ZOO OR PET STORE!
+        const parkLoop = [
           { x: c.x - 42, z: c.z - 32 }, { x: c.x + 42, z: c.z - 32 },
           { x: c.x + 42, z: c.z + 32 }, { x: c.x - 42, z: c.z + 32 }
         ];
-        const midLoop = [
+        const downtownMainLoop = [
           { x: c.x - 127, z: c.z - 107 }, { x: c.x + 48, z: c.z - 107 },
           { x: c.x + 48, z: c.z + 107 },  { x: c.x - 127, z: c.z + 107 }
         ];
-        const outerLoop = [
-          { x: c.x - 133, z: c.z + 113 }, { x: c.x + 133, z: c.z + 113 },
-          { x: c.x + 133, z: c.z - 113 }, { x: c.x - 133, z: c.z - 113 }
+        const westDistrictLoop = [
+          { x: c.x - 133, z: c.z + 38 }, { x: c.x - 48, z: c.z + 38 },
+          { x: c.x - 48, z: c.z - 38 },  { x: c.x - 133, z: c.z - 38 }
         ];
-        ['#ef4444', '#facc15', '#38bdf8', '#22c55e'].forEach((col, i) => buildCityCar(col, y, innerLoop, i * 0.95, 12.5 + i * 0.5));
-        ['#a855f7', '#f97316', '#facc15', '#0ea5e9', '#4d5d32'].forEach((col, i) => buildCityCar(col, y, midLoop, i * 0.78, 13.5 + i * 0.4));
-        ['#ef4444', '#facc15', '#10b981', '#6366f1', '#4d5d32'].forEach((col, i) => buildCityCar(col, y, outerLoop, i * 0.78, 14.5 + i * 0.4));
+        const southShopLoop = [
+          { x: c.x - 127, z: c.z + 32 }, { x: c.x + 42, z: c.z + 32 },
+          { x: c.x + 42, z: c.z + 113 }, { x: c.x - 127, z: c.z + 113 }
+        ];
+        [
+          ['#facc15', 'taxi'], ['#0284c7', 'bus'], ['#1e293b', 'police'], ['#ef4444', 'sedan']
+        ].forEach(([col, kind], i) => buildCityCar(col, y, parkLoop, i * 0.98, 12.2 + i * 0.5, kind));
+        [
+          ['#0ea5e9', 'bus'], ['#facc15', 'taxi'], ['#4d5d32', 'suv'], ['#f97316', 'sedan'], ['#1e293b', 'police']
+        ].forEach(([col, kind], i) => buildCityCar(col, y, downtownMainLoop, i * 0.78, 13.5 + i * 0.4, kind));
+        [
+          ['#a855f7', 'sedan'], ['#facc15', 'taxi'], ['#22c55e', 'suv']
+        ].forEach(([col, kind], i) => buildCityCar(col, y, westDistrictLoop, i * 1.25, 11.8 + i * 0.6, kind));
+        [
+          ['#ef4444', 'sedan'], ['#4d5d32', 'suv']
+        ].forEach(([col, kind], i) => buildCityCar(col, y, southShopLoop, i * 1.9, 12.8 + i * 0.5, kind));
       } else {
-        // --- EXPANDED FROSTPORT CITY & OASIS CITY (92m × 76m!) ---
+        // --- UPGRADED FROSTPORT CITY & OASIS CITY WITH REAL SHOPS, BENCHES & LOCAL TRAFFIC! ---
         const padMat = c.biome === 'desert' ? matSandstone : matSidewalk;
-        const pad = new THREE.Mesh(new THREE.BoxGeometry(c.rx * 1.9, 0.2, c.rz * 1.9), padMat);
+        const pad = new THREE.Mesh(new THREE.BoxGeometry(c.rx * 1.94, 0.22, c.rz * 1.94), padMat);
         pad.position.set(c.x, y + 0.06, c.z); pad.receiveShadow = true; scene.add(pad);
 
         const roadMat = c.biome === 'desert' ? matSandstone : matAsphalt;
-        const r1 = new THREE.Mesh(new THREE.BoxGeometry(c.rx * 1.92, 0.14, 9.0), roadMat);
+        const r1 = new THREE.Mesh(new THREE.BoxGeometry(c.rx * 1.94, 0.14, 10.5), roadMat);
         r1.position.set(c.x, y + 0.18, c.z); r1.receiveShadow = true; scene.add(r1);
-        const r2 = new THREE.Mesh(new THREE.BoxGeometry(9.0, 0.14, c.rz * 1.92), roadMat);
+        const r2 = new THREE.Mesh(new THREE.BoxGeometry(10.5, 0.14, c.rz * 1.94), roadMat);
         r2.position.set(c.x, y + 0.18, c.z); r2.receiveShadow = true; scene.add(r2);
 
         const style = c.biome === 'arctic' ? 'cabin' : 'adobe';
-        // Downtown mid-rise towers & shops around the crossroads
-        [[-16, -15, 0], [16, -15, 0], [-16, 15, Math.PI], [16, 15, Math.PI],
+        // Named Local Shops on the main corners!
+        if (c.biome === 'arctic') {
+          buildNamedShop(c.x - 18, c.z - 15, 11, 9.5, 11.0, '#38bdf8', '❄️ FROST BAKERY', 0, y + 0.18, false);
+          buildNamedShop(c.x + 18, c.z - 15, 11, 9.5, 11.5, '#0284c7', '🧊 ICE GEAR',     0, y + 0.18, false);
+        } else {
+          buildNamedShop(c.x - 18, c.z - 15, 11, 9.5, 11.0, '#f59e0b', '🐫 OASIS BAZAAR', 0, y + 0.18, true);
+          buildNamedShop(c.x + 18, c.z - 15, 11, 9.5, 11.5, '#ef4444', '🌴 SPICE MARKET', 0, y + 0.18, true);
+        }
+        [[-16, 15, Math.PI], [16, 15, Math.PI],
          [-31, -15, 0], [31, -15, 0], [-31, 15, Math.PI], [31, 15, Math.PI],
          [-16, -28, 0], [16, -28, 0], [-16, 28, Math.PI], [16, 28, Math.PI]]
           .forEach(([ox, oz, rot], idx) => {
-            if (idx < 4) {
-              buildSkyscraper(c.x + ox, c.z + oz, 9.5, 9.0, 14 + (idx % 2) * 5, c.biome === 'arctic' ? 0 : 3, y + 0.16, idx === 0);
+            if (idx < 2) {
+              buildSkyscraper(c.x + ox, c.z + oz, 10.5, 9.5, 18 + (idx % 2) * 5, c.biome === 'arctic' ? 0 : 3, y + 0.16, true);
             } else {
-              buildHouse(c.x + ox, c.z + oz, style, rot, 1.05 + (idx % 2) * 0.14, y + 0.16);
+              buildHouse(c.x + ox, c.z + oz, style, rot, 1.08 + (idx % 2) * 0.14, y + 0.16);
             }
           });
-        [[-7, -7], [7, -7], [-7, 7], [7, 7]].forEach(([lx, lz]) => buildStreetLamp(c.x + lx, c.z + lz, y + 0.16));
+        [[-7.5, -7.5], [7.5, -7.5], [-7.5, 7.5], [7.5, 7.5]].forEach(([lx, lz]) => buildStreetLamp(c.x + lx, c.z + lz, y + 0.16, true));
+        [[-10, 10, 0], [10, 10, 0]].forEach(([bx, bz, rot]) => buildParkBench(c.x + bx, c.z + bz, rot, y + 0.2));
+        placeParkedCar(c.x + 10, c.z + 24, Math.PI / 2, c.biome === 'arctic' ? '#38bdf8' : '#f59e0b', y, 'suv');
         const pt = new THREE.PointLight('#fbbf24', 0.22, 65, 1.4);
         pt.position.set(c.x, y + 10, c.z); scene.add(pt); cityLights.push(pt);
       }
     });
 
-    // 6. PLAYER'S COZY 3D ANIMAL DEN
+    // 6. PLAYER'S COZY 3D ANIMAL DEN WITH CAMPFIRE RING & HOME SIGNPOST!
     {
       const dg = new THREE.Group(); dg.position.set(DEN_POS.x, getHeight(DEN_POS.x, DEN_POS.z), DEN_POS.z);
-      const mound = new THREE.Mesh(new THREE.SphereGeometry(3.4, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), matStone);
-      mound.scale.set(1.2, 0.88, 1.1); mound.castShadow = true; dg.add(mound);
+      const mound = new THREE.Mesh(new THREE.SphereGeometry(3.8, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), matStone);
+      mound.scale.set(1.22, 0.9, 1.12); mound.castShadow = true; dg.add(mound);
       const mossCap = new THREE.Mesh(
-        new THREE.SphereGeometry(3.25, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.34),
+        new THREE.SphereGeometry(3.65, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.36),
         new THREE.MeshStandardMaterial({ color: '#3b8234', roughness: 0.95 })
       );
-      mossCap.scale.set(1.22, 0.9, 1.12); mossCap.position.y = 0.2; dg.add(mossCap);
-      const arch = new THREE.Mesh(new THREE.BoxGeometry(2.1, 2.0, 1.2), new THREE.MeshBasicMaterial({ color: '#111827' }));
-      arch.position.set(0, 1.0, 2.8); dg.add(arch);
-      const lantern = new THREE.Mesh(new THREE.SphereGeometry(0.32, 8, 8), matLampBulb);
-      lantern.position.set(1.5, 2.1, 3.2); dg.add(lantern);
-      scene.add(dg); addCollider(DEN_POS.x, DEN_POS.z, 3.4);
+      mossCap.scale.set(1.24, 0.92, 1.14); mossCap.position.y = 0.22; dg.add(mossCap);
+      const arch = new THREE.Mesh(new THREE.BoxGeometry(2.3, 2.2, 1.3), new THREE.MeshBasicMaterial({ color: '#111827' }));
+      arch.position.set(0, 1.1, 3.1); dg.add(arch);
+      const lantern = new THREE.Mesh(new THREE.SphereGeometry(0.36, 8, 8), matLampBulb);
+      lantern.position.set(1.7, 2.3, 3.5); dg.add(lantern);
+      // Warm Glowing Campfire Ring & Wooden Home Signpost!
+      const fireRing = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.28, 6, 10), matStone);
+      fireRing.rotation.x = Math.PI / 2; fireRing.position.set(-4.2, 0.22, 4.8); dg.add(fireRing);
+      const flame = new THREE.Mesh(new THREE.ConeGeometry(0.75, 1.45, 7), matLava);
+      flame.position.set(-4.2, 0.82, 4.8); dg.add(flame);
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 3.2, 6), matBark);
+      post.position.set(4.4, 1.6, 4.2); dg.add(post);
+      const denSign = makeSignMesh('🏠 HOME DEN', '#14532d', '#facc15', 3.8, 1.1);
+      denSign.position.set(4.4, 3.1, 4.2); dg.add(denSign);
+      scene.add(dg); addCollider(DEN_POS.x, DEN_POS.z, 3.8);
     }
 
     // 7. GROUND LANDMARKS + SAKURA TORII + BAMBOO ZEN GATE + VOLCANO LAVA POOLS + ARCTIC AURORA
-    // 7a. Jungle Ziggurat
+    // 7a. Jungle Ziggurat with Ceremonial Steps & Corner Emerald Braziers
     {
       const lm = LANDMARKS[0], tg = new THREE.Group(); tg.position.set(lm.x, getHeight(lm.x, lm.z), lm.z);
       const mossStone = new THREE.MeshStandardMaterial({ map: tex.stone, color: '#6b7d64', roughness: 0.92 });
+      const matEmGlow = new THREE.MeshStandardMaterial({ color: '#34d399', emissive: '#10b981', emissiveIntensity: 0.95 });
       for (let tier = 0; tier < 5; tier++) {
         const s = 28 - tier * 4.6;
         const m = new THREE.Mesh(new THREE.BoxGeometry(s, 3.0, s), mossStone);
         m.position.y = 1.5 + tier * 3.0; m.castShadow = true; tg.add(m);
       }
-      const crystal = new THREE.Mesh(new THREE.OctahedronGeometry(2.4, 0), new THREE.MeshStandardMaterial({ color: '#34d399', emissive: '#10b981', emissiveIntensity: 0.9 }));
-      crystal.position.y = 18.5; tg.add(crystal);
+      const stair = new THREE.Mesh(new THREE.BoxGeometry(6.5, 14.2, 16.5), mossStone);
+      stair.rotation.x = 0.65; stair.position.set(0, 6.2, 11.2); tg.add(stair);
+      [[-12.5, 12.5], [12.5, 12.5], [-12.5, -12.5], [12.5, -12.5]].forEach(([bx, bz]) => {
+        const br = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.2, 2.2, 8), matStone);
+        br.position.set(bx, 1.1, bz); tg.add(br);
+        const fl = new THREE.Mesh(new THREE.OctahedronGeometry(0.9, 0), matEmGlow);
+        fl.position.set(bx, 2.8, bz); tg.add(fl);
+      });
+      const crystal = new THREE.Mesh(new THREE.OctahedronGeometry(2.6, 0), matEmGlow);
+      crystal.position.y = 18.8; tg.add(crystal);
       scene.add(tg); addCollider(lm.x, lm.z, 14.5);
     }
 
@@ -1220,13 +1748,19 @@ window.HH.WORLD3D_GEO = (() => {
       scene.add(aurora);
     }
 
-    // 7c. Great Golden Pyramid
+    // 7c. Great Golden Pyramid with Twin Golden Obelisks & Temple Gateway
     {
       const lm = LANDMARKS[2], pg = new THREE.Group(); pg.position.set(lm.x, getHeight(lm.x, lm.z), lm.z);
       const pyr = new THREE.Mesh(new THREE.ConeGeometry(26, 32, 4), matSandstone);
       pyr.rotation.y = Math.PI / 4; pyr.position.y = 16; pyr.castShadow = true; pg.add(pyr);
       const cap = new THREE.Mesh(new THREE.ConeGeometry(5.0, 6.2, 4), matGold);
       cap.rotation.y = Math.PI / 4; cap.position.y = 29; pg.add(cap);
+      [-10, 10].forEach(ox => {
+        const ob = new THREE.Mesh(new THREE.BoxGeometry(2.4, 13.5, 2.4), matSandstone);
+        ob.position.set(ox, 6.75, 24); ob.castShadow = true; pg.add(ob);
+        const tip = new THREE.Mesh(new THREE.ConeGeometry(1.7, 3.2, 4), matGold);
+        tip.rotation.y = Math.PI / 4; tip.position.set(ox, 15.1, 24); pg.add(tip);
+      });
       scene.add(pg); addCollider(lm.x, lm.z, 18);
     }
 
@@ -1250,21 +1784,48 @@ window.HH.WORLD3D_GEO = (() => {
     // 7e. NEW BIOME LANDMARK: 💎 Grand Amethyst Crystal Citadel (Guarded by 👑 Crystal T-Rex Titan!)
     {
       const lm = LANDMARKS[3], cg = new THREE.Group(); cg.position.set(lm.x, getHeight(lm.x, lm.z), lm.z);
-      const matAmethyst = new THREE.MeshStandardMaterial({ color: '#a855f7', emissive: '#7c3aed', emissiveIntensity: 0.55, roughness: 0.18, metalness: 0.3 });
-      const matCyanCry = new THREE.MeshStandardMaterial({ color: '#22d3ee', emissive: '#06b6d4', emissiveIntensity: 0.65, roughness: 0.15, metalness: 0.35 });
-      const dais = new THREE.Mesh(new THREE.CylinderGeometry(22, 25, 2.2, 8), matStone);
-      dais.position.y = 1.1; cg.add(dais);
-      const mainCry = new THREE.Mesh(new THREE.OctahedronGeometry(9.5, 0), matCyanCry);
-      mainCry.scale.set(0.85, 2.6, 0.85); mainCry.position.y = 22; mainCry.castShadow = true; cg.add(mainCry);
+      const matAmethyst = new THREE.MeshStandardMaterial({ color: '#a855f7', emissive: '#7c3aed', emissiveIntensity: 0.62, roughness: 0.16, metalness: 0.35 });
+      const matCyanCry  = new THREE.MeshStandardMaterial({ color: '#22d3ee', emissive: '#06b6d4', emissiveIntensity: 0.70, roughness: 0.14, metalness: 0.38 });
+      const matPinkCry  = new THREE.MeshStandardMaterial({ color: '#f472b6', emissive: '#db2777', emissiveIntensity: 0.58, roughness: 0.18, metalness: 0.32 });
+      // Stepped Obsidian & Crystal Hexagonal Temple Platform
+      const dais1 = new THREE.Mesh(new THREE.CylinderGeometry(28, 32, 2.2, 8), matObsidian);
+      dais1.position.y = 1.1; dais1.receiveShadow = true; cg.add(dais1);
+      const dais2 = new THREE.Mesh(new THREE.CylinderGeometry(20, 23, 2.4, 8), matStone);
+      dais2.position.y = 3.2; dais2.receiveShadow = true; cg.add(dais2);
+      const runeRing = new THREE.Mesh(new THREE.TorusGeometry(17.5, 0.45, 8, 28), matCyanCry);
+      runeRing.rotation.x = Math.PI / 2; runeRing.position.y = 4.5; cg.add(runeRing);
+      // Giant Central Levitating Prism Obelisk + Halo Ring
+      const mainCry = new THREE.Mesh(new THREE.OctahedronGeometry(9.8, 0), matCyanCry);
+      mainCry.scale.set(0.82, 2.8, 0.82); mainCry.position.y = 26; mainCry.castShadow = true; cg.add(mainCry);
+      const halo = new THREE.Mesh(new THREE.TorusGeometry(11.5, 0.55, 8, 24), matAmethyst);
+      halo.rotation.x = Math.PI / 2.3; halo.position.y = 26; cg.add(halo);
+      // 8 Inner Arching Crystal Spires + 12 Outer Dramatic Crystal Geode Clusters framing the Citadel!
       for (let i = 0; i < 8; i++) {
         const a = (i / 8) * Math.PI * 2;
-        const sub = new THREE.Mesh(new THREE.ConeGeometry(3.4, 16 + (i % 3) * 6, 6), i % 2 ? matAmethyst : matCyanCry);
-        sub.position.set(Math.cos(a) * 14.5, 9, Math.sin(a) * 14.5); sub.rotation.z = Math.cos(a) * -0.18; sub.rotation.x = Math.sin(a) * 0.18;
-        cg.add(sub);
+        const sub = new THREE.Mesh(new THREE.ConeGeometry(3.8, 20 + (i % 3) * 6, 6), i % 2 ? matAmethyst : matCyanCry);
+        sub.position.set(Math.cos(a) * 15.5, 11.5, Math.sin(a) * 15.5); sub.rotation.z = Math.cos(a) * -0.20; sub.rotation.x = Math.sin(a) * 0.20;
+        sub.castShadow = true; cg.add(sub);
       }
-      const cLight = new THREE.PointLight('#22d3ee', 2.0, 95, 1.3);
-      cLight.position.set(0, 24, 0); cg.add(cLight);
-      scene.add(cg); addCollider(lm.x, lm.z, 16);
+      for (let i = 0; i < 16; i++) {
+        const a = (i / 16) * Math.PI * 2 + 0.12;
+        const rad = 36 + (i % 3) * 14;
+        const px = Math.cos(a) * rad, pz = Math.sin(a) * rad;
+        const baseRock = new THREE.Mesh(new THREE.DodecahedronGeometry(4.2 + (i % 3) * 1.4, 0), matObsidian);
+        baseRock.scale.set(1.2, 0.72, 1.1); baseRock.position.set(px, 1.8, pz); cg.add(baseRock);
+        for (let k = 0; k < 3; k++) {
+          const ka = a + (k - 1) * 0.85;
+          const shard = new THREE.Mesh(
+            new THREE.ConeGeometry(1.7 + (k % 2) * 0.6, 9.5 + ((i + k) % 4) * 3.8, 6),
+            k === 0 ? matCyanCry : k === 1 ? matAmethyst : matPinkCry
+          );
+          shard.position.set(px + Math.cos(ka) * 2.1, 5.2 + (k % 2) * 1.8, pz + Math.sin(ka) * 2.1);
+          shard.rotation.set(Math.sin(ka) * 0.28, ka, -Math.cos(ka) * 0.28);
+          cg.add(shard);
+        }
+      }
+      const cLight = new THREE.PointLight('#22d3ee', 2.4, 120, 1.25);
+      cLight.position.set(0, 28, 0); cg.add(cLight);
+      scene.add(cg); addCollider(lm.x, lm.z, 17);
     }
 
     // =========================================================================
@@ -2050,14 +2611,14 @@ window.HH.WORLD3D_GEO = (() => {
       hbIdx++;
     }
 
-    // 1) Pawville Metropolis Stealth Hiding Bushes (Central Park, Shopping Streets, Zoo & Pet Store!)
+    // 1) Pawville Metropolis Stealth Hiding Bushes (Central Park, Sidewalk Corners, Zoo Promenade & Pet Park — ZERO on roads!)
     const pc = CITIES[0];
     [
-      [-16, -12], [16, -12], [-16, 12], [16, 12], [0, -18], [0, 18], [-28, -14], [28, 14],
-      [-58, 0], [-98, -22], [-78, 48], [-118, 48], [-32, 54], [32, 54], [-32, -54], [32, -54],
-      [62, -102], [132, -62], [182, -105], [76, 62], [176, 52], [122, 118], [-148, 0], [-148, 98],
-      [-88, -118], [88, -18], [88, 18], [0, 118]
-    ].forEach(([ox, oz]) => placeHideBush(pc.x + ox, pc.z + oz, true, pc.baseH + 0.2));
+      [-20, -10], [20, -10], [-20, 14], [20, 14], [-31, -18], [31, -18], [-31, 18], [31, 18],
+      [-58, 0], [-98, -22], [-78, 52], [-118, 52], [-30, 56], [30, 56], [-30, -56], [30, -56],
+      [62, -135], [62, -75], [62, 70], [62, 128], [-148, 0], [-148, 96],
+      [-88, -124], [0, 124], [88, 152], [184, 152]
+    ].forEach(([ox, oz]) => placeHideBush(pc.x + ox, pc.z + oz, true, pc.baseH + 0.24));
 
     // 2) Nearby Stealth Bushes right around Player Den for instant hiding & ambush gameplay!
     [[-16, 10], [16, -14], [-22, -18], [26, 18], [-36, 4], [12, 30], [-14, -36], [34, -22]]
