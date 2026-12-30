@@ -527,6 +527,95 @@ window.HH.ANIMALS = (() => {
     }
   ];
 
+  // --- 50 BRAND-NEW PLAYABLE ARTICULATED 3D ANIMALS (TOTAL: 90 ANIMALS · 450 UNIQUE MOVES!) ---
+  (function append50NewPlayableAnimals() {
+    const mk = (id, name, icon, title, baseCoat, belly, earCol, hp, speed, atk, opts, mNames, mIcons, mCol) => {
+      const tag = opts.isBird
+        ? '🪽 TRUE FLIGHT · High Sky Kingdom'
+        : opts.isOceanOnly
+        ? '🌊 PURE OCEAN · 💦 Water Jet'
+        : opts.isAquatic
+        ? '🫧 AMPHIBIOUS · 💦 Water Jet'
+        : opts.canPounce
+        ? `⚡ POUNCE ${opts.pounceMax}m · Hold P`
+        : `🛡️ ${hp} HP TITAN`;
+      const d1 = Math.round(21 * atk), d2 = Math.round(35 * atk), d3 = Math.round(26 * atk), d4 = Math.round(28 * atk), d5 = Math.round(58 * atk);
+      PLAYABLE.push({
+        id, name, icon, title,
+        ...opts,
+        desc: `${title}! Unlock 5 unique survival moves and dominate the 5× 3D Wild World & 10× Pawville Metropolis!`,
+        baseCoat, belly, earCol,
+        stats: { hp, speed, atk },
+        perk: tag,
+        moves: [
+          { id: 'm1', key: 'Space', label: mNames[0], icon: mIcons[0], kind: 'melee', unlockLvl: 1, cd: 0.36, cost: 3,  dmg: d1, color: mCol[0], desc: `${name} primary strike!` },
+          { id: 'm2', key: 'Q',     label: mNames[1], icon: mIcons[1], kind: 'lunge', unlockLvl: 2, cd: 1.9,  cost: 9,  dmg: d2, color: mCol[1], desc: `${name} turbo ambush dash!` },
+          { id: 'm3', key: 'E',     label: mNames[2], icon: mIcons[2], kind: 'nova',  unlockLvl: 3, cd: 3.4,  cost: 12, dmg: d3, rad: 235, color: mCol[2], desc: `${name} shockwave burst!` },
+          { id: 'm4', key: 'R',     label: mNames[3], icon: mIcons[3], kind: 'spin',  unlockLvl: 4, cd: 4.4,  cost: 14, dmg: d4, color: mCol[3], desc: `${name} cyclone frenzy!` },
+          { id: 'm5', key: 'F',     label: mNames[4], icon: mIcons[4], kind: 'surge', unlockLvl: 5, cd: 8.2,  cost: 18, dmg: d5, color: mCol[4], desc: `${name} ultimate apex power!` }
+        ]
+      });
+    };
+
+    // 15 NEW AGILE POUNCERS (Total Pouncers: 30)
+    mk('panther',    'Black Panther',    '🐈‍⬛', 'Shadow Jungle Stalker',  '#1e293b', '#475569', '#0f172a', 124, 1.24, 1.24, { canPounce: true, pounceMax: 39 }, ['Shadow Claw','Night Pounce','Umbra Roar','Eclipse Spin','Phantom Apex'],       ['🐾','🌑','⚡','🌀','👑'], ['#6366f1','#a855f7','#818cf8','#c084fc','#facc15']);
+    mk('cougar',     'Mountain Cougar',  '🦁',  'Cliff Ambush Hunter',    '#c28b59', '#f5e1c8', '#78350f', 128, 1.22, 1.20, { canPounce: true, pounceMax: 38 }, ['Ridge Slash','Canyon Leap','Cliff Scream','Crag Whirl','Apex Stalker'],        ['🐾','🏔️','🔊','🌀','🔥'], ['#d97706','#f59e0b','#fbbf24','#ea580c','#facc15']);
+    mk('lynx',       'Arctic Lynx',      '🐱',  'Tufted Frost Stalker',   '#cbd5e1', '#f8fafc', '#64748b', 112, 1.22, 1.16, { canPounce: true, pounceMax: 35 }, ['Frost Swipe','Snow Ambush','Blizzard Howl','Ice Pirouette','Glacier Fang'],    ['❄️','🐾','🌨️','🌀','💎'], ['#38bdf8','#7dd3fc','#bae6fd','#0ea5e9','#67e8f9']);
+    mk('hyena',      'Spotted Hyena',    '🐺',  'Cackling Pack Crusher',  '#a16207', '#fde68a', '#451a03', 132, 1.18, 1.22, { canPounce: true, pounceMax: 31 }, ['Bone Crunch','Pack Rush','Maniac Cackle','Dust Devil','Alpha Cackle'],         ['🦷','💨','🔊','🌀','🔥'], ['#ca8a04','#eab308','#f59e0b','#b45309','#facc15']);
+    mk('coyote',     'Desert Coyote',    '🦊',  'Canyon Trickster Runner','#d97706', '#fef3c7', '#92400e', 108, 1.25, 1.12, { canPounce: true, pounceMax: 32 }, ['Sand Snap','Dune Dash','Mesa Howl','Mirage Spin','Canyon Spirit'],             ['🐾','🏜️','🌙','🌀','⚡'], ['#f59e0b','#fb923c','#fbbf24','#ea580c','#fde047']);
+    mk('jackal',     'Golden Jackal',    '🐕',  'Solar Dune Sprinter',    '#eab308', '#fef9c3', '#854d0e', 110, 1.24, 1.14, { canPounce: true, pounceMax: 33 }, ['Gold Fang','Sun Sprint','Desert Bark','Solar Whirl','Anubis Rush'],            ['✨','💨','☀️','🌀','👑'], ['#eab308','#facc15','#f59e0b','#fbbf24','#fef08a']);
+    mk('lemur',      'Ring-Tail Lemur',  '🐒',  'Acrobatic Tree Leaper',  '#94a3b8', '#f8fafc', '#1e293b', 100, 1.26, 1.06, { canPounce: true, pounceMax: 34 }, ['Tail Whip','Branch Vault','Ring Chatter','Canopy Twirl','King Julien'],        ['🐾','🌿','🔊','🌀','👑'], ['#94a3b8','#38bdf8','#a78bfa','#22c55e','#facc15']);
+    mk('monkey',     'Jungle Monkey',    '🐵',  'Canopy Parkour Ace',     '#92400e', '#fde68a', '#451a03', 106, 1.28, 1.10, { canPounce: true, pounceMax: 36 }, ['Vine Slap','Tree Swing','Coconut Bomb','Banana Spin','Jungle King'],           ['🍌','🌴','💥','🌀','👑'], ['#f59e0b','#22c55e','#eab308','#84cc16','#facc15']);
+    mk('chimpanzee', 'Alpha Chimp',      '🦍',  'Tactical Jungle Brawler','#3f3f46', '#d4d4d8', '#18181b', 142, 1.16, 1.24, { canPounce: true, pounceMax: 30 }, ['Power Knuckle','Branch Charge','Jungle Rally','Ape Tornado','Primate Fury'],   ['👊','💨','🔊','🌀','🔥'], ['#71717a','#f97316','#ef4444','#a855f7','#facc15']);
+    mk('ferret',     'Shadow Ferret',    '🦡',  'Tunnel Ninja Zipster',   '#78350f', '#fef3c7', '#292524',  98, 1.30, 1.08, { canPounce: true, pounceMax: 30 }, ['Quick Nip','Burrow Zip','Dook Shock','Slinky Spin','Turbo Weasel'],            ['⚡','💨','✨','🌀','🔥'], ['#a16207','#f59e0b','#38bdf8','#fb923c','#facc15']);
+    mk('meerkat',    'Desert Meerkat',   '🐿️',  'Lookout Burrow Scout',   '#d6a16b', '#fef3c7', '#573619',  94, 1.26, 1.06, { canPounce: true, pounceMax: 29 }, ['Sand Scratch','Tunnel Pop','Sentry Alarm','Mob Spin','Dune Watch'],            ['🐾','🏜️','🔔','🌀','☀️'], ['#d97706','#f59e0b','#fbbf24','#fb923c','#fde047']);
+    mk('squirrel',   'Acorn Squirrel',   '🐿️',  'Hyper Tree Glider',      '#b45309', '#ffedd5', '#78350f',  92, 1.32, 1.04, { canPounce: true, pounceMax: 33 }, ['Acorn Bonk','Tree Glide','Nut Barrage','Tail Cyclone','Hyper Acorn'],          ['🌰','💨','💥','🌀','⚡'], ['#ea580c','#f59e0b','#fbbf24','#f97316','#facc15']);
+    mk('bobcat',     'Forest Bobcat',    '🐱',  'Brush Ambush Predator',  '#b47b4a', '#fef3c7', '#5c3a21', 118, 1.21, 1.18, { canPounce: true, pounceMax: 35 }, ['Timber Claw','Bush Ambush','Wildcat Shriek','Brush Spin','Apex Bobcat'],       ['🐾','🌿','🔊','🌀','🔥'], ['#c2410c','#ea580c','#f59e0b','#d97706','#facc15']);
+    mk('caracal',    'Ear-Tuft Caracal', '🐆',  'Sky-High Leap Cat',      '#d98b52', '#fef3c7', '#18181b', 114, 1.26, 1.18, { canPounce: true, pounceMax: 39 }, ['Tuft Strike','Sky Leap','Savanna Hiss','Aero Twister','Jet Caracal'],          ['⚡','🚀','🔊','🌀','👑'], ['#f97316','#fb923c','#f59e0b','#eab308','#facc15']);
+    mk('wolverine',  'Iron Wolverine',   '🦡',  'Fearless Claw Bruiser',  '#3f2e21', '#d6b38c', '#1c1917', 148, 1.14, 1.28, { canPounce: true, pounceMax: 29 }, ['Adamant Slash','Berserk Charge','Feral Snarl','Razor Cyclone','Unstoppable'],  ['⚔️','💥','🔊','🌀','🔥'], ['#dc2626','#ef4444','#f97316','#b91c1c','#facc15']);
+
+    // 10 NEW TRUE FLYING SKY RULERS (Total Fliers: 18)
+    mk('raven',      'Midnight Raven',   '🐦‍⬛', 'Shadow Sky Scout',       '#18181b', '#3f3f46', '#09090b', 108, 1.26, 1.14, { isBird: true }, ['Shadow Peck','Night Dive','Caw Shockwave','Feather Vortex','Nevermore'],        ['🪶','🌑','🔊','🌀','💜'], ['#6366f1','#818cf8','#a855f7','#4f46e5','#c084fc']);
+    mk('flamingo',   'Coral Flamingo',   '🦩',  'Neon Lagoon Glider',     '#f472b6', '#fce7f3', '#db2777', 106, 1.22, 1.08, { isBird: true }, ['Coral Kick','Pink Swoop','Lagoon Wave','Plume Spin','Flamingo Flare'],          ['🦩','💨','🌊','🌀','✨'], ['#f472b6','#ec4899','#fb7185','#f43f5e','#fda4af']);
+    mk('peacock',    'Royal Peacock',    '🦚',  'Dazzling Fan Flier',     '#0d9488', '#2dd4bf', '#1d4ed8', 112, 1.20, 1.14, { isBird: true }, ['Plume Slash','Emerald Glide','Dazzle Flash','Prism Fan','Royal Radiance'],      ['🦚','✨','💫','🌀','👑'], ['#14b8a6','#38bdf8','#a855f7','#22c55e','#facc15']);
+    mk('pelican',    'Harbor Pelican',   '🦢',  'Mega-Pouch Sky Diver',   '#f1f5f9', '#ffffff', '#f59e0b', 126, 1.18, 1.14, { isBird: true }, ['Bill Scoop','Bay Dive','Tidal Splash','Harbor Gust','Gull Storm'],              ['🌊','💨','💦','🌀','⚡'], ['#38bdf8','#0ea5e9','#f59e0b','#7dd3fc','#facc15']);
+    mk('albatross',  'Ocean Albatross',  '🕊️',  'Endless Wind Soarer',    '#f8fafc', '#e2e8f0', '#334155', 118, 1.30, 1.12, { isBird: true }, ['Wing Slice','Jetstream Dive','Gale Boom','Tempest Roll','Sky Sovereign'],       ['🪽','💨','🌪️','🌀','⚡'], ['#38bdf8','#bae6fd','#60a5fa','#0ea5e9','#facc15']);
+    mk('condor',     'Canyon Condor',    '🦅',  'Colossal Peak Raptor',   '#27272a', '#d4d4d8', '#dc2626', 132, 1.24, 1.22, { isBird: true }, ['Titan Talon','Canyon Plunge','Peak Roar','Thermal Cyclone','Apex Condor'],      ['🦅','⚡','💥','🌀','🔥'], ['#ef4444','#f97316','#f59e0b','#dc2626','#facc15']);
+    mk('bat',        'Shadow Fruit Bat', '🦇',  'Sonar Night Flier',      '#312e81', '#6366f1', '#1e1b4b', 102, 1.30, 1.12, { isBird: true }, ['Fang Swoop','Night Blitz','Sonic Screech','Echo Vortex','Midnight Swarm'],      ['🦇','💨','🔊','🌀','💜'], ['#818cf8','#a855f7','#6366f1','#c084fc','#38bdf8']);
+    mk('griffin',    'Golden Griffin',   '🦁',  'Mythic Sky Monarch',     '#f59e0b', '#fef3c7', '#92400e', 148, 1.26, 1.28, { isBird: true }, ['Griffin Rend','Sun Dive','Golden Roar','Celestial Spin','Sky Emperor'],         ['👑','⚡','☀️','🌀','🔥'], ['#facc15','#f59e0b','#fb923c','#eab308','#fef08a']);
+    mk('hummingbird','Ruby Hummingbird', '🐦',  'Hyper-Speed Sky Dart',   '#10b981', '#f43f5e', '#047857',  88, 1.38, 1.08, { isBird: true }, ['Needle Dart','Mach Zip','Nectar Pulse','Blur Tornado','Hyper Hover'],           ['⚡','🚀','✨','🌀','💎'], ['#10b981','#f43f5e','#34d399','#fb7185','#facc15']);
+    mk('swan',       'Crystal Swan',     '🦢',  'Graceful Sky-Lake Bird', '#ffffff', '#e0f2fe', '#f97316', 114, 1.22, 1.10, { isBird: true }, ['Wing Buffet','Glide Charge','Crystal Song','Feather Waltz','Swan Radiance'],    ['🦢','✨','💎','🌀','☀️'], ['#e0f2fe','#38bdf8','#bae6fd','#818cf8','#facc15']);
+
+    // 12 NEW AQUATIC DIVERS & WATER SHOOTERS (7 Pure Ocean + 5 Amphibious · Total Aquatics: 22)
+    mk('bluewhale',  'Blue Whale',       '🐋',  'Colossal Ocean Titan',   '#1d4ed8', '#bfdbfe', '#1e3a8a', 230, 1.10, 1.34, { isAquatic: true, isOceanOnly: true }, ['Fluke Slam','Abyssal Breach','Sonar Boom','Ocean Maelstrom','Leviathan Song'], ['🐋','🌊','🔊','🌀','👑'], ['#2563eb','#38bdf8','#60a5fa','#1d4ed8','#67e8f9']);
+    mk('hammerhead', 'Hammerhead Shark', '🦈',  'Radar Ocean Predator',   '#475569', '#e2e8f0', '#334155', 165, 1.22, 1.30, { isAquatic: true, isOceanOnly: true }, ['Hammer Bash','Torpedo Bite','Electro Pulse','Shark Cyclone','Apex Hammer'],    ['🦈','⚡','💥','🌀','🔥'], ['#64748b','#38bdf8','#0ea5e9','#f97316','#facc15']);
+    mk('narwhal',    'Arctic Narwhal',   '🐳',  'Unicorn Horn Lancer',    '#3b82f6', '#e0f2fe', '#1e40af', 146, 1.24, 1.24, { isAquatic: true, isOceanOnly: true }, ['Tusk Lance','Frost Torpedo','Glacier Ring','Spiral Drill','Polar Crown'],      ['🦄','❄️','💎','🌀','⚡'], ['#38bdf8','#7dd3fc','#818cf8','#0ea5e9','#facc15']);
+    mk('swordfish',  'Turbo Swordfish',  '🐟',  'Mach-Speed Ocean Blade', '#0284c7', '#e0f2fe', '#0369a1', 124, 1.36, 1.24, { isAquatic: true, isOceanOnly: true }, ['Bill Thrust','Mach Spear','Riptide Burst','Blade Spin','Hydro Saber'],         ['⚔️','🚀','🌊','🌀','⚡'], ['#0ea5e9','#38bdf8','#22d3ee','#0284c7','#facc15']);
+    mk('squid',      'Giant Kraken Squid','🦑', 'Abyssal Tentacle Terror','#be123c', '#fda4af', '#881337', 150, 1.20, 1.24, { isAquatic: true, isOceanOnly: true }, ['Tentacle Lash','Jet Rocket','Blackout Ink','Kraken Vortex','Abyssal Wrath'],   ['🦑','💨','🌑','🌀','🔥'], ['#e11d48','#f43f5e','#a855f7','#be123c','#facc15']);
+    mk('jellyfish',  'Neon Jellyfish',   '🪼',  'Electric Reef Drifter',  '#ec4899', '#38bdf8', '#a855f7', 112, 1.16, 1.22, { isAquatic: true, isOceanOnly: true }, ['Volt Sting','Pulse Glide','Plasma Dome','Shock Bloom','Supernova Jelly'],      ['⚡','✨','💥','🌀','💜'], ['#ec4899','#38bdf8','#a855f7','#f472b6','#67e8f9']);
+    mk('seahorse',   'Royal Seahorse',   '🐠',  'Coral Reef Trickster',   '#f59e0b', '#fef08a', '#d97706', 102, 1.22, 1.10, { isAquatic: true, isOceanOnly: true }, ['Coral Snap','Bubble Dash','Reef Halo','Tide Twirl','Golden Current'],          ['🐠','🫧','✨','🌀','👑'], ['#f59e0b','#facc15','#38bdf8','#fb923c','#fde047']);
+    mk('seal',       'Harbor Seal',      '🦭',  'Acrobatic Splash Diver', '#64748b', '#e2e8f0', '#334155', 132, 1.18, 1.12, { isAquatic: true }, ['Flipper Slap','Slide Dash','Bark Wave','Aqua Barrel','Harbor Champ'],                           ['🦭','💨','🌊','🌀','✨'], ['#38bdf8','#94a3b8','#0ea5e9','#60a5fa','#facc15']);
+    mk('walrus',     'Tusked Walrus',    '🦭',  'Glacial Ivory Tank',     '#785a46', '#d6c1b0', '#443225', 178, 1.06, 1.26, { isAquatic: true }, ['Ivory Gore','Belly Slide','Iceberg Slam','Blubber Roll','Arctic Monarch'],                      ['🦷','❄️','💥','🌀','👑'], ['#92400e','#38bdf8','#7dd3fc','#d97706','#facc15']);
+    mk('frog',       'Poison Dart Frog', '🐸',  'Neon Toxic Hopper',      '#06b6d4', '#facc15', '#0e7490', 102, 1.28, 1.18, { isAquatic: true }, ['Tongue Whip','Spring Leap','Venom Splash','Lily Spin','Toxic Surge'],                           ['🐸','💦','☠️','🌀','⚡'], ['#06b6d4','#22c55e','#a855f7','#facc15','#34d399']);
+    mk('platypus',   'Cyber Platypus',   '🦫',  'Secret Agent Swimmer',   '#0d9488', '#f59e0b', '#115e59', 120, 1.22, 1.16, { isAquatic: true }, ['Bill Smack','Jet Swim','Electro Sense','Paddle Whirl','Agent P'],                               ['🕵️','💦','⚡','🌀','👑'], ['#14b8a6','#f59e0b','#38bdf8','#0d9488','#facc15']);
+    mk('beaver',     'Dam-Builder Beaver','🦫', 'River Timber Brawler',   '#854d0e', '#e7cfa6', '#451a03', 136, 1.14, 1.18, { isAquatic: true }, ['Tail Clap','Log Charge','Timber Quake','Dam Cyclone','River Architect'],                        ['🪵','🌊','💥','🌀','🔥'], ['#a16207','#d97706','#38bdf8','#b45309','#facc15']);
+
+    // 13 NEW COLOSSAL LAND TITANS, ARMORED BEASTS & FAVORITES (Total Titans & More: 20)
+    mk('buffalo',    'Thunder Buffalo',  '🐃',  'Horned Stampede Tank',   '#451a03', '#78350f', '#1c1917', 190, 1.08, 1.28, {}, ['Horn Ram','Thunder Stampede','Plains Quake','Bison Whirl','Herd Sovereign'],                     ['🐃','⚡','💥','🌀','👑'], ['#92400e','#f59e0b','#ef4444','#d97706','#facc15']);
+    mk('moose',      'Giant Moose',      '🫎',  'Colossal Antler King',   '#5c3a21', '#a68265', '#3b2414', 175, 1.12, 1.24, {}, ['Antler Sweep','Timber Charge','Tundra Stomp','Rack Cyclone','Northern King'],                    ['🫎','💨','❄️','🌀','👑'], ['#78350f','#d97706','#38bdf8','#b45309','#facc15']);
+    mk('camel',      'Desert Camel',     '🐪',  'Endurance Dune Titan',   '#d4a359', '#fef3c7', '#92400e', 160, 1.14, 1.14, {}, ['Sand Kick','Caravan Charge','Dune Storm','Hump Spin','Oasis King'],                              ['🐪','🏜️','🌪️','🌀','☀️'], ['#d97706','#f59e0b','#fbbf24','#ea580c','#fde047']);
+    mk('koala',      'Eucalyptus Koala', '🐨',  'Tree-Clinging Tank',     '#94a3b8', '#f1f5f9', '#64748b', 124, 1.08, 1.10, {}, ['Leaf Slap','Branch Drop','Sleepy Shock','Fuzzy Roll','Outback Chill'],                           ['🐨','🌿','💥','🌀','✨'], ['#94a3b8','#22c55e','#4ade80','#64748b','#facc15']);
+    mk('sloth',      'Chill Giant Sloth','🦥',  'Heavy-Hitting Megaclaw', '#78624f', '#e7dfd5', '#44362a', 156, 0.98, 1.26, {}, ['Mega Claw','Slow-Mo Crush','Zen Quake','Vine Swing','Ancient Sloth'],                            ['🦥','💥','🌿','🌀','👑'], ['#a16207','#22c55e','#f59e0b','#78716c','#facc15']);
+    mk('hedgehog',   'Spiky Hedgehog',   '🦔',  'Supersonic Spike Ball',  '#785a46', '#fde68a', '#3b2414', 112, 1.32, 1.16, {}, ['Quill Jab','Spin Dash','Spike Burst','Sonic Cyclone','Hyper Quills'],                            ['🦔','💨','⚡','🌀','🔥'], ['#38bdf8','#f59e0b','#eab308','#0ea5e9','#facc15']);
+    mk('porcupine',  'Quill Porcupine',  '🦔',  'Living Needle Fortress', '#44403c', '#d6d3d1', '#1c1917', 138, 1.08, 1.24, {}, ['Needle Swipe','Quill Charge','Thorn Nova','Barbed Spin','Iron Fortress'],                        ['🌵','💥','⚡','🌀','🔥'], ['#78716c','#f97316','#ef4444','#a8a29e','#facc15']);
+    mk('armadillo',  'Armored Armadillo','🛡️',  'Rolling Shell Tank',     '#a88b73', '#e7dccf', '#6b5344', 150, 1.16, 1.16, {}, ['Shell Bash','Bowling Roll','Plate Quake','Cannonball','Titanium Shell'],                         ['🛡️','💨','💥','🌀','⚡'], ['#94a3b8','#f59e0b','#eab308','#64748b','#facc15']);
+    mk('boar',       'Tusked Razor Boar','🐗',  'Relentless Forest Tank', '#6b3e26', '#c29b7a', '#3b1f10', 152, 1.16, 1.26, {}, ['Tusk Gore','Wild Stampede','Mud Quake','Bristle Spin','King Hog'],                               ['🐗','💨','💥','🌀','🔥'], ['#b45309','#ef4444','#f97316','#dc2626','#facc15']);
+    mk('llama',      'Mountain Llama',   '🦙',  'High-Peak Wool Brawler', '#f5f0e6', '#ffffff', '#d6c5b3', 134, 1.18, 1.14, {}, ['Wool Kick','Peak Prance','Sonic Spit','Alpaca Spin','Andes Legend'],                             ['🦙','💦','🔊','🌀','👑'], ['#e2e8f0','#38bdf8','#f59e0b','#a855f7','#facc15']);
+    mk('ostrich',    'Turbo Ostrich',    '🦤',  'Mach-Speed Desert Bird', '#1e293b', '#f8fafc', '#fda4af', 124, 1.36, 1.18, {}, ['Turbo Kick','Mach Sprint','Dust Boom','Feather Drift','Roadrunner'],                             ['⚡','💨','💥','🌀','🔥'], ['#f97316','#facc15','#ef4444','#38bdf8','#fde047']);
+    mk('chameleon',  'Neon Chameleon',   '🦎',  'Stealth Prism Lizard',   '#10b981', '#a7f3d0', '#047857', 108, 1.20, 1.16, {}, ['Tongue Snap','Prism Dash','Chroma Flash','Tail Whip','Ghost Reptile'],                           ['🦎','🌈','✨','🌀','💎'], ['#10b981','#a855f7','#38bdf8','#ec4899','#facc15']);
+    mk('trex',       'Crystal T-Rex',    '🦖',  'Apex Prehistoric Titan', '#059669', '#a7f3d0', '#065f46', 210, 1.12, 1.42, {}, ['Rex Crunch','Meteor Charge','Jurassic Roar','Tail Devastator','Extinction King'],                ['🦖','☄️','💥','🌀','👑'], ['#10b981','#f97316','#ef4444','#a855f7','#facc15']);
+  })();
+
   const COAT_TINTS = [
     { name: 'Natural',  body: null,      belly: null },
     { name: 'Golden',   body: '#f59e0b', belly: '#fef3c7' },
@@ -537,41 +626,65 @@ window.HH.ANIMALS = (() => {
     { name: 'Cyber',    body: '#0ea5e9', belly: '#e0f2fe' }
   ];
 
-  // Hostile & Wild NPC Animal Species per Biome (+ Mushroom, Bamboo, Floating Sky Kingdom & Underwater Ocean!)
+  // WILD ECOSYSTEM SPECIES — EVERY WILD ANIMAL IS EXPLICITLY 'prey' OR 'predator'!
+  // Predators are MUCH STRONGER (high HP, fierce damage, fast chase, bush ambush!) & actively hunt both Prey & Player!
   const WILD_SPECIES = {
-    croc:     { name: 'Swamp Croc',     biome: 'jungle',   col: '#15803d', belly: '#bbf7d0', hp: 58,  dmg: 14, spd: 120, xp: 32, r: 24, hostile: true,  shape: 'croc' },
-    viper:    { name: 'Jungle Viper',   biome: 'jungle',   col: '#84cc16', belly: '#ecfccb', hp: 40,  dmg: 12, spd: 150, xp: 24, r: 19, hostile: true,  shape: 'viper' },
-    boar:     { name: 'Wild Boar',      biome: 'jungle',   col: '#78350f', belly: '#d6d3d1', hp: 64,  dmg: 16, spd: 132, xp: 34, r: 24, hostile: true,  shape: 'boar' },
-    icewolf:  { name: 'Snow Wolf',      biome: 'arctic',   col: '#cbd5e1', belly: '#ffffff', hp: 54,  dmg: 14, spd: 156, xp: 32, r: 22, hostile: true,  shape: 'wolf' },
-    grizzly:  { name: 'Frost Grizzly',  biome: 'arctic',   col: '#475569', belly: '#cbd5e1', hp: 84,  dmg: 19, spd: 114, xp: 45, r: 28, hostile: true,  shape: 'bear' },
-    penguin:  { name: 'Rogue Penguin',  biome: 'arctic',   col: '#0f172a', belly: '#f8fafc', hp: 38,  dmg: 11, spd: 142, xp: 24, r: 19, hostile: true,  shape: 'penguin' },
-    scorpion: { name: 'Giant Scorpion', biome: 'desert',   col: '#b91c1c', belly: '#fca5a5', hp: 60,  dmg: 16, spd: 136, xp: 35, r: 23, hostile: true,  shape: 'scorpion' },
-    coyote:   { name: 'Desert Coyote',  biome: 'desert',   col: '#d97706', belly: '#fef3c7', hp: 48,  dmg: 13, spd: 160, xp: 28, r: 21, hostile: true,  shape: 'fox' },
-    komodo:   { name: 'Sand Komodo',    biome: 'desert',   col: '#a16207', belly: '#fde047', hp: 74,  dmg: 17, spd: 120, xp: 40, r: 26, hostile: true,  shape: 'croc' },
-    raccoon:  { name: 'Wild Raccoon',   biome: 'meadow',   col: '#52525b', belly: '#e4e4e7', hp: 42,  dmg: 11, spd: 138, xp: 24, r: 20, hostile: true,  shape: 'raccoon' },
-    bunny:    { name: 'Meadow Bunny',   biome: 'meadow',   col: '#f5f5f4', belly: '#ffffff', hp: 22,  dmg: 0,  spd: 124, xp: 14, r: 15, hostile: false, shape: 'bunny' },
-    sakura_fox:{ name: 'Sakura Kitsune',biome: 'sakura',   col: '#f472b6', belly: '#fff1f2', hp: 52,  dmg: 13, spd: 155, xp: 30, r: 21, hostile: true,  shape: 'fox' },
-    sakura_stag:{ name: 'Blossom Stag', biome: 'sakura',   col: '#a16207', belly: '#fef3c7', hp: 56,  dmg: 12, spd: 145, xp: 32, r: 23, hostile: false, shape: 'stag' },
-    lava_drake:{ name: 'Magma Komodo',  biome: 'volcano',  col: '#dc2626', belly: '#fb923c', hp: 82,  dmg: 20, spd: 135, xp: 44, r: 26, hostile: true,  shape: 'croc' },
-    ember_lion:{ name: 'Obsidian Lion', biome: 'volcano',  col: '#991b1b', belly: '#facc15', hp: 78,  dmg: 19, spd: 148, xp: 42, r: 25, hostile: true,  shape: 'lion' },
-    swamp_gator:{ name: 'Bog Alligator',biome: 'swamp',    col: '#166534', belly: '#86efac', hp: 70,  dmg: 17, spd: 124, xp: 38, r: 26, hostile: true,  shape: 'croc' },
-    spore_boar:{ name: 'Glowing Spore Boar', biome: 'mushroom', col: '#a855f7', belly: '#2dd4bf', hp: 66, dmg: 16, spd: 138, xp: 36, r: 24, hostile: true, shape: 'boar' },
-    glow_fox:  { name: 'Toadstool Fox', biome: 'mushroom', col: '#ec4899', belly: '#fef08a', hp: 50,  dmg: 13, spd: 158, xp: 30, r: 21, hostile: true,  shape: 'fox' },
-    bamboo_panda:{ name: 'Bamboo Panda',biome: 'bamboo',   col: '#18181b', belly: '#ffffff', hp: 78,  dmg: 15, spd: 122, xp: 38, r: 26, hostile: false, shape: 'bear' },
-    bamboo_tiger:{ name: 'Jade Tiger',  biome: 'bamboo',   col: '#ea580c', belly: '#fef3c7', hp: 72,  dmg: 18, spd: 154, xp: 40, r: 24, hostile: true,  shape: 'jaguar' },
-    // Underwater Creatures (Swim in 3D inside Deep River & Coral Ocean!)
-    reef_fish:  { name: 'Tropical Reef Fish', biome: 'ocean', col: '#f59e0b', belly: '#fef08a', hp: 24, dmg: 0,  spd: 135, xp: 16, r: 16, hostile: false, aquatic: true, shape: 'fish' },
-    jellyfish:  { name: 'Electric Jellyfish', biome: 'ocean', col: '#ec4899', belly: '#38bdf8', hp: 44, dmg: 15, spd: 86,  xp: 28, r: 20, hostile: true,  aquatic: true, shape: 'jellyfish' },
-    manta:      { name: 'Giant Manta Ray',    biome: 'ocean', col: '#0284c7', belly: '#e0f2fe', hp: 64, dmg: 12, spd: 145, xp: 34, r: 25, hostile: false, aquatic: true, shape: 'manta' },
-    wild_shark: { name: 'Reef Shark',         biome: 'ocean', col: '#64748b', belly: '#f1f5f9', hp: 86, dmg: 20, spd: 155, xp: 46, r: 27, hostile: true,  aquatic: true, shape: 'shark' },
-    sea_octopus:{ name: 'Deep Sea Octopus',   biome: 'ocean', col: '#7e22ce', belly: '#e9d5ff', hp: 74, dmg: 17, spd: 128, xp: 40, r: 24, hostile: true,  aquatic: true, shape: 'octopus' },
-    sky_hawk:  { name: 'Sky Guard Hawk',biome: 'sky',      col: '#38bdf8', belly: '#f8fafc', hp: 56,  dmg: 14, spd: 165, xp: 36, r: 22, hostile: true,  flying: true, shape: 'falcon' },
-    sky_owl:   { name: 'Cloud Owl',     biome: 'sky',      col: '#e0f2fe', belly: '#ffffff', hp: 46,  dmg: 0,  spd: 145, xp: 24, r: 20, hostile: false, flying: true, shape: 'owl' },
-    boss_jungle: { name: '👑 KING JUNGLE TIGER', biome: 'jungle', col: '#f97316', belly: '#fef3c7', hp: 230, dmg: 24, spd: 150, xp: 145, r: 38, hostile: true, boss: true, shape: 'cat' },
-    boss_arctic: { name: '👑 ARCTIC YETI BEAR',  biome: 'arctic', col: '#e0f2fe', belly: '#ffffff', hp: 270, dmg: 26, spd: 134, xp: 155, r: 42, hostile: true, boss: true, shape: 'bear' },
-    boss_desert: { name: '👑 SCORPION EMPEROR',  biome: 'desert', col: '#dc2626', belly: '#fde047', hp: 250, dmg: 25, spd: 145, xp: 150, r: 40, hostile: true, boss: true, shape: 'scorpion' },
-    boss_sky:    { name: '👑 SKY SOVEREIGN PHOENIX', biome: 'sky', col: '#f59e0b', belly: '#fef08a', hp: 260, dmg: 24, spd: 168, xp: 180, r: 40, hostile: true, boss: true, flying: true, shape: 'phoenix' },
-    boss_ocean:  { name: '👑 KRAKEN LEVIATHAN',  biome: 'ocean', col: '#7c3aed', belly: '#38bdf8', hp: 290, dmg: 26, spd: 148, xp: 190, r: 44, hostile: true, boss: true, aquatic: true, shape: 'octopus' }
+    // --- PREY SPECIES (Graze, roam, flee from Predators & Player, drop juicy Meat!) ---
+    bunny:         { name: 'Meadow Bunny',       role: 'prey',     biome: 'meadow',   col: '#f5f5f4', belly: '#ffffff', hp: 32,  dmg: 0,  spd: 145, xp: 18, r: 15, hostile: false, shape: 'bunny' },
+    meadow_deer:   { name: 'Meadow Deer',        role: 'prey',     biome: 'meadow',   col: '#c28b59', belly: '#fef3c7', hp: 58,  dmg: 0,  spd: 162, xp: 28, r: 21, hostile: false, shape: 'stag' },
+    zebra_prey:    { name: 'Plains Zebra',       role: 'prey',     biome: 'meadow',   col: '#f8fafc', belly: '#e2e8f0', hp: 72,  dmg: 0,  spd: 170, xp: 34, r: 23, hostile: false, shape: 'zebra' },
+    jungle_monkey: { name: 'Canopy Monkey',      role: 'prey',     biome: 'jungle',   col: '#92400e', belly: '#fde68a', hp: 50,  dmg: 0,  spd: 165, xp: 26, r: 18, hostile: false, shape: 'monkey' },
+    arctic_hare:   { name: 'Snow Hare',          role: 'prey',     biome: 'arctic',   col: '#f8fafc', belly: '#e0f2fe', hp: 38,  dmg: 0,  spd: 168, xp: 22, r: 16, hostile: false, shape: 'rabbit' },
+    penguin:       { name: 'Emperor Penguin',    role: 'prey',     biome: 'arctic',   col: '#0f172a', belly: '#f8fafc', hp: 54,  dmg: 0,  spd: 138, xp: 26, r: 19, hostile: false, shape: 'penguin' },
+    desert_camel:  { name: 'Dune Camel',         role: 'prey',     biome: 'desert',   col: '#d4a359', belly: '#fef3c7', hp: 82,  dmg: 0,  spd: 148, xp: 36, r: 25, hostile: false, shape: 'camel' },
+    meerkat_prey:  { name: 'Desert Meerkat',     role: 'prey',     biome: 'desert',   col: '#d6a16b', belly: '#fef3c7', hp: 34,  dmg: 0,  spd: 158, xp: 20, r: 15, hostile: false, shape: 'meerkat' },
+    sakura_stag:   { name: 'Blossom Stag',       role: 'prey',     biome: 'sakura',   col: '#a16207', belly: '#fef3c7', hp: 74,  dmg: 0,  spd: 162, xp: 34, r: 23, hostile: false, shape: 'stag' },
+    bamboo_panda:  { name: 'Bamboo Panda',       role: 'prey',     biome: 'bamboo',   col: '#f8fafc', belly: '#18181b', hp: 96,  dmg: 0,  spd: 130, xp: 40, r: 26, hostile: false, shape: 'panda' },
+    swamp_frog:    { name: 'Marsh Frog',         role: 'prey',     biome: 'swamp',    col: '#22c55e', belly: '#bbf7d0', hp: 38,  dmg: 0,  spd: 146, xp: 22, r: 16, hostile: false, shape: 'frog' },
+    mush_koala:    { name: 'Spore Koala',        role: 'prey',     biome: 'mushroom', col: '#a78bfa', belly: '#f5f3ff', hp: 58,  dmg: 0,  spd: 132, xp: 28, r: 19, hostile: false, shape: 'koala' },
+    crystal_hare:  { name: 'Amethyst Hare',      role: 'prey',     biome: 'crystal',  col: '#c084fc', belly: '#f5f3ff', hp: 52,  dmg: 0,  spd: 174, xp: 32, r: 17, hostile: false, shape: 'rabbit' },
+    crystal_elk:   { name: 'Prism Crystal Elk',  role: 'prey',     biome: 'crystal',  col: '#38bdf8', belly: '#e0f2fe', hp: 88,  dmg: 0,  spd: 165, xp: 42, r: 25, hostile: false, shape: 'moose' },
+    reef_fish:     { name: 'Tropical Reef Fish', role: 'prey',     biome: 'ocean',    col: '#f59e0b', belly: '#fef08a', hp: 30,  dmg: 0,  spd: 148, xp: 18, r: 16, hostile: false, aquatic: true, shape: 'fish' },
+    manta:         { name: 'Giant Manta Ray',    role: 'prey',     biome: 'ocean',    col: '#0284c7', belly: '#e0f2fe', hp: 78,  dmg: 0,  spd: 158, xp: 36, r: 25, hostile: false, aquatic: true, shape: 'manta' },
+    sky_owl:       { name: 'Cloud Owl',          role: 'prey',     biome: 'sky',      col: '#e0f2fe', belly: '#ffffff', hp: 58,  dmg: 0,  spd: 156, xp: 28, r: 20, hostile: false, flying: true, shape: 'owl' },
+    sky_swan:      { name: 'Celestial Swan',     role: 'prey',     biome: 'sky',      col: '#ffffff', belly: '#bae6fd', hp: 66,  dmg: 0,  spd: 160, xp: 32, r: 21, hostile: false, flying: true, shape: 'swan' },
+
+    // --- FIERCE PREDATOR SPECIES (MUCH STRONGER! Hunt Prey & Player + Ambush from Bushes!) ---
+    raccoon:       { name: 'Feral Raccoon',      role: 'predator', biome: 'meadow',   col: '#52525b', belly: '#e4e4e7', hp: 86,  dmg: 20, spd: 160, xp: 38, r: 20, hostile: true,  shape: 'raccoon' },
+    wild_cougar:   { name: 'Alpha Cougar',       role: 'predator', biome: 'meadow',   col: '#c28b59', belly: '#f5e1c8', hp: 130, dmg: 27, spd: 182, xp: 54, r: 24, hostile: true,  shape: 'cougar' },
+    croc:          { name: 'Apex Swamp Croc',    role: 'predator', biome: 'jungle',   col: '#15803d', belly: '#bbf7d0', hp: 135, dmg: 28, spd: 146, xp: 56, r: 25, hostile: true,  shape: 'croc' },
+    viper:         { name: 'Venom Viper',        role: 'predator', biome: 'jungle',   col: '#84cc16', belly: '#ecfccb', hp: 92,  dmg: 24, spd: 174, xp: 44, r: 20, hostile: true,  shape: 'viper' },
+    boar:          { name: 'Razor Tusk Boar',    role: 'predator', biome: 'jungle',   col: '#78350f', belly: '#d6d3d1', hp: 142, dmg: 29, spd: 158, xp: 56, r: 24, hostile: true,  shape: 'boar' },
+    wild_panther:  { name: 'Shadow Panther',     role: 'predator', biome: 'jungle',   col: '#1e293b', belly: '#475569', hp: 148, dmg: 31, spd: 188, xp: 62, r: 24, hostile: true,  shape: 'panther' },
+    icewolf:       { name: 'Dire Snow Wolf',     role: 'predator', biome: 'arctic',   col: '#cbd5e1', belly: '#ffffff', hp: 124, dmg: 26, spd: 182, xp: 52, r: 23, hostile: true,  shape: 'wolf' },
+    grizzly:       { name: 'Titan Frost Grizzly',role: 'predator', biome: 'arctic',   col: '#475569', belly: '#cbd5e1', hp: 185, dmg: 34, spd: 144, xp: 74, r: 29, hostile: true,  shape: 'bear' },
+    scorpion:      { name: 'Dread Scorpion',     role: 'predator', biome: 'desert',   col: '#b91c1c', belly: '#fca5a5', hp: 130, dmg: 29, spd: 162, xp: 56, r: 24, hostile: true,  shape: 'scorpion' },
+    coyote:        { name: 'Pack Coyote',        role: 'predator', biome: 'desert',   col: '#d97706', belly: '#fef3c7', hp: 108, dmg: 24, spd: 184, xp: 48, r: 21, hostile: true,  shape: 'fox' },
+    komodo:        { name: 'Apex Sand Komodo',   role: 'predator', biome: 'desert',   col: '#a16207', belly: '#fde047', hp: 155, dmg: 31, spd: 148, xp: 64, r: 26, hostile: true,  shape: 'croc' },
+    wild_hyena:    { name: 'Spotted Hyena',      role: 'predator', biome: 'desert',   col: '#a16207', belly: '#fde68a', hp: 126, dmg: 27, spd: 178, xp: 54, r: 22, hostile: true,  shape: 'hyena' },
+    sakura_fox:    { name: 'Sakura Kitsune',     role: 'predator', biome: 'sakura',   col: '#f472b6', belly: '#fff1f2', hp: 118, dmg: 25, spd: 182, xp: 52, r: 22, hostile: true,  shape: 'fox' },
+    lava_drake:    { name: 'Magma Komodo',       role: 'predator', biome: 'volcano',  col: '#dc2626', belly: '#fb923c', hp: 172, dmg: 35, spd: 160, xp: 72, r: 26, hostile: true,  shape: 'croc' },
+    ember_lion:    { name: 'Obsidian Lion',      role: 'predator', biome: 'volcano',  col: '#991b1b', belly: '#facc15', hp: 168, dmg: 34, spd: 175, xp: 70, r: 26, hostile: true,  shape: 'lion' },
+    swamp_gator:   { name: 'Colossal Bog Gator', role: 'predator', biome: 'swamp',    col: '#166534', belly: '#86efac', hp: 156, dmg: 31, spd: 148, xp: 64, r: 26, hostile: true,  shape: 'croc' },
+    spore_boar:    { name: 'Venom Spore Boar',   role: 'predator', biome: 'mushroom', col: '#a855f7', belly: '#2dd4bf', hp: 142, dmg: 29, spd: 162, xp: 58, r: 24, hostile: true,  shape: 'boar' },
+    glow_fox:      { name: 'Toadstool Stalker',  role: 'predator', biome: 'mushroom', col: '#ec4899', belly: '#fef08a', hp: 114, dmg: 25, spd: 182, xp: 50, r: 21, hostile: true,  shape: 'fox' },
+    bamboo_tiger:  { name: 'Jade Bengal Tiger',  role: 'predator', biome: 'bamboo',   col: '#ea580c', belly: '#fef3c7', hp: 164, dmg: 33, spd: 180, xp: 68, r: 26, hostile: true,  shape: 'tiger' },
+    crystal_wolf:  { name: 'Prism Crystal Wolf', role: 'predator', biome: 'crystal',  col: '#818cf8', belly: '#e0e7ff', hp: 152, dmg: 31, spd: 186, xp: 66, r: 24, hostile: true,  shape: 'wolf' },
+    crystal_drake: { name: 'Amethyst Canyon Rex',role: 'predator', biome: 'crystal',  col: '#9333ea', belly: '#38bdf8', hp: 192, dmg: 37, spd: 166, xp: 82, r: 28, hostile: true,  shape: 'trex' },
+    jellyfish:     { name: 'Volt Jellyfish',     role: 'predator', biome: 'ocean',    col: '#ec4899', belly: '#38bdf8', hp: 96,  dmg: 26, spd: 108, xp: 44, r: 20, hostile: true,  aquatic: true, shape: 'jellyfish' },
+    wild_shark:    { name: 'Apex Reef Shark',    role: 'predator', biome: 'ocean',    col: '#64748b', belly: '#f1f5f9', hp: 175, dmg: 35, spd: 180, xp: 74, r: 28, hostile: true,  aquatic: true, shape: 'shark' },
+    wild_hammer:   { name: 'Hammerhead Hunter',  role: 'predator', biome: 'ocean',    col: '#475569', belly: '#e2e8f0', hp: 182, dmg: 36, spd: 182, xp: 78, r: 28, hostile: true,  aquatic: true, shape: 'hammerhead' },
+    sea_octopus:   { name: 'Deep Sea Kraken',    role: 'predator', biome: 'ocean',    col: '#7e22ce', belly: '#e9d5ff', hp: 154, dmg: 31, spd: 152, xp: 66, r: 25, hostile: true,  aquatic: true, shape: 'octopus' },
+    sky_hawk:      { name: 'Sky Guard Hawk',     role: 'predator', biome: 'sky',      col: '#38bdf8', belly: '#f8fafc', hp: 122, dmg: 26, spd: 188, xp: 56, r: 22, hostile: true,  flying: true, shape: 'falcon' },
+    sky_griffin:   { name: 'Royal Sky Griffin',  role: 'predator', biome: 'sky',      col: '#f59e0b', belly: '#fef3c7', hp: 162, dmg: 32, spd: 184, xp: 72, r: 26, hostile: true,  flying: true, shape: 'griffin' },
+
+    // --- 6 COLOSSAL ALPHA BOSSES ---
+    boss_jungle:  { name: '👑 KING JUNGLE TIGER',    role: 'predator', biome: 'jungle',  col: '#f97316', belly: '#fef3c7', hp: 380, dmg: 42, spd: 172, xp: 195, r: 38, hostile: true, boss: true, shape: 'tiger' },
+    boss_arctic:  { name: '👑 ARCTIC YETI BEAR',     role: 'predator', biome: 'arctic',  col: '#e0f2fe', belly: '#ffffff', hp: 440, dmg: 45, spd: 156, xp: 210, r: 42, hostile: true, boss: true, shape: 'bear' },
+    boss_desert:  { name: '👑 SCORPION EMPEROR',     role: 'predator', biome: 'desert',  col: '#dc2626', belly: '#fde047', hp: 410, dmg: 44, spd: 166, xp: 200, r: 40, hostile: true, boss: true, shape: 'scorpion' },
+    boss_sky:     { name: '👑 SKY SOVEREIGN PHOENIX',role: 'predator', biome: 'sky',     col: '#f59e0b', belly: '#fef08a', hp: 430, dmg: 42, spd: 186, xp: 230, r: 40, hostile: true, boss: true, flying: true, shape: 'phoenix' },
+    boss_ocean:   { name: '👑 KRAKEN LEVIATHAN',     role: 'predator', biome: 'ocean',   col: '#7c3aed', belly: '#38bdf8', hp: 480, dmg: 46, spd: 168, xp: 245, r: 44, hostile: true, boss: true, aquatic: true, shape: 'octopus' },
+    boss_crystal: { name: '👑 CRYSTAL T-REX TITAN',  role: 'predator', biome: 'crystal', col: '#06b6d4', belly: '#c084fc', hp: 520, dmg: 50, spd: 170, xp: 270, r: 45, hostile: true, boss: true, shape: 'trex' }
   };
 
   // =========================================================================
@@ -641,18 +754,38 @@ window.HH.ANIMALS = (() => {
       ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(-12, -28 + wag * 0.4, 5, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Bird / Sky Drake Flapping 3D Wings!
-    const isBirdDraw = ['eagle', 'owl', 'toucan', 'falcon', 'phoenix', 'hawk', 'parrot', 'dragon'].includes(speciesId);
+    // Bird / Sky Drake / Griffin / Bat Flapping 3D Wings!
+    const isBirdDraw = ['eagle', 'owl', 'toucan', 'falcon', 'phoenix', 'hawk', 'parrot', 'dragon',
+      'raven', 'flamingo', 'peacock', 'pelican', 'albatross', 'condor', 'bat', 'griffin', 'hummingbird', 'swan'].includes(speciesId);
     if (isBirdDraw) {
       const flap = Math.sin(performance.now() / 85) * 14;
-      ctx.fillStyle = speciesId === 'phoenix' ? '#f97316' : speciesId === 'parrot' ? '#2563eb' : speciesId === 'dragon' ? '#10b981' : body;
+      ctx.fillStyle = speciesId === 'phoenix' ? '#f97316' : speciesId === 'parrot' ? '#2563eb' : speciesId === 'dragon' ? '#10b981' : speciesId === 'peacock' ? '#0d9488' : speciesId === 'griffin' ? '#facc15' : body;
       ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.8;
       ctx.beginPath(); ctx.ellipse(-18, -4 + flap * 0.5, 16, 8, -0.4 + flap * 0.03, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.ellipse(16, -4 - flap * 0.5, 16, 8, 0.4 - flap * 0.03, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     }
 
+    // Peacock Fan / Hedgehog & Porcupine Spines behind body!
+    if (speciesId === 'peacock') {
+      ctx.fillStyle = '#0d9488'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.2;
+      for (let i = -3; i <= 3; i++) {
+        const a = -Math.PI / 2 + i * 0.34;
+        ctx.beginPath(); ctx.ellipse(Math.cos(a) * 20, -2 + Math.sin(a) * 20, 6, 12, a + Math.PI / 2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
+    } else if (speciesId === 'hedgehog' || speciesId === 'porcupine') {
+      ctx.fillStyle = earCol; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2;
+      for (let i = 0; i < 9; i++) {
+        const a = Math.PI + (i / 8) * Math.PI;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * 16, Math.sin(a) * 16);
+        ctx.lineTo(Math.cos(a) * 30, Math.sin(a) * 30);
+        ctx.lineTo(Math.cos(a + 0.25) * 16, Math.sin(a + 0.25) * 16);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+    }
+
     // Lion Fluffy Mane behind body!
-    if (speciesId === 'lion') {
+    if (speciesId === 'lion' || speciesId === 'griffin') {
       ctx.fillStyle = '#92400e'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.6;
       for (let i = 0; i < 10; i++) {
         const a = (i / 10) * Math.PI * 2;
@@ -668,19 +801,19 @@ window.HH.ANIMALS = (() => {
     }
 
     // Aquatic Tails / Tentacles / Dorsal Fins / Manta Wings for Picker Portraits!
-    if (speciesId === 'dolphin' || speciesId === 'shark' || speciesId === 'orca') {
+    if (['dolphin', 'shark', 'orca', 'bluewhale', 'hammerhead', 'narwhal', 'swordfish'].includes(speciesId)) {
       ctx.fillStyle = earCol; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.4;
-      ctx.beginPath(); ctx.moveTo(-4, -14); ctx.lineTo(-10, speciesId === 'orca' ? -36 : -32); ctx.lineTo(8, -16); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-4, -14); ctx.lineTo(-10, speciesId === 'orca' || speciesId === 'bluewhale' ? -36 : -32); ctx.lineTo(8, -16); ctx.closePath(); ctx.fill(); ctx.stroke();
     } else if (speciesId === 'mantaray') {
       ctx.fillStyle = body; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.4;
       ctx.beginPath(); ctx.moveTo(-28, 2); ctx.lineTo(0, -14); ctx.lineTo(28, 2); ctx.lineTo(0, 16); ctx.closePath(); ctx.fill(); ctx.stroke();
-    } else if (speciesId === 'octopus') {
+    } else if (speciesId === 'octopus' || speciesId === 'squid' || speciesId === 'jellyfish') {
       ctx.fillStyle = body; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.2;
       for (let t = -2; t <= 2; t++) {
         ctx.beginPath(); ctx.ellipse(t * 7, 19 + Math.abs(t) * 1.5, 4, 8, t * 0.22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       }
-    } else if (speciesId === 'turtle') {
-      ctx.fillStyle = '#166534'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.5;
+    } else if (speciesId === 'turtle' || speciesId === 'armadillo') {
+      ctx.fillStyle = speciesId === 'armadillo' ? '#78716c' : '#166534'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.ellipse(-2, -10, 17, 11, 0, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
     }
 
@@ -691,8 +824,8 @@ window.HH.ANIMALS = (() => {
     ctx.beginPath(); ctx.ellipse(10 - step, 19, 8.5, 5.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
     // 3D Cel-Shaded Volumetric Body
-    const rx = (speciesId === 'croc' || speciesId === 'viper') ? 26 : ['bear', 'elephant', 'rhino', 'hippo', 'gorilla', 'panda'].includes(speciesId) ? 24 : 21;
-    const ry = (speciesId === 'croc' || speciesId === 'viper') ? 17 : ['bear', 'elephant', 'rhino', 'hippo', 'gorilla', 'panda'].includes(speciesId) ? 23 : 20;
+    const rx = ['croc', 'viper', 'trex', 'chameleon'].includes(speciesId) ? 26 : ['bear', 'elephant', 'rhino', 'hippo', 'gorilla', 'panda', 'buffalo', 'bluewhale', 'walrus', 'moose', 'camel'].includes(speciesId) ? 24 : 21;
+    const ry = ['croc', 'viper', 'chameleon'].includes(speciesId) ? 17 : ['bear', 'elephant', 'rhino', 'hippo', 'gorilla', 'panda', 'buffalo', 'bluewhale', 'walrus', 'trex'].includes(speciesId) ? 23 : 20;
     ctx.fillStyle = body; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 3.2;
     ctx.beginPath(); ctx.ellipse(0, 2, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
     ctx.save(); ctx.clip();
@@ -708,12 +841,12 @@ window.HH.ANIMALS = (() => {
     ctx.beginPath(); ctx.ellipse(2, 7, 13, 11, 0, 0, Math.PI * 2); ctx.fill();
 
     // Species Markings (Spots, Stripes, Panda Eye Patches, Orca Eye Patch, Giraffe Patches!)
-    if (['jaguar', 'cheetah', 'snowleopard', 'giraffe'].includes(speciesId)) {
+    if (['jaguar', 'cheetah', 'snowleopard', 'giraffe', 'hyena'].includes(speciesId)) {
       ctx.fillStyle = speciesId === 'snowleopard' ? '#475569' : '#713f12';
       for (const [sx, sy] of [[-11, -4], [-8, 8], [12, -5], [-2, -13]]) {
         ctx.beginPath(); ctx.arc(sx, sy, speciesId === 'giraffe' ? 4.2 : 3.2, 0, Math.PI * 2); ctx.fill();
       }
-    } else if (speciesId === 'tiger' || speciesId === 'zebra') {
+    } else if (['tiger', 'zebra', 'lemur'].includes(speciesId)) {
       ctx.strokeStyle = '#18181b'; ctx.lineWidth = 3;
       for (const sx of [-13, -7, 13]) {
         ctx.beginPath(); ctx.moveTo(sx, -12); ctx.lineTo(sx - 2, 10); ctx.stroke();
@@ -724,7 +857,7 @@ window.HH.ANIMALS = (() => {
     } else if (speciesId === 'orca') {
       ctx.fillStyle = '#ffffff';
       ctx.beginPath(); ctx.ellipse(-10, -6, 6, 3.4, -0.25, 0, Math.PI * 2); ctx.fill();
-    } else if (speciesId === 'raccoon') {
+    } else if (speciesId === 'raccoon' || speciesId === 'ferret' || speciesId === 'meerkat') {
       ctx.fillStyle = '#18181b';
       window.HH.GFX.roundRect(ctx, -13, -11, 28, 10, 5); ctx.fill();
     } else if (speciesId === 'redpanda') {
@@ -734,22 +867,28 @@ window.HH.ANIMALS = (() => {
 
     // Species Ears / Antlers / Horns / Crests!
     ctx.fillStyle = earCol; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.8;
-    if (speciesId === 'stag') {
-      ctx.strokeStyle = '#451a03'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+    if (speciesId === 'stag' || speciesId === 'moose') {
+      ctx.strokeStyle = '#451a03'; ctx.lineWidth = speciesId === 'moose' ? 4.2 : 3.2; ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.moveTo(-7, -15); ctx.lineTo(-15, -31); ctx.moveTo(-11, -23); ctx.lineTo(-5, -28);
-      ctx.moveTo(7, -15); ctx.lineTo(15, -31); ctx.moveTo(11, -23); ctx.lineTo(5, -28);
+      ctx.moveTo(-7, -15); ctx.lineTo(-17, -32); ctx.moveTo(-11, -23); ctx.lineTo(-5, -28);
+      ctx.moveTo(7, -15); ctx.lineTo(17, -32); ctx.moveTo(11, -23); ctx.lineTo(5, -28);
+      ctx.stroke();
+    } else if (speciesId === 'buffalo') {
+      ctx.strokeStyle = '#e7e5e4'; ctx.lineWidth = 4.5; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-12, -14); ctx.quadraticCurveTo(-24, -18, -18, -30);
+      ctx.moveTo(12, -14); ctx.quadraticCurveTo(24, -18, 18, -30);
       ctx.stroke();
     } else if (speciesId === 'giraffe') {
       ctx.strokeStyle = '#78350f'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(-6, -15); ctx.lineTo(-9, -29); ctx.moveTo(6, -15); ctx.lineTo(9, -29); ctx.stroke();
       ctx.fillStyle = '#78350f'; ctx.beginPath(); ctx.arc(-9, -29, 3.2, 0, Math.PI * 2); ctx.arc(9, -29, 3.2, 0, Math.PI * 2); ctx.fill();
-    } else if (speciesId === 'dragon') {
-      ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.2;
+    } else if (speciesId === 'dragon' || speciesId === 'bat') {
+      ctx.fillStyle = speciesId === 'bat' ? earCol : '#facc15'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.2;
       ctx.beginPath(); ctx.moveTo(-12, -14); ctx.lineTo(-19, -31); ctx.lineTo(-4, -16); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(12, -14); ctx.lineTo(19, -31); ctx.lineTo(4, -16); ctx.closePath(); ctx.fill(); ctx.stroke();
-    } else if (speciesId === 'phoenix') {
-      ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2;
+    } else if (speciesId === 'phoenix' || speciesId === 'chameleon') {
+      ctx.fillStyle = speciesId === 'chameleon' ? '#047857' : '#facc15'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(-6, -15); ctx.lineTo(0, -30); ctx.lineTo(6, -15); ctx.closePath(); ctx.fill(); ctx.stroke();
     } else if (speciesId === 'owl') {
       ctx.fillStyle = body;
@@ -758,8 +897,9 @@ window.HH.ANIMALS = (() => {
     } else if (speciesId === 'dog') {
       ctx.beginPath(); ctx.ellipse(-17, -4, 7, 13, 0.25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.ellipse(15, -4, 6, 12, -0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    } else if (['cat', 'fox', 'wolf', 'jaguar', 'raccoon', 'redpanda', 'tiger', 'cheetah', 'snowleopard', 'zebra'].includes(speciesId)) {
-      const h = speciesId === 'fox' ? 16 : 13;
+    } else if (['cat', 'fox', 'wolf', 'jaguar', 'raccoon', 'redpanda', 'tiger', 'cheetah', 'snowleopard', 'zebra',
+        'panther', 'cougar', 'lynx', 'hyena', 'coyote', 'jackal', 'bobcat', 'caracal', 'squirrel', 'llama'].includes(speciesId)) {
+      const h = (speciesId === 'fox' || speciesId === 'caracal' || speciesId === 'lynx') ? 17 : 13;
       ctx.beginPath(); ctx.moveTo(-15, -12); ctx.lineTo(-17, -15 - h); ctx.lineTo(-4, -16); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(4, -16); ctx.lineTo(17, -15 - h); ctx.lineTo(15, -12); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#fda4af';
@@ -769,15 +909,16 @@ window.HH.ANIMALS = (() => {
       ctx.fillStyle = body;
       ctx.beginPath(); ctx.ellipse(-7, -26, 5, 13, -0.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.ellipse(7, -26, 5, 13, 0.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    } else if (['hamster', 'otter', 'bear', 'boar', 'lion', 'panda', 'gorilla', 'hippo', 'rhino'].includes(speciesId)) {
-      const er = ['bear', 'panda', 'gorilla'].includes(speciesId) ? 8 : 6.5;
+    } else if (['hamster', 'otter', 'bear', 'boar', 'lion', 'panda', 'gorilla', 'hippo', 'rhino',
+        'lemur', 'monkey', 'chimpanzee', 'ferret', 'meerkat', 'wolverine', 'koala', 'sloth', 'beaver', 'camel', 'seal', 'walrus'].includes(speciesId)) {
+      const er = ['bear', 'panda', 'gorilla', 'koala'].includes(speciesId) ? 8.5 : 6.5;
       ctx.beginPath(); ctx.arc(-14, -14, er, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.arc(14, -14, er, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#fda4af';
       ctx.beginPath(); ctx.arc(-14, -14, er * 0.5, 0, Math.PI * 2); ctx.arc(14, -14, er * 0.5, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Special Front Features (Elephant Trunk & Tusks, Rhino Horn, Boar Tusks, Hippo Snout!)
+    // Special Front Features (Elephant Trunk, Rhino Horn, Narwhal/Swordfish Spear, Hammerhead, Walrus/Boar Tusks!)
     if (speciesId === 'elephant') {
       ctx.strokeStyle = '#18181b'; ctx.lineWidth = 8.5; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(6, 2); ctx.quadraticCurveTo(22, 10, 18, 22); ctx.stroke();
@@ -788,6 +929,13 @@ window.HH.ANIMALS = (() => {
     } else if (speciesId === 'rhino') {
       ctx.fillStyle = '#e7e5e4'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.2;
       ctx.beginPath(); ctx.moveTo(8, 2); ctx.lineTo(25, -12); ctx.lineTo(18, 6); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (speciesId === 'narwhal' || speciesId === 'swordfish') {
+      ctx.fillStyle = speciesId === 'narwhal' ? '#fef3c7' : '#bae6fd'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(14, -2); ctx.lineTo(35, -8); ctx.lineTo(14, 4); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (speciesId === 'walrus') {
+      ctx.fillStyle = '#fefce8'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, 6); ctx.lineTo(-2, 22); ctx.lineTo(4, 10); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(10, 6); ctx.lineTo(12, 22); ctx.lineTo(6, 10); ctx.closePath(); ctx.fill(); ctx.stroke();
     } else if (speciesId === 'boar' || speciesId === 'hippo') {
       ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(14, 4); ctx.lineTo(24, -4); ctx.lineTo(18, 9); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -799,7 +947,7 @@ window.HH.ANIMALS = (() => {
 
     // Glossy Cartoon Eyes
     ctx.fillStyle = angry ? '#ef4444' : speciesId === 'owl' ? '#facc15' : '#18181b';
-    ctx.beginPath(); ctx.arc(-4, -5, speciesId === 'owl' ? 5 : 3.8, 0, Math.PI * 2); ctx.arc(10, -5, speciesId === 'owl' ? 5 : 3.8, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(-4, -5, speciesId === 'owl' || speciesId === 'frog' ? 5 : 3.8, 0, Math.PI * 2); ctx.arc(10, -5, speciesId === 'owl' || speciesId === 'frog' ? 5 : 3.8, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = speciesId === 'owl' ? '#18181b' : '#ffffff';
     ctx.beginPath(); ctx.arc(-4.5, -5.5, 1.8, 0, Math.PI * 2); ctx.arc(9.5, -5.5, 1.8, 0, Math.PI * 2); ctx.fill();
 
@@ -809,13 +957,13 @@ window.HH.ANIMALS = (() => {
     }
 
     // Snout / Beak / Whiskers
-    if (speciesId === 'toucan' || speciesId === 'parrot') {
+    if (['toucan', 'parrot', 'pelican', 'platypus'].includes(speciesId)) {
       ctx.fillStyle = '#f97316'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.2;
       ctx.beginPath(); ctx.moveTo(4, -6); ctx.quadraticCurveTo(26, -5, 25, 6); ctx.lineTo(4, 7); ctx.closePath(); ctx.fill(); ctx.stroke();
-    } else if (speciesId === 'penguin' || (isBirdDraw && speciesId !== 'dragon')) {
+    } else if (speciesId === 'penguin' || speciesId === 'ostrich' || (isBirdDraw && speciesId !== 'dragon' && speciesId !== 'bat')) {
       ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.2;
       ctx.beginPath(); ctx.moveTo(2, -2); ctx.lineTo(15, 3); ctx.lineTo(2, 8); ctx.closePath(); ctx.fill(); ctx.stroke();
-    } else if (speciesId === 'croc' || speciesId === 'dragon') {
+    } else if (speciesId === 'croc' || speciesId === 'dragon' || speciesId === 'trex') {
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(10, 4, 4, 5); ctx.fillRect(16, 4, 4, 5);
     } else if (speciesId !== 'elephant') {
@@ -824,7 +972,7 @@ window.HH.ANIMALS = (() => {
       ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(1.5, 4, 3, 0, Math.PI * 0.85); ctx.stroke();
       ctx.beginPath(); ctx.arc(6.5, 4, 3, Math.PI * 0.15, Math.PI); ctx.stroke();
-      if (['cat', 'otter', 'hamster', 'jaguar', 'tiger', 'cheetah', 'snowleopard'].includes(speciesId)) {
+      if (['cat', 'otter', 'hamster', 'jaguar', 'tiger', 'cheetah', 'snowleopard', 'panther', 'cougar', 'lynx', 'bobcat', 'caracal', 'seal', 'walrus'].includes(speciesId)) {
         ctx.strokeStyle = 'rgba(24,24,27,0.6)'; ctx.lineWidth = 1.4;
         ctx.beginPath();
         ctx.moveTo(-10, 1); ctx.lineTo(-19, -1); ctx.moveTo(-10, 4); ctx.lineTo(-19, 5);

@@ -1,8 +1,7 @@
-// 10× MASSIVE REAL-WORLD 3D SURVIVAL (2400m × 1800m · Three.js WebGL!)
-// 40 Playable Articulated 3D Animals (15 Pouncers + 8 Sky Fliers + 10 Underwater Divers + 7 Land Titans · 200 Unique Moves!),
-// 9 Ground Biomes (+ Giant Mushroom Forest & Bamboo Valley!) + Deep Coral Ocean (-20m) + Floating 3D Sky Kingdom,
-// Full 3D Underwater Diving & Oxygen/Drowning System (Otter & Water Animals NEVER Drown!),
-// Underwater Creatures + 5 Alpha Bosses, Multi-Touch Joystick/Dive/Fly Controls & 3D Meat Healing!
+// 5× MASSIVE REAL-WORLD 3D SURVIVAL (5400m × 4000m · Three.js WebGL!)
+// 90 Playable Articulated 3D Animals (30 Pouncers + 18 Sky Fliers + 22 Underwater Divers + 20 Land Titans · 450 Unique Moves!),
+// 10 Ground Biomes (+ NEW 💎 Crystal Canyon!) + 10× Pawville Metropolis (14 Shops, Grand Zoo & Pet Store!) + 6 Lakes + Coral Ocean + Sky Kingdom,
+// Prey vs. Predator AI Ecosystem, Killable Stronger Humans, City Tranquilizer Hunters & 360 Stealth Hiding Bushes!
 window.HH = window.HH || {};
 
 window.HH.WILDWORLD = (() => {
@@ -26,11 +25,12 @@ window.HH.WILDWORLD = (() => {
       tintIdx: 0,
       name: 'Scout',
       diff: 'wild',
-      filter: 'all'
+      filter: 'all',
+      search: ''
     };
 
     // =========================================================================
-    // 1. 40-ANIMAL 3D SURVIVAL PICKER (15 Pouncers + 8 Fliers + 10 Aquatics + 7 Titans!)
+    // 1. 90-ANIMAL 3D SURVIVAL PICKER (30 Pouncers + 18 Fliers + 22 Aquatics + 20 Titans!)
     // =========================================================================
     function renderPicker() {
       runLocalCleanups();
@@ -41,12 +41,14 @@ window.HH.WILDWORLD = (() => {
       const birdCount = AN.PLAYABLE.filter(s => s.isBird).length;
       const waterCount = AN.PLAYABLE.filter(s => s.isAquatic).length;
       const titanCount = AN.PLAYABLE.filter(s => !s.canPounce && !s.isBird && !s.isAquatic).length;
+      const q = (pref.search || '').trim().toLowerCase();
 
       const filtered = AN.PLAYABLE.filter(sp => {
-        if (pref.filter === 'pounce') return !!sp.canPounce;
-        if (pref.filter === 'bird') return !!sp.isBird;
-        if (pref.filter === 'water') return !!sp.isAquatic;
-        if (pref.filter === 'titan') return !sp.canPounce && !sp.isBird && !sp.isAquatic;
+        if (pref.filter === 'pounce' && !sp.canPounce) return false;
+        if (pref.filter === 'bird' && !sp.isBird) return false;
+        if (pref.filter === 'water' && !sp.isAquatic) return false;
+        if (pref.filter === 'titan' && (sp.canPounce || sp.isBird || sp.isAquatic)) return false;
+        if (q && !(sp.name.toLowerCase().includes(q) || sp.id.includes(q) || sp.title.toLowerCase().includes(q))) return false;
         return true;
       });
 
@@ -55,17 +57,17 @@ window.HH.WILDWORLD = (() => {
         { id: 'pounce', label: `⚡ Pouncers (${pounceCount})`, activeCls: 'bg-amber-400 text-slate-950 border-amber-300' },
         { id: 'bird', label: `🪽 Fliers (${birdCount})`, activeCls: 'bg-sky-400 text-slate-950 border-sky-300' },
         { id: 'water', label: `🌊 Water (${waterCount})`, activeCls: 'bg-cyan-400 text-slate-950 border-cyan-300' },
-        { id: 'titan', label: `🐘 Titans & More (${titanCount})`, activeCls: 'bg-emerald-400 text-slate-950 border-emerald-300' }
+        { id: 'titan', label: `🦖 Titans & More (${titanCount})`, activeCls: 'bg-emerald-400 text-slate-950 border-emerald-300' }
       ];
 
       container.innerHTML = `
         <div class="space-y-3">
-          <div class="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-[#14532d]/85 via-[#0f766e]/80 to-[#0369a1]/85 border border-emerald-400/40 flex flex-wrap items-center justify-between gap-3">
+          <div class="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-[#14532d]/85 via-[#0f766e]/80 to-[#312e81]/85 border border-emerald-400/40 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div class="text-[11px] font-black uppercase tracking-widest text-sky-300">🌍 10× REAL 3D WORLD · 40 PLAYABLE ANIMALS · 200 UNIQUE MOVES · HIGH SKY KINGDOM</div>
+              <div class="text-[11px] font-black uppercase tracking-widest text-sky-300">🌍 5× MEGA 3D MAP · ${allCount} ANIMALS · 10× CITY + ZOO + PET STORE · 💎 CRYSTAL CANYON</div>
               <h2 class="text-xl sm:text-2xl font-black tracking-tight text-white">Choose Any of ${allCount} Realistic 3D Animals</h2>
               <p class="text-xs font-semibold text-slate-200 mt-0.5">
-                Pick from <strong class="text-amber-300">${pounceCount} ⚡ Pouncers</strong>, <strong class="text-sky-300">${birdCount} 🪽 Sky Fliers</strong> (including Sky Drake!), <strong class="text-cyan-300">${waterCount} 🌊 Water Shooters</strong> (Orca, Manta, Hippo, Penguin &amp; more), or <strong class="text-emerald-300">${titanCount} 🐘 Colossal Titans</strong>!
+                Hide in <strong class="text-emerald-300">🌿 Stealth Bushes</strong> from <strong class="text-purple-300">🎯 Tranquilizer Hunters</strong> &amp; fierce <strong class="text-rose-300">🔥 Predators</strong>, visit the <strong class="text-amber-300">🦁 Zoo &amp; 🐾 Pet Store</strong>, or explore <strong class="text-cyan-300">💎 Crystal Canyon</strong>!
               </p>
             </div>
             <div class="flex items-center gap-2">
@@ -82,14 +84,17 @@ window.HH.WILDWORLD = (() => {
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5">
               ${filters.map(f => `
-                <button type="button" data-filter="${f.id}" class="act-btn h-8 px-3 rounded-xl text-[11px] font-black cursor-pointer border transition-all ${pref.filter === f.id ? f.activeCls + ' shadow' : 'bg-[var(--card)] border-[var(--border)] text-[var(--foreground)] hover:border-emerald-400/50'}">
+                <button type="button" data-filter="${f.id}" class="act-btn h-8 px-2.5 sm:px-3 rounded-xl text-[11px] font-black cursor-pointer border transition-all ${pref.filter === f.id ? f.activeCls + ' shadow' : 'bg-[var(--card)] border-[var(--border)] text-[var(--foreground)] hover:border-emerald-400/50'}">
                   ${f.label}
                 </button>
               `).join('')}
             </div>
-            <button id="btn-ww-rand" type="button" class="act-btn h-8 px-3 rounded-xl bg-purple-600/30 border border-purple-400/50 text-purple-200 text-[11px] font-black cursor-pointer hover:bg-purple-600/45">
-              🎲 Random Animal
-            </button>
+            <div class="flex items-center gap-1.5">
+              <input id="ww-search" type="search" placeholder="🔍 Search ${allCount} animals..." value="${pref.search.replace(/"/g, '&quot;')}" class="h-8 w-40 sm:w-48 px-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-bold text-[var(--foreground)] placeholder:text-[var(--muted-foreground)]" />
+              <button id="btn-ww-rand" type="button" class="act-btn h-8 px-3 rounded-xl bg-purple-600/30 border border-purple-400/50 text-purple-200 text-[11px] font-black cursor-pointer hover:bg-purple-600/45">
+                🎲 Random
+              </button>
+            </div>
           </div>
 
           <div class="max-h-[42vh] overflow-y-auto pr-1 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2">
@@ -155,7 +160,7 @@ window.HH.WILDWORLD = (() => {
             <div class="lg:col-span-2 p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex flex-col justify-between gap-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="text-xs font-black uppercase tracking-wider text-amber-400">${curSp.icon} ${curSp.name.toUpperCase()}'S UNIQUE 5 UNLOCKABLE MOVES</div>
-                <span class="text-[11px] font-extrabold text-rose-400">🍖 Hunt wild &amp; ocean creatures for 3D Meat to heal!</span>
+                <span class="text-[11px] font-extrabold text-rose-400">🍖 Hunt Prey, Predators &amp; City Humans for 3D Meat!</span>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
                 ${curSp.moves.map(mv => `
@@ -168,10 +173,10 @@ window.HH.WILDWORLD = (() => {
               </div>
               <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <span class="text-[11px] font-bold text-[var(--muted-foreground)]">
-                  📱 <strong class="text-white">Touch Stick</strong> + <strong class="text-white">WASD</strong> · ${curSp.canPounce ? '<strong class="text-amber-300">Hold P / 🐾 POUNCE</strong> Aim Distance · ' : ''}${curSp.isAquatic ? '<strong class="text-cyan-300">P / B / 💦 WATER</strong> Shoot Water Jet · ' : ''}<strong class="text-cyan-300">X / 🤿 DIVE</strong> · ${curSp.isBird ? '<strong class="text-sky-300">Shift / 🪽</strong> Fly to High ☁️ Sky Kingdom' : '<strong class="text-white">Shift / ⬆️</strong> Jump'}
+                  🌿 <strong class="text-emerald-300">Hide in Bushes</strong> from Hunters &amp; Predators · ${curSp.canPounce ? '<strong class="text-amber-300">Hold P / 🐾 POUNCE</strong> · ' : ''}${curSp.isAquatic ? '<strong class="text-cyan-300">P / B / 💦 WATER</strong> · ' : ''}<strong class="text-white">WASD / Touch</strong>
                 </span>
                 <button id="btn-enter-world" type="button" class="act-btn h-11 px-7 rounded-xl bg-[#22c55e] text-[#052e16] text-sm sm:text-base font-black tracking-wide shadow-lg cursor-pointer">
-                  ${curSp.isBird ? '🪽 FLY INTO 10× WORLD →' : curSp.isAquatic ? '🌊 DIVE INTO 10× WORLD →' : curSp.canPounce ? '🐾 POUNCE INTO 3D WORLD →' : '🌍 ENTER 10× 3D WORLD →'}
+                  ${curSp.isBird ? '🪽 FLY INTO 5× MEGA WORLD →' : curSp.isAquatic ? '🌊 DIVE INTO 5× MEGA WORLD →' : curSp.canPounce ? '🐾 POUNCE INTO 5× WORLD →' : '🌍 ENTER 5× MEGA 3D WORLD →'}
                 </button>
               </div>
             </div>
@@ -189,6 +194,14 @@ window.HH.WILDWORLD = (() => {
       container.querySelectorAll('[data-filter]').forEach(b => b.addEventListener('click', () => {
         A.click(); pref.filter = b.getAttribute('data-filter'); renderPicker();
       }));
+      const searchIn = document.getElementById('ww-search');
+      searchIn?.addEventListener('input', () => {
+        pref.search = searchIn.value;
+        const pos = searchIn.selectionStart || pref.search.length;
+        renderPicker();
+        const nextIn = document.getElementById('ww-search');
+        if (nextIn) { nextIn.focus(); nextIn.setSelectionRange(pos, pos); }
+      });
       document.getElementById('btn-ww-rand')?.addEventListener('click', () => {
         A.squeak();
         const pool = filtered.length ? filtered : AN.PLAYABLE;
@@ -239,11 +252,15 @@ window.HH.WILDWORLD = (() => {
             <!-- Underwater Turquoise Screen Tint -->
             <div id="ww-water-tint" class="pointer-events-none absolute inset-0 bg-cyan-600/0 transition-colors duration-200"></div>
 
+            <!-- Stealth Bush Leaf Vignette & Tranquilized Purple Woozy Overlay -->
+            <div id="ww-bush-tint" class="pointer-events-none absolute inset-0 bg-emerald-950/0 transition-all duration-200"></div>
+            <div id="ww-tranq-tint" class="pointer-events-none absolute inset-0 bg-purple-700/0 transition-colors duration-200"></div>
+
             <!-- Red Damage Vignette Flash -->
             <div id="ww-dmg-flash" class="pointer-events-none absolute inset-0 bg-red-600/0 transition-colors duration-150"></div>
 
-            <!-- Top-Left Real-Time Survival HUD (HP, Energy, Oxygen/Gills, Pounce Distance Meter, XP!) -->
-            <div class="pointer-events-none absolute top-2.5 left-2.5 z-10 w-[250px] sm:w-[315px] rounded-2xl bg-slate-950/75 backdrop-blur-md border border-white/15 p-2.5 shadow-xl space-y-1.5">
+            <!-- Top-Left Real-Time Survival HUD (HP, Energy, Stealth/Tranq Status, Oxygen/Gills, Pounce Distance Meter, XP!) -->
+            <div class="pointer-events-none absolute top-2.5 left-2.5 z-10 w-[250px] sm:w-[325px] rounded-2xl bg-slate-950/75 backdrop-blur-md border border-white/15 p-2.5 shadow-xl space-y-1.5">
               <div class="flex items-center justify-between gap-2">
                 <div class="text-xs font-black text-amber-300 truncate">${sp.icon} ${playerName} <span id="hud-lvl" class="text-white">(LV 1)</span></div>
                 <span id="hud-biome" class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">🌿 MEADOW</span>
@@ -257,6 +274,10 @@ window.HH.WILDWORLD = (() => {
                   <div id="hud-en-bar" class="h-full bg-sky-400 transition-all duration-100" style="width:100%"></div>
                   <span id="hud-en-txt" class="absolute inset-0 flex items-center justify-center text-[10px] font-black text-white drop-shadow">⚡ EN 100</span>
                 </div>
+              </div>
+              <!-- Live Stealth Bush / Tranquilized Status Badge -->
+              <div id="hud-status-wrap" class="hidden h-4 rounded-full bg-emerald-600/90 border border-emerald-300/80 flex items-center justify-center text-[9px] font-black text-white tracking-wide shadow">
+                🌿 HIDDEN IN BUSH (INVISIBLE!)
               </div>
               <!-- Underwater Breath / Oxygen Bar -->
               <div id="hud-o2-wrap" class="hidden h-3.5 rounded-full bg-slate-800/90 overflow-hidden relative border border-cyan-400/40">
@@ -275,7 +296,7 @@ window.HH.WILDWORLD = (() => {
                 <span>XP 0/55</span>
                 <span class="text-rose-300">🍖 0</span>
                 <span>KOs 0</span>
-                <span class="text-amber-300">👑 0/5</span>
+                <span class="text-amber-300">👑 0/6</span>
               </div>
             </div>
 
@@ -293,7 +314,7 @@ window.HH.WILDWORLD = (() => {
 
             <!-- Center Floating Event Banner -->
             <div id="ww-banner" class="pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 z-10 px-3.5 py-1 rounded-xl bg-slate-950/85 border border-amber-400/70 text-amber-300 text-[11px] sm:text-xs font-black shadow-2xl text-center max-w-[42%] transition-opacity duration-300">
-              ${canPounce ? `🐾 HOLD P or 🐾 POUNCE to aim your 3D leap arc (6m–${pounceMaxDist}m) — release to SLAM!` : isOceanOnly ? '🌊 OCEAN ANIMAL! Tap 💦 WATER (P/B) to blast foes — stay in water or you will suffocate on land!' : isAquatic ? '🫧 AMPHIBIOUS WATER ANIMAL! Tap 💦 WATER (P/B) to blast land animals — breathe in water AND on land!' : isBird ? '🪽 HIGH SKY KINGDOM! Hold 🪽 FLY UP (Shift) or tap ☁️ Sky Kingdom to soar at 120m+!' : '🌍 Explore Towering Forests, 4 Deep Lakes & Real Pawville City!'}
+              ${canPounce ? `🐾 HOLD P to aim Pounce! 🌿 Hide in Bushes from City Tranquilizer Hunters & fierce Predators!` : isOceanOnly ? '🌊 OCEAN ANIMAL! Tap 💦 WATER (P/B) to blast foes — stay in water or you will suffocate on land!' : isAquatic ? '🫧 AMPHIBIOUS! Tap 💦 WATER (P/B) to blast foes & hide in 🌿 Bushes in the 10× City!' : isBird ? '🪽 HIGH SKY KINGDOM! Fly over the 10× City, Zoo, Pet Store & 💎 Crystal Canyon!' : '🌍 Explore the 5× Map, 10× City (14 Shops, Zoo & Pet Store), 💎 Crystal Canyon & 🌿 Stealth Bushes!'}
             </div>
 
             <!-- LEFT-SIDE MULTI-TOUCH VIRTUAL ANALOG JOYSTICK -->
@@ -348,27 +369,27 @@ window.HH.WILDWORLD = (() => {
               </div>
             </div>
 
-            <!-- Bottom-Right Live 10× Satellite Mini-Radar -->
-            <div class="absolute bottom-2.5 right-2.5 z-10 rounded-xl overflow-hidden border-2 border-white/25 bg-slate-950/85 shadow-2xl cursor-pointer" id="ww-radar-box" title="Click or press M for Full 10× Satellite Map">
+            <!-- Bottom-Right Live 5× Mega Satellite Mini-Radar -->
+            <div class="absolute bottom-2.5 right-2.5 z-10 rounded-xl overflow-hidden border-2 border-white/25 bg-slate-950/85 shadow-2xl cursor-pointer" id="ww-radar-box" title="Click or press M for Full 5× Mega Satellite Map">
               <div class="px-2 py-0.5 bg-slate-900/95 text-[9px] font-black tracking-wider text-sky-300 flex items-center justify-between">
-                <span>10× WORLD MAP</span><span>(M)</span>
+                <span>5× MEGA MAP</span><span>(M)</span>
               </div>
               <canvas id="ww-radar" width="148" height="110" class="block"></canvas>
             </div>
 
-            <!-- Full 10× World Satellite Atlas Modal (M) -->
+            <!-- Full 5× World Satellite Atlas Modal (M) -->
             <div id="ww-atlas" class="hidden absolute inset-0 z-30 bg-black/82 backdrop-blur-sm flex items-center justify-center p-3">
               <div class="w-full max-w-[650px] rounded-2xl bg-[var(--card)] border-2 border-[#38bdf8] p-3.5 shadow-2xl space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
                   <div>
-                    <div class="text-[10px] font-black uppercase tracking-widest text-[#38bdf8]">2400m × 1800m · 9 BIOMES + 4 DEEP LAKES + REAL CITY + HIGH SKY KINGDOM</div>
-                    <h3 class="text-base sm:text-lg font-black">🗺️ 3D Wild World Satellite Atlas</h3>
+                    <div class="text-[10px] font-black uppercase tracking-widest text-[#38bdf8]">5400m × 4000m (5× MAP) · 10 BIOMES + 10× CITY + ZOO + PET STORE + 💎 CRYSTAL CANYON</div>
+                    <h3 class="text-base sm:text-lg font-black">🗺️ 3D Wild World Mega Satellite Atlas</h3>
                   </div>
                   <button id="btn-atlas-close" type="button" class="act-btn h-8 px-3 rounded-lg bg-[var(--muted)] border border-[var(--border)] text-xs font-black cursor-pointer">✕ Close (M)</button>
                 </div>
                 <canvas id="ww-atlas-cv" width="600" height="450" class="w-full h-auto rounded-xl border border-[var(--border)]"></canvas>
                 <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] font-bold text-[var(--muted-foreground)]">
-                  <span>🏙️ Pawville City · 💧 4 Lakes &amp; Rivers · 🌴 Jungle · 🍄 Mushroom · ❄️ Arctic · 🌸 Sakura · 🌋 Volcano · 🎋 Bamboo · 🌊 Ocean</span>
+                  <span>🏙️ 10× Pawville (🦁 Zoo · 🐾 Pet Store · 14 Shops) · 💎 Crystal Canyon · 6 Lakes · 🌊 Ocean</span>
                   <span id="atlas-stats" class="text-amber-400 font-black"></span>
                 </div>
               </div>
@@ -379,8 +400,11 @@ window.HH.WILDWORLD = (() => {
           <div class="px-3 py-2 bg-[#0d1220] border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-1.5 flex-wrap">
               <button id="btn-ww-map" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-[#38bdf8]/20 border border-[#38bdf8]/50 text-[#7dd3fc] text-[11px] font-black cursor-pointer">🗺️ Map (M)</button>
-              <button id="btn-ww-city" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-200 text-[11px] font-black cursor-pointer">🏙️ City</button>
-              ${isBird ? `<button id="btn-ww-sky" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-sky-500/25 border border-sky-400/60 text-sky-200 text-[11px] font-black cursor-pointer">☁️ Sky Kingdom</button>` : ''}
+              <button id="btn-ww-city" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-200 text-[11px] font-black cursor-pointer">🏙️ 10× City</button>
+              <button id="btn-ww-zoo" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-lime-500/20 border border-lime-400/50 text-lime-200 text-[11px] font-black cursor-pointer">🦁 Zoo</button>
+              <button id="btn-ww-petstore" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-orange-500/20 border border-orange-400/50 text-orange-200 text-[11px] font-black cursor-pointer">🐾 Pet Store</button>
+              <button id="btn-ww-crystal" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-violet-500/25 border border-violet-400/60 text-violet-200 text-[11px] font-black cursor-pointer">💎 Crystal</button>
+              ${isBird ? `<button id="btn-ww-sky" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-sky-500/25 border border-sky-400/60 text-sky-200 text-[11px] font-black cursor-pointer">☁️ Sky</button>` : ''}
               <button id="btn-ww-ocean" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-cyan-500/25 border border-cyan-400/60 text-cyan-200 text-[11px] font-black cursor-pointer">🌊 Ocean</button>
               <button id="btn-ww-home" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[11px] font-black cursor-pointer">🏠 Den</button>
               <button id="btn-ww-swap" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-[var(--muted)] border border-[var(--border)] text-[11px] font-extrabold cursor-pointer">🐾 Animals (${AN.PLAYABLE.length})</button>
@@ -402,6 +426,8 @@ window.HH.WILDWORLD = (() => {
       const bannerEl = document.getElementById('ww-banner');
       const dmgFlashEl = document.getElementById('ww-dmg-flash');
       const waterTintEl = document.getElementById('ww-water-tint');
+      const bushTintEl = document.getElementById('ww-bush-tint');
+      const tranqTintEl = document.getElementById('ww-tranq-tint');
 
       // --- INITIALIZE THREE.JS RENDERER, SCENE, LIGHTING & FOG ---
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -472,10 +498,13 @@ window.HH.WILDWORLD = (() => {
       const startYaw = spawnInWater ? Math.PI * 0.85 : Math.atan2(GEO.CITIES[0].x - startX, GEO.CITIES[0].z - startZ);
 
       const scaleMap = {
-        elephant: 1.54, orca: 1.52, rhino: 1.40, hippo: 1.38, dragon: 1.36,
-        bear: 1.32, shark: 1.32, giraffe: 1.30, gorilla: 1.30, panda: 1.26, tiger: 1.26,
-        lion: 1.20, mantaray: 1.22, zebra: 1.18, kangaroo: 1.16, snowleopard: 1.16, cheetah: 1.14,
-        hamster: 0.92, rabbit: 0.94, penguin: 0.96
+        bluewhale: 1.72, trex: 1.56, elephant: 1.54, orca: 1.52, buffalo: 1.42, rhino: 1.40,
+        hippo: 1.38, moose: 1.38, dragon: 1.36, walrus: 1.35, griffin: 1.34, hammerhead: 1.34,
+        bear: 1.32, shark: 1.32, camel: 1.32, giraffe: 1.30, gorilla: 1.30, panda: 1.26, tiger: 1.26,
+        lion: 1.20, mantaray: 1.22, narwhal: 1.22, squid: 1.22, zebra: 1.18, kangaroo: 1.16,
+        snowleopard: 1.16, cheetah: 1.14, panther: 1.16, cougar: 1.16, boar: 1.14, ostrich: 1.18,
+        hamster: 0.92, rabbit: 0.94, penguin: 0.96, frog: 0.88, hedgehog: 0.88, meerkat: 0.88,
+        squirrel: 0.88, hummingbird: 0.78, seahorse: 0.90
       };
       const playerRig = M3.createAnimalRig(sp.id, {
         bodyCol: (tint && tint.body) || sp.baseCoat,
@@ -553,6 +582,10 @@ window.HH.WILDWORLD = (() => {
         waterCd: 0,
         wasInWater: spawnInWater,
         swimRippleT: 0,
+        hiddenInBush: false,
+        stealthBreakT: 0,
+        tranqTimer: 0,
+        tranqSleep: 0,
         inSkyBannerShown: false,
         inOceanBannerShown: false,
         cds: { m1: 0, m2: 0, m3: 0, m4: 0, m5: 0 }
@@ -610,106 +643,116 @@ window.HH.WILDWORLD = (() => {
         meats.push({ x, y, z, heal: healAmt, life: 55, mesh });
       }
 
-      // --- BALANCED WILDLIFE ACROSS ALL 9 GROUND BIOMES + 4 LAKES + CORAL OCEAN + HIGH SKY KINGDOM + 5 ALPHA BOSSES ---
+      // --- EXPANDED PREY vs. PREDATOR ECOSYSTEM ACROSS 10 BIOMES + 6 LAKES + OCEAN + SKY + ZOO + PET STORE! ---
       const wilds = [];
       const biomePools = {
-        meadow:   ['bunny', 'bunny', 'raccoon'],
-        jungle:   ['croc', 'viper', 'boar'],
-        arctic:   ['icewolf', 'grizzly', 'penguin'],
-        desert:   ['scorpion', 'coyote', 'komodo'],
-        sakura:   ['sakura_fox', 'sakura_stag'],
-        volcano:  ['lava_drake', 'ember_lion'],
-        swamp:    ['swamp_gator', 'viper'],
-        mushroom: ['spore_boar', 'glow_fox'],
-        bamboo:   ['bamboo_panda', 'bamboo_tiger']
+        meadow:   ['bunny', 'meadow_deer', 'zebra_prey', 'raccoon', 'wild_cougar'],
+        jungle:   ['jungle_monkey', 'croc', 'viper', 'boar', 'wild_panther'],
+        arctic:   ['arctic_hare', 'penguin', 'icewolf', 'grizzly'],
+        desert:   ['desert_camel', 'meerkat_prey', 'scorpion', 'coyote', 'komodo', 'wild_hyena'],
+        sakura:   ['sakura_stag', 'bunny', 'sakura_fox', 'wild_cougar'],
+        volcano:  ['desert_camel', 'lava_drake', 'ember_lion'],
+        swamp:    ['swamp_frog', 'swamp_gator', 'viper', 'croc'],
+        mushroom: ['mush_koala', 'spore_boar', 'glow_fox'],
+        bamboo:   ['bamboo_panda', 'jungle_monkey', 'bamboo_tiger'],
+        crystal:  ['crystal_hare', 'crystal_elk', 'crystal_wolf', 'crystal_drake']
       };
 
-      function spawnWild(specKey, x, z, isBoss = false, customY = null) {
+      function spawnWild(specKey, x, z, isBoss = false, customY = null, extraOpts = null) {
         const spec = AN.WILD_SPECIES[specKey];
         if (!spec) return;
         const y = customY !== null ? customY : Math.max(GEO.WATER_Y, GEO.getHeight(x, z));
-        const rig = M3.createAnimalRig(spec.shape, {
-          bodyCol: spec.col,
-          bellyCol: spec.belly,
-          earCol: spec.col,
-          scale: isBoss ? 2.25 : (spec.r / 20),
+        const role = extraOpts?.roleOverride || spec.role || (spec.hostile ? 'predator' : 'prey');
+        const isPredator = role === 'predator';
+        const rig = M3.createAnimalRig(extraOpts?.shapeOverride || spec.shape, {
+          bodyCol: extraOpts?.colOverride || spec.col,
+          bellyCol: extraOpts?.bellyOverride || spec.belly,
+          earCol: extraOpts?.colOverride || spec.col,
+          scale: extraOpts?.scaleOverride || (isBoss ? 2.35 : (spec.r / 20)),
           boss: isBoss,
-          angry: spec.hostile
+          angry: isPredator
         });
         rig.root.position.set(x, y, z);
         scene.add(rig.root);
 
-        const bar = M3.createHealthBarSprite(spec.name, isBoss);
-        bar.sprite.position.set(0, isBoss ? 5.0 : 2.6, 0);
-        bar.sprite.visible = isBoss;
+        const tagPrefix = extraOpts?.tagPrefix || (isBoss ? '' : isPredator ? '🔥 Predator · ' : '🌿 Prey · ');
+        const displayName = tagPrefix + (extraOpts?.nameOverride || spec.name);
+        const bar = M3.createHealthBarSprite(displayName, isBoss);
+        bar.sprite.position.set(0, isBoss ? 5.4 : 2.75, 0);
+        bar.sprite.visible = isBoss || !!(extraOpts && extraOpts.alwaysShowBar);
         rig.root.add(bar.sprite);
 
-        const maxHp = Math.round(spec.hp * (isWildDiff ? 1.0 : 0.78));
+        const maxHp = Math.round((extraOpts?.hpOverride || spec.hp) * (isWildDiff ? 1.0 : 0.78));
+        const baseScale = rig.root.scale.x || 1;
         wilds.push({
-          key: specKey, spec, isBoss, flying: !!spec.flying, aquatic: !!spec.aquatic, rig, bar,
+          key: specKey, spec, displayName, role, isPredator, isBoss,
+          flying: !!spec.flying, aquatic: !!spec.aquatic,
+          enclosure: extraOpts?.enclosure || null, // Zoo or Pet Store pen bounds!
+          rig, bar, baseScale,
           x, y, z, homeX: x, homeY: y, homeZ: z,
           yaw: Math.random() * Math.PI * 2,
           hp: maxHp, maxHp,
-          dmg: Math.round(spec.dmg * (isWildDiff ? 1.0 : 0.72)),
-          spd: (spec.spd / 15) * (isWildDiff ? 1.0 : 0.88),
+          dmg: Math.round((extraOpts?.dmgOverride ?? spec.dmg) * (isWildDiff ? 1.0 : 0.75)),
+          spd: (spec.spd / 14) * (isWildDiff ? 1.0 : 0.88),
           hitCd: 0, stun: 0, atkAnim: 0,
+          hiddenInBush: false, bushHome: null, ambushCd: 0,
           wanderA: Math.random() * Math.PI * 2,
           wanderT: 1 + Math.random() * 3,
           alive: true, respawnT: 0
         });
       }
 
-      // 5 Alpha Bosses (Jungle, Arctic, Desert, Elevated Sky Kingdom, Underwater Atlantis!)
-      spawnWild('boss_jungle', GEO.LANDMARKS[0].x + 28, GEO.LANDMARKS[0].z + 26, true);
-      spawnWild('boss_arctic', GEO.LANDMARKS[1].x + 24, GEO.LANDMARKS[1].z - 20, true);
-      spawnWild('boss_desert', GEO.LANDMARKS[2].x + 30, GEO.LANDMARKS[2].z - 24, true);
-      spawnWild('boss_sky',    GEO.SKY_ISLANDS[0].x, GEO.SKY_ISLANDS[0].z - 34, true, GEO.SKY_ISLANDS[0].y + 14);
-      spawnWild('boss_ocean',  GEO.OCEAN_SITES.atlantis.x + 14, GEO.OCEAN_SITES.atlantis.z + 10, true, -11.5);
+      // 6 Colossal Alpha Bosses (Jungle, Arctic, Desert, Sky Kingdom, Atlantis Ocean, AND NEW 💎 Crystal Canyon!)
+      spawnWild('boss_jungle',  GEO.LANDMARKS[0].x + 32, GEO.LANDMARKS[0].z + 28, true);
+      spawnWild('boss_arctic',  GEO.LANDMARKS[1].x + 28, GEO.LANDMARKS[1].z - 24, true);
+      spawnWild('boss_desert',  GEO.LANDMARKS[2].x + 32, GEO.LANDMARKS[2].z - 26, true);
+      spawnWild('boss_sky',     GEO.SKY_ISLANDS[0].x, GEO.SKY_ISLANDS[0].z - 34, true, GEO.SKY_ISLANDS[0].y + 14);
+      spawnWild('boss_ocean',   GEO.OCEAN_SITES.atlantis.x + 16, GEO.OCEAN_SITES.atlantis.z + 12, true, -11.5);
+      spawnWild('boss_crystal', GEO.LANDMARKS[3].x + 30, GEO.LANDMARKS[3].z + 26, true);
 
-      // 10 Soaring Sky Kingdom Birds patrolling all 10 floating satellite islands!
+      // 12 Soaring Sky Kingdom Birds (Mix of Prey & Predators including Royal Sky Griffins & Swans!)
       GEO.SKY_ISLANDS.slice(1).forEach((isl, idx) => {
-        spawnWild(idx % 2 === 0 ? 'sky_hawk' : 'sky_owl', isl.x, isl.z, false, isl.y + 6.5);
+        const k = idx % 4 === 0 ? 'sky_griffin' : idx % 4 === 1 ? 'sky_swan' : idx % 4 === 2 ? 'sky_hawk' : 'sky_owl';
+        spawnWild(k, isl.x, isl.z, false, isl.y + 6.5);
       });
+      spawnWild('sky_griffin', GEO.SKY_ISLANDS[0].x + 28, GEO.SKY_ISLANDS[0].z + 18, false, GEO.SKY_ISLANDS[0].y + 9);
+      spawnWild('sky_swan',    GEO.SKY_ISLANDS[0].x - 26, GEO.SKY_ISLANDS[0].z + 18, false, GEO.SKY_ISLANDS[0].y + 8);
 
-      // 30 Underwater 3D Creatures (Swimming in Deep Coral Ocean, Atlantis, Shipwreck, Pawville Dive Lagoon & 4 Scenic Lakes!)
-      const oceanPool = ['reef_fish', 'reef_fish', 'jellyfish', 'manta', 'wild_shark', 'sea_octopus'];
-      for (let i = 0; i < 30; i++) {
+      // 38 Underwater 3D Creatures across Dive Lagoon, all 6 Scenic Lakes, Atlantis, Shipwreck & Deep Coral Ocean!
+      const oceanPool = ['reef_fish', 'reef_fish', 'manta', 'jellyfish', 'wild_shark', 'wild_hammer', 'sea_octopus'];
+      for (let i = 0; i < 38; i++) {
         let ox, oz;
-        if (i < 6) {
-          // Right inside Pawville Dive Lagoon & nearby River!
-          oz = -70 + Math.random() * 140;
-          ox = GEO.riverX(oz) + (Math.random() - 0.5) * 24;
-        } else if (i < 14) {
-          // Swimming inside Crystal Emerald Lake, Frozen Glacial Lake & Bamboo Koi Lake!
-          const lk = GEO.LAKES[i % 3];
+        if (i < 7) {
+          oz = -120 + Math.random() * 240;
+          ox = GEO.riverX(oz) + (Math.random() - 0.5) * 30;
+        } else if (i < 19) {
+          const lk = GEO.LAKES[i % GEO.LAKES.length];
           const a = Math.random() * Math.PI * 2, rad = Math.random() * lk.r * 0.65;
           ox = lk.x + Math.cos(a) * rad;
           oz = lk.z + Math.sin(a) * rad;
-        } else if (i < 22) {
-          // Around Underwater Atlantis & Sunken Shipwreck!
+        } else if (i < 27) {
           const site = i % 2 === 0 ? GEO.OCEAN_SITES.atlantis : GEO.OCEAN_SITES.shipwreck;
-          ox = site.x + (Math.random() - 0.5) * 90;
-          oz = site.z + (Math.random() - 0.5) * 90;
+          ox = site.x + (Math.random() - 0.5) * 110;
+          oz = site.z + (Math.random() - 0.5) * 110;
         } else {
-          // Across the vast Southern Deep Coral Ocean!
-          ox = (Math.random() - 0.5) * 1900;
-          oz = 560 + Math.random() * 290;
+          ox = (Math.random() - 0.5) * 4400;
+          oz = 1220 + Math.random() * 640;
         }
         const floorY = GEO.getHeight(ox, oz);
         const swimY = Math.min(GEO.WATER_Y - 2.2, floorY + 2.5 + Math.random() * Math.max(2, (GEO.WATER_Y - floorY) - 5));
         spawnWild(oceanPool[i % oceanPool.length], ox, oz, false, swimY);
       }
 
-      // 60 Well-Spaced Land NPCs across all 9 Ground Biomes
-      for (let i = 0; i < 60; i++) {
+      // 108 Wild Land Prey & Fierce Predators across ALL 10 Biomes (5× Map!)
+      for (let i = 0; i < 108; i++) {
         let wx = 0, wz = 0, ok = false;
         for (let tries = 0; tries < 25; tries++) {
-          wx = (Math.random() - 0.5) * (GEO.HALF_W * 2 - 140);
-          wz = (Math.random() - 0.5) * (GEO.HALF_D * 2 - 140);
+          wx = (Math.random() - 0.5) * (GEO.HALF_W * 2 - 180);
+          wz = (Math.random() - 0.5) * (GEO.HALF_D * 2 - 180);
           if (GEO.isWaterAt(wx, wz)) continue;
           if (Math.hypot(wx - startX, wz - startZ) < 28) continue;
           let inCity = false;
-          for (const c of GEO.CITIES) { if (Math.abs(wx - c.x) < c.rx + 12 && Math.abs(wz - c.z) < c.rz + 12) inCity = true; }
+          for (const c of GEO.CITIES) { if (Math.abs(wx - c.x) < c.rx + 18 && Math.abs(wz - c.z) < c.rz + 18) inCity = true; }
           if (!inCity) { ok = true; break; }
         }
         if (!ok) continue;
@@ -718,31 +761,114 @@ window.HH.WILDWORLD = (() => {
         spawnWild(pool[i % pool.length], wx, wz, false);
       }
 
-      // 2 nearby Meadow prey near Den for quick Pounce & Meat testing!
-      spawnWild('raccoon', GEO.DEN_POS.x + 12, GEO.DEN_POS.z + 10, false);
-      spawnWild('bunny', GEO.DEN_POS.x - 24, GEO.DEN_POS.z + 14, false);
+      // Extra Crystal Canyon Prey & Predators near the Grand Amethyst Citadel!
+      for (let i = 0; i < 10; i++) {
+        const a = (i / 10) * Math.PI * 2;
+        const rad = 55 + Math.random() * 140;
+        const cx = GEO.LANDMARKS[3].x + Math.cos(a) * rad, cz = GEO.LANDMARKS[3].z + Math.sin(a) * rad;
+        if (!GEO.isWaterAt(cx, cz)) {
+          spawnWild(['crystal_hare', 'crystal_elk', 'crystal_wolf', 'crystal_drake'][i % 4], cx, cz, false);
+        }
+      }
 
-      // --- 3D CITY HUMANS (Bustling Citizens & Guards across Real Pawville City, Frostport & Oasis!) ---
+      // Nearby Meadow Prey & Predator right outside Den so you immediately see the ecosystem in action!
+      spawnWild('bunny',       GEO.DEN_POS.x - 18, GEO.DEN_POS.z + 18, false);
+      spawnWild('meadow_deer', GEO.DEN_POS.x + 18, GEO.DEN_POS.z + 12, false);
+      spawnWild('zebra_prey',  GEO.DEN_POS.x + 28, GEO.DEN_POS.z - 16, false);
+      spawnWild('wild_cougar', GEO.DEN_POS.x - 32, GEO.DEN_POS.z + 32, false);
+
+      // --- 🦁 16 LIVE 3D ZOO ANIMALS INSIDE PAWVILLE GRAND ZOO ENCLOSURES! ---
+      {
+        const zx = GEO.ZOO_POS.x, zz = GEO.ZOO_POS.z, zy = GEO.CITIES[0].baseH + 0.3;
+        const zooRoster = [
+          // Savanna Enclosure (NW)
+          ['lion',     'Zoo Lion',     -36, -34, -10, -8,  'predator', '#d97706', '#fef3c7', 1.24, 155, 28],
+          ['giraffe',  'Zoo Giraffe',  -36, -34,  10, -6,  'prey',     '#f59e0b', '#fef3c7', 1.32, 110, 0],
+          ['zebra',    'Zoo Zebra',    -36, -34,  -6,  8,  'prey',     '#f8fafc', '#e2e8f0', 1.16, 95,  0],
+          ['elephant', 'Zoo Elephant', -36, -34,  12,  8,  'prey',     '#94a3b8', '#cbd5e1', 1.50, 195, 0],
+          // Jungle Enclosure (NE)
+          ['tiger',    'Zoo Tiger',     36, -34, -10, -6,  'predator', '#f97316', '#fef3c7', 1.26, 160, 30],
+          ['gorilla',  'Zoo Gorilla',   36, -34,  10, -6,  'predator', '#334155', '#94a3b8', 1.32, 175, 28],
+          ['panther',  'Zoo Panther',   36, -34,  -8,  9,  'predator', '#1e293b', '#475569', 1.18, 140, 28],
+          ['monkey',   'Zoo Monkey',    36, -34,  10,  9,  'prey',     '#92400e', '#fde68a', 1.02, 65,  0],
+          // Polar Enclosure (SW)
+          ['bear',     'Zoo Polar Bear',-36,  34, -10, -6, 'predator', '#f1f5f9', '#ffffff', 1.34, 180, 32],
+          ['penguin',  'Zoo Penguin',   -36,  34,   8, -8, 'prey',     '#0f172a', '#f8fafc', 0.96, 55,  0],
+          ['walrus',   'Zoo Walrus',    -36,  34,  -8,  8, 'prey',     '#785a46', '#d6c1b0', 1.30, 140, 0],
+          ['seal',     'Zoo Seal',      -36,  34,  10,  8, 'prey',     '#64748b', '#e2e8f0', 1.08, 85,  0],
+          // Bamboo & Outback Enclosure (SE)
+          ['panda',    'Zoo Panda',      36,  34, -10, -6, 'prey',     '#f8fafc', '#18181b', 1.26, 120, 0],
+          ['kangaroo', 'Zoo Kangaroo',   36,  34,  10, -6, 'prey',     '#c28b59', '#fef3c7', 1.18, 95,  0],
+          ['rhino',    'Zoo Rhino',      36,  34,  -8,  9, 'prey',     '#64748b', '#cbd5e1', 1.38, 185, 0],
+          ['croc',     'Zoo Gator',      36,  34,  10,  9, 'predator', '#15803d', '#bbf7d0', 1.22, 145, 28]
+        ];
+        zooRoster.forEach(([shape, label, hx, hz, dx, dz, role, col, belly, sc, hp, dmg]) => {
+          const cx = zx + hx, cz = zz + hz;
+          spawnWild(role === 'predator' ? 'wild_cougar' : 'meadow_deer', cx + dx, cz + dz, false, zy, {
+            shapeOverride: shape, nameOverride: label, tagPrefix: '🦁 Zoo · ',
+            roleOverride: role, colOverride: col, bellyOverride: belly, scaleOverride: sc,
+            hpOverride: hp, dmgOverride: dmg, alwaysShowBar: true,
+            enclosure: { cx, cz, hw: 21, hd: 17 }
+          });
+        });
+      }
+
+      // --- 🐾 10 LIVE 3D PET STORE ANIMALS AT PAW PALACE PET STORE & ADOPTION PARK! ---
+      {
+        const px = GEO.PETSTORE_POS.x, pz = GEO.PETSTORE_POS.z + 16, py = GEO.CITIES[0].baseH + 0.3;
+        const petRoster = [
+          ['dog',       'Puppy Buddy',   -30, -10, '#c27a3a', '#fef3c7', 0.96],
+          ['cat',       'Tabby Whiskers',-16,  -8, '#f97316', '#ffedd5', 0.92],
+          ['hamster',   'Golden Hammy',   -4, -12, '#f59e0b', '#fef3c7', 0.86],
+          ['rabbit',    'Snowy Bunny',    10, -10, '#f8fafc', '#ffffff', 0.88],
+          ['ferret',    'Noodle Ferret',  26,  -8, '#78350f', '#fef3c7', 0.92],
+          ['hedgehog',  'Spike Hog',     -28,  10, '#785a46', '#fde68a', 0.84],
+          ['chameleon', 'Prism Gecko',   -12,  12, '#10b981', '#a7f3d0', 0.88],
+          ['koala',     'Fuzzy Koala',     6,  12, '#94a3b8', '#f1f5f9', 0.96],
+          ['squirrel',  'Nutty Acorn',    22,  10, '#b45309', '#ffedd5', 0.86],
+          ['dog',       'Corgi Biscuit',  34,   2, '#ea580c', '#ffffff', 0.92]
+        ];
+        petRoster.forEach(([shape, label, dx, dz, col, belly, sc]) => {
+          spawnWild('bunny', px + dx, pz + dz, false, py, {
+            shapeOverride: shape, nameOverride: label, tagPrefix: '🐾 Pet · ',
+            roleOverride: 'prey', colOverride: col, bellyOverride: belly, scaleOverride: sc,
+            hpOverride: 48, dmgOverride: 0, alwaysShowBar: true,
+            enclosure: { cx: px, cz: pz, hw: 41, hd: 23 }
+          });
+        });
+      }
+
+      // --- 3D KILLABLE & MUCH STRONGER CITY HUMANS (Citizens, Armored Guards & 🎯 CITY TRANQUILIZER HUNTERS!) ---
       const humans = [];
+      const tranqDarts = [];
       const shirtCols = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2'];
       GEO.CITIES.forEach((c, ci) => {
-        const count = c.id === 'pawville' ? 14 : 6;
+        const count = c.id === 'pawville' ? 28 : 8;
         for (let i = 0; i < count; i++) {
-          const isGuard = c.id === 'pawville' ? i >= 10 : i >= 4;
-          const hx = c.x + (Math.random() - 0.5) * (c.rx * 1.3);
-          const hz = c.z + (Math.random() - 0.5) * (c.rz * 1.3);
+          const role = c.id === 'pawville'
+            ? (i < 10 ? 'citizen' : i < 18 ? 'guard' : 'hunter')
+            : (i < 3 ? 'citizen' : i < 6 ? 'guard' : 'hunter');
+          const isGuard = role === 'guard';
+          const isHunter = role === 'hunter';
+          const hx = c.x + (Math.random() - 0.5) * (c.rx * 1.5);
+          const hz = c.z + (Math.random() - 0.5) * (c.rz * 1.5);
           const hy = GEO.getHeight(hx, hz);
-          const rig = M3.createHumanRig(isGuard, shirtCols[(ci * 3 + i) % shirtCols.length]);
+          const rig = M3.createHumanRig(role, shirtCols[(ci * 3 + i) % shirtCols.length]);
           rig.root.position.set(hx, hy, hz);
           scene.add(rig.root);
-          const bar = M3.createHealthBarSprite(isGuard ? '🛡️ City Guard' : '🧑 Citizen', false);
-          bar.sprite.position.set(0, 2.9, 0); bar.sprite.visible = false; rig.root.add(bar.sprite);
+          const label = isHunter ? '🎯 Tranq Hunter' : isGuard ? '🛡️ Elite Guard' : '🧑 Citizen';
+          const bar = M3.createHealthBarSprite(label, false);
+          bar.sprite.position.set(0, 3.0, 0); bar.sprite.visible = isHunter; rig.root.add(bar.sprite);
+          const maxHp = Math.round((isHunter ? 210 : isGuard ? 185 : 100) * (isWildDiff ? 1.0 : 0.8));
           humans.push({
-            city: c, isGuard, rig, bar,
-            x: hx, y: hy, z: hz, yaw: Math.random() * Math.PI * 2,
-            tx: c.x + (Math.random() - 0.5) * 30, tz: c.z + (Math.random() - 0.5) * 30, waitT: 1 + Math.random() * 2,
-            angryTimer: 0, hitCd: 0, atkAnim: 0, stun: 0,
-            hp: isGuard ? 90 : 50, maxHp: isGuard ? 90 : 50
+            city: c, role, isGuard, isHunter, label, rig, bar,
+            x: hx, y: hy, z: hz, homeX: hx, homeZ: hz, yaw: Math.random() * Math.PI * 2,
+            tx: c.x + (Math.random() - 0.5) * (c.rx * 1.2), tz: c.z + (Math.random() - 0.5) * (c.rz * 1.2),
+            waitT: 1 + Math.random() * 2,
+            angryTimer: 0, hitCd: 0, shootCd: 0.6 + Math.random() * 1.2, atkAnim: 0, stun: 0,
+            hiddenInBush: false, bushHome: null, ambushCd: 0,
+            alive: true, respawnT: 0,
+            hp: maxHp, maxHp
           });
         }
       });
@@ -1029,16 +1155,59 @@ window.HH.WILDWORLD = (() => {
       }
 
       function hitHuman(h, dmg) {
-        h.angryTimer = 14; h.stun = 0.35;
-        h.hp = Math.max(10, h.hp - dmg);
-        h.bar.sprite.visible = true; h.bar.update(h.hp, h.maxHp, '#f97316');
-        spawnBurstVfx(h.x, h.y + 1, h.z, '#fb923c', 6);
-        humans.forEach(other => {
-          if (other.city === h.city && other.isGuard) {
-            other.angryTimer = 16; other.bar.sprite.visible = true; other.bar.update(other.hp, other.maxHp, '#ef4444');
-          }
+        if (!h.alive) return;
+        h.angryTimer = 18; h.stun = 0.25;
+        h.hiddenInBush = false; h.bushHome = null;
+        h.hp -= dmg;
+        h.bar.sprite.visible = true; h.bar.update(Math.max(0, h.hp), h.maxHp, h.isHunter ? '#a855f7' : '#f97316');
+        spawnBurstVfx(h.x, h.y + 1, h.z, '#fb923c', 7);
+        A.pop(2);
+
+        if (h.hp <= 0) {
+          h.alive = false; h.rig.root.visible = false; h.respawnT = 45;
+          player.kos++; A.boom();
+          spawnBurstVfx(h.x, h.y + 1.2, h.z, '#ef4444', 16);
+          spawnMeat(h.x, GEO.getHeight(h.x, h.z), h.z, h.isHunter ? 55 : h.isGuard ? 45 : 35);
+          gainXp(h.isHunter ? 95 : h.isGuard ? 75 : 45);
+          showBanner(`💀 Defeated ${h.label}! Eat the 🍖 3D Meat for huge Health + XP!`, 3.0);
+        } else {
+          humans.forEach(other => {
+            if (other.alive && other.city === h.city && (other.isGuard || other.isHunter) && Math.hypot(other.x - h.x, other.z - h.z) < 85) {
+              other.angryTimer = 18; other.bar.sprite.visible = true; other.bar.update(other.hp, other.maxHp, other.isHunter ? '#a855f7' : '#ef4444');
+            }
+          });
+          showBanner(`🚨 ${h.label} (-${dmg} HP)! Nearby Guards & Tranquilizer Hunters alerted!`, 2.6);
+        }
+      }
+
+      // 3D Glowing Tranquilizer Dart Projectile fired by City Hunters!
+      const tDartGeo = new THREE.CylinderGeometry(0.11, 0.14, 1.45, 7);
+      tDartGeo.rotateX(Math.PI / 2);
+      const tDartMat = new THREE.MeshBasicMaterial({ color: '#c084fc' });
+      const tTipGeo = new THREE.SphereGeometry(0.18, 6, 6);
+      const tTipMat = new THREE.MeshBasicMaterial({ color: '#22d3ee' });
+
+      function fireTranqDart(h) {
+        const dx = player.x - h.x, dy = (player.y + 1.0) - (h.y + 1.65), dz = player.z - h.z;
+        const d = Math.hypot(dx, dy, dz) || 1;
+        const spd = 52;
+        const grp = new THREE.Group();
+        const body = new THREE.Mesh(tDartGeo, tDartMat);
+        const tip = new THREE.Mesh(tTipGeo, tTipMat);
+        tip.position.z = 0.72;
+        grp.add(body, tip);
+        const sx = h.x + (dx / d) * 1.4, sy = h.y + 1.65, sz = h.z + (dz / d) * 1.4;
+        grp.position.set(sx, sy, sz);
+        grp.rotation.y = Math.atan2(dx, dz);
+        scene.add(grp);
+        tranqDarts.push({
+          mesh: grp, x: sx, y: sy, z: sz,
+          vx: (dx / d) * spd, vy: (dy / d) * spd, vz: (dz / d) * spd,
+          life: 1.5, trailT: 0, dmg: isWildDiff ? 22 : 15
         });
-        showBanner('🚨 You provoked a City Human! City Guards are chasing you!', 3.0);
+        A.whoosh();
+        spawnBurstVfx(sx, sy, sz, '#c084fc', 5);
+        showBanner('🎯 CITY HUNTER FIRED A TRANQUILIZER DART! Hide in a 🌿 Bush!', 2.2);
       }
 
       function dist3D(ax, ay, az, bx, by, bz) {
@@ -1048,7 +1217,7 @@ window.HH.WILDWORLD = (() => {
       function triggerMove(mvId) {
         const mv = playerMoves.find(m => m.id === mvId);
         if (!mv || player.lvl < mv.unlockLvl) return;
-        if (player.cds[mvId] > 0 || player.energy < mv.cost) return;
+        if (player.cds[mvId] > 0 || player.energy < mv.cost || player.tranqSleep > 0) return;
 
         const cdMult = sp.id === 'fox' ? 0.75 : 1.0;
         const atkMult = sp.stats.atk * (player.surgeTimer > 0 ? 1.45 : 1.0);
@@ -1056,6 +1225,7 @@ window.HH.WILDWORLD = (() => {
         player.cds[mvId] = mv.cd * cdMult;
         player.energy = Math.max(0, player.energy - mv.cost);
         player.atkAnim = 0.32;
+        player.stealthBreakT = 1.8;
 
         const fx = Math.sin(player.yaw), fz = Math.cos(player.yaw);
 
@@ -1066,7 +1236,7 @@ window.HH.WILDWORLD = (() => {
             if (w.alive && dist3D(w.x, w.y, w.z, player.x + fx * 2.2, player.y, player.z + fz * 2.2) < 5.4 + (w.isBoss ? 2.0 : 0)) hitWild(w, dmg, 1.8);
           });
           humans.forEach(h => {
-            if (dist3D(h.x, h.y, h.z, player.x + fx * 2.2, player.y, player.z + fz * 2.2) < 4.5) hitHuman(h, dmg);
+            if (h.alive && dist3D(h.x, h.y, h.z, player.x + fx * 2.2, player.y, player.z + fz * 2.2) < 4.8) hitHuman(h, dmg);
           });
         } else if (mv.kind === 'lunge') {
           A.dash();
@@ -1077,6 +1247,9 @@ window.HH.WILDWORLD = (() => {
           wilds.forEach(w => {
             if (w.alive && dist3D(w.x, w.y, w.z, player.x + fx * 4.5, player.y, player.z + fz * 4.5) < 7.2) hitWild(w, dmg, 3.0);
           });
+          humans.forEach(h => {
+            if (h.alive && dist3D(h.x, h.y, h.z, player.x + fx * 4.5, player.y, player.z + fz * 4.5) < 6.4) hitHuman(h, dmg);
+          });
         } else if (mv.kind === 'nova') {
           A.boom();
           const rad = (mv.rad || 225) / 14;
@@ -1085,7 +1258,7 @@ window.HH.WILDWORLD = (() => {
             if (w.alive && dist3D(w.x, w.y, w.z, player.x, player.y, player.z) < rad) { w.stun = 1.6; hitWild(w, dmg, 4.2); }
           });
           humans.forEach(h => {
-            if (dist3D(h.x, h.y, h.z, player.x, player.y, player.z) < rad * 0.85) hitHuman(h, dmg);
+            if (h.alive && dist3D(h.x, h.y, h.z, player.x, player.y, player.z) < rad * 0.85) hitHuman(h, dmg);
           });
         } else if (mv.kind === 'spin') {
           A.whoosh(); player.spinTimer = 1.1;
@@ -1093,12 +1266,18 @@ window.HH.WILDWORLD = (() => {
           wilds.forEach(w => {
             if (w.alive && dist3D(w.x, w.y, w.z, player.x, player.y, player.z) < 7.0) hitWild(w, dmg, 2.5);
           });
+          humans.forEach(h => {
+            if (h.alive && dist3D(h.x, h.y, h.z, player.x, player.y, player.z) < 6.5) hitHuman(h, dmg);
+          });
         } else if (mv.kind === 'surge') {
           A.star(); player.surgeTimer = 7.0; surgeAura.visible = true;
           spawnRingVfx(player.x, player.y, player.z, mv.color, 1.5, 18, 0.75);
           spawnBurstVfx(player.x, player.y + 1.2, player.z, '#facc15', 18);
           wilds.forEach(w => {
             if (w.alive && dist3D(w.x, w.y, w.z, player.x, player.y, player.z) < 18) hitWild(w, dmg, 5.5);
+          });
+          humans.forEach(h => {
+            if (h.alive && dist3D(h.x, h.y, h.z, player.x, player.y, player.z) < 16) hitHuman(h, dmg);
           });
         }
         renderMoveButtons();
@@ -1149,6 +1328,7 @@ window.HH.WILDWORLD = (() => {
               else if (b === 'swamp') ctx.fillStyle = '#2d4f33';
               else if (b === 'mushroom') ctx.fillStyle = '#7e5bef';
               else if (b === 'bamboo') ctx.fillStyle = '#22c55e';
+              else if (b === 'crystal') ctx.fillStyle = '#6366f1';
               else ctx.fillStyle = '#4d8b35';
             }
             ctx.fillRect(px, py, step, step);
@@ -1162,10 +1342,10 @@ window.HH.WILDWORLD = (() => {
         ctx.strokeStyle = 'rgba(250, 204, 21, 0.92)';
         ctx.lineWidth = full ? 2.4 : 1.6;
         ctx.setLineDash(full ? [6, 4] : [2, 2]);
-        ctx.beginPath(); ctx.arc(toX(10), toY(-30), full ? 42 : 14, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(toX(160), toY(-40), full ? 34 : 11, 0, Math.PI * 2); ctx.stroke();
         ctx.restore();
 
-        // Scale City blocks accurately on the map!
+        // Scale City blocks accurately on the map (including 10× Pawville Metropolis!)
         GEO.CITIES.forEach(c => {
           const cx = toX(c.x), cy = toY(c.z);
           const rw = Math.max(full ? 12 : 4, (c.rx * 2 / (GEO.HALF_W * 2)) * w);
@@ -1180,15 +1360,15 @@ window.HH.WILDWORLD = (() => {
         });
 
         if (full) {
-          // Label the 3 major new Scenic Lakes!
           ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#e0f2fe';
-          GEO.LAKES.slice(0, 3).forEach(lk => {
+          GEO.LAKES.slice(0, 5).forEach(lk => {
             ctx.fillText('💧 ' + lk.name.replace(' Lake', ''), toX(lk.x), toY(lk.z) + 3);
           });
 
           ctx.font = '900 11px sans-serif'; ctx.textAlign = 'center';
-          ctx.fillStyle = '#bbf7d0'; ctx.fillText('🌴 JUNGLE', w * 0.22, h * 0.16);
-          ctx.fillStyle = '#f5d0fe'; ctx.fillText('🍄 MUSHROOM', w * 0.50, h * 0.14);
+          ctx.fillStyle = '#a5f3fc'; ctx.fillText('💎 CRYSTAL CANYON', w * 0.16, h * 0.16);
+          ctx.fillStyle = '#bbf7d0'; ctx.fillText('🌴 JUNGLE', w * 0.34, h * 0.24);
+          ctx.fillStyle = '#f5d0fe'; ctx.fillText('🍄 MUSHROOM', w * 0.52, h * 0.13);
           ctx.fillStyle = '#1e293b'; ctx.fillText('❄️ ARCTIC', w * 0.80, h * 0.20);
           ctx.fillStyle = '#831843'; ctx.fillText('🌸 SAKURA', w * 0.13, h * 0.51);
           ctx.fillStyle = '#fed7aa'; ctx.fillText('🌋 VOLCANO', w * 0.87, h * 0.52);
@@ -1196,7 +1376,7 @@ window.HH.WILDWORLD = (() => {
           ctx.fillStyle = '#052e16'; ctx.fillText('🎋 BAMBOO', w * 0.68, h * 0.74);
           ctx.fillStyle = '#451a03'; ctx.fillText('🏜️ DESERT', w * 0.42, h * 0.72);
           ctx.fillStyle = '#e0f2fe'; ctx.fillText('🌊 DEEP CORAL OCEAN · ⚓ SHIPWRECK · 🏛️ ATLANTIS', w * 0.50, h * 0.92);
-          ctx.fillStyle = '#fef08a'; ctx.fillText('☁️ HIGH SKY KINGDOM', toX(10), toY(-30) - 46);
+          ctx.fillStyle = '#fef08a'; ctx.fillText('☁️ SKY KINGDOM · 🦁 ZOO · 🐾 PETS', toX(160), toY(-40) - 38);
         }
 
         wilds.forEach(wk => {
@@ -1222,9 +1402,9 @@ window.HH.WILDWORLD = (() => {
         const toX = x => ((x + GEO.HALF_W) / (GEO.HALF_W * 2)) * w;
         const toY = z => ((z + GEO.HALF_D) / (GEO.HALF_D * 2)) * h;
         wilds.forEach(wk => {
-          if (!wk.alive) return;
-          radarCtx.fillStyle = wk.isBoss ? (wk.flying ? '#38bdf8' : wk.aquatic ? '#c084fc' : '#ef4444') : (wk.aquatic ? '#22d3ee' : '#fb923c');
-          radarCtx.beginPath(); radarCtx.arc(toX(wk.x), toY(wk.z), wk.isBoss ? 2.8 : 1.2, 0, Math.PI * 2); radarCtx.fill();
+          if (!wk.alive || wk.hiddenInBush) return;
+          radarCtx.fillStyle = wk.isBoss ? (wk.flying ? '#38bdf8' : wk.aquatic ? '#c084fc' : '#ef4444') : (wk.aquatic ? '#22d3ee' : wk.isPredator ? '#ef4444' : '#86efac');
+          radarCtx.beginPath(); radarCtx.arc(toX(wk.x), toY(wk.z), wk.isBoss ? 2.8 : 1.1, 0, Math.PI * 2); radarCtx.fill();
         });
         meats.forEach(m => {
           radarCtx.fillStyle = '#4ade80';
@@ -1234,7 +1414,7 @@ window.HH.WILDWORLD = (() => {
         radarCtx.save();
         radarCtx.translate(px, py);
         radarCtx.rotate(Math.atan2(Math.sin(player.yaw), Math.cos(player.yaw)));
-        radarCtx.fillStyle = player.y < GEO.WATER_Y ? '#22d3ee' : (isBird && player.y > 90 ? '#38bdf8' : '#22c55e');
+        radarCtx.fillStyle = player.hiddenInBush ? '#10b981' : player.y < GEO.WATER_Y ? '#22d3ee' : (isBird && player.y > 90 ? '#38bdf8' : '#22c55e');
         radarCtx.strokeStyle = '#ffffff'; radarCtx.lineWidth = 1.5;
         radarCtx.beginPath(); radarCtx.moveTo(0, 5.5); radarCtx.lineTo(-3.8, -3.5); radarCtx.lineTo(3.8, -3.5); radarCtx.closePath();
         radarCtx.fill(); radarCtx.stroke();
@@ -1247,7 +1427,7 @@ window.HH.WILDWORLD = (() => {
         if (atlasOpen) {
           renderSatelliteMap(atlasCtx, 600, 450, true);
           const st = document.getElementById('atlas-stats');
-          if (st) st.textContent = `LV ${player.lvl} · Meat: ${player.meatEaten} · KOs: ${player.kos} · Bosses: ${player.bossesDefeated.size}/5`;
+          if (st) st.textContent = `LV ${player.lvl} · Meat: ${player.meatEaten} · KOs: ${player.kos} · Bosses: ${player.bossesDefeated.size}/6`;
         }
       }
 
@@ -1285,16 +1465,33 @@ window.HH.WILDWORLD = (() => {
         document.getElementById('btn-ww-time').textContent = timeLabels[dayPhase];
       });
       let hudTick = 0.2;
-      document.getElementById('btn-ww-city')?.addEventListener('click', () => {
+      function warpPlayerTo(tx, tz, ty, yaw, msg) {
         A.warp();
-        const c = GEO.CITIES[0];
-        player.x = c.x + 22; player.z = c.z + 24; player.y = c.baseH + 0.35 + (isBird ? 1.2 : 0);
-        player.zHeight = isBird ? 1.2 : 0; player.vy = 0; player.oxygen = 100;
+        player.x = tx; player.z = tz; player.y = ty;
+        player.zHeight = isBird ? Math.max(1.2, ty - GEO.getHeight(tx, tz)) : 0;
+        player.vy = 0; player.oxygen = 100;
         player.pounceCharging = false; player.pounceFlight = null; pounceGuideGroup.visible = false;
-        player.yaw = Math.atan2(-22, -32); camYaw = player.yaw; camPitch = 0.24; camDist = 16.0;
+        player.yaw = yaw; camYaw = yaw; camPitch = 0.24; camDist = 16.5;
         camTarget.set(player.x, player.y + 1.8, player.z);
         hudTick = 0.2;
-        showBanner('🏙️ WELCOME TO PAWVILLE CITY! Explore Skyscrapers, Streets, Traffic Lights, Cars & Central Park!', 4.2);
+        showBanner(msg, 4.4);
+      }
+      document.getElementById('btn-ww-city')?.addEventListener('click', () => {
+        const c = GEO.CITIES[0];
+        warpPlayerTo(c.x - 86, c.z + 36, c.baseH + 0.35 + (isBird ? 1.2 : 0), Math.PI, '🏙️ 10× PAWVILLE METROPOLIS! Watch out for 🎯 Tranquilizer Hunters — hide in 🌿 Bushes & raid 14 Shops!');
+      });
+      document.getElementById('btn-ww-zoo')?.addEventListener('click', () => {
+        const z = GEO.ZOO_POS, y = GEO.CITIES[0].baseH + 0.35 + (isBird ? 1.2 : 0);
+        warpPlayerTo(z.x - 62, z.z, y, Math.PI / 2, '🦁 PAWVILLE GRAND ZOO! Explore 4 Habitat Enclosures with 16 live 3D Zoo Animals!');
+      });
+      document.getElementById('btn-ww-petstore')?.addEventListener('click', () => {
+        const p = GEO.PETSTORE_POS, y = GEO.CITIES[0].baseH + 0.35 + (isBird ? 1.2 : 0);
+        warpPlayerTo(p.x, p.z + 48, y, Math.PI, '🐾 PAW PALACE PET STORE! Visit the flagship shop & 10 live 3D Pet Store Animals!');
+      });
+      document.getElementById('btn-ww-crystal')?.addEventListener('click', () => {
+        const lm = GEO.LANDMARKS[3];
+        const cx = lm.x + 42, cz = lm.z + 42;
+        warpPlayerTo(cx, cz, GEO.getHeight(cx, cz) + (isBird ? 1.5 : 0.2), Math.atan2(-42, -42), '💎 NEW BIOME: CRYSTAL CANYON! Beware the 👑 CRYSTAL T-REX TITAN & Prism Wolves!');
       });
       document.getElementById('btn-ww-sky')?.addEventListener('click', () => {
         if (!isBird) return;
@@ -1321,14 +1518,7 @@ window.HH.WILDWORLD = (() => {
           : '🌊 DEEP CORAL OCEAN! Watch your 🫧 Oxygen Bar — swim UP (Shift / ⬆️) before running out of air!', 4.4);
       });
       document.getElementById('btn-ww-home')?.addEventListener('click', () => {
-        A.warp();
-        player.x = startX; player.y = startY; player.z = startZ;
-        player.zHeight = isBird ? 1.2 : 0; player.vy = 0; player.oxygen = 100;
-        player.pounceCharging = false; player.pounceFlight = null; pounceGuideGroup.visible = false;
-        player.yaw = startYaw; camYaw = startYaw; camPitch = 0.28; camDist = 15.0;
-        camTarget.set(player.x, player.y + 1.8, player.z);
-        hudTick = 0.2;
-        showBanner('🏠 Fast-traveled back Home!', 2.2);
+        warpPlayerTo(startX, startZ, startY, startYaw, '🏠 Fast-traveled back Home!');
       });
       document.getElementById('btn-ww-swap')?.addEventListener('click', () => { A.click(); renderPicker(); });
       document.getElementById('btn-ww-exit')?.addEventListener('click', () => { A.click(); onExitToTitle(); });
@@ -1340,6 +1530,7 @@ window.HH.WILDWORLD = (() => {
       const elHpTxt = document.getElementById('hud-hp-txt');
       const elEnBar = document.getElementById('hud-en-bar');
       const elEnTxt = document.getElementById('hud-en-txt');
+      const elStatusWrap = document.getElementById('hud-status-wrap');
       const elO2Wrap = document.getElementById('hud-o2-wrap');
       const elO2Bar = document.getElementById('hud-o2-bar');
       const elO2Txt = document.getElementById('hud-o2-txt');
@@ -1352,12 +1543,12 @@ window.HH.WILDWORLD = (() => {
       const biomeNames = {
         meadow: '🌿 MEADOW', jungle: '🌴 JUNGLE', arctic: '❄️ ARCTIC', desert: '🏜️ DESERT',
         sakura: '🌸 SAKURA', volcano: '🌋 VOLCANO', swamp: '🌿 SWAMP',
-        mushroom: '🍄 MUSHROOM', bamboo: '🎋 BAMBOO', ocean: '🌊 CORAL OCEAN',
-        underwater: '🤿 UNDERWATER', sky: '☁️ SKY KINGDOM'
+        mushroom: '🍄 MUSHROOM', bamboo: '🎋 BAMBOO', crystal: '💎 CRYSTAL CANYON',
+        ocean: '🌊 CORAL OCEAN', underwater: '🤿 UNDERWATER', sky: '☁️ SKY KINGDOM'
       };
 
       // =====================================================================
-      // MAIN 60FPS REAL-TIME 3D GAME LOOP (Charge Pounce + High Flight + Diving!)
+      // MAIN 60FPS REAL-TIME 3D GAME LOOP (Stealth Bushes + Hunters + Prey/Predator Ecosystem!)
       // =====================================================================
       const baseRigScale = playerRig.root.scale.x || 1;
       let rafId = null;
@@ -1378,6 +1569,9 @@ window.HH.WILDWORLD = (() => {
         if (player.spinTimer > 0) player.spinTimer -= dt;
         if (player.pounceCd > 0) player.pounceCd -= dt;
         if (player.waterCd > 0) player.waterCd -= dt;
+        if (player.stealthBreakT > 0) player.stealthBreakT -= dt;
+        if (player.tranqTimer > 0) player.tranqTimer -= dt;
+        if (player.tranqSleep > 0) player.tranqSleep -= dt;
         if (player.surgeTimer > 0) {
           player.surgeTimer -= dt; surgeAura.rotation.z = t * 4;
           if (player.surgeTimer <= 0) surgeAura.visible = false;
@@ -1393,12 +1587,15 @@ window.HH.WILDWORLD = (() => {
           if (bannerTimer <= 0) bannerEl.style.opacity = '0';
         }
 
-        // Combined Keyboard + Touch Analog Joystick Movement
-        let inFwd = touchState.joyY, inRight = touchState.joyX;
-        if (keys['KeyW'] || keys['ArrowUp']) inFwd += 1;
-        if (keys['KeyS'] || keys['ArrowDown']) inFwd -= 1;
-        if (keys['KeyD'] || keys['ArrowRight']) inRight += 1;
-        if (keys['KeyA'] || keys['ArrowLeft']) inRight -= 1;
+        // Combined Keyboard + Touch Analog Joystick Movement (Tranquilizer Sleep freezes movement; Tranquilized slows 50%!)
+        let inFwd = player.tranqSleep > 0 ? 0 : touchState.joyY;
+        let inRight = player.tranqSleep > 0 ? 0 : touchState.joyX;
+        if (player.tranqSleep <= 0) {
+          if (keys['KeyW'] || keys['ArrowUp']) inFwd += 1;
+          if (keys['KeyS'] || keys['ArrowDown']) inFwd -= 1;
+          if (keys['KeyD'] || keys['ArrowRight']) inRight += 1;
+          if (keys['KeyA'] || keys['ArrowLeft']) inRight -= 1;
+        }
 
         const inputMag = Math.min(1, Math.hypot(inFwd, inRight));
         const seaFloorY = GEO.getHeight(player.x, player.z);
@@ -1407,7 +1604,8 @@ window.HH.WILDWORLD = (() => {
 
         const swimMult = inWaterZone ? (isAquatic ? 1.55 : isBird ? 1.1 : 0.85) : 1.0;
         const airBoost = (isBird && player.zHeight > 1.5) ? 1.82 : 1.0;
-        const baseMoveSpd = 21.5 * sp.stats.speed * airBoost * swimMult * (player.surgeTimer > 0 ? 1.28 : 1.0);
+        const tranqMult = player.tranqTimer > 0 ? 0.50 : 1.0;
+        const baseMoveSpd = 21.5 * sp.stats.speed * airBoost * swimMult * tranqMult * (player.surgeTimer > 0 ? 1.28 : 1.0);
 
         let yawRate = 0;
         let animPitch = 0, climbing = false;
@@ -1456,7 +1654,7 @@ window.HH.WILDWORLD = (() => {
               }
             });
             humans.forEach(h => {
-              if (dist3D(h.x, h.y, h.z, player.x, player.y, player.z) < 4.5) hitHuman(h, Math.round(slamDmg * 0.7));
+              if (h.alive && dist3D(h.x, h.y, h.z, player.x, player.y, player.z) < 5.2) { hitHuman(h, Math.round(slamDmg * 0.75)); hits++; }
             });
             if (hits > 0) showBanner(`💥 POUNCE SLAM! Hit ${hits} target${hits > 1 ? 's' : ''} for ${slamDmg} DMG!`, 2.4);
           }
@@ -1695,7 +1893,25 @@ window.HH.WILDWORLD = (() => {
         }
         M3.animateRig(playerRig, dt, player.speed, inWaterBody ? 2 : player.zHeight, player.atkAnim, t, animPitch, flyBank, climbing);
 
-        // Wild Berry Bushes
+        // --- STEALTH HIDING BUSH CHECK FOR PLAYER ---
+        let inBushNow = false;
+        if (player.zHeight < 2.2 && !inWaterBody) {
+          for (let i = 0; i < world.hidingBushes.length; i++) {
+            const hb = world.hidingBushes[i];
+            if (Math.hypot(player.x - hb.x, player.z - hb.z) < hb.r + 0.45) {
+              inBushNow = true; break;
+            }
+          }
+        }
+        const wasHidden = player.hiddenInBush;
+        player.hiddenInBush = inBushNow && player.stealthBreakT <= 0;
+        if (player.hiddenInBush && !wasHidden) {
+          showBanner('🌿 HIDDEN IN BUSH! Predators, Guards & Tranquilizer Hunters cannot see you!', 2.2);
+        }
+        bushTintEl.style.backgroundColor = player.hiddenInBush ? 'rgba(6, 78, 59, 0.22)' : 'rgba(6, 78, 59, 0)';
+        tranqTintEl.style.backgroundColor = player.tranqSleep > 0 ? 'rgba(126, 34, 206, 0.42)' : player.tranqTimer > 0 ? 'rgba(147, 51, 234, 0.22)' : 'rgba(147, 51, 234, 0)';
+
+        // Wild Berry Bushes & Pawville Shop Food Treats!
         for (let i = 0; i < world.berries.length; i++) {
           const b = world.berries[i];
           if (b.cooldown > 0) {
@@ -1705,6 +1921,22 @@ window.HH.WILDWORLD = (() => {
             b.cooldown = 24; b.berryMeshes.forEach(m => { m.visible = false; });
             player.energy = Math.min(player.maxEnergy, player.energy + 28);
             A.coin(); spawnBurstVfx(b.x, b.y + 0.6, b.z, '#38bdf8', 7);
+          }
+        }
+        for (let i = 0; i < world.shopFoods.length; i++) {
+          const sf = world.shopFoods[i];
+          if (sf.cooldown > 0) {
+            sf.cooldown -= dt;
+            if (sf.cooldown <= 0) sf.mesh.visible = true;
+          } else {
+            sf.mesh.rotation.y = t * 1.8;
+            if (dist3D(player.x, player.y, player.z, sf.x, sf.y, sf.z) < 3.0) {
+              sf.cooldown = 25; sf.mesh.visible = false;
+              player.hp = Math.min(player.maxHp, player.hp + 26);
+              player.energy = Math.min(player.maxEnergy, player.energy + 35);
+              A.perfect(); spawnBurstVfx(sf.x, sf.y + 0.8, sf.z, '#facc15', 10);
+              showBanner(`🛍️ Grabbed ${sf.label} Treat! +26 HP & +35 Energy!`, 2.4);
+            }
           }
         }
 
@@ -1723,50 +1955,150 @@ window.HH.WILDWORLD = (() => {
           if (m.life <= 0) { scene.remove(m.mesh); meats.splice(i, 1); }
         }
 
-        // Wild Land Animals, Sky Kingdom Birds & 3D Underwater Creatures!
+        // --- LIVE PREY vs. PREDATOR ECOSYSTEM + BUSH AMBUSH + ZOO & PET STORE ANIMALS! ---
         for (let i = 0; i < wilds.length; i++) {
           const w = wilds[i];
           if (!w.alive) {
             w.respawnT -= dt;
             if (w.respawnT <= 0) {
               w.alive = true; w.hp = w.maxHp; w.x = w.homeX; w.y = w.homeY; w.z = w.homeZ;
-              w.rig.root.visible = true; w.bar.sprite.visible = w.isBoss;
-              w.bar.update(w.hp, w.maxHp, w.isBoss ? '#facc15' : '#ef4444');
+              w.hiddenInBush = false; w.bushHome = null;
+              w.rig.root.visible = true; w.rig.root.scale.setScalar(w.baseScale);
+              w.bar.sprite.visible = w.isBoss || !!w.enclosure;
+              w.bar.update(w.hp, w.maxHp, w.isBoss ? '#facc15' : w.isPredator ? '#ef4444' : '#22c55e');
             }
             continue;
           }
           if (w.hitCd > 0) w.hitCd -= dt;
           if (w.atkAnim > 0) w.atkAnim -= dt;
+          if (w.ambushCd > 0) w.ambushCd -= dt;
           if (w.stun > 0) { w.stun -= dt; continue; }
 
           const dx = player.x - w.x, dy = player.y - w.y, dz = player.z - w.z;
           const dist = Math.hypot(dx, dy, dz);
-          if (dist > 260 && !w.isBoss) continue;
+          if (dist > 280 && !w.isBoss) continue;
 
-          const aggroRange = w.isBoss ? 44 : 28;
+          const canSeePlayer = !player.hiddenInBush || dist < 4.2;
+          const aggroRange = w.isBoss ? 52 : (w.enclosure ? 18 : 34);
           let spdNow = 0;
-
           const prevWx = w.x, prevWz = w.z;
-          if (w.spec.hostile && dist < aggroRange && dist > 2.2 && (w.flying || w.aquatic || Math.abs(dy) < 9)) {
+
+          // PREDATOR BUSH AMBUSH: Wild land predators near a hiding bush crouch inside & ambush when you walk close!
+          if (w.isPredator && !w.isBoss && !w.flying && !w.aquatic && !w.enclosure) {
+            if (w.hiddenInBush) {
+              if (dist < 13.5 && canSeePlayer) {
+                // SPRING AMBUSH!
+                w.hiddenInBush = false; w.bushHome = null; w.ambushCd = 16;
+                w.rig.root.scale.setScalar(w.baseScale);
+                w.bar.sprite.visible = true;
+                spawnBurstVfx(w.x, w.y + 1.0, w.z, '#22c55e', 8);
+                showBanner(`⚠️ BUSH AMBUSH! ${w.displayName} sprang out of a bush!`, 2.6);
+              } else {
+                w.rig.root.scale.setScalar(w.baseScale * 0.72);
+                w.bar.sprite.visible = false;
+                if (Math.random() < dt * 0.65 && dist < 45) spawnBurstVfx(w.x, w.y + 1.2, w.z, '#4ade80', 2);
+                w.rig.root.position.set(w.x, w.y - 0.15, w.z);
+                continue;
+              }
+            } else if (w.ambushCd <= 0 && dist > 16 && dist < 75 && Math.random() < dt * 0.22) {
+              for (let bi = 0; bi < world.hidingBushes.length; bi++) {
+                const hb = world.hidingBushes[bi];
+                if (!hb.isCity && Math.hypot(w.x - hb.x, w.z - hb.z) < 16) {
+                  w.x = hb.x; w.z = hb.z; w.y = GEO.getHeight(w.x, w.z);
+                  w.hiddenInBush = true; w.bushHome = hb;
+                  break;
+                }
+              }
+            }
+          }
+
+          if (w.isPredator && canSeePlayer && dist < aggroRange && dist > 2.2 && (w.flying || w.aquatic || Math.abs(dy) < 10)) {
+            // Predator relentlessly chases Player!
             const mx = (dx / dist) * w.spd * dt, mz = (dz / dist) * w.spd * dt;
             w.x += mx; w.z += mz;
-            if (w.flying || w.aquatic) w.y += (dy / dist) * w.spd * 0.78 * dt;
+            if (w.flying || w.aquatic) w.y += (dy / dist) * w.spd * 0.8 * dt;
             w.yaw = Math.atan2(mx, mz); spdNow = w.spd;
-          } else if (!w.spec.hostile && dist < 15 && (w.flying || w.aquatic || Math.abs(dy) < 6)) {
-            const mx = -(dx / (dist || 1)) * w.spd * 1.15 * dt, mz = -(dz / (dist || 1)) * w.spd * 1.15 * dt;
-            w.x += mx; w.z += mz; w.yaw = Math.atan2(mx, mz); spdNow = w.spd;
+            w.bar.sprite.visible = true;
+          } else if (w.isPredator && !w.isBoss && !w.enclosure && dist < 130) {
+            // Predator actively hunts nearby PREY animals in the wild ecosystem!
+            let preyTarget = null, bestPd = 32;
+            for (let j = 0; j < wilds.length; j++) {
+              const p = wilds[j];
+              if (!p.alive || p.isPredator || p.enclosure || p.flying !== w.flying || p.aquatic !== w.aquatic) continue;
+              const pd = Math.hypot(p.x - w.x, p.z - w.z);
+              if (pd < bestPd) { bestPd = pd; preyTarget = p; }
+            }
+            if (preyTarget) {
+              const pdx = preyTarget.x - w.x, pdz = preyTarget.z - w.z, pd = Math.hypot(pdx, pdz) || 1;
+              if (pd > 2.2) {
+                w.x += (pdx / pd) * w.spd * 0.92 * dt; w.z += (pdz / pd) * w.spd * 0.92 * dt;
+                w.yaw = Math.atan2(pdx, pdz); spdNow = w.spd * 0.92;
+              } else if (w.hitCd <= 0) {
+                w.hitCd = 1.3; w.atkAnim = 0.35;
+                preyTarget.hp -= Math.round(w.dmg * 0.7);
+                spawnBurstVfx(preyTarget.x, preyTarget.y + 0.8, preyTarget.z, '#ef4444', 5);
+                if (preyTarget.hp <= 0) {
+                  preyTarget.alive = false; preyTarget.rig.root.visible = false; preyTarget.respawnT = 26;
+                  spawnMeat(preyTarget.x, GEO.getHeight(preyTarget.x, preyTarget.z), preyTarget.z, 32);
+                }
+              }
+            } else {
+              w.wanderT -= dt;
+              if (w.wanderT <= 0) {
+                w.wanderT = 2 + Math.random() * 3.5;
+                const hd = Math.hypot(w.homeX - w.x, w.homeZ - w.z);
+                w.wanderA = hd > 44 ? Math.atan2(w.homeX - w.x, w.homeZ - w.z) : Math.random() * Math.PI * 2;
+              }
+              const factor = (w.flying || w.aquatic) ? 0.65 : 0.38;
+              w.x += Math.sin(w.wanderA) * w.spd * factor * dt; w.z += Math.cos(w.wanderA) * w.spd * factor * dt;
+              if (w.flying || w.aquatic) w.y += (w.homeY + Math.sin(t * 2 + i) * 2.0 - w.y) * Math.min(1, dt * 2.5);
+              w.yaw = w.wanderA; spdNow = w.spd * factor;
+            }
+          } else if (!w.isPredator) {
+            // PREY AI: Flee from Player (if visible) OR from any nearby Predator!
+            let fleeX = 0, fleeZ = 0, fleeing = false;
+            if (canSeePlayer && dist < 17 && (w.flying || w.aquatic || Math.abs(dy) < 7)) {
+              fleeX = -dx / (dist || 1); fleeZ = -dz / (dist || 1); fleeing = true;
+            } else if (!w.enclosure && dist < 140) {
+              for (let j = 0; j < wilds.length; j++) {
+                const pr = wilds[j];
+                if (!pr.alive || !pr.isPredator || pr.hiddenInBush) continue;
+                const pd = Math.hypot(w.x - pr.x, w.z - pr.z);
+                if (pd < 22) { fleeX = (w.x - pr.x) / (pd || 1); fleeZ = (w.z - pr.z) / (pd || 1); fleeing = true; break; }
+              }
+            }
+            if (fleeing) {
+              w.x += fleeX * w.spd * 1.15 * dt; w.z += fleeZ * w.spd * 1.15 * dt;
+              w.yaw = Math.atan2(fleeX, fleeZ); spdNow = w.spd * 1.15;
+            } else {
+              w.wanderT -= dt;
+              if (w.wanderT <= 0) {
+                w.wanderT = 2 + Math.random() * 3.5;
+                const hd = Math.hypot(w.homeX - w.x, w.homeZ - w.z);
+                w.wanderA = hd > (w.enclosure ? 14 : 38) ? Math.atan2(w.homeX - w.x, w.homeZ - w.z) : Math.random() * Math.PI * 2;
+              }
+              const factor = (w.flying || w.aquatic) ? 0.65 : 0.34;
+              w.x += Math.sin(w.wanderA) * w.spd * factor * dt; w.z += Math.cos(w.wanderA) * w.spd * factor * dt;
+              if (w.flying || w.aquatic) w.y += (w.homeY + Math.sin(t * 2 + i) * 2.0 - w.y) * Math.min(1, dt * 2.5);
+              w.yaw = w.wanderA; spdNow = w.spd * factor;
+            }
           } else {
             w.wanderT -= dt;
             if (w.wanderT <= 0) {
               w.wanderT = 2 + Math.random() * 3.5;
               const hd = Math.hypot(w.homeX - w.x, w.homeZ - w.z);
-              w.wanderA = hd > 34 ? Math.atan2(w.homeX - w.x, w.homeZ - w.z) : Math.random() * Math.PI * 2;
+              w.wanderA = hd > (w.enclosure ? 14 : 42) ? Math.atan2(w.homeX - w.x, w.homeZ - w.z) : Math.random() * Math.PI * 2;
             }
             const factor = (w.flying || w.aquatic) ? 0.65 : 0.35;
-            w.x += Math.sin(w.wanderA) * w.spd * factor * dt;
-            w.z += Math.cos(w.wanderA) * w.spd * factor * dt;
+            w.x += Math.sin(w.wanderA) * w.spd * factor * dt; w.z += Math.cos(w.wanderA) * w.spd * factor * dt;
             if (w.flying || w.aquatic) w.y += (w.homeY + Math.sin(t * 2 + i) * 2.0 - w.y) * Math.min(1, dt * 2.5);
             w.yaw = w.wanderA; spdNow = w.spd * factor;
+          }
+
+          // Keep Zoo & Pet Store animals inside their enclosures!
+          if (w.enclosure) {
+            w.x = Math.max(w.enclosure.cx - w.enclosure.hw, Math.min(w.enclosure.cx + w.enclosure.hw, w.x));
+            w.z = Math.max(w.enclosure.cz - w.enclosure.hd, Math.min(w.enclosure.cz + w.enclosure.hd, w.z));
           }
 
           if (w.aquatic) {
@@ -1784,9 +2116,9 @@ window.HH.WILDWORLD = (() => {
             w.y = GEO.getHeight(w.x, w.z);
           }
 
-          if (w.spec.hostile && dist < (w.isBoss ? 4.2 : 2.7) && w.hitCd <= 0) {
-            w.hitCd = w.isBoss ? 1.05 : 1.25; w.atkAnim = 0.35;
-            damagePlayer(w.dmg, w.spec.name);
+          if (w.isPredator && canSeePlayer && dist < (w.isBoss ? 4.4 : 2.9) && w.hitCd <= 0) {
+            w.hitCd = w.isBoss ? 0.95 : 1.1; w.atkAnim = 0.35;
+            damagePlayer(w.dmg, w.displayName);
           }
 
           w.rig.root.position.set(w.x, w.y, w.z);
@@ -1794,50 +2126,137 @@ window.HH.WILDWORLD = (() => {
           M3.animateRig(w.rig, dt, spdNow, (w.flying || w.aquatic) ? 4 : 0, w.atkAnim, t);
         }
 
-        // 3D City Citizens & Guards patrolling the Real Expanded Cities!
+        // --- KILLABLE & MUCH STRONGER CITY HUMANS, GUARDS & 🎯 TRANQUILIZER HUNTERS (WITH BUSH AMBUSH!) ---
         for (let i = 0; i < humans.length; i++) {
           const h = humans[i];
+          if (!h.alive) {
+            h.respawnT -= dt;
+            if (h.respawnT <= 0) {
+              h.alive = true; h.hp = h.maxHp; h.x = h.homeX; h.z = h.homeZ; h.y = GEO.getHeight(h.x, h.z);
+              h.angryTimer = 0; h.hiddenInBush = false; h.bushHome = null;
+              h.rig.root.visible = true; h.rig.root.scale.setScalar(1);
+              h.bar.sprite.visible = h.isHunter; h.bar.update(h.hp, h.maxHp, h.isHunter ? '#a855f7' : '#ef4444');
+            }
+            continue;
+          }
           if (h.hitCd > 0) h.hitCd -= dt;
+          if (h.shootCd > 0) h.shootCd -= dt;
           if (h.atkAnim > 0) h.atkAnim -= dt;
+          if (h.ambushCd > 0) h.ambushCd -= dt;
           if (h.stun > 0) { h.stun -= dt; continue; }
-          if (h.angryTimer > 0) { h.angryTimer -= dt; if (h.angryTimer <= 0) h.bar.sprite.visible = false; }
+          if (h.angryTimer > 0) {
+            h.angryTimer -= dt;
+            if (h.angryTimer <= 0 && !h.isHunter) h.bar.sprite.visible = false;
+          }
 
           const dx = player.x - h.x, dz = player.z - h.z, dist = Math.hypot(dx, dz);
-          if (dist > 175) continue;
-          const lowEnough = Math.abs(player.y - h.y) < 5;
-          const townRad = Math.max(h.city.rx, h.city.rz) * 0.95;
-          const inTown = Math.hypot(player.x - h.city.x, player.z - h.city.z) < townRad && lowEnough;
+          if (dist > 240) continue;
+          const lowEnough = Math.abs(player.y - h.y) < 14;
+          const inTown = Math.abs(player.x - h.city.x) < h.city.rx + 18 && Math.abs(player.z - h.city.z) < h.city.rz + 18 && lowEnough;
+          const canSeePlayer = !player.hiddenInBush;
 
-          if (h.isGuard && inTown && dist < 14 && h.angryTimer <= 0) {
-            h.angryTimer = 6; h.bar.sprite.visible = true; h.bar.update(h.hp, h.maxHp, '#ef4444');
+          // HUMAN BUSH AMBUSH (City Tranquilizer Hunters & Guards also hide in City Bushes!)
+          if ((h.isHunter || h.isGuard) && h.hiddenInBush) {
+            if (canSeePlayer && inTown && dist < (h.isHunter ? 28 : 14)) {
+              h.hiddenInBush = false; h.bushHome = null; h.ambushCd = 20;
+              h.rig.root.scale.setScalar(1); h.bar.sprite.visible = true; h.angryTimer = 14;
+              spawnBurstVfx(h.x, h.y + 1.1, h.z, '#22c55e', 8);
+              showBanner(`⚠️ BUSH AMBUSH! ${h.label} popped out of a city bush!`, 2.6);
+              if (h.isHunter && h.shootCd <= 0) { h.shootCd = 2.4; h.atkAnim = 0.4; fireTranqDart(h); }
+            } else {
+              h.rig.root.scale.setScalar(0.76); h.bar.sprite.visible = false;
+              if (Math.random() < dt * 0.5 && dist < 40) spawnBurstVfx(h.x, h.y + 1.2, h.z, '#4ade80', 2);
+              h.rig.root.position.set(h.x, h.y - 0.15, h.z);
+              continue;
+            }
+          } else if ((h.isHunter || h.isGuard) && h.ambushCd <= 0 && dist > 20 && dist < 90 && Math.random() < dt * 0.16) {
+            for (let bi = 0; bi < world.hidingBushes.length; bi++) {
+              const hb = world.hidingBushes[bi];
+              if (hb.isCity && Math.hypot(h.x - hb.x, h.z - hb.z) < 22) {
+                h.x = hb.x; h.z = hb.z; h.y = GEO.getHeight(h.x, h.z);
+                h.hiddenInBush = true; h.bushHome = hb;
+                break;
+              }
+            }
           }
+
+          // If player hides in a bush, Guards & Hunters lose sight!
+          if (!canSeePlayer) {
+            h.angryTimer = Math.min(h.angryTimer, 0.2);
+          } else {
+            if (h.isHunter && inTown && dist < 58) {
+              h.angryTimer = 10; h.bar.sprite.visible = true; h.bar.update(h.hp, h.maxHp, '#a855f7');
+            } else if (h.isGuard && inTown && dist < 24 && h.angryTimer <= 0) {
+              h.angryTimer = 10; h.bar.sprite.visible = true; h.bar.update(h.hp, h.maxHp, '#ef4444');
+            }
+          }
+
           let spdNow = 0;
-          if (h.angryTimer > 0 && dist < 30 && dist > 1.8 && lowEnough) {
-            const chaseSpd = h.isGuard ? 11.2 : 8.4;
+          if (h.isHunter && canSeePlayer && inTown && dist < 58) {
+            // 🎯 CITY TRANQUILIZER HUNTER: Aims & fires glowing 3D Tranquilizer Darts!
+            h.yaw = Math.atan2(dx, dz);
+            if (dist > 28) {
+              h.x += (dx / dist) * 11.4 * dt; h.z += (dz / dist) * 11.4 * dt; spdNow = 11.4;
+            }
+            if (h.shootCd <= 0 && dist < 54) {
+              h.shootCd = isWildDiff ? 2.3 : 3.2; h.atkAnim = 0.4;
+              fireTranqDart(h);
+            }
+          } else if (h.angryTimer > 0 && canSeePlayer && dist < 44 && dist > 1.8 && lowEnough) {
+            const chaseSpd = h.isGuard ? 12.8 : 9.8;
             h.x += (dx / dist) * chaseSpd * dt; h.z += (dz / dist) * chaseSpd * dt;
             h.yaw = Math.atan2(dx, dz); spdNow = chaseSpd;
           } else {
             const tdx = h.tx - h.x, tdz = h.tz - h.z, td = Math.hypot(tdx, tdz);
-            if (td < 1.5) {
+            if (td < 2.0) {
               h.waitT -= dt;
               if (h.waitT <= 0) {
-                h.waitT = 1.5 + Math.random() * 2.5;
-                h.tx = h.city.x + (Math.random() - 0.5) * (h.city.rx * 1.45);
-                h.tz = h.city.z + (Math.random() - 0.5) * (h.city.rz * 1.45);
+                h.waitT = 1.2 + Math.random() * 2.2;
+                h.tx = h.city.x + (Math.random() - 0.5) * (h.city.rx * 1.55);
+                h.tz = h.city.z + (Math.random() - 0.5) * (h.city.rz * 1.55);
               }
             } else {
-              h.x += (tdx / td) * 3.8 * dt; h.z += (tdz / td) * 3.8 * dt; h.yaw = Math.atan2(tdx, tdz); spdNow = 3.8;
+              h.x += (tdx / td) * 4.4 * dt; h.z += (tdz / td) * 4.4 * dt; h.yaw = Math.atan2(tdx, tdz); spdNow = 4.4;
             }
           }
-          if (h.angryTimer > 0 && dist < 2.4 && lowEnough && h.hitCd <= 0) {
-            h.hitCd = 1.15; h.atkAnim = 0.4;
-            damagePlayer(h.isGuard ? 15 : 9, h.isGuard ? 'City Guard' : 'Angry Human');
+
+          if (h.angryTimer > 0 && canSeePlayer && dist < 2.6 && lowEnough && h.hitCd <= 0) {
+            h.hitCd = 1.0; h.atkAnim = 0.4;
+            const meleeDmg = h.isHunter ? 24 : h.isGuard ? 26 : 16;
+            damagePlayer(meleeDmg, h.label);
           }
           world.resolveCollisions(h, 0.7);
           h.y = GEO.getHeight(h.x, h.z);
           h.rig.root.position.set(h.x, h.y, h.z);
           h.rig.root.rotation.y = h.yaw;
           M3.animateRig(h.rig, dt, spdNow, 0, h.atkAnim, t);
+        }
+
+        // --- UPDATE 3D TRANQUILIZER DART PROJECTILES! ---
+        for (let i = tranqDarts.length - 1; i >= 0; i--) {
+          const td = tranqDarts[i];
+          td.life -= dt; td.trailT += dt;
+          td.x += td.vx * dt; td.y += td.vy * dt; td.z += td.vz * dt;
+          td.mesh.position.set(td.x, td.y, td.z);
+          if (td.trailT >= 0.05) {
+            td.trailT = 0;
+            spawnBurstVfx(td.x, td.y - 0.4, td.z, '#c084fc', 1);
+          }
+          let remove = td.life <= 0 || td.y <= GEO.getHeight(td.x, td.z) + 0.1;
+          if (!remove && dist3D(td.x, td.y, td.z, player.x, player.y + 1.0, player.z) < 2.3) {
+            remove = true;
+            const wasTranq = player.tranqTimer > 0;
+            player.tranqTimer = 5.5;
+            if (wasTranq) player.tranqSleep = 1.8;
+            spawnRingVfx(player.x, player.y + 0.4, player.z, '#a855f7', 0.6, 4.5, 0.45);
+            spawnBurstVfx(player.x, player.y + 1.0, player.z, '#22d3ee', 12);
+            damagePlayer(td.dmg, '🎯 Tranquilizer Dart', true);
+            showBanner(wasTranq ? '😴 KNOCKED DROWSY BY TRANQUILIZER DARTS! Hide in a 🌿 Bush!' : '💤 HIT BY TRANQUILIZER DART! Speed halved — duck into a 🌿 Bush!', 3.2);
+          }
+          if (remove) {
+            scene.remove(td.mesh);
+            tranqDarts.splice(i, 1);
+          }
         }
 
         // Update 3D Water Jet Projectiles (Water Animals shooting pressurized water at land animals & foes!)
@@ -1870,15 +2289,16 @@ window.HH.WILDWORLD = (() => {
               spawnRingVfx(w.x, w.y + 0.3, w.z, '#38bdf8', 0.8, 5.2, 0.42);
               spawnBurstVfx(w.x, w.y + 0.9, w.z, '#bae6fd', 14);
               A.boom();
-              if (w.alive) showBanner(`💦 SOAKED ${w.spec.name} (-${hitDmg} HP)!`, 2.0);
+              if (w.alive) showBanner(`💦 SOAKED ${w.displayName} (-${hitDmg} HP)!`, 2.0);
               hitSomething = true;
               break;
             }
           }
-          // Hit City Humans / Guards with a drenching splash!
+          // Hit City Humans / Guards / Tranquilizer Hunters with a drenching splash!
           if (!hitSomething) {
             for (let j = 0; j < humans.length; j++) {
               const h = humans[j];
+              if (!h.alive) continue;
               if (dist3D(ws.x, ws.y, ws.z, h.x, h.y + 1.0, h.z) < 2.6) {
                 hitHuman(h, ws.dmg);
                 spawnRingVfx(h.x, h.y + 0.3, h.z, '#38bdf8', 0.8, 4.5, 0.38);
@@ -1939,6 +2359,7 @@ window.HH.WILDWORLD = (() => {
         ambMat.color.set(
           camUnderwater ? '#bae6fd'
           : curBiome === 'sky' ? '#fef08a'
+          : curBiome === 'crystal' ? '#c084fc'
           : curBiome === 'sakura' ? '#fbcfe8'
           : curBiome === 'mushroom' ? '#2dd4bf'
           : curBiome === 'volcano' ? '#fb923c'
@@ -1947,7 +2368,7 @@ window.HH.WILDWORLD = (() => {
           : '#86efac'
         );
         const ap = ambGeo.attributes.position;
-        const riseMode = camUnderwater || curBiome === 'volcano';
+        const riseMode = camUnderwater || curBiome === 'volcano' || curBiome === 'crystal';
         for (let i = 0; i < ambCount; i++) {
           let py = ap.getY(i) + (riseMode ? 3.2 : -(curBiome === 'arctic' ? 3.6 : 1.1)) * dt;
           if (py < -8) py = 18;
@@ -1970,6 +2391,23 @@ window.HH.WILDWORLD = (() => {
           elHpTxt.textContent = `❤️ ${Math.ceil(player.hp)}/${player.maxHp}`;
           elEnBar.style.width = Math.max(0, Math.min(100, (player.energy / player.maxEnergy) * 100)) + '%';
           elEnTxt.textContent = `⚡ EN ${Math.floor(player.energy)}`;
+
+          // Stealth Bush / Tranquilized Status Badge
+          if (player.tranqSleep > 0) {
+            elStatusWrap.classList.remove('hidden');
+            elStatusWrap.className = 'h-4 rounded-full bg-purple-700/95 border border-purple-300 flex items-center justify-center text-[9px] font-black text-white tracking-wide shadow';
+            elStatusWrap.textContent = `😴 TRANQUILIZED SLEEP (${player.tranqSleep.toFixed(1)}s)`;
+          } else if (player.tranqTimer > 0) {
+            elStatusWrap.classList.remove('hidden');
+            elStatusWrap.className = 'h-4 rounded-full bg-purple-600/90 border border-fuchsia-300 flex items-center justify-center text-[9px] font-black text-white tracking-wide shadow';
+            elStatusWrap.textContent = `💤 TRANQUILIZED — SLOWED (${player.tranqTimer.toFixed(1)}s)`;
+          } else if (player.hiddenInBush) {
+            elStatusWrap.classList.remove('hidden');
+            elStatusWrap.className = 'h-4 rounded-full bg-emerald-600/95 border border-emerald-300 flex items-center justify-center text-[9px] font-black text-white tracking-wide shadow';
+            elStatusWrap.textContent = '🌿 HIDDEN IN BUSH (INVISIBLE!)';
+          } else {
+            elStatusWrap.classList.add('hidden');
+          }
 
           // Oxygen / Water-Gills Bar HUD
           if (isOceanOnly) {
@@ -2005,7 +2443,7 @@ window.HH.WILDWORLD = (() => {
           const depthAlt = isSubmergedNow
             ? `<span class="text-cyan-300">🤿 ${Math.round(player.y)}m</span>`
             : isBird ? `<span class="text-sky-300">🪽 ${Math.round(player.y)}m</span>` : '';
-          elStats.innerHTML = `<span>XP ${player.lvl >= 5 ? 'MAX' : `${player.xp}/${player.nextXp}`}</span><span class="text-rose-300">🍖 ${player.meatEaten}</span><span>KOs ${player.kos}</span><span class="text-amber-300">👑 ${player.bossesDefeated.size}/5</span>${depthAlt}`;
+          elStats.innerHTML = `<span>XP ${player.lvl >= 5 ? 'MAX' : `${player.xp}/${player.nextXp}`}</span><span class="text-rose-300">🍖 ${player.meatEaten}</span><span>KOs ${player.kos}</span><span class="text-amber-300">👑 ${player.bossesDefeated.size}/6</span>${depthAlt}`;
           if (cdChanged) renderMoveButtons();
           drawLiveRadar();
         }

@@ -1,91 +1,100 @@
-// 10× MASSIVE REAL-WORLD 3D CONTINENT (2400m × 1800m · 9 Ground Biomes + 4 Deep Lakes + Coral Ocean + High 11-Island Sky Kingdom!)
-// Ultra-Fast Instanced 3D Nature: Towering 14-29m Trees, 4,200+ Crossed-Blade Grass Clumps, 1,400+ Ferns & Shrubs,
-// 1,400+ Wildflowers, 400+ Shoreline Reeds, 850+ Tall Cacti, 1,150+ Giant Bamboo, 360+ Giant Mushrooms,
-// Real Multi-Block Pawville City (Skyscrapers, Streets, Crosswalks, Traffic Lights & Moving Cars) & High Sky Kingdom (Y=112-142m)!
+// 5× EVEN BIGGER REAL-WORLD 3D CONTINENT (5400m × 4000m · 10 Ground Biomes + Crystal Canyon + 6 Lakes + Coral Ocean + High Sky Kingdom!)
+// 10× BIGGER PAWVILLE METROPOLIS (440m × 380m!) with Downtown Skyscrapers, 14 Neon Shops, Pawville Grand Zoo & Paw Palace Pet Store!
+// Ultra-Fast Instanced 3D Nature + 360 Stealth Hiding Bushes (Player, Predators & Humans can hide inside!)
 window.HH = window.HH || {};
 
 window.HH.WORLD3D_GEO = (() => {
-  const HALF_W = 1200;  // 2,400m wide (-1200 .. +1200)
-  const HALF_D = 900;   // 1,800m deep (-900 .. +900)
+  const HALF_W = 2700;  // 5,400m wide (-2700 .. +2700) — 5× BIGGER MAP AREA!
+  const HALF_D = 2000;  // 4,000m deep (-2000 .. +2000)
   const WATER_Y = -0.35;
 
-  // Bigger Real 3D Cities! Pawville City is now a sprawling 150m × 125m multi-block downtown metropolis!
+  // 10× BIGGER Pawville Metropolis (440m × 380m = 167,200 m²!) + Expanded Frostport & Oasis Cities!
   const CITIES = [
-    { id: 'pawville',  name: 'Pawville City',   biome: 'meadow', x: 22,   z: -20,  rx: 74, rz: 62, baseH: 2.2 },
-    { id: 'frostport', name: 'Frostport City',  biome: 'arctic', x: 460,  z: -360, rx: 46, rz: 38, baseH: 3.6 },
-    { id: 'oasis',     name: 'Oasis City',      biome: 'desert', x: 148,  z: 365,  rx: 46, rz: 38, baseH: 2.4 }
+    { id: 'pawville',  name: 'Pawville Metropolis', biome: 'meadow', x: 160,  z: -40,  rx: 220, rz: 190, baseH: 2.2 },
+    { id: 'frostport', name: 'Frostport City',      biome: 'arctic', x: 1120, z: -840, rx: 95,  rz: 80,  baseH: 3.6 },
+    { id: 'oasis',     name: 'Oasis City',          biome: 'desert', x: 340,  z: 820,  rx: 95,  rz: 80,  baseH: 2.4 }
   ];
 
-  // 4 Deep Scenic 3D Lakes across the continent (plus Deep Winding River, Jungle Tributary & Southern Coral Ocean!)
+  // Key Pawville Metropolis Districts (Zoo, Pet Store & Shopping Strip!)
+  const ZOO_POS      = { x: 292, z: -145, rx: 74, rz: 66 };
+  const PETSTORE_POS = { x: 292, z: 66,   rx: 68, rz: 54 };
+  const SHOPS_POS    = { x: 75,  z: 32 };
+
+  // 6 Deep Scenic 3D Lakes across the 5× continent (including Sapphire Crystal Lake!)
   const LAKES = [
-    { id: 'emerald_lake', name: 'Crystal Emerald Lake', x: -395, z: -35,  r: 72, depth: -13.5 },
-    { id: 'glacial_lake', name: 'Frozen Glacial Lake',  x: 615,  z: -210, r: 64, depth: -12.5 },
-    { id: 'koi_lake',     name: 'Bamboo Koi Lake',      x: 410,  z: 315,  r: 58, depth: -11.5 },
-    { id: 'oasis_pond',   name: 'Desert Oasis Lake',    x: 238,  z: 365,  r: 28, depth: -9.0 }
+    { id: 'emerald_lake', name: 'Crystal Emerald Lake',  x: -940,  z: -80,   r: 120, depth: -14.5 },
+    { id: 'glacial_lake', name: 'Frozen Glacial Lake',   x: 1420,  z: -480,  r: 110, depth: -13.5 },
+    { id: 'koi_lake',     name: 'Bamboo Koi Lake',       x: 960,   z: 720,   r: 100, depth: -12.5 },
+    { id: 'oasis_pond',   name: 'Desert Oasis Lake',     x: 540,   z: 820,   r: 52,  depth: -9.5  },
+    { id: 'crystal_lake', name: 'Sapphire Crystal Lake', x: -1820, z: -1280, r: 115, depth: -15.0 },
+    { id: 'bayou_lake',   name: 'Emerald Bayou Lake',    x: -1180, z: 660,   r: 95,  depth: -12.0 }
   ];
 
   const LANDMARKS = [
-    { id: 'temple',  name: 'Ancient Jungle Ziggurat', biome: 'jungle', x: -580, z: -410, r: 24 },
-    { id: 'spire',   name: 'Arctic Aurora Citadel',   biome: 'arctic', x: 680,  z: -480, r: 22 },
-    { id: 'pyramid', name: 'Great Golden Pyramid',    biome: 'desert', x: -240, z: 390,  r: 28 }
+    { id: 'temple',  name: 'Ancient Jungle Ziggurat', biome: 'jungle',  x: -1120, z: -620,  r: 30 },
+    { id: 'spire',   name: 'Arctic Aurora Citadel',   biome: 'arctic',  x: 1620,  z: -1120, r: 28 },
+    { id: 'pyramid', name: 'Great Golden Pyramid',    biome: 'desert',  x: -540,  z: 880,   r: 34 },
+    { id: 'crystal', name: 'Grand Amethyst Citadel',  biome: 'crystal', x: -1560, z: -1020, r: 30 }
   ];
 
   // Underwater Ocean & Dive Lagoon Landmarks
   const OCEAN_SITES = {
-    lagoon:    { x: -122, z: -18,  y: -12 }, // Deep dive lagoon right west of Pawville City!
-    shipwreck: { x: 110,  z: 625,  y: -15 },
-    atlantis:  { x: -85,  z: 685,  y: -18 }
+    lagoon:    { x: -290, z: -40,  y: -12 }, // Deep dive lagoon right west of Pawville Metropolis!
+    shipwreck: { x: 260,  z: 1440, y: -15 },
+    atlantis:  { x: -210, z: 1580, y: -18 }
   };
 
-  // BIGGER & MUCH HIGHER FLOATING 3D SKY KINGDOM (11 Huge Floating Islands at Y = 112m–142m above the cloud deck!)
+  // BIGGER & HIGHER FLOATING 3D SKY KINGDOM (11 Huge Floating Islands at Y = 112m–142m!)
   const SKY_ISLANDS = [
-    { id: 'palace',  name: 'Grand Sky Palace',     x: 10,   z: -24,  y: 118, r: 56, palace: true },
-    { id: 'east_g',  name: 'Sunbeam Terrace',      x: 105,  z: -16,  y: 116, r: 30, tree: 'gold' },
-    { id: 'west_g',  name: 'Sakura Cloud Isle',    x: -86,  z: -14,  y: 116, r: 30, tree: 'sakura' },
-    { id: 'north_s', name: 'Aurora Aerie',         x: 12,   z: -124, y: 126, r: 32, tree: 'gold' },
-    { id: 'south_s', name: 'Cloudwatch Roost',     x: 8,    z: 76,   y: 112, r: 28, tree: 'gold' },
-    { id: 'ne_isle', name: 'Starlight Spire',      x: 102,  z: -108, y: 132, r: 26, tree: 'sakura' },
-    { id: 'nw_isle', name: 'Windcrest Sanctuary',  x: -84,  z: -104, y: 130, r: 26, tree: 'gold' },
-    { id: 'se_isle', name: 'Sky Lake Gardens',     x: 96,   z: 68,   y: 120, r: 28, tree: 'gold', hasLake: true },
-    { id: 'sw_isle', name: 'Zephyr Citadel',       x: -80,  z: 66,   y: 122, r: 26, tree: 'sakura' },
-    { id: 'high_n',  name: 'Celestial Crown Peak', x: 10,   z: -195, y: 142, r: 24, tree: 'gold' },
-    { id: 'far_e',   name: 'Golden Griffin Perch', x: 175,  z: -54,  y: 136, r: 22, tree: 'sakura' }
+    { id: 'palace',  name: 'Grand Sky Palace',     x: 160, z: -40,  y: 118, r: 58, palace: true },
+    { id: 'east_g',  name: 'Sunbeam Terrace',      x: 260, z: -30,  y: 116, r: 32, tree: 'gold' },
+    { id: 'west_g',  name: 'Sakura Cloud Isle',    x: 60,  z: -28,  y: 116, r: 32, tree: 'sakura' },
+    { id: 'north_s', name: 'Aurora Aerie',         x: 162, z: -144, y: 126, r: 34, tree: 'gold' },
+    { id: 'south_s', name: 'Cloudwatch Roost',     x: 158, z: 62,   y: 112, r: 30, tree: 'gold' },
+    { id: 'ne_isle', name: 'Starlight Spire',      x: 256, z: -128, y: 132, r: 28, tree: 'sakura' },
+    { id: 'nw_isle', name: 'Windcrest Sanctuary',  x: 64,  z: -122, y: 130, r: 28, tree: 'gold' },
+    { id: 'se_isle', name: 'Sky Lake Gardens',     x: 250, z: 54,   y: 120, r: 30, tree: 'gold', hasLake: true },
+    { id: 'sw_isle', name: 'Zephyr Citadel',       x: 68,  z: 52,   y: 122, r: 28, tree: 'sakura' },
+    { id: 'high_n',  name: 'Celestial Crown Peak', x: 160, z: -215, y: 142, r: 26, tree: 'gold' },
+    { id: 'far_e',   name: 'Golden Griffin Perch', x: 332, z: -72,  y: 136, r: 24, tree: 'sakura' }
   ];
 
-  // 5 Giant Swirling Thermal Wind Updraft Columns reaching up to the 118m+ Sky Kingdom!
+  // 8 Giant Swirling Thermal Wind Updraft Columns reaching up to the 118m+ Sky Kingdom!
   const UPDRAFTS = [
-    { x: 112,  z: 18,   r: 9.5, topY: 138 },
-    { x: -690, z: 60,   r: 9.5, topY: 138 },
-    { x: 690,  z: 70,   r: 9.5, topY: 138 },
-    { x: 20,   z: -460, r: 9.5, topY: 138 },
-    { x: 350,  z: 240,  r: 9.5, topY: 138 }
+    { x: 435,   z: 18,    r: 10.5, topY: 138 },
+    { x: -1450, z: 120,   r: 10.5, topY: 138 },
+    { x: 1450,  z: 140,   r: 10.5, topY: 138 },
+    { x: 160,   z: -980,  r: 10.5, topY: 138 },
+    { x: 820,   z: 540,   r: 10.5, topY: 138 },
+    { x: -1520, z: -980,  r: 10.5, topY: 138 },
+    { x: -620,  z: 880,   r: 10.5, topY: 138 },
+    { x: 1580,  z: -1020, r: 10.5, topY: 138 }
   ];
 
-  // Scenic Animal Den on the lush forest edge overlooking Pawville City's skyline!
-  const DEN_POS = { x: 108, z: 54 };
+  // Scenic Animal Den on the lush meadow ridge overlooking Pawville Metropolis, Pet Store & Skyscrapers!
+  const DEN_POS = { x: 428, z: 82 };
 
   function riverX(z) {
-    return -145 + Math.sin(z * 0.0068) * 65 + Math.cos(z * 0.0036) * 35;
+    return -355 + Math.sin(z * 0.0032) * 125 + Math.cos(z * 0.0017) * 65;
   }
 
   function riverHalfWidth(z) {
-    // Widens into a deep dive lagoon near z = -18 and opens wide into the Southern Coral Ocean!
-    const lagoonBoost = Math.exp(-Math.pow((z + 18) / 55, 2)) * 20;
-    const mouthBoost = smoothstep(380, 560, z) * 48;
-    return 20 + Math.sin(z * 0.012) * 4 + lagoonBoost + mouthBoost;
+    const lagoonBoost = Math.exp(-Math.pow((z + 40) / 95, 2)) * 34;
+    const mouthBoost = smoothstep(860, 1260, z) * 95;
+    return 28 + Math.sin(z * 0.007) * 6 + lagoonBoost + mouthBoost;
   }
 
   function jungleTribZ(x) {
-    return -175 + (x + 150) * 0.24 + Math.sin(x * 0.014) * 34;
+    return -380 + (x + 360) * 0.22 + Math.sin(x * 0.007) * 65;
   }
 
   function isInJungleBranch(x, z) {
-    if (x < -980 || x > riverX(z) + 14) return false;
-    return Math.abs(z - jungleTribZ(x)) < 17;
+    if (x < -2250 || x > riverX(z) + 20) return false;
+    return Math.abs(z - jungleTribZ(x)) < 22;
   }
 
   function oceanCoastZ(x) {
-    return 515 + Math.sin(x * 0.0055) * 46 + Math.cos(x * 0.011) * 22;
+    return 1160 + Math.sin(x * 0.0026) * 95 + Math.cos(x * 0.0054) * 48;
   }
 
   function isInOcean(x, z) {
@@ -93,7 +102,7 @@ window.HH.WORLD3D_GEO = (() => {
   }
 
   function isInRiver(x, z) {
-    return (Math.abs(x - riverX(z)) < riverHalfWidth(z) && z < oceanCoastZ(x) + 30) || isInJungleBranch(x, z);
+    return (Math.abs(x - riverX(z)) < riverHalfWidth(z) && z < oceanCoastZ(x) + 45) || isInJungleBranch(x, z);
   }
 
   function isInLake(x, z) {
@@ -113,52 +122,57 @@ window.HH.WORLD3D_GEO = (() => {
     return t * t * (3 - 2 * t);
   }
 
-  // 9 Distinct Ground Biomes + Deep Coral Ocean!
+  // 10 Distinct Ground Biomes (+ NEW 💎 Crystal Canyon!) + Deep Coral Ocean!
   function getBiome(x, z) {
     if (isInOcean(x, z)) return 'ocean';
 
-    const md = Math.hypot((x - 10) * 0.90, (z + 8) * 1.02) + Math.sin(x * 0.018) * 16 + Math.cos(z * 0.018) * 16;
-    if (md < 195) return 'meadow';
+    const md = Math.hypot((x - 160) * 0.88, (z + 40) * 1.02) + Math.sin(x * 0.009) * 28 + Math.cos(z * 0.009) * 28;
+    if (md < 470) return 'meadow';
 
-    const wWave = Math.sin(z * 0.011) * 42;
-    const zWave = Math.cos(x * 0.011) * 34;
+    const wWave = Math.sin(z * 0.0052) * 85;
+    const zWave = Math.cos(x * 0.0052) * 70;
 
-    if (z < -230 + zWave && x > -260 + wWave && x < 260 + wWave) return 'mushroom';
-    if (x > 215 + wWave && x < 630 + wWave && z > 120 + zWave && z < 495 + zWave) return 'bamboo';
-    if (x < -560 + wWave && z > -210 + zWave && z < 260 + zWave) return 'sakura';
-    if (x > 580 + wWave && z > -210 + zWave && z < 280 + zWave) return 'volcano';
-    if (x < -500 + wWave && z >= 260 + zWave) return 'swamp';
-    if (z > 195 + Math.sin(x * 0.008) * 36) return 'desert';
-    if (x < -20 + Math.sin(z * 0.007) * 45) return 'jungle';
+    // NEW BIOME: 💎 CRYSTAL CANYON (Dramatic Far Northwest Geode Highlands!)
+    if (x < -1080 + wWave && z < -540 + zWave) return 'crystal';
+
+    if (z < -520 + zWave && x > -560 + wWave && x < 620 + wWave) return 'mushroom';
+    if (x > 520 + wWave && x < 1460 + wWave && z > 270 + zWave && z < 1120 + zWave) return 'bamboo';
+    if (x < -1260 + wWave && z > -540 + zWave && z < 560 + zWave) return 'sakura';
+    if (x > 1320 + wWave && z > -480 + zWave && z < 620 + zWave) return 'volcano';
+    if (x < -1060 + wWave && z >= 560 + zWave) return 'swamp';
+    if (z > 460 + Math.sin(x * 0.0038) * 75) return 'desert';
+    if (x < -60 + Math.sin(z * 0.0035) * 90) return 'jungle';
     return 'arctic';
   }
 
   function biomeWeights(x, z) {
-    const md = Math.hypot((x - 10) * 0.90, (z + 8) * 1.02);
-    const wMeadow = 1 - smoothstep(165, 235, md);
+    const md = Math.hypot((x - 160) * 0.88, (z + 40) * 1.02);
+    const wMeadow = 1 - smoothstep(420, 540, md);
 
-    const wMushroom = (1 - wMeadow) * (1 - smoothstep(-275, -195, z)) * smoothstep(-300, -210, x) * (1 - smoothstep(210, 300, x));
-    const wBamboo = (1 - wMeadow) * smoothstep(175, 255, x) * (1 - smoothstep(580, 670, x)) * smoothstep(85, 165, z) * (1 - smoothstep(465, 535, z));
-    const wSakura = (1 - wMeadow) * (1 - smoothstep(-600, -510, x)) * smoothstep(-250, -170, z) * (1 - smoothstep(220, 300, z));
-    const wVolcano = (1 - wMeadow) * smoothstep(540, 625, x) * smoothstep(-250, -170, z) * (1 - smoothstep(240, 320, z));
-    const wSwamp = (1 - wMeadow) * (1 - smoothstep(-545, -455, x)) * smoothstep(220, 300, z);
+    const wCrystal = (1 - wMeadow) * (1 - smoothstep(-1180, -980, x)) * (1 - smoothstep(-640, -440, z));
+    const wMushroom = (1 - wMeadow) * (1 - wCrystal) * (1 - smoothstep(-620, -440, z)) * smoothstep(-660, -460, x) * (1 - smoothstep(520, 720, x));
+    const wBamboo = (1 - wMeadow) * smoothstep(440, 620, x) * (1 - smoothstep(1360, 1560, x)) * smoothstep(200, 360, z) * (1 - smoothstep(1040, 1200, z));
+    const wSakura = (1 - wMeadow) * (1 - wCrystal) * (1 - smoothstep(-1360, -1160, x)) * smoothstep(-620, -440, z) * (1 - smoothstep(480, 640, z));
+    const wVolcano = (1 - wMeadow) * smoothstep(1220, 1420, x) * smoothstep(-560, -380, z) * (1 - smoothstep(540, 700, z));
+    const wSwamp = (1 - wMeadow) * (1 - smoothstep(-1160, -960, x)) * smoothstep(480, 640, z);
 
-    const specialSum = Math.min(1, wMeadow + wMushroom + wBamboo + wSakura + wVolcano + wSwamp);
+    const specialSum = Math.min(1, wMeadow + wCrystal + wMushroom + wBamboo + wSakura + wVolcano + wSwamp);
     const rem = Math.max(0, 1 - specialSum);
 
-    const desertLine = 195 + Math.sin(x * 0.008) * 36;
-    const wDesertRaw = smoothstep(desertLine - 55, desertLine + 55, z);
-    const jungleLine = -20 + Math.sin(z * 0.007) * 45;
-    const wJungleRaw = 1 - smoothstep(jungleLine - 55, jungleLine + 55, x);
+    const desertLine = 460 + Math.sin(x * 0.0038) * 75;
+    const wDesertRaw = smoothstep(desertLine - 110, desertLine + 110, z);
+    const jungleLine = -60 + Math.sin(z * 0.0035) * 90;
+    const wJungleRaw = 1 - smoothstep(jungleLine - 110, jungleLine + 110, x);
 
     const wDesert = rem * wDesertRaw;
     const remNorth = rem * (1 - wDesertRaw);
     const wJungle = remNorth * wJungleRaw;
     const wArctic = remNorth * (1 - wJungleRaw);
 
-    const total = wMeadow + wMushroom + wBamboo + wSakura + wVolcano + wSwamp + wDesert + wJungle + wArctic || 1;
+    const total = wMeadow + wCrystal + wMushroom + wBamboo + wSakura + wVolcano + wSwamp + wDesert + wJungle + wArctic || 1;
     return {
       meadow: wMeadow / total,
+      crystal: wCrystal / total,
       mushroom: wMushroom / total,
       bamboo: wBamboo / total,
       sakura: wSakura / total,
@@ -170,52 +184,57 @@ window.HH.WORLD3D_GEO = (() => {
     };
   }
 
-  // Continuous 3D Elevation (Land Peaks up to +38m, Underwater Ocean, Rivers & 4 Deep Lakes down to -21m!)
+  // Continuous 3D Elevation (Land Peaks up to +44m, Crystal Canyon Ridges, Underwater Ocean, Rivers & 6 Deep Lakes down to -21m!)
   function getHeight(x, z) {
     const bw = biomeWeights(x, z);
 
-    const n1 = Math.sin(x * 0.0095) * Math.cos(z * 0.0092) * 6.5;
-    const n2 = Math.sin(x * 0.025 + 1.4) * Math.sin(z * 0.023 - 0.8) * 2.8;
-    const n3 = Math.cos((x + z) * 0.052) * 0.9;
+    const n1 = Math.sin(x * 0.0046) * Math.cos(z * 0.0045) * 7.5;
+    const n2 = Math.sin(x * 0.013 + 1.4) * Math.sin(z * 0.012 - 0.8) * 3.2;
+    const n3 = Math.cos((x + z) * 0.032) * 1.1;
 
-    const hMeadow = 2.4 + n1 * 0.35 + n2 * 0.42 + n3 * 0.3;
-    const hJungle = 3.8 + Math.abs(Math.sin(x * 0.0085 + z * 0.007)) * 10.5 + n2 * 1.1 + n3 * 0.8;
-    const hArctic = 5.0 + Math.pow(Math.max(0, Math.sin(x * 0.0088 - 0.6) * Math.cos(z * 0.0095 + 0.5)), 1.4) * 26.0 + n1 * 0.75 + n2 * 0.9;
-    const dune = Math.sin(x * 0.021 + z * 0.013 + Math.sin(z * 0.009) * 1.8) * 4.6;
+    const hMeadow = 2.4 + n1 * 0.32 + n2 * 0.38 + n3 * 0.25;
+    const hJungle = 3.8 + Math.abs(Math.sin(x * 0.0045 + z * 0.0038)) * 11.5 + n2 * 1.1 + n3 * 0.8;
+    const hArctic = 5.2 + Math.pow(Math.max(0, Math.sin(x * 0.0045 - 0.6) * Math.cos(z * 0.0048 + 0.5)), 1.4) * 28.0 + n1 * 0.75 + n2 * 0.9;
+    const dune = Math.sin(x * 0.011 + z * 0.007 + Math.sin(z * 0.005) * 1.8) * 5.2;
     const hDesert = 3.0 + dune + Math.abs(n1) * 0.45 + n3 * 0.4;
-    const hSakura = 4.2 + Math.sin(x * 0.012) * Math.sin(z * 0.012) * 7.2 + n2 * 0.75;
-    const hVolcano = 5.6 + Math.pow(Math.abs(Math.sin(x * 0.011 - 0.5) * Math.cos(z * 0.012)), 1.2) * 19.0 + n3 * 1.2;
+    const hSakura = 4.2 + Math.sin(x * 0.006) * Math.sin(z * 0.006) * 7.8 + n2 * 0.75;
+    const hVolcano = 5.8 + Math.pow(Math.abs(Math.sin(x * 0.0058 - 0.5) * Math.cos(z * 0.0062)), 1.2) * 22.0 + n3 * 1.2;
     const hSwamp = 0.85 + n2 * 0.42 + n3 * 0.25;
-    const hMushroom = 4.5 + Math.sin(x * 0.014 + z * 0.011) * 5.8 + n2 * 0.9;
-    const hBamboo = 3.5 + Math.abs(Math.cos(x * 0.011 - z * 0.009)) * 7.5 + n2 * 0.7;
+    const hMushroom = 4.5 + Math.sin(x * 0.007 + z * 0.006) * 6.2 + n2 * 0.9;
+    const hBamboo = 3.5 + Math.abs(Math.cos(x * 0.006 - z * 0.005)) * 8.2 + n2 * 0.7;
+    // Dramatic Stepped Crystal Canyon Mesas & Shimmering Gorges!
+    const canyonRaw = Math.abs(Math.sin(x * 0.0055 - z * 0.0048)) * 18.0 + Math.cos(x * 0.014) * 3.5;
+    const hCrystal = 4.6 + Math.floor(canyonRaw / 4.2) * 3.2 + (canyonRaw % 4.2) * 0.55 + n3 * 0.6;
 
     let h = hMeadow * bw.meadow + hJungle * bw.jungle + hArctic * bw.arctic + hDesert * bw.desert
           + hSakura * bw.sakura + hVolcano * bw.volcano + hSwamp * bw.swamp
-          + hMushroom * bw.mushroom + hBamboo * bw.bamboo;
+          + hMushroom * bw.mushroom + hBamboo * bw.bamboo + hCrystal * bw.crystal;
 
     // Outer perimeter mountains (except Southern Open Coral Ocean coast!)
-    const edgeX = Math.max(0, Math.abs(x) - (HALF_W - 95)) / 95;
-    const edgeNorth = Math.max(0, -z - (HALF_D - 85)) / 85;
+    const edgeX = Math.max(0, Math.abs(x) - (HALF_W - 140)) / 140;
+    const edgeNorth = Math.max(0, -z - (HALF_D - 130)) / 130;
     const edge = Math.max(edgeX, edgeNorth);
     if (edge > 0) {
-      const ridge = 1 + 0.45 * Math.sin(x * 0.04 + z * 0.035);
-      h += edge * edge * 34 * ridge;
+      const ridge = 1 + 0.45 * Math.sin(x * 0.024 + z * 0.022);
+      h += edge * edge * 42 * ridge;
     }
 
-    // Flatten expanded City pads cleanly
+    // Flatten expanded City pads cleanly (including 10× Pawville Metropolis!)
     for (let i = 0; i < CITIES.length; i++) {
       const c = CITIES[i];
-      const d = Math.hypot((x - c.x) / (c.rx * 1.12), (z - c.z) / (c.rz * 1.12));
-      if (d < 1.55) {
-        const blend = 1 - smoothstep(0.96, 1.55, d);
+      const dx = Math.max(0, Math.abs(x - c.x) - c.rx * 0.92);
+      const dz = Math.max(0, Math.abs(z - c.z) - c.rz * 0.92);
+      const d = Math.hypot(dx, dz);
+      if (d < 55) {
+        const blend = 1 - smoothstep(0, 55, d);
         h = h * (1 - blend) + c.baseH * blend;
       }
     }
 
     // Flatten Den clearing
     const denD = Math.hypot(x - DEN_POS.x, z - DEN_POS.z);
-    if (denD < 20) {
-      const blend = 1 - smoothstep(9, 20, denD);
+    if (denD < 26) {
+      const blend = 1 - smoothstep(12, 26, denD);
       h = h * (1 - blend) + 2.2 * blend;
     }
 
@@ -223,48 +242,48 @@ window.HH.WORLD3D_GEO = (() => {
     for (let i = 0; i < LANDMARKS.length; i++) {
       const lm = LANDMARKS[i];
       const d = Math.hypot(x - lm.x, z - lm.z);
-      if (d < lm.r + 22) {
-        const blend = 1 - smoothstep(lm.r * 0.85, lm.r + 22, d);
-        h = h * (1 - blend) + (lm.id === 'spire' ? 5.4 : 3.4) * blend;
+      if (d < lm.r + 30) {
+        const blend = 1 - smoothstep(lm.r * 0.85, lm.r + 30, d);
+        h = h * (1 - blend) + (lm.id === 'spire' ? 5.6 : lm.id === 'crystal' ? 6.2 : 3.4) * blend;
       }
     }
 
     // Carve Deep Winding 3D River & Pawville Dive Lagoon
     const rDist = Math.abs(x - riverX(z));
     const rW = riverHalfWidth(z);
-    if (rDist < rW + 22) {
-      const t = 1 - smoothstep(rW * 0.55, rW + 22, rDist);
-      const bedY = -13.5 + Math.sin(z * 0.022) * 2.2 + Math.cos(x * 0.05) * 1.1;
+    if (rDist < rW + 26) {
+      const t = 1 - smoothstep(rW * 0.55, rW + 26, rDist);
+      const bedY = -13.8 + Math.sin(z * 0.015) * 2.2 + Math.cos(x * 0.04) * 1.1;
       h = h * (1 - t) + bedY * t;
     }
 
-    // Carve Jungle River Tributary branching west through the Rainforest!
-    if (x > -1000 && x < riverX(z) + 28) {
+    // Carve Jungle River Tributary branching west through Rainforest & Crystal border!
+    if (x > -2300 && x < riverX(z) + 32) {
       const tbDist = Math.abs(z - jungleTribZ(x));
-      if (tbDist < 34) {
-        const endFade = smoothstep(-1000, -920, x);
-        const t = (1 - smoothstep(10, 34, tbDist)) * endFade;
-        const bedY = -11.0 + Math.sin(x * 0.025) * 1.6;
+      if (tbDist < 40) {
+        const endFade = smoothstep(-2300, -2140, x);
+        const t = (1 - smoothstep(14, 40, tbDist)) * endFade;
+        const bedY = -11.5 + Math.sin(x * 0.018) * 1.6;
         h = h * (1 - t) + bedY * t;
       }
     }
 
-    // Carve 4 Deep Scenic Lakes (Crystal Emerald Lake, Frozen Glacial Lake, Bamboo Koi Lake, Desert Oasis Lake!)
+    // Carve 6 Deep Scenic Lakes!
     for (let i = 0; i < LAKES.length; i++) {
       const lk = LAKES[i];
       const ld = Math.hypot(x - lk.x, z - lk.z);
-      if (ld < lk.r + 20) {
-        const t = 1 - smoothstep(lk.r * 0.55, lk.r + 20, ld);
-        const bed = lk.depth + Math.sin(x * 0.04) * Math.cos(z * 0.04) * 1.4;
+      if (ld < lk.r + 26) {
+        const t = 1 - smoothstep(lk.r * 0.55, lk.r + 26, ld);
+        const bed = lk.depth + Math.sin(x * 0.03) * Math.cos(z * 0.03) * 1.5;
         h = h * (1 - t) + bed * t;
       }
     }
 
     // Carve MASSIVE DEEP CORAL OCEAN along the Southern Coast (down to -21m depth!)
     const coast = oceanCoastZ(x);
-    if (z > coast - 32) {
-      const oT = smoothstep(coast - 32, coast + 75, z);
-      const seaFloor = -17.5 + Math.sin(x * 0.015) * Math.cos(z * 0.015) * 3.4 + Math.sin(x * 0.04) * 1.1;
+    if (z > coast - 48) {
+      const oT = smoothstep(coast - 48, coast + 110, z);
+      const seaFloor = -17.8 + Math.sin(x * 0.008) * Math.cos(z * 0.008) * 3.6 + Math.sin(x * 0.025) * 1.2;
       h = h * (1 - oT) + seaFloor * oT;
     }
 
@@ -283,7 +302,7 @@ window.HH.WORLD3D_GEO = (() => {
   }
 
   function isInSkyKingdom(x, y, z) {
-    return y >= 98 && Math.hypot(x - 10, z + 35) < 235;
+    return y >= 98 && Math.hypot(x - 160, z + 45) < 255;
   }
 
   function makeRng(seed) {
@@ -459,11 +478,13 @@ window.HH.WORLD3D_GEO = (() => {
     const cityLights = [];
     const cityCars = [];
     const berries = [];
+    const shopFoods = [];
+    const hidingBushes = [];
     const updraftRings = [];
     const skyWaterfalls = [];
 
-    // Fast O(1) Spatial Hash Grid for 4,000+ Solid Colliders across 2400×1800m!
-    const CELL = 40;
+    // Fast O(1) Spatial Hash Grid for 7,000+ Solid Colliders across 5400×4000m!
+    const CELL = 55;
     const grid = new Map();
     function addCollider(x, z, r) {
       const cx = Math.floor(x / CELL), cz = Math.floor(z / CELL);
@@ -473,8 +494,8 @@ window.HH.WORLD3D_GEO = (() => {
       arr.push({ x, z, r });
     }
     function resolveCollisions(ent, radius) {
-      ent.x = Math.max(-HALF_W + 24, Math.min(HALF_W - 24, ent.x));
-      ent.z = Math.max(-HALF_D + 24, Math.min(HALF_D - 24, ent.z));
+      ent.x = Math.max(-HALF_W + 28, Math.min(HALF_W - 28, ent.x));
+      ent.z = Math.max(-HALF_D + 28, Math.min(HALF_D - 28, ent.z));
       const cx = Math.floor(ent.x / CELL), cz = Math.floor(ent.z / CELL);
       for (let ox = -1; ox <= 1; ox++) {
         for (let oz = -1; oz <= 1; oz++) {
@@ -495,8 +516,8 @@ window.HH.WORLD3D_GEO = (() => {
       }
     }
 
-    // 1. SCULPTED 2400m × 1800m 3D TERRAIN + UNDERWATER OCEAN FLOOR
-    const segX = 180, segZ = 135;
+    // 1. SCULPTED 5400m × 4000m 3D TERRAIN + UNDERWATER OCEAN FLOOR
+    const segX = 210, segZ = 160;
     const tGeo = new THREE.PlaneGeometry(HALF_W * 2, HALF_D * 2, segX, segZ);
     tGeo.rotateX(-Math.PI / 2);
 
@@ -518,6 +539,8 @@ window.HH.WORLD3D_GEO = (() => {
     const cMushroomMoss = new THREE.Color('#2f856e');
     const cBamboo = new THREE.Color('#3a8c44');
     const cBambooJade = new THREE.Color('#22704a');
+    const cCrystal = new THREE.Color('#4338ca');
+    const cCrystalGlow = new THREE.Color('#06b6d4');
     const cSand = new THREE.Color('#d2bc88');
     const cSeaFloor = new THREE.Color('#19647e');
     const cDeepSea = new THREE.Color('#0c3852');
@@ -530,19 +553,20 @@ window.HH.WORLD3D_GEO = (() => {
       pos.setY(i, h);
 
       const bw = biomeWeights(x, z);
-      const varN = Math.sin(x * 0.038) * Math.cos(z * 0.038) * 0.5 + 0.5;
+      const varN = Math.sin(x * 0.022) * Math.cos(z * 0.022) * 0.5 + 0.5;
       const mCol = cMeadow.clone().lerp(cMeadowHi, varN * 0.55);
-      const dCol = cDesert.clone().lerp(cDesertRed, smoothstep(5.5, 14, h) * 0.65);
-      const aCol = cArctic.clone().lerp(cArcticRock, smoothstep(16, 28, h) * 0.4);
+      const dCol = cDesert.clone().lerp(cDesertRed, smoothstep(5.5, 15, h) * 0.65);
+      const aCol = cArctic.clone().lerp(cArcticRock, smoothstep(16, 30, h) * 0.4);
       const sCol = cSakura.clone().lerp(cSakuraPetal, varN * 0.45);
-      const vCol = cVolcano.clone().lerp(cVolcanoLava, smoothstep(8, 18, h) * 0.35);
+      const vCol = cVolcano.clone().lerp(cVolcanoLava, smoothstep(8, 20, h) * 0.35);
       const muCol = cMushroom.clone().lerp(cMushroomMoss, varN * 0.6);
       const baCol = cBamboo.clone().lerp(cBambooJade, varN * 0.55);
+      const crCol = cCrystal.clone().lerp(cCrystalGlow, smoothstep(5, 18, h) * 0.72 + varN * 0.2);
 
       tmp.setRGB(
-        mCol.r * bw.meadow + cJungle.r * bw.jungle + aCol.r * bw.arctic + dCol.r * bw.desert + sCol.r * bw.sakura + vCol.r * bw.volcano + cSwamp.r * bw.swamp + muCol.r * bw.mushroom + baCol.r * bw.bamboo,
-        mCol.g * bw.meadow + cJungle.g * bw.jungle + aCol.g * bw.arctic + dCol.g * bw.desert + sCol.g * bw.sakura + vCol.g * bw.volcano + cSwamp.g * bw.swamp + muCol.g * bw.mushroom + baCol.g * bw.bamboo,
-        mCol.b * bw.meadow + cJungle.b * bw.jungle + aCol.b * bw.arctic + dCol.b * bw.desert + sCol.b * bw.sakura + vCol.b * bw.volcano + cSwamp.b * bw.swamp + muCol.b * bw.mushroom + baCol.b * bw.bamboo
+        mCol.r * bw.meadow + cJungle.r * bw.jungle + aCol.r * bw.arctic + dCol.r * bw.desert + sCol.r * bw.sakura + vCol.r * bw.volcano + cSwamp.r * bw.swamp + muCol.r * bw.mushroom + baCol.r * bw.bamboo + crCol.r * bw.crystal,
+        mCol.g * bw.meadow + cJungle.g * bw.jungle + aCol.g * bw.arctic + dCol.g * bw.desert + sCol.g * bw.sakura + vCol.g * bw.volcano + cSwamp.g * bw.swamp + muCol.g * bw.mushroom + baCol.g * bw.bamboo + crCol.g * bw.crystal,
+        mCol.b * bw.meadow + cJungle.b * bw.jungle + aCol.b * bw.arctic + dCol.b * bw.desert + sCol.b * bw.sakura + vCol.b * bw.volcano + cSwamp.b * bw.swamp + muCol.b * bw.mushroom + baCol.b * bw.bamboo + crCol.b * bw.crystal
       );
 
       // Sandy beach & underwater reef/ocean seafloor coloring!
@@ -557,8 +581,8 @@ window.HH.WORLD3D_GEO = (() => {
       if (h < WATER_Y - 12.0) {
         tmp.lerp(cDeepSea, smoothstep(WATER_Y - 12.0, WATER_Y - 20.0, h) * 0.75);
       }
-      if (h > 19 && bw.volcano < 0.5) tmp.lerp(cRock, smoothstep(19, 28, h) * 0.6);
-      if (h > 28 && bw.volcano < 0.5) tmp.lerp(cArctic, smoothstep(28, 36, h) * 0.85);
+      if (h > 22 && bw.volcano < 0.5 && bw.crystal < 0.5) tmp.lerp(cRock, smoothstep(22, 32, h) * 0.6);
+      if (h > 32 && bw.volcano < 0.5 && bw.crystal < 0.5) tmp.lerp(cArctic, smoothstep(32, 42, h) * 0.85);
 
       colors[i * 3] = tmp.r; colors[i * 3 + 1] = tmp.g; colors[i * 3 + 2] = tmp.b;
     }
@@ -620,25 +644,24 @@ window.HH.WORLD3D_GEO = (() => {
     const clouds = [];
     const cloudMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 1, metalness: 0, transparent: true, opacity: 0.9 });
     const puffGeo = new THREE.SphereGeometry(1, 10, 8);
-    for (let i = 0; i < 66; i++) {
+    for (let i = 0; i < 92; i++) {
       const cg = new THREE.Group();
       const puffs = 3 + Math.floor(rng() * 3);
       for (let p = 0; p < puffs; p++) {
         const m = new THREE.Mesh(puffGeo, cloudMat);
-        const s = 10 + rng() * 12;
+        const s = 12 + rng() * 14;
         m.scale.set(s * 1.45, s * 0.62, s);
-        m.position.set((p - puffs * 0.5) * 11 + rng() * 4, rng() * 3, (rng() - 0.5) * 9);
+        m.position.set((p - puffs * 0.5) * 12 + rng() * 4, rng() * 3, (rng() - 0.5) * 9);
         cg.add(m);
       }
       if (i < 18) {
-        // Dramatic Volumetric Cloud Sea drifting right underneath the elevated Sky Kingdom (Y = 82–100m)!
         const a = (i / 18) * Math.PI * 2;
-        const rad = 55 + rng() * 165;
-        cg.position.set(10 + Math.cos(a) * rad, 84 + rng() * 16, -30 + Math.sin(a) * rad);
+        const rad = 60 + rng() * 175;
+        cg.position.set(160 + Math.cos(a) * rad, 84 + rng() * 16, -40 + Math.sin(a) * rad);
       } else {
-        cg.position.set((rng() - 0.5) * 2150, 82 + rng() * 24, (rng() - 0.5) * 1650);
+        cg.position.set((rng() - 0.5) * (HALF_W * 1.9), 84 + rng() * 28, (rng() - 0.5) * (HALF_D * 1.9));
       }
-      cg.userData.speed = 1.8 + rng() * 2.8;
+      cg.userData.speed = 2.0 + rng() * 3.0;
       scene.add(cg); clouds.push(cg);
     }
 
@@ -815,137 +838,306 @@ window.HH.WORLD3D_GEO = (() => {
       cityCars.push({ mesh: car, pts: loopWaypoints, seg: startT, speed, baseY: baseY + 0.22 });
     }
 
+    // Floating 3D Neon Signboard Helper for Shops, Pawville Grand Zoo & Paw Palace Pet Store!
+    function makeSignMesh(text, bgHex, borderHex, w = 8.5, h = 2.4) {
+      const cv = document.createElement('canvas');
+      cv.width = 512; cv.height = 144;
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = bgHex;
+      ctx.fillRect(0, 0, 512, 144);
+      ctx.strokeStyle = borderHex; ctx.lineWidth = 14;
+      ctx.strokeRect(7, 7, 498, 130);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 54px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(text, 256, 74);
+      const tx = new THREE.CanvasTexture(cv);
+      return new THREE.Mesh(
+        new THREE.BoxGeometry(w, h, 0.35),
+        new THREE.MeshBasicMaterial({ map: tx })
+      );
+    }
+
+    // Walkable Storefront Shop with Glowing Neon Sign & Collectible Snack Crate Out Front!
+    function buildNamedShop(x, z, w, d, hBlock, awningCol, signLabel, rotY, baseY) {
+      buildApartmentShop(x, z, w, d, hBlock, awningCol, rotY, baseY);
+      const sign = makeSignMesh(signLabel, '#0f172a', awningCol, w * 0.92, 2.2);
+      const fx = Math.sin(rotY), fz = Math.cos(rotY);
+      sign.position.set(x + fx * (d / 2 + 0.55), baseY + 4.35, z + fz * (d / 2 + 0.55));
+      sign.rotation.y = rotY;
+      scene.add(sign);
+
+      // Collectible Glowing Shop Treat out front (heals HP & restores Energy!)
+      const tx = x + fx * (d / 2 + 3.2), tz = z + fz * (d / 2 + 3.2);
+      const treatGrp = new THREE.Group();
+      treatGrp.position.set(tx, baseY + 0.65, tz);
+      const crate = new THREE.Mesh(
+        new THREE.BoxGeometry(1.15, 0.9, 1.15),
+        new THREE.MeshStandardMaterial({ color: awningCol, emissive: awningCol, emissiveIntensity: 0.35, roughness: 0.35 })
+      );
+      treatGrp.add(crate);
+      const ribbon = new THREE.Mesh(new THREE.OctahedronGeometry(0.42, 0), matGold);
+      ribbon.position.y = 0.85; treatGrp.add(ribbon);
+      scene.add(treatGrp);
+      shopFoods.push({ x: tx, y: baseY + 0.65, z: tz, label: signLabel, mesh: treatGrp, cooldown: 0 });
+    }
+
+    // Low Jumpable Rail Fence Helper for Zoo Enclosures & Pet Store Adoption Yard!
+    function buildFenceSegment(x1, z1, x2, z2, baseY, col = '#78522d', isMetal = false) {
+      const dx = x2 - x1, dz = z2 - z1, len = Math.hypot(dx, dz);
+      if (len < 1) return;
+      const midX = (x1 + x2) / 2, midZ = (z1 + z2) / 2;
+      const ang = Math.atan2(dx, dz);
+      const mat = isMetal ? matDarkMetal : new THREE.MeshStandardMaterial({ color: col, roughness: 0.8 });
+      const rail1 = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.22, len), mat);
+      rail1.position.set(midX, baseY + 1.35, midZ); rail1.rotation.y = ang; scene.add(rail1);
+      const rail2 = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.20, len), mat);
+      rail2.position.set(midX, baseY + 0.68, midZ); rail2.rotation.y = ang; scene.add(rail2);
+      const posts = Math.max(2, Math.floor(len / 5.5));
+      for (let i = 0; i <= posts; i++) {
+        const f = i / posts;
+        const px = x1 + dx * f, pz = z1 + dz * f;
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 1.75, 6), mat);
+        post.position.set(px, baseY + 0.88, pz); scene.add(post);
+      }
+    }
+
     CITIES.forEach(c => {
       const y = c.baseH;
       if (c.id === 'pawville') {
-        // --- REAL MULTI-BLOCK DOWNTOWN PAWVILLE CITY (148m × 124m) ---
-        // Raised Concrete Sidewalk Base Pad
-        const pad = new THREE.Mesh(new THREE.BoxGeometry(c.rx * 1.94, 0.22, c.rz * 1.94), matSidewalk);
+        // --- 10× MASSIVE PAWVILLE METROPOLIS (440m × 380m = 167,200 m²!) ---
+        const pad = new THREE.Mesh(new THREE.BoxGeometry(c.rx * 1.98, 0.24, c.rz * 1.98), matSidewalk);
         pad.position.set(c.x, y + 0.08, c.z); pad.receiveShadow = true; scene.add(pad);
 
-        // 2×2 Multi-Lane Paved Asphalt Avenue Grid (at dx = ±30, dz = ±26)
-        [-26, 26].forEach(oz => {
-          const ave = new THREE.Mesh(new THREE.BoxGeometry(c.rx * 1.95, 0.12, 10.6), matAsphalt);
+        // 4×4 Multi-Lane Paved Asphalt Avenue Grid (dx = -130, -45, +45, +130 | dz = -110, -35, +35, +110)
+        const aveXs = [-130, -45, 45, 130];
+        const aveZs = [-110, -35, 35, 110];
+        aveZs.forEach(oz => {
+          const ave = new THREE.Mesh(new THREE.BoxGeometry(c.rx * 1.98, 0.12, 12.0), matAsphalt);
           ave.position.set(c.x, y + 0.20, c.z + oz); ave.receiveShadow = true; scene.add(ave);
-          // Yellow Dashed Centerline Stripes
-          for (let lx = -c.rx + 8; lx <= c.rx - 8; lx += 8) {
-            if (Math.abs(Math.abs(lx) - 30) < 6.5) continue;
-            const dash = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.03, 0.28), matYellowLine);
+          for (let lx = -c.rx + 12; lx <= c.rx - 12; lx += 12) {
+            if (aveXs.some(ax => Math.abs(lx - ax) < 8)) continue;
+            const dash = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.03, 0.32), matYellowLine);
             dash.position.set(c.x + lx, y + 0.27, c.z + oz); scene.add(dash);
           }
         });
-        [-30, 30].forEach(ox => {
-          const ave = new THREE.Mesh(new THREE.BoxGeometry(10.6, 0.12, c.rz * 1.95), matAsphalt);
+        aveXs.forEach(ox => {
+          const ave = new THREE.Mesh(new THREE.BoxGeometry(12.0, 0.12, c.rz * 1.98), matAsphalt);
           ave.position.set(c.x + ox, y + 0.20, c.z); ave.receiveShadow = true; scene.add(ave);
-          for (let lz = -c.rz + 8; lz <= c.rz - 8; lz += 8) {
-            if (Math.abs(Math.abs(lz) - 26) < 6.5) continue;
-            const dash = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.03, 4.2), matYellowLine);
+          for (let lz = -c.rz + 12; lz <= c.rz - 12; lz += 12) {
+            if (aveZs.some(az => Math.abs(lz - az) < 8)) continue;
+            const dash = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.03, 5.5), matYellowLine);
             dash.position.set(c.x + ox, y + 0.27, c.z + lz); scene.add(dash);
           }
         });
 
-        // White Zebra Crosswalks + 4-Way Traffic Lights at every intersection!
-        [[-30, -26], [30, -26], [-30, 26], [30, 26]].forEach(([ix, iz]) => {
+        // Traffic Lights & Zebra Crosswalks at Key Downtown Intersections!
+        [[-130, -35], [-45, -35], [45, -35], [-45, 35], [45, 35], [130, 35], [-45, -110], [45, 110]].forEach(([ix, iz]) => {
           for (let k = -3; k <= 3; k++) {
-            const cwN = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.03, 2.4), matWhiteStripe);
-            cwN.position.set(c.x + ix + k * 1.35, y + 0.28, c.z + iz - 6.6); scene.add(cwN);
-            const cwS = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.03, 2.4), matWhiteStripe);
-            cwS.position.set(c.x + ix + k * 1.35, y + 0.28, c.z + iz + 6.6); scene.add(cwS);
-            const cwW = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.03, 0.85), matWhiteStripe);
-            cwW.position.set(c.x + ix - 6.6, y + 0.28, c.z + iz + k * 1.35); scene.add(cwW);
-            const cwE = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.03, 0.85), matWhiteStripe);
-            cwE.position.set(c.x + ix + 6.6, y + 0.28, c.z + iz + k * 1.35); scene.add(cwE);
+            const cwN = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.03, 2.5), matWhiteStripe);
+            cwN.position.set(c.x + ix + k * 1.5, y + 0.28, c.z + iz - 7.2); scene.add(cwN);
+            const cwS = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.03, 2.5), matWhiteStripe);
+            cwS.position.set(c.x + ix + k * 1.5, y + 0.28, c.z + iz + 7.2); scene.add(cwS);
           }
-          buildTrafficLight(c.x + ix - 6.2, c.z + iz - 6.2, y + 0.18);
+          buildTrafficLight(c.x + ix - 6.8, c.z + iz - 6.8, y + 0.18);
         });
 
-        // Central Park Plaza (Lush Lawn + Marble Walkways + Grand Tiered Fountain + Benches + Planter Trees!)
-        const parkLawn = new THREE.Mesh(new THREE.BoxGeometry(44, 0.14, 36), matParkGrass);
+        // 1) GRAND CENTRAL PARK PLAZA (Center Block: dx -38..+38, dz -28..+28)
+        const parkLawn = new THREE.Mesh(new THREE.BoxGeometry(74, 0.14, 54), matParkGrass);
         parkLawn.position.set(c.x, y + 0.22, c.z); parkLawn.receiveShadow = true; scene.add(parkLawn);
-        const walk1 = new THREE.Mesh(new THREE.BoxGeometry(44, 0.16, 4.4), matMarble);
+        const walk1 = new THREE.Mesh(new THREE.BoxGeometry(74, 0.16, 5.2), matMarble);
         walk1.position.set(c.x, y + 0.23, c.z); scene.add(walk1);
-        const walk2 = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.16, 36), matMarble);
+        const walk2 = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.16, 54), matMarble);
         walk2.position.set(c.x, y + 0.23, c.z); scene.add(walk2);
 
         const fg = new THREE.Group(); fg.position.set(c.x, y + 0.25, c.z);
-        const basin = new THREE.Mesh(new THREE.CylinderGeometry(4.4, 4.8, 1.1, 16), matMarble);
-        basin.position.y = 0.55; basin.castShadow = true; fg.add(basin);
-        const fw = new THREE.Mesh(new THREE.CylinderGeometry(3.9, 3.9, 0.15, 16), waterMat);
-        fw.position.y = 1.05; fg.add(fw);
-        const tier1 = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 2.0, 1.5, 12), matMarble);
-        tier1.position.y = 1.6; fg.add(tier1);
-        const tier2 = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.9, 2.4, 10), matMarble);
-        tier2.position.y = 3.2; fg.add(tier2);
-        const topJet = new THREE.Mesh(new THREE.SphereGeometry(0.65, 10, 10), matGold);
-        topJet.position.y = 4.6; fg.add(topJet);
-        scene.add(fg); addCollider(c.x, c.z, 4.9);
+        const basin = new THREE.Mesh(new THREE.CylinderGeometry(5.8, 6.4, 1.2, 16), matMarble);
+        basin.position.y = 0.6; basin.castShadow = true; fg.add(basin);
+        const fw = new THREE.Mesh(new THREE.CylinderGeometry(5.2, 5.2, 0.15, 16), waterMat);
+        fw.position.y = 1.15; fg.add(fw);
+        const tier1 = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 2.6, 1.8, 12), matMarble);
+        tier1.position.y = 1.8; fg.add(tier1);
+        const tier2 = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 1.1, 2.8, 10), matMarble);
+        tier2.position.y = 3.8; fg.add(tier2);
+        const topJet = new THREE.Mesh(new THREE.SphereGeometry(0.85, 10, 10), matGold);
+        topJet.position.y = 5.4; fg.add(topJet);
+        scene.add(fg); addCollider(c.x, c.z, 6.5);
 
-        // Park Benches & Ornamental Planter Trees around Central Park Plaza
-        [[-13, -10], [13, -10], [-13, 10], [13, 10]].forEach(([bx, bz]) => {
-          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, 5.4, 7), matBark);
-          trunk.position.set(c.x + bx, y + 2.9, c.z + bz); trunk.castShadow = true; scene.add(trunk);
-          const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(3.1, 1), new THREE.MeshStandardMaterial({ color: '#22c55e', roughness: 0.85 }));
-          crown.position.set(c.x + bx, y + 6.6, c.z + bz); crown.castShadow = true; scene.add(crown);
-          addCollider(c.x + bx, c.z + bz, 0.8);
-          const bench = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.8, 1.0), matPlanks);
-          bench.position.set(c.x + bx * 0.58, y + 0.65, c.z + bz * 0.58); scene.add(bench);
+        [[-22, -16], [22, -16], [-22, 16], [22, 16], [-26, 0], [26, 0]].forEach(([bx, bz]) => {
+          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.58, 6.5, 7), matBark);
+          trunk.position.set(c.x + bx, y + 3.4, c.z + bz); trunk.castShadow = true; scene.add(trunk);
+          const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(3.8, 1), new THREE.MeshStandardMaterial({ color: '#22c55e', roughness: 0.85 }));
+          crown.position.set(c.x + bx, y + 7.8, c.z + bz); crown.castShadow = true; scene.add(crown);
+          addCollider(c.x + bx, c.z + bz, 0.9);
         });
 
-        // 10 Towering Glass & Steel Downtown Skyscrapers (18m–34m tall!)
+        // 2) 22 TOWERING GLASS & STEEL DOWNTOWN SKYSCRAPERS (22m–48m TALL!)
         const towers = [
-          [-13, -45, 12, 11, 31, 0, true],
-          [ 13, -45, 13, 12, 34, 1, true],
-          [-52, -44, 12, 11, 24, 2, true],
-          [ 52, -44, 13, 11, 27, 3, true],
-          [-53,  -8, 12, 12, 29, 0, true],
-          [ 53,  -8, 12, 12, 26, 1, true],
-          [-53,  10, 11, 10, 21, 3, false],
-          [ 53,  10, 12, 11, 23, 2, true],
-          [-13,  45, 12, 11, 25, 1, true],
-          [ 13,  45, 12, 11, 20, 0, false]
+          [-18, -72, 16, 14, 44, 0, true],  [ 18, -72, 16, 14, 48, 1, true],
+          [-18, -148, 15, 14, 38, 2, true], [ 18, -148, 16, 14, 42, 3, true],
+          [-88, -72, 16, 15, 36, 1, true],  [-88, -148, 16, 15, 32, 0, true],
+          [-172, -72, 16, 14, 34, 3, true], [-172, -148, 15, 14, 28, 2, false],
+          [-172,  0,  16, 15, 40, 0, true], [-88,   -12, 15, 14, 35, 2, true],
+          [-172, 72,  16, 14, 30, 1, true], [-172, 148, 15, 14, 26, 3, false],
+          [-88,  148, 16, 14, 33, 0, true], [-18,  148, 16, 14, 36, 1, true],
+          [ 18,  148, 15, 14, 29, 2, true], [-185, -35, 14, 13, 25, 3, false],
+          [-185,  35, 14, 13, 27, 0, true], [ -55, -148, 14, 13, 30, 1, false],
+          [  0,  -150, 15, 14, 45, 0, true], [-115, -148, 14, 13, 29, 2, false],
+          [-115,  148, 14, 13, 28, 3, false], [ -55, 148, 14, 13, 31, 0, true]
         ];
         towers.forEach(([ox, oz, w, d, ht, mi, sp]) => buildSkyscraper(c.x + ox, c.z + oz, w, d, ht, mi, y + 0.18, sp));
 
-        // Brick Apartment Blocks & Colorful Storefront Cafés with Awnings!
-        const shops = [
-          [ 0,  -45, 10, 9,  12.5, '#ef4444', 0],
-          [ 0,   45, 10, 9,  11.5, '#0ea5e9', Math.PI],
-          [-52,  44, 11, 9,  13.0, '#10b981', Math.PI],
-          [ 52,  44, 11, 9,  12.0, '#f59e0b', Math.PI]
+        // 3) BUSTLING SHOPPING DISTRICT — 14 COLORFUL NEON-SIGNED SHOPS + COLLECTIBLE TREATS!
+        const namedShops = [
+          [-88,   14, 13, 11, 13.5, '#ef4444', '🍕 PAW PIZZA',    0],
+          [-68,   14, 13, 11, 12.0, '#f59e0b', '🍔 BURGER BARN',  0],
+          [-108,  14, 13, 11, 12.5, '#ec4899', '🧁 SWEET BAKERY', 0],
+          [-88,   72, 13, 11, 13.0, '#06b6d4', '🍦 ICE CREAM',    Math.PI],
+          [-68,   72, 13, 11, 12.5, '#a855f7', '🧸 TOY WORLD',    Math.PI],
+          [-108,  72, 13, 11, 14.0, '#3b82f6', '🎮 ARCADE MART',  Math.PI],
+          [-18,   72, 13, 11, 12.5, '#10b981', '☕ BEAN CAFE',    Math.PI],
+          [  0,   72, 13, 11, 13.5, '#f97316', '🥩 MEAT MARKET',  Math.PI],
+          [ 18,   72, 13, 11, 12.0, '#0ea5e9', '🐟 FISH MARKET',  Math.PI],
+          [  0,  -72, 14, 11, 14.0, '#22c55e', '👟 GEAR SHOP',    0],
+          [-68,  -72, 13, 11, 13.0, '#eab308', '🏦 PAW BANK',     0],
+          [-108, -72, 13, 11, 12.5, '#8b5cf6', '🎸 MUSIC BOX',    0],
+          [-152,  72, 13, 11, 12.0, '#14b8a6', '🏥 VET CLINIC',   Math.PI],
+          [-152, -72, 13, 11, 12.5, '#f43f5e', '📚 BOOK DEN',     0]
         ];
-        shops.forEach(([ox, oz, w, d, hb, col, rot]) => buildApartmentShop(c.x + ox, c.z + oz, w, d, hb, col, rot, y + 0.18));
+        namedShops.forEach(([ox, oz, w, d, hb, col, label, rot]) =>
+          buildNamedShop(c.x + ox, c.z + oz, w, d, hb, col, label, rot, y + 0.18)
+        );
 
-        // Cozy Suburban Houses on the sunny city perimeter
-        [[-66, -26, Math.PI / 2], [66, -26, -Math.PI / 2], [-66, 26, Math.PI / 2], [66, 26, -Math.PI / 2]]
-          .forEach(([ox, oz, rot]) => buildHouse(c.x + ox, c.z + oz, 'brick', rot, 1.05, y + 0.18));
+        // 4) 🦁 PAWVILLE GRAND ZOO (Northeast Quadrant: around ZOO_POS = 292, -145!)
+        {
+          const zx = ZOO_POS.x, zz = ZOO_POS.z;
+          // Zoo Lush Park Ground & Stone Paths
+          const zooGround = new THREE.Mesh(new THREE.BoxGeometry(144, 0.16, 126), matParkGrass);
+          zooGround.position.set(zx, y + 0.22, zz); zooGround.receiveShadow = true; scene.add(zooGround);
+          const zooPathX = new THREE.Mesh(new THREE.BoxGeometry(140, 0.18, 8.5), matStone);
+          zooPathX.position.set(zx, y + 0.24, zz); scene.add(zooPathX);
+          const zooPathZ = new THREE.Mesh(new THREE.BoxGeometry(8.5, 0.18, 122), matStone);
+          zooPathZ.position.set(zx, y + 0.24, zz); scene.add(zooPathZ);
 
-        // City Streetlamps & Warm Evening Glow Lights
-        [[-22, -20], [22, -20], [-22, 20], [22, 20], [-38, -20], [38, -20], [-38, 20], [38, 20], [0, -20], [0, 20]]
-          .forEach(([lx, lz]) => buildStreetLamp(c.x + lx, c.z + lz, y + 0.18));
-        [[-30, -26], [30, -26], [-30, 26], [30, 26], [0, 0]].forEach(([lx, lz]) => {
-          const pt = new THREE.PointLight('#fbbf24', 0.25, 68, 1.4);
-          pt.position.set(c.x + lx, y + 12, c.z + lz); scene.add(pt); cityLights.push(pt);
+          // Iconic Grand Arched "🦁 PAWVILLE ZOO" Entrance Gate (West & South Gates!)
+          const gateG = new THREE.Group(); gateG.position.set(zx - 68, y + 0.22, zz);
+          [-5.2, 5.2].forEach(gz => {
+            const pil = new THREE.Mesh(new THREE.BoxGeometry(2.2, 9.2, 2.2), matStone);
+            pil.position.set(0, 4.6, gz); pil.castShadow = true; gateG.add(pil);
+            const cap = new THREE.Mesh(new THREE.SphereGeometry(1.3, 8, 8), matGold);
+            cap.position.set(0, 9.6, gz); gateG.add(cap);
+          });
+          const archSign = makeSignMesh('🦁 PAWVILLE GRAND ZOO', '#14532d', '#facc15', 14.5, 3.2);
+          archSign.position.set(0, 8.8, 0); archSign.rotation.y = Math.PI / 2; gateG.add(archSign);
+          scene.add(gateG);
+
+          // 6 Themed Fenced Zoo Enclosures (Savanna, Jungle, Polar Ice, Outback, Bamboo Panda, Reptile Pond!)
+          const habitats = [
+            { ox: -36, oz: -34, w: 50, d: 42, floorCol: '#d9a959', label: '🦁 SAVANNA' },
+            { ox:  36, oz: -34, w: 50, d: 42, floorCol: '#1b6e35', label: '🐯 JUNGLE' },
+            { ox: -36, oz:  34, w: 50, d: 42, floorCol: '#dbeafe', label: '🐧 POLAR' },
+            { ox:  36, oz:  34, w: 50, d: 42, floorCol: '#65a30d', label: '🐼 BAMBOO & OUTBACK' }
+          ];
+          habitats.forEach(hb => {
+            const hx = zx + hb.ox, hz = zz + hb.oz;
+            const hPad = new THREE.Mesh(
+              new THREE.BoxGeometry(hb.w, 0.14, hb.d),
+              new THREE.MeshStandardMaterial({ color: hb.floorCol, roughness: 0.9 })
+            );
+            hPad.position.set(hx, y + 0.25, hz); hPad.receiveShadow = true; scene.add(hPad);
+            // Low jumpable perimeter fences with small open viewing gate gaps!
+            const hw = hb.w / 2, hd = hb.d / 2;
+            buildFenceSegment(hx - hw, hz - hd, hx + hw, hz - hd, y + 0.22, '#78522d', false);
+            buildFenceSegment(hx - hw, hz + hd, hx - 4, hz + hd, y + 0.22, '#78522d', false);
+            buildFenceSegment(hx + 4, hz + hd, hx + hw, hz + hd, y + 0.22, '#78522d', false);
+            buildFenceSegment(hx - hw, hz - hd, hx - hw, hz + hd, y + 0.22, '#78522d', false);
+            buildFenceSegment(hx + hw, hz - hd, hx + hw, hz + hd, y + 0.22, '#78522d', false);
+            // Habitat label plaque
+            const plaque = makeSignMesh(hb.label, '#1e293b', '#4ade80', 9.2, 2.0);
+            plaque.position.set(hx, y + 3.2, hz + hd + 0.4); scene.add(plaque);
+            // Habitat centerpiece prop (Pond / Iceberg / Tree)
+            if (hb.label.includes('POLAR')) {
+              const berg = new THREE.Mesh(new THREE.DodecahedronGeometry(4.8, 0), matIce);
+              berg.position.set(hx, y + 3.2, hz); scene.add(berg);
+            } else {
+              const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.65, 7.0, 7), matBark);
+              tr.position.set(hx - 10, y + 3.7, hz - 6); scene.add(tr);
+              const cr = new THREE.Mesh(new THREE.IcosahedronGeometry(4.2, 1), new THREE.MeshStandardMaterial({ color: '#16a34a', roughness: 0.85 }));
+              cr.position.set(hx - 10, y + 8.0, hz - 6); scene.add(cr);
+              const pond = new THREE.Mesh(new THREE.CylinderGeometry(6.5, 6.8, 0.25, 14), waterMat);
+              pond.position.set(hx + 10, y + 0.35, hz + 5); scene.add(pond);
+            }
+          });
+        }
+
+        // 5) 🐾 PAW PALACE PET STORE & ADOPTION PARK (Southeast Quadrant: around PETSTORE_POS = 292, 66!)
+        {
+          const px = PETSTORE_POS.x, pz = PETSTORE_POS.z;
+          // Bright Flagship Pet Store Building
+          const petBldg = new THREE.Group(); petBldg.position.set(px, y + 0.20, pz - 28);
+          const wall = new THREE.Mesh(new THREE.BoxGeometry(36, 11.5, 18), new THREE.MeshStandardMaterial({ color: '#f97316', roughness: 0.72 }));
+          wall.position.y = 5.75; wall.castShadow = true; wall.receiveShadow = true; petBldg.add(wall);
+          const glass = new THREE.Mesh(new THREE.BoxGeometry(28, 4.8, 0.4), matWindow);
+          glass.position.set(0, 3.0, 9.1); petBldg.add(glass);
+          const awn = new THREE.Mesh(new THREE.BoxGeometry(34, 0.55, 4.2), new THREE.MeshStandardMaterial({ color: '#0ea5e9', roughness: 0.6 }));
+          awn.position.set(0, 6.2, 10.8); awn.rotation.x = 0.24; petBldg.add(awn);
+          const petSign = makeSignMesh('🐾 PAW PALACE PET STORE', '#0284c7', '#facc15', 22, 3.8);
+          petSign.position.set(0, 12.8, 9.2); petBldg.add(petSign);
+          // Giant Golden Rooftop Bone Emblem!
+          const boneBar = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 12, 8), matGold);
+          boneBar.rotation.z = Math.PI / 2; boneBar.position.set(0, 16.5, 0); petBldg.add(boneBar);
+          [[-6, 17.4], [-6, 15.6], [6, 17.4], [6, 15.6]].forEach(([bx, by]) => {
+            const kn = new THREE.Mesh(new THREE.SphereGeometry(1.5, 8, 8), matGold);
+            kn.position.set(bx, by, 0); petBldg.add(kn);
+          });
+          scene.add(petBldg); addCollider(px, pz - 28, 17.5);
+
+          // Outdoor Fenced Pet Adoption & Play Yard right in front of the Pet Store!
+          const yardLawn = new THREE.Mesh(new THREE.BoxGeometry(92, 0.16, 56), matParkGrass);
+          yardLawn.position.set(px, y + 0.24, pz + 16); yardLawn.receiveShadow = true; scene.add(yardLawn);
+          buildFenceSegment(px - 46, pz - 12, px + 46, pz - 12, y + 0.22, '#f59e0b', false);
+          buildFenceSegment(px - 46, pz + 44, px - 6,  pz + 44, y + 0.22, '#f59e0b', false);
+          buildFenceSegment(px + 6,  pz + 44, px + 46, pz + 44, y + 0.22, '#f59e0b', false);
+          buildFenceSegment(px - 46, pz - 12, px - 46, pz + 44, y + 0.22, '#f59e0b', false);
+          buildFenceSegment(px + 46, pz - 12, px + 46, pz + 44, y + 0.22, '#f59e0b', false);
+          // Cute colorful pet playhouses inside the Adoption Yard!
+          [[-24, 14, '#ef4444'], [0, 22, '#38bdf8'], [24, 14, '#22c55e']].forEach(([hx, hz, hc]) => {
+            const dh = new THREE.Mesh(new THREE.BoxGeometry(4.2, 3.0, 3.8), new THREE.MeshStandardMaterial({ color: hc, roughness: 0.7 }));
+            dh.position.set(px + hx, y + 1.75, pz + hz); dh.castShadow = true; scene.add(dh);
+            const dr = new THREE.Mesh(new THREE.ConeGeometry(3.4, 2.2, 4), matGold);
+            dr.rotation.y = Math.PI / 4; dr.position.set(px + hx, y + 4.3, pz + hz); scene.add(dr);
+          });
+        }
+
+        // 6) Suburban Houses lining the sunny Western & Southern Metropolis Perimeter
+        [[-202, -110, Math.PI / 2], [-202, -35, Math.PI / 2], [-202, 35, Math.PI / 2], [-202, 110, Math.PI / 2],
+         [-130, 174, Math.PI], [-45, 174, Math.PI], [45, 174, Math.PI], [130, 174, Math.PI]]
+          .forEach(([ox, oz, rot]) => buildHouse(c.x + ox, c.z + oz, 'brick', rot, 1.15, y + 0.18));
+
+        // 7) Streetlamps & Warm Metropolis Evening Lights
+        [[-45, -72], [45, -72], [-45, 0], [45, 0], [-45, 72], [45, 72], [-130, 0], [130, 0], [130, -72], [130, 72]]
+          .forEach(([lx, lz]) => buildStreetLamp(c.x + lx - 7.5, c.z + lz, y + 0.18));
+        [[-130, -35], [0, 0], [130, -105], [130, 66], [-45, 72], [45, -72]].forEach(([lx, lz]) => {
+          const pt = new THREE.PointLight('#fbbf24', 0.28, 125, 1.3);
+          pt.position.set(c.x + lx, y + 18, c.z + lz); scene.add(pt); cityLights.push(pt);
         });
 
-        // 6 Moving 3D City Cars cruising around Pawville City's 2×2 Avenue Loop!
+        // 8) 14 MOVING 3D CITY CARS, TAXIS & HUNTER RANGER TRUCKS cruising Pawville Metropolis!
+        const innerLoop = [
+          { x: c.x - 42, z: c.z - 32 }, { x: c.x + 42, z: c.z - 32 },
+          { x: c.x + 42, z: c.z + 32 }, { x: c.x - 42, z: c.z + 32 }
+        ];
+        const midLoop = [
+          { x: c.x - 127, z: c.z - 107 }, { x: c.x + 48, z: c.z - 107 },
+          { x: c.x + 48, z: c.z + 107 },  { x: c.x - 127, z: c.z + 107 }
+        ];
         const outerLoop = [
-          { x: c.x - 27.6, z: c.z - 23.6 },
-          { x: c.x + 27.6, z: c.z - 23.6 },
-          { x: c.x + 27.6, z: c.z + 23.6 },
-          { x: c.x - 27.6, z: c.z + 23.6 }
+          { x: c.x - 133, z: c.z + 113 }, { x: c.x + 133, z: c.z + 113 },
+          { x: c.x + 133, z: c.z - 113 }, { x: c.x - 133, z: c.z - 113 }
         ];
-        const revLoop = [
-          { x: c.x - 32.4, z: c.z + 28.4 },
-          { x: c.x + 32.4, z: c.z + 28.4 },
-          { x: c.x + 32.4, z: c.z - 28.4 },
-          { x: c.x - 32.4, z: c.z - 28.4 }
-        ];
-        buildCityCar('#ef4444', y, outerLoop, 0.15, 11.5);
-        buildCityCar('#facc15', y, outerLoop, 1.45, 12.0); // Yellow City Taxi!
-        buildCityCar('#38bdf8', y, outerLoop, 2.70, 11.0);
-        buildCityCar('#22c55e', y, revLoop,   0.35, 10.8);
-        buildCityCar('#a855f7', y, revLoop,   1.80, 12.4);
-        buildCityCar('#f97316', y, revLoop,   3.10, 11.2);
+        ['#ef4444', '#facc15', '#38bdf8', '#22c55e'].forEach((col, i) => buildCityCar(col, y, innerLoop, i * 0.95, 12.5 + i * 0.5));
+        ['#a855f7', '#f97316', '#facc15', '#0ea5e9', '#4d5d32'].forEach((col, i) => buildCityCar(col, y, midLoop, i * 0.78, 13.5 + i * 0.4));
+        ['#ef4444', '#facc15', '#10b981', '#6366f1', '#4d5d32'].forEach((col, i) => buildCityCar(col, y, outerLoop, i * 0.78, 14.5 + i * 0.4));
       } else {
         // --- EXPANDED FROSTPORT CITY & OASIS CITY (92m × 76m!) ---
         const padMat = c.biome === 'desert' ? matSandstone : matSidewalk;
@@ -1038,9 +1230,9 @@ window.HH.WORLD3D_GEO = (() => {
       scene.add(pg); addCollider(lm.x, lm.z, 18);
     }
 
-    // 7d. Sakura Torii Shrine + Volcanic Lava Pools
+    // 7d. Sakura Torii Shrine + Volcanic Lava Pools + NEW 💎 Grand Amethyst Citadel (Crystal Canyon!)
     {
-      const tx = -720, tz = 45, sg = new THREE.Group(); sg.position.set(tx, getHeight(tx, tz), tz);
+      const tx = -1680, tz = 95, sg = new THREE.Group(); sg.position.set(tx, getHeight(tx, tz), tz);
       const matRedWood = new THREE.MeshStandardMaterial({ color: '#dc2626', roughness: 0.6 });
       [-4.6, 4.6].forEach(px => {
         const p = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.75, 11.5, 10), matRedWood);
@@ -1050,11 +1242,30 @@ window.HH.WORLD3D_GEO = (() => {
       const b2 = new THREE.Mesh(new THREE.BoxGeometry(11.4, 0.7, 0.8), matRedWood); b2.position.y = 8.9; sg.add(b2);
       scene.add(sg);
     }
-    [[740, 40, 18], [840, 120, 15], [680, 165, 14], [910, -40, 16]].forEach(([lx, lz, lr]) => {
+    [[1680, 90, 26], [1920, 260, 22], [1560, 380, 20], [2080, -110, 24]].forEach(([lx, lz, lr]) => {
       const ly = getHeight(lx, lz);
       const pool = new THREE.Mesh(new THREE.CylinderGeometry(lr, lr * 1.05, 0.45, 16), matLava);
       pool.position.set(lx, ly + 0.15, lz); scene.add(pool);
     });
+    // 7e. NEW BIOME LANDMARK: 💎 Grand Amethyst Crystal Citadel (Guarded by 👑 Crystal T-Rex Titan!)
+    {
+      const lm = LANDMARKS[3], cg = new THREE.Group(); cg.position.set(lm.x, getHeight(lm.x, lm.z), lm.z);
+      const matAmethyst = new THREE.MeshStandardMaterial({ color: '#a855f7', emissive: '#7c3aed', emissiveIntensity: 0.55, roughness: 0.18, metalness: 0.3 });
+      const matCyanCry = new THREE.MeshStandardMaterial({ color: '#22d3ee', emissive: '#06b6d4', emissiveIntensity: 0.65, roughness: 0.15, metalness: 0.35 });
+      const dais = new THREE.Mesh(new THREE.CylinderGeometry(22, 25, 2.2, 8), matStone);
+      dais.position.y = 1.1; cg.add(dais);
+      const mainCry = new THREE.Mesh(new THREE.OctahedronGeometry(9.5, 0), matCyanCry);
+      mainCry.scale.set(0.85, 2.6, 0.85); mainCry.position.y = 22; mainCry.castShadow = true; cg.add(mainCry);
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        const sub = new THREE.Mesh(new THREE.ConeGeometry(3.4, 16 + (i % 3) * 6, 6), i % 2 ? matAmethyst : matCyanCry);
+        sub.position.set(Math.cos(a) * 14.5, 9, Math.sin(a) * 14.5); sub.rotation.z = Math.cos(a) * -0.18; sub.rotation.x = Math.sin(a) * 0.18;
+        cg.add(sub);
+      }
+      const cLight = new THREE.PointLight('#22d3ee', 2.0, 95, 1.3);
+      cLight.position.set(0, 24, 0); cg.add(cLight);
+      scene.add(cg); addCollider(lm.x, lm.z, 16);
+    }
 
     // =========================================================================
     // 8. UNDERWATER OCEAN LANDMARKS: SUNKEN PIRATE SHIPWRECK & ATLANTIS RUINS!
@@ -1311,39 +1522,56 @@ window.HH.WORLD3D_GEO = (() => {
     let cIdx = 0;
 
     // D) 1,150+ TOWERING BAMBOO VALLEY STALKS (18–28m tall!)
-    const maxBam = 1150;
+    const maxBam = 1500;
     const matBamboo = new THREE.MeshStandardMaterial({ color: '#3ca346', roughness: 0.52 });
     const bamMesh = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.28, 0.36, 21.0, 6), matBamboo, maxBam);
     bamMesh.castShadow = true;
     let bIdx = 0;
 
-    // E) 360+ GIANT GLOWING MUSHROOM FOREST TOADSTOOLS (14–25m tall!)
-    const maxMush = 360;
+    // E) 520+ GIANT GLOWING MUSHROOM FOREST TOADSTOOLS (14–25m tall!)
+    const maxMush = 520;
     const mushStems = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.85, 1.35, 13.5, 8), new THREE.MeshStandardMaterial({ color: '#f3e8d2', roughness: 0.85 }), maxMush);
     const mushCaps = new THREE.InstancedMesh(new THREE.SphereGeometry(5.6, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.52), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.5 }), maxMush);
     mushCaps.castShadow = true;
     let mIdx = 0;
 
-    // F) 260+ VOLCANIC OBSIDIAN SPIRES!
-    const maxSpire = 260;
+    // F) 340+ VOLCANIC OBSIDIAN SPIRES + 320+ GLOWING CRYSTAL CANYON SPIRES + 320 SCENIC BOULDERS!
+    const maxSpire = 340;
     const spireMesh = new THREE.InstancedMesh(new THREE.ConeGeometry(2.3, 14.5, 6), matObsidian, maxSpire);
     spireMesh.castShadow = true;
     let sIdx = 0;
 
-    // Scenic Ring of Towering Meadow Trees framing Pawville City & the Player Den!
-    for (let i = 0; i < 65 && dIdx < maxDecid; i++) {
-      const a = (i / 65) * Math.PI * 2 + rng() * 0.08;
-      const rx = 86 + rng() * 55, rz = 74 + rng() * 48;
+    const maxCrystal = 320;
+    const crystalMesh = new THREE.InstancedMesh(
+      new THREE.OctahedronGeometry(2.6, 0),
+      new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#3b82f6', emissiveIntensity: 0.42, roughness: 0.16, metalness: 0.35 }),
+      maxCrystal
+    );
+    crystalMesh.castShadow = true;
+    let crIdx = 0;
+
+    const maxBoulder = 320;
+    const boulderMesh = new THREE.InstancedMesh(
+      new THREE.DodecahedronGeometry(2.5, 0),
+      new THREE.MeshStandardMaterial({ color: '#78716c', roughness: 0.92 }),
+      maxBoulder
+    );
+    let boIdx = 0;
+
+    // Scenic Ring of Towering Meadow Trees framing the 10× Pawville Metropolis & Player Den!
+    for (let i = 0; i < 110 && dIdx < maxDecid; i++) {
+      const a = (i / 110) * Math.PI * 2 + rng() * 0.06;
+      const rx = 236 + rng() * 115, rz = 204 + rng() * 105;
       const tx = CITIES[0].x + Math.cos(a) * rx;
       const tz = CITIES[0].z + Math.sin(a) * rz;
       if (!isClearLand(tx, tz, 6)) continue;
-      addDecidTree(tx, tz, 'meadow', 1.15);
+      addDecidTree(tx, tz, 'meadow', 1.18);
     }
 
-    // Scatter dense towering biome-authentic flora across the 2400m × 1800m continent!
-    for (let tries = 0; tries < 9800; tries++) {
-      const x = (rng() - 0.5) * (HALF_W * 2 - 70);
-      const z = (rng() - 0.5) * (HALF_D * 2 - 70);
+    // Scatter dense towering biome-authentic flora across the 5× continent (5400m × 4000m!)
+    for (let tries = 0; tries < 13500; tries++) {
+      const x = (rng() - 0.5) * (HALF_W * 2 - 90);
+      const z = (rng() - 0.5) * (HALF_D * 2 - 90);
       if (!isClearLand(x, z, 5)) continue;
       const b = getBiome(x, z);
       const y = getHeight(x, z);
@@ -1387,14 +1615,40 @@ window.HH.WORLD3D_GEO = (() => {
         dummy.position.set(x, y + 6.8 * sc, z); dummy.rotation.set((rng() - 0.5) * 0.25, rng() * 6.28, (rng() - 0.5) * 0.25);
         dummy.scale.setScalar(sc); dummy.updateMatrix();
         spireMesh.setMatrixAt(sIdx, dummy.matrix); addCollider(x, z, 1.8 * sc); sIdx++;
+      } else if (b === 'crystal' && crIdx < maxCrystal) {
+        const sc = 0.9 + rng() * 1.8;
+        dummy.position.set(x, y + 3.4 * sc, z);
+        dummy.rotation.set((rng() - 0.5) * 0.35, rng() * 6.28, (rng() - 0.5) * 0.35);
+        dummy.scale.set(sc * 0.72, sc * 2.55, sc * 0.72); dummy.updateMatrix();
+        crystalMesh.setMatrixAt(crIdx, dummy.matrix);
+        colTmp.set(['#22d3ee', '#a855f7', '#ec4899', '#38bdf8', '#c084fc'][crIdx % 5]);
+        crystalMesh.setColorAt(crIdx, colTmp);
+        addCollider(x, z, 1.75 * sc); crIdx++;
       } else if ((b === 'jungle' || b === 'meadow' || b === 'sakura' || b === 'swamp') && dIdx < maxDecid) {
         addDecidTree(x, z, b, 1.0);
+      } else if (boIdx < maxBoulder && rng() < 0.08) {
+        const sc = 0.8 + rng() * 1.5;
+        dummy.position.set(x, y + 1.2 * sc, z); dummy.rotation.set(rng(), rng() * 6.28, rng());
+        dummy.scale.set(sc * 1.3, sc * 0.85, sc); dummy.updateMatrix();
+        boulderMesh.setMatrixAt(boIdx, dummy.matrix); addCollider(x, z, 2.2 * sc); boIdx++;
       }
     }
 
-    // Extra dense Cactus, Bamboo & Giant Mushroom boosts inside their dedicated biomes!
-    for (let i = 0; i < 450 && cIdx < maxCacti; i++) {
-      const x = -480 + rng() * 880, z = 210 + rng() * 270;
+    // Extra dense Crystal Canyon Spires, Cactus, Bamboo & Giant Mushroom boosts inside their dedicated 5× biomes!
+    for (let i = 0; i < 420 && crIdx < maxCrystal; i++) {
+      const x = -2550 + rng() * 1420, z = -1880 + rng() * 1300;
+      if (!isClearLand(x, z, 5) || getBiome(x, z) !== 'crystal') continue;
+      const y = getHeight(x, z), sc = 0.95 + rng() * 1.95;
+      dummy.position.set(x, y + 3.6 * sc, z);
+      dummy.rotation.set((rng() - 0.5) * 0.35, rng() * 6.28, (rng() - 0.5) * 0.35);
+      dummy.scale.set(sc * 0.72, sc * 2.75, sc * 0.72); dummy.updateMatrix();
+      crystalMesh.setMatrixAt(crIdx, dummy.matrix);
+      colTmp.set(['#22d3ee', '#a855f7', '#ec4899', '#38bdf8', '#c084fc'][crIdx % 5]);
+      crystalMesh.setColorAt(crIdx, colTmp);
+      addCollider(x, z, 1.8 * sc); crIdx++;
+    }
+    for (let i = 0; i < 520 && cIdx < maxCacti; i++) {
+      const x = -1050 + rng() * 1950, z = 490 + rng() * 620;
       if (!isClearLand(x, z, 4) || getBiome(x, z) !== 'desert') continue;
       const y = getHeight(x, z), sc = 0.88 + rng() * 0.85, rot = rng() * 6.28;
       dummy.position.set(x, y + 4.4 * sc, z); dummy.rotation.set(0, rot, 0); dummy.scale.setScalar(sc); dummy.updateMatrix();
@@ -1405,16 +1659,16 @@ window.HH.WORLD3D_GEO = (() => {
       dummy.rotation.set(0, rot, 0.34); dummy.updateMatrix(); cacArmR.setMatrixAt(cIdx, dummy.matrix);
       addCollider(x, z, 0.95 * sc); cIdx++;
     }
-    for (let i = 0; i < 650 && bIdx < maxBam; i++) {
-      const x = 220 + rng() * 390, z = 135 + rng() * 340;
+    for (let i = 0; i < 720 && bIdx < maxBam; i++) {
+      const x = 520 + rng() * 920, z = 290 + rng() * 800;
       if (!isClearLand(x, z, 3) || getBiome(x, z) !== 'bamboo') continue;
       const y = getHeight(x, z), sc = 0.82 + rng() * 0.78;
       dummy.position.set(x, y + 10.0 * sc, z); dummy.rotation.set((rng() - 0.5) * 0.14, rng() * 6.28, (rng() - 0.5) * 0.14);
       dummy.scale.set(sc, sc * 1.15, sc); dummy.updateMatrix(); bamMesh.setMatrixAt(bIdx, dummy.matrix);
       bIdx++;
     }
-    for (let i = 0; i < 240 && mIdx < maxMush; i++) {
-      const x = -250 + rng() * 500, z = -820 + rng() * 570;
+    for (let i = 0; i < 320 && mIdx < maxMush; i++) {
+      const x = -540 + rng() * 1120, z = -1880 + rng() * 1300;
       if (!isClearLand(x, z, 4) || getBiome(x, z) !== 'mushroom') continue;
       const y = getHeight(x, z), sc = 0.88 + rng() * 1.2;
       dummy.position.set(x, y + 6.4 * sc, z); dummy.rotation.set(0, rng() * 6.28, 0); dummy.scale.setScalar(sc); dummy.updateMatrix();
@@ -1429,7 +1683,8 @@ window.HH.WORLD3D_GEO = (() => {
       [decTrunks, dIdx], [decCrown1, dIdx], [decCrown2, dIdx],
       [pineTrunks, pIdx], [pineBody, pIdx], [pineSnow, pIdx],
       [cacMain, cIdx], [cacArmL, cIdx], [cacArmR, cIdx],
-      [bamMesh, bIdx], [mushStems, mIdx], [mushCaps, mIdx], [spireMesh, sIdx]
+      [bamMesh, bIdx], [mushStems, mIdx], [mushCaps, mIdx], [spireMesh, sIdx],
+      [crystalMesh, crIdx], [boulderMesh, boIdx]
     ].forEach(([mesh, count]) => {
       mesh.count = count;
       mesh.instanceMatrix.needsUpdate = true;
@@ -1735,12 +1990,12 @@ window.HH.WORLD3D_GEO = (() => {
     kelpMesh.count = keIdx; kelpMesh.instanceMatrix.needsUpdate = true;
     scene.add(kelpMesh);
 
-    // 12. WILD BERRY BUSHES (Energy Forage across the huge continent!)
+    // 12. WILD BERRY BUSHES (140 Energy Forage Bushes across the 5× continent!)
     const matBerry = new THREE.MeshStandardMaterial({ color: '#ef4444', emissive: '#991b1b', emissiveIntensity: 0.35, roughness: 0.35 });
     const matBush = new THREE.MeshStandardMaterial({ color: '#1b6e35', roughness: 0.86 });
     const sphereGeo = new THREE.IcosahedronGeometry(1, 1);
-    for (let i = 0; i < 95; i++) {
-      const x = (rng() - 0.5) * (HALF_W * 2 - 120), z = (rng() - 0.5) * (HALF_D * 2 - 120);
+    for (let i = 0; i < 140; i++) {
+      const x = (rng() - 0.5) * (HALF_W * 2 - 140), z = (rng() - 0.5) * (HALF_D * 2 - 140);
       if (!isClearLand(x, z, 4)) continue;
       const y = getHeight(x, z);
       const bg = new THREE.Group(); bg.position.set(x, y, z);
@@ -1757,6 +2012,70 @@ window.HH.WORLD3D_GEO = (() => {
       berries.push({ x, y, z, mesh: bg, berryMeshes, cooldown: 0 });
     }
 
+    // 12b. 360+ STEALTH HIDING BUSHES (Walk inside to become INVISIBLE to Predators, Guards & Tranquilizer Hunters — AND Predators & Humans hide in them too!)
+    const maxHideBush = 360;
+    const hideBushOuter = new THREE.InstancedMesh(
+      new THREE.IcosahedronGeometry(2.55, 1),
+      new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.88, transparent: true, opacity: 0.86 }),
+      maxHideBush
+    );
+    const hideBushTop = new THREE.InstancedMesh(
+      new THREE.IcosahedronGeometry(1.75, 1),
+      new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.82, transparent: true, opacity: 0.88 }),
+      maxHideBush
+    );
+    let hbIdx = 0;
+    function placeHideBush(x, z, isCity = false, customY = null) {
+      if (hbIdx >= maxHideBush) return;
+      const y = customY !== null ? customY : getHeight(x, z);
+      const sc = isCity ? (0.95 + rng() * 0.25) : (1.0 + rng() * 0.42);
+      const b = isCity ? 'meadow' : getBiome(x, z);
+      dummy.position.set(x, y + 1.35 * sc, z);
+      dummy.rotation.set(0, rng() * 6.28, 0);
+      dummy.scale.set(sc * 1.18, sc * 0.88, sc * 1.18);
+      dummy.updateMatrix();
+      hideBushOuter.setMatrixAt(hbIdx, dummy.matrix);
+
+      dummy.position.set(x + (rng() - 0.5) * 0.6, y + 2.1 * sc, z + (rng() - 0.5) * 0.6);
+      dummy.scale.set(sc * 0.92, sc * 0.78, sc * 0.92);
+      dummy.updateMatrix();
+      hideBushTop.setMatrixAt(hbIdx, dummy.matrix);
+
+      const outerHex = b === 'crystal' ? '#312e81' : b === 'sakura' ? '#be185d' : b === 'arctic' ? '#334155' : b === 'desert' ? '#4d7c0f' : b === 'mushroom' ? '#4c1d95' : '#14532d';
+      const topHex   = b === 'crystal' ? '#22d3ee' : b === 'sakura' ? '#f472b6' : b === 'arctic' ? '#94a3b8' : b === 'desert' ? '#84cc16' : b === 'mushroom' ? '#2dd4bf' : '#22c55e';
+      colTmp.set(outerHex); hideBushOuter.setColorAt(hbIdx, colTmp);
+      colTmp.set(topHex);   hideBushTop.setColorAt(hbIdx, colTmp);
+
+      hidingBushes.push({ x, y, z, r: 2.85 * sc, isCity, occupant: null });
+      hbIdx++;
+    }
+
+    // 1) Pawville Metropolis Stealth Hiding Bushes (Central Park, Shopping Streets, Zoo & Pet Store!)
+    const pc = CITIES[0];
+    [
+      [-16, -12], [16, -12], [-16, 12], [16, 12], [0, -18], [0, 18], [-28, -14], [28, 14],
+      [-58, 0], [-98, -22], [-78, 48], [-118, 48], [-32, 54], [32, 54], [-32, -54], [32, -54],
+      [62, -102], [132, -62], [182, -105], [76, 62], [176, 52], [122, 118], [-148, 0], [-148, 98],
+      [-88, -118], [88, -18], [88, 18], [0, 118]
+    ].forEach(([ox, oz]) => placeHideBush(pc.x + ox, pc.z + oz, true, pc.baseH + 0.2));
+
+    // 2) Nearby Stealth Bushes right around Player Den for instant hiding & ambush gameplay!
+    [[-16, 10], [16, -14], [-22, -18], [26, 18], [-36, 4], [12, 30], [-14, -36], [34, -22]]
+      .forEach(([ox, oz]) => placeHideBush(DEN_POS.x + ox, DEN_POS.z + oz, false));
+
+    // 3) 310+ Stealth Hiding Bushes scattered across all 10 Biomes!
+    for (let i = 0; i < 1600 && hbIdx < maxHideBush; i++) {
+      const x = (rng() - 0.5) * (HALF_W * 2 - 140), z = (rng() - 0.5) * (HALF_D * 2 - 140);
+      if (!isClearLand(x, z, 5)) continue;
+      placeHideBush(x, z, false);
+    }
+    hideBushOuter.count = hbIdx; hideBushOuter.instanceMatrix.needsUpdate = true;
+    if (hideBushOuter.instanceColor) hideBushOuter.instanceColor.needsUpdate = true;
+    scene.add(hideBushOuter);
+    hideBushTop.count = hbIdx; hideBushTop.instanceMatrix.needsUpdate = true;
+    if (hideBushTop.instanceColor) hideBushTop.instanceColor.needsUpdate = true;
+    scene.add(hideBushTop);
+
     // 13. REAL-TIME ATMOSPHERE, MOVING CITY CARS & UNDERWATER VISION UPDATER
     const fogDayColors = {
       meadow: new THREE.Color('#9ecdf2'),
@@ -1768,6 +2087,7 @@ window.HH.WORLD3D_GEO = (() => {
       swamp: new THREE.Color('#6b8778'),
       mushroom: new THREE.Color('#9d86c9'),
       bamboo: new THREE.Color('#8cd1a4'),
+      crystal: new THREE.Color('#8ab4f8'),
       ocean: new THREE.Color('#7cc4e8'),
       sky: new THREE.Color('#bae6fd')
     };
@@ -1780,7 +2100,7 @@ window.HH.WORLD3D_GEO = (() => {
       tex.water.offset.y = (t * 0.14) % 1;
       tex.water.offset.x = Math.sin(t * 0.22) * 0.08;
 
-      // Animate Moving 3D City Cars smoothly along Pawville City's avenues!
+      // Animate Moving 3D City Cars smoothly along Pawville Metropolis's avenues!
       for (let i = 0; i < cityCars.length; i++) {
         const car = cityCars[i];
         const pts = car.pts;
@@ -1847,7 +2167,7 @@ window.HH.WORLD3D_GEO = (() => {
       if (skyKey !== lastSkyKey) {
         lastSkyKey = skyKey;
         const horiz = dayPhase === 0
-          ? (playerBiome === 'desert' ? '#f5dca8' : playerBiome === 'sakura' ? '#fce7f3' : playerBiome === 'mushroom' ? '#ddd6fe' : playerBiome === 'volcano' ? '#9a5b47' : '#d4ecff')
+          ? (playerBiome === 'crystal' ? '#c4b5fd' : playerBiome === 'desert' ? '#f5dca8' : playerBiome === 'sakura' ? '#fce7f3' : playerBiome === 'mushroom' ? '#ddd6fe' : playerBiome === 'volcano' ? '#9a5b47' : '#d4ecff')
           : skyColors[2];
         paintSkyGrad(skyColors[0], skyColors[1], horiz);
       }
@@ -1874,7 +2194,7 @@ window.HH.WORLD3D_GEO = (() => {
 
       const targetFog = dayPhase === 2 ? fogNight : dayPhase === 1 ? fogSunset : (fogDayColors[playerBiome] || fogDayColors.meadow);
       fog.color.lerp(targetFog, Math.min(1, dt * 3.0));
-      const targetDens = playerBiome === 'sky' ? 0.0011 : dayPhase === 2 ? 0.0042 : (playerBiome === 'swamp' || playerBiome === 'jungle' ? 0.0036 : 0.0023);
+      const targetDens = playerBiome === 'sky' ? 0.00095 : dayPhase === 2 ? 0.0038 : (playerBiome === 'swamp' || playerBiome === 'jungle' ? 0.0032 : 0.0019);
       fog.density += (targetDens - fog.density) * Math.min(1, dt * 4);
 
       matWindow.emissiveIntensity = 0.14 + nightFactor * 1.1;
@@ -1885,14 +2205,14 @@ window.HH.WORLD3D_GEO = (() => {
     }
 
     return {
-      HALF_W, HALF_D, WATER_Y, CITIES, LAKES, LANDMARKS, OCEAN_SITES, SKY_ISLANDS, UPDRAFTS, DEN_POS,
-      terrain, water, clouds, aurora, berries, cityCars, resolveCollisions,
+      HALF_W, HALF_D, WATER_Y, CITIES, ZOO_POS, PETSTORE_POS, SHOPS_POS, LAKES, LANDMARKS, OCEAN_SITES, SKY_ISLANDS, UPDRAFTS, DEN_POS,
+      terrain, water, clouds, aurora, berries, shopFoods, hidingBushes, cityCars, resolveCollisions,
       getHeight, getSkyFloorAt, isInSkyKingdom, getBiome, riverX, riverHalfWidth, jungleTribZ, isInJungleBranch, isInRiver, isInLake, isInOcean, isWaterAt, updateEnvironment
     };
   }
 
   return {
-    HALF_W, HALF_D, WATER_Y, CITIES, LAKES, LANDMARKS, OCEAN_SITES, SKY_ISLANDS, UPDRAFTS, DEN_POS,
+    HALF_W, HALF_D, WATER_Y, CITIES, ZOO_POS, PETSTORE_POS, SHOPS_POS, LAKES, LANDMARKS, OCEAN_SITES, SKY_ISLANDS, UPDRAFTS, DEN_POS,
     getHeight, getSkyFloorAt, isInSkyKingdom, getBiome, riverX, riverHalfWidth, jungleTribZ, isInJungleBranch, isInRiver, isInLake, isInOcean, isWaterAt, buildWorld
   };
 })();

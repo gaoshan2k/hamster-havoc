@@ -227,7 +227,7 @@ window.HH = window.HH || {};
     if (state.screen === 'title' || state.screen === 'lobby' || state.screen === 'wildworld') {
       hudEl.classList.add('hidden');
       hudEl.innerHTML = '';
-      if (badgeEl) badgeEl.textContent = state.screen === 'wildworld' ? '🌍 3D WILD WORLD' : '3D WILD WORLD · 40 GAMES';
+      if (badgeEl) badgeEl.textContent = state.screen === 'wildworld' ? '🌍 5× 3D WILD WORLD · 90 ANIMALS' : '90 ANIMALS · 5× WORLD · 40 GAMES';
       return;
     }
 
@@ -372,21 +372,21 @@ window.HH = window.HH || {};
           <div class="absolute inset-0 pointer-events-none flex flex-col justify-between p-2.5 sm:p-6">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-black/55 border border-white/15 text-[#facc15] text-[9px] sm:text-[11px] font-black tracking-wider uppercase backdrop-blur-sm">
-                3D WILD WORLD + 40 MEGA MINI-GAMES
+                90 ANIMALS · 5× MEGA 3D WORLD + 40 MINI-GAMES
               </span>
               <span class="hidden sm:inline-flex px-3 py-1 rounded-full bg-black/55 border border-white/15 text-cyan-300 text-[11px] font-black tracking-wider uppercase backdrop-blur-sm">
-                ⚡ 10 LIVE 2–8P SIMULTANEOUS ARENAS · 🔥 CHAOS EVENTS · 🎬 ENRICHED CUTSCENES
+                🏙️ 10× CITY · 🦁 ZOO &amp; PET STORE · 💎 CRYSTAL CANYON · 🎯 TRANQ HUNTERS · 🌿 STEALTH BUSHES
               </span>
             </div>
             <div class="text-center my-auto pb-5 sm:pb-10">
               <div class="hidden sm:inline-block px-3 py-0.5 rounded-md bg-[#22c55e] text-[#052e16] text-[11px] font-black tracking-widest uppercase mb-1.5 shadow">
-                40 UPGRADED MINI-GAMES · 10 SIMULTANEOUS 2–8P LIVE BATTLES · 3D WILD WORLD
+                90 PLAYABLE 3D ANIMALS · 5× MEGA MAP · 10× PAWVILLE METROPOLIS · 40 MINI-GAMES
               </div>
               <h1 class="text-2xl sm:text-6xl font-black tracking-tight text-white drop-shadow-[0_4px_0_rgba(0,0,0,0.8)]">
                 HAMSTER <span class="text-[#facc15]">HAVOC 3D</span>
               </h1>
               <p class="hidden sm:block mt-1.5 text-sm font-bold text-slate-200 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] max-w-2xl mx-auto">
-                Play 10 brand-new Simultaneous 2–8 Player Live Mini-Games at the exact same time, explore 40 enriched arenas with Chaos Events &amp; rich cutscenes, or roam our 10× 3D Wild World!
+                Survive a 5× Bigger 3D Wild World as 90 animals with Prey vs Predator hunting, a 10× City (14 shops, Zoo &amp; Pet Store), Tranquilizer Hunters, Stealth Bushes &amp; Crystal Canyon — or battle in 40 2–8P Mini-Games!
               </p>
             </div>
             <div></div>
@@ -394,19 +394,19 @@ window.HH = window.HH || {};
         </div>
 
         <!-- FEATURED MODE: REAL-WORLD 3D WILD WORLD SURVIVAL -->
-        <button id="go-wildworld" type="button" class="act-btn w-full text-left p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#15803d] via-[#0f766e] to-[#0369a1] text-white border-2 border-[#4ade80]/70 shadow-xl cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <button id="go-wildworld" type="button" class="act-btn w-full text-left p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#15803d] via-[#0f766e] to-[#4c1d95] text-white border-2 border-[#4ade80]/70 shadow-xl cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-2xl">🌍</span>
-              <span class="text-lg sm:text-xl font-black tracking-tight">10× REAL-WORLD 3D SURVIVAL · 🏙️ CITY + 🌊 LAKES + ☁️ HIGH SKY</span>
-              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#facc15] text-[#18181b]">★ 40 ANIMALS · ⚡ POUNCE · 💦 WATER JETS</span>
+              <span class="text-lg sm:text-xl font-black tracking-tight">5× MEGA 3D SURVIVAL · 🏙️ 10× CITY + 🦁 ZOO &amp; PET STORE + 💎 CRYSTAL CANYON</span>
+              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#facc15] text-[#18181b]">★ 90 ANIMALS · 450 MOVES · 🎯 HUNTERS · 🌿 BUSHES</span>
             </div>
             <p class="text-xs sm:text-sm text-white/95 font-semibold leading-snug max-w-3xl">
-              Explore <strong>towering 14–29m forests</strong>, dense <strong>3D grass &amp; wildflowers</strong>, <strong>4 deep lakes + Coral Ocean</strong> (realistic plunge-in water — no walking on water, and ocean animals suffocate on land!), a <strong>real skyscraper Pawville City</strong>, <strong>chargeable Pounce leaps</strong>, <strong>Water Jets</strong> for aquatic animals, and a massive <strong>11-Island High Sky Kingdom</strong>!
+              Play as <strong>90 articulated 3D animals</strong> across a <strong>5× bigger 5400m×4000m world</strong> with <strong>10 ground biomes + Sky Kingdom + Coral Ocean</strong>! Hunt in a live <strong>Prey vs Predator</strong> ecosystem, raid the <strong>10× bigger Pawville Metropolis</strong> (14 shops, <strong>Grand Zoo</strong> &amp; <strong>Pet Store</strong>), fight <strong>stronger killable Humans</strong>, dodge <strong>City Tranquilizer Hunters</strong>, and hide (or get ambushed!) inside <strong>360+ Stealth Bushes</strong>!
             </p>
           </div>
           <span class="shrink-0 h-10 px-5 rounded-xl bg-[#facc15] text-[#18181b] text-xs sm:text-sm font-black inline-flex items-center justify-center shadow">
-            🐾 PLAY 10× 3D →
+            🐾 PLAY 90-ANIMAL 3D →
           </span>
         </button>
 
