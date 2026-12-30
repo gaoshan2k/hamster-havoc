@@ -113,8 +113,8 @@ window.HH.MODELS3D = (() => {
     const isBoss = !!opts.boss;
     const angry = !!opts.angry || isBoss;
 
-    const furMap = ['jaguar', 'cheetah', 'snowleopard', 'giraffe', 'hyena'].includes(speciesId) ? tc.spots
-      : ['boss_jungle', 'raccoon', 'redpanda', 'tiger', 'zebra', 'lemur', 'armadillo'].includes(speciesId) ? tc.stripes
+    const furMap = ['jaguar', 'cheetah', 'snowleopard', 'giraffe', 'hyena', 'ocelot', 'serval', 'cloudleopard', 'leopardseal', 'whaleshark', 'wilddog'].includes(speciesId) ? tc.spots
+      : ['boss_jungle', 'raccoon', 'redpanda', 'tiger', 'whitetiger', 'liger', 'zebra', 'lemur', 'armadillo', 'pangolin', 'chipmunk', 'clownfish', 'tigershark', 'skunk', 'honeybadger'].includes(speciesId) ? tc.stripes
       : tc.fur;
 
     const matBody = makeMat(bodyCol, { map: furMap, roughness: 0.78 });
@@ -129,18 +129,20 @@ window.HH.MODELS3D = (() => {
     let headPivot = new THREE.Group();
 
     const isBird = ['eagle', 'owl', 'toucan', 'falcon', 'phoenix', 'hawk', 'parrot', 'dragon',
-      'raven', 'flamingo', 'peacock', 'pelican', 'albatross', 'condor', 'bat', 'griffin', 'hummingbird', 'swan'].includes(speciesId);
+      'raven', 'flamingo', 'peacock', 'pelican', 'albatross', 'condor', 'bat', 'griffin', 'hummingbird', 'swan',
+      'puffin', 'flyingsquirrel', 'baldeagle', 'harpyeagle', 'osprey', 'bluejay', 'cardinal', 'cockatoo',
+      'kingfisher', 'stork', 'heron', 'crane', 'hornbill', 'pterodactyl', 'frostdragon', 'thunderroc'].includes(speciesId);
     if (isBird) {
-      // --- ARTICULATED 3D FLYING BIRDS, GRIFFIN, BAT & SKY DRAKE (18 Fliers!) ---
+      // --- ARTICULATED 3D FLYING BIRDS, GRIFFIN, BAT, PTERODACTYL & DRAGONS (34 Fliers!) ---
       const isPhoenix = speciesId === 'phoenix';
-      const isDragon = speciesId === 'dragon';
-      const isGriffin = speciesId === 'griffin';
-      const isBat = speciesId === 'bat';
+      const isDragon = speciesId === 'dragon' || speciesId === 'frostdragon' || speciesId === 'pterodactyl';
+      const isGriffin = speciesId === 'griffin' || speciesId === 'thunderroc';
+      const isBat = speciesId === 'bat' || speciesId === 'flyingsquirrel';
       const isPeacock = speciesId === 'peacock';
-      const isLongNeckBird = speciesId === 'flamingo' || speciesId === 'swan';
+      const isLongNeckBird = ['flamingo', 'swan', 'stork', 'heron', 'crane'].includes(speciesId);
       const isOwl = speciesId === 'owl';
-      const isToucan = speciesId === 'toucan' || speciesId === 'parrot' || speciesId === 'pelican';
-      const isFalcon = ['falcon', 'hawk', 'raven', 'albatross', 'condor', 'hummingbird'].includes(speciesId);
+      const isToucan = ['toucan', 'parrot', 'pelican', 'hornbill', 'puffin', 'cockatoo'].includes(speciesId);
+      const isFalcon = ['falcon', 'hawk', 'raven', 'albatross', 'condor', 'hummingbird', 'baldeagle', 'harpyeagle', 'osprey', 'bluejay', 'cardinal', 'kingfisher'].includes(speciesId);
       const matWingTip = isPhoenix
         ? makeMat('#facc15', { emissive: '#f97316', emissiveIntensity: 0.75, roughness: 0.35 })
         : isDragon
@@ -277,8 +279,8 @@ window.HH.MODELS3D = (() => {
         leg.position.set(lx, 0.52, 0.08);
         bodyPivot.add(leg);
       });
-    } else if (speciesId === 'croc' || speciesId === 'komodo') {
-      // --- ARMORED RIVER CROC / KOMODO ---
+    } else if (['croc', 'komodo', 'alligator'].includes(speciesId)) {
+      // --- ARMORED RIVER CROC / ALLIGATOR / KOMODO ---
       const torso = new THREE.Mesh(g.sphere, matBody);
       torso.scale.set(0.58, 0.34, 1.25);
       torso.position.set(0, 0.48, 0);
@@ -336,33 +338,45 @@ window.HH.MODELS3D = (() => {
         bodyPivot.add(lp);
         legs.push({ pivot: lp, phase: ph });
       });
-    } else if (['dolphin', 'shark', 'orca', 'fish', 'bluewhale', 'hammerhead', 'narwhal', 'swordfish', 'seahorse'].includes(speciesId)) {
-      // --- STREAMLINED 3D MARINE SWIMMERS (Dolphin, Sharks, Orca, Blue Whale, Narwhal, Swordfish, Seahorse, Fish!) ---
-      const isShark = speciesId === 'shark' || speciesId === 'hammerhead';
-      const isOrca = speciesId === 'orca' || speciesId === 'bluewhale';
-      const isBlueWhale = speciesId === 'bluewhale';
-      const isFish = speciesId === 'fish' || speciesId === 'swordfish' || speciesId === 'seahorse';
+    } else if (['dolphin', 'shark', 'orca', 'fish', 'bluewhale', 'hammerhead', 'narwhal', 'swordfish', 'seahorse',
+        'tigershark', 'whaleshark', 'megalodon', 'beluga', 'electriceel', 'barracuda', 'sailfish', 'clownfish', 'pufferfish', 'anglerfish', 'manatee'].includes(speciesId)) {
+      // --- STREAMLINED 3D MARINE SWIMMERS ---
+      const isShark = ['shark', 'hammerhead', 'tigershark', 'megalodon'].includes(speciesId);
+      const isOrca = ['orca', 'bluewhale', 'whaleshark', 'megalodon', 'beluga', 'manatee'].includes(speciesId);
+      const isBlueWhale = ['bluewhale', 'whaleshark', 'megalodon'].includes(speciesId);
+      const isPuffer = speciesId === 'pufferfish';
+      const isFish = ['fish', 'swordfish', 'sailfish', 'seahorse', 'barracuda', 'clownfish', 'pufferfish', 'anglerfish', 'electriceel'].includes(speciesId);
       const torso = new THREE.Mesh(g.sphere, matBody);
       torso.scale.set(
-        isBlueWhale ? 0.92 : isFish ? 0.34 : isOrca ? 0.68 : isShark ? 0.56 : 0.46,
-        isBlueWhale ? 0.78 : isFish ? 0.48 : isOrca ? 0.62 : isShark ? 0.52 : 0.44,
-        isBlueWhale ? 2.35 : isFish ? 0.88 : isOrca ? 1.85 : isShark ? 1.55 : 1.38
+        isPuffer ? 0.72 : isBlueWhale ? 0.94 : isFish ? 0.34 : isOrca ? 0.68 : isShark ? 0.56 : 0.46,
+        isPuffer ? 0.70 : isBlueWhale ? 0.80 : isFish ? 0.48 : isOrca ? 0.62 : isShark ? 0.52 : 0.44,
+        isPuffer ? 0.82 : isBlueWhale ? 2.38 : speciesId === 'electriceel' ? 1.85 : isFish ? 0.92 : isOrca ? 1.85 : isShark ? 1.58 : 1.38
       );
       torso.position.set(0, 0.78, 0);
       torso.castShadow = true;
       bodyPivot.add(torso);
 
       const belly = new THREE.Mesh(g.sphere, matBelly);
-      belly.scale.set(isBlueWhale ? 0.76 : isFish ? 0.26 : isOrca ? 0.56 : isShark ? 0.48 : 0.40, isOrca ? 0.42 : 0.32, isBlueWhale ? 1.95 : isFish ? 0.74 : isOrca ? 1.52 : 1.25);
+      belly.scale.set(isPuffer ? 0.58 : isBlueWhale ? 0.76 : isFish ? 0.26 : isOrca ? 0.56 : isShark ? 0.48 : 0.40, isOrca ? 0.42 : 0.32, isPuffer ? 0.68 : isBlueWhale ? 1.95 : isFish ? 0.74 : isOrca ? 1.52 : 1.25);
       belly.position.set(0, 0.60, 0.08);
       bodyPivot.add(belly);
 
-      // Iconic Dorsal Fin!
-      const dorsal = new THREE.Mesh(g.cone, isShark ? matEar : matBody);
-      dorsal.scale.set(0.11, speciesId === 'orca' ? 1.15 : isShark ? 0.82 : isBlueWhale ? 0.46 : isFish ? 0.44 : 0.52, isOrca ? 0.52 : isShark ? 0.46 : 0.36);
-      dorsal.rotation.x = -0.28;
-      dorsal.position.set(0, speciesId === 'orca' ? 1.58 : 1.28, -0.05);
-      bodyPivot.add(dorsal);
+      if (isPuffer) {
+        for (let s = 0; s < 10; s++) {
+          const a = (s / 10) * Math.PI * 2;
+          const spk = new THREE.Mesh(g.cone, matEar);
+          spk.scale.set(0.08, 0.34, 0.08);
+          spk.position.set(Math.cos(a) * 0.76, 0.78 + Math.sin(a) * 0.48, Math.sin(a * 2) * 0.38);
+          spk.rotation.z = -a + Math.PI / 2;
+          bodyPivot.add(spk);
+        }
+      } else {
+        const dorsal = new THREE.Mesh(g.cone, isShark ? matEar : matBody);
+        dorsal.scale.set(0.11, speciesId === 'orca' || speciesId === 'sailfish' ? 1.25 : isShark ? 0.88 : isBlueWhale ? 0.52 : isFish ? 0.44 : 0.52, speciesId === 'sailfish' ? 1.05 : isOrca ? 0.52 : isShark ? 0.46 : 0.36);
+        dorsal.rotation.x = -0.28;
+        dorsal.position.set(0, speciesId === 'orca' || speciesId === 'sailfish' ? 1.58 : 1.28, -0.05);
+        bodyPivot.add(dorsal);
+      }
 
       // Pectoral Side Flippers
       [-1, 1].forEach(side => {
@@ -373,16 +387,21 @@ window.HH.MODELS3D = (() => {
         bodyPivot.add(fin);
       });
 
-      // Head / Snout / Hammerhead Bar / Narwhal Tusk / Swordfish Blade!
-      headPivot.position.set(0, 0.78, isBlueWhale ? 1.92 : isFish ? 0.64 : isOrca ? 1.48 : isShark ? 1.22 : 1.12);
+      // Head / Snout / Hammerhead Bar / Narwhal-Swordfish-Sailfish Spear / Anglerfish Glowing Lure!
+      headPivot.position.set(0, 0.78, isPuffer ? 0.62 : isBlueWhale ? 1.92 : isFish ? 0.64 : isOrca ? 1.48 : isShark ? 1.22 : 1.12);
       if (speciesId === 'dolphin') {
         const rostrum = new THREE.Mesh(g.cyl, matBody);
         rostrum.scale.set(0.14, 0.55, 0.14); rostrum.rotation.x = Math.PI / 2; rostrum.position.set(0, -0.06, 0.36);
         headPivot.add(rostrum);
-      } else if (speciesId === 'narwhal' || speciesId === 'swordfish') {
+      } else if (['narwhal', 'swordfish', 'sailfish'].includes(speciesId)) {
         const spear = new THREE.Mesh(g.cone, makeMat(speciesId === 'narwhal' ? '#fef3c7' : '#bae6fd', { roughness: 0.25 }));
         spear.scale.set(0.08, 1.65, 0.08); spear.rotation.x = Math.PI / 2; spear.position.set(0, 0.04, 0.95);
         headPivot.add(spear);
+      } else if (speciesId === 'anglerfish') {
+        const rod = new THREE.Mesh(g.cyl, matEar);
+        rod.scale.set(0.04, 0.85, 0.04); rod.rotation.x = 0.7; rod.position.set(0, 0.42, 0.35); headPivot.add(rod);
+        const lure = new THREE.Mesh(g.sphere, makeMat('#22d3ee', { emissive: '#06b6d4', emissiveIntensity: 1.2 }));
+        lure.scale.setScalar(0.18); lure.position.set(0, 0.68, 0.66); headPivot.add(lure);
       } else if (speciesId === 'hammerhead') {
         const bar = new THREE.Mesh(g.box, matBody);
         bar.scale.set(1.55, 0.22, 0.34); bar.position.set(0, 0.04, 0.35);
@@ -406,12 +425,12 @@ window.HH.MODELS3D = (() => {
 
       // Sweeping Tail Fin / Flukes!
       tailPivot = new THREE.Group();
-      tailPivot.position.set(0, 0.78, isBlueWhale ? -2.05 : isFish ? -0.72 : isOrca ? -1.58 : -1.28);
+      tailPivot.position.set(0, 0.78, isPuffer ? -0.72 : isBlueWhale ? -2.05 : isFish ? -0.72 : isOrca ? -1.58 : -1.28);
       const tStem = new THREE.Mesh(g.cone, matBody);
       tStem.scale.set(0.28, 0.84, 0.24); tStem.rotation.x = -Math.PI / 2; tStem.position.set(0, 0, -0.34);
       tailPivot.add(tStem);
       const fluke = new THREE.Mesh(g.box, matEar);
-      if (['dolphin', 'orca', 'bluewhale', 'narwhal'].includes(speciesId)) {
+      if (['dolphin', 'orca', 'bluewhale', 'narwhal', 'beluga', 'manatee'].includes(speciesId)) {
         fluke.scale.set(isBlueWhale ? 1.75 : isOrca ? 1.25 : 0.95, 0.09, 0.48);
       } else {
         fluke.scale.set(0.10, 0.96, 0.42);
@@ -491,45 +510,48 @@ window.HH.MODELS3D = (() => {
       tailPivot = new THREE.Group(); tailPivot.position.set(0, 0.82, -0.95);
       const whip = new THREE.Mesh(g.cyl, matEar); whip.scale.set(0.04, 1.5, 0.04); whip.rotation.x = Math.PI / 2; whip.position.z = -0.75;
       tailPivot.add(whip); bodyPivot.add(tailPivot);
-    } else if (speciesId === 'scorpion') {
-      // --- GIANT DESERT SCORPION / EMPEROR ---
+    } else if (['scorpion', 'kingcrab', 'lobster'].includes(speciesId)) {
+      // --- GIANT SCORPION / ARMORED KING CRAB / REEF LOBSTER ---
+      const isCrab = speciesId === 'kingcrab';
       const torso = new THREE.Mesh(g.sphere, matBody);
-      torso.scale.set(0.68, 0.34, 0.95);
+      torso.scale.set(isCrab ? 0.95 : 0.68, 0.34, isCrab ? 0.72 : 0.95);
       torso.position.set(0, 0.48, 0);
       torso.castShadow = true;
       bodyPivot.add(torso);
-      headPivot.position.set(0, 0.52, 0.85);
-      addEyes(headPivot, 0.18, 0.14, 0.1, 0.07, true);
+      headPivot.position.set(0, 0.52, isCrab ? 0.65 : 0.85);
+      addEyes(headPivot, 0.20, 0.16, 0.1, 0.075, true);
       [-1, 1].forEach(side => {
         const claw = new THREE.Mesh(g.sphere, matBody);
-        claw.scale.set(0.28, 0.20, 0.56);
-        claw.position.set(side * 0.56, 0, 0.42);
+        claw.scale.set(0.32, 0.22, 0.62);
+        claw.position.set(side * 0.64, 0, 0.45);
         claw.rotation.y = side * -0.35;
         claw.castShadow = true;
         headPivot.add(claw);
       });
       bodyPivot.add(headPivot);
-      tailPivot = new THREE.Group();
-      tailPivot.position.set(0, 0.56, -0.78);
-      for (let i = 0; i < 4; i++) {
-        const seg = new THREE.Mesh(g.sphere, matBody);
-        seg.scale.setScalar(0.24 - i * 0.025);
-        seg.position.set(0, 0.32 * (i + 1), -0.25 + i * 0.22);
-        tailPivot.add(seg);
+      if (speciesId === 'scorpion') {
+        tailPivot = new THREE.Group();
+        tailPivot.position.set(0, 0.56, -0.78);
+        for (let i = 0; i < 4; i++) {
+          const seg = new THREE.Mesh(g.sphere, matBody);
+          seg.scale.setScalar(0.24 - i * 0.025);
+          seg.position.set(0, 0.32 * (i + 1), -0.25 + i * 0.22);
+          tailPivot.add(seg);
+        }
+        const stinger = new THREE.Mesh(g.cone, makeMat('#facc15', { emissive: '#ca8a04', emissiveIntensity: 0.4 }));
+        stinger.scale.set(0.14, 0.42, 0.14);
+        stinger.rotation.x = Math.PI / 2 + 0.5;
+        stinger.position.set(0, 1.38, 0.72);
+        tailPivot.add(stinger);
+        bodyPivot.add(tailPivot);
       }
-      const stinger = new THREE.Mesh(g.cone, makeMat('#facc15', { emissive: '#ca8a04', emissiveIntensity: 0.4 }));
-      stinger.scale.set(0.14, 0.42, 0.14);
-      stinger.rotation.x = Math.PI / 2 + 0.5;
-      stinger.position.set(0, 1.38, 0.72);
-      tailPivot.add(stinger);
-      bodyPivot.add(tailPivot);
       for (let s = -1; s <= 1; s += 2) {
         for (let k = -1; k <= 1; k++) {
           const lp = new THREE.Group();
-          lp.position.set(s * 0.62, 0.36, k * 0.44);
+          lp.position.set(s * 0.66, 0.36, k * 0.42);
           const lm = new THREE.Mesh(g.cyl, matEar);
-          lm.scale.set(0.08, 0.52, 0.08);
-          lm.rotation.z = s * 0.45;
+          lm.scale.set(0.08, 0.54, 0.08);
+          lm.rotation.z = s * 0.48;
           lm.position.y = -0.18;
           lp.add(lm);
           bodyPivot.add(lp);
@@ -552,7 +574,8 @@ window.HH.MODELS3D = (() => {
       headPivot.add(h);
       addEyes(headPivot, 0.14, 0.1, 0.1, 0.06, true);
       bodyPivot.add(headPivot);
-    } else if (speciesId === 'penguin') {
+    } else if (['penguin', 'kingpenguin', 'rockhopper', 'adelie', 'gentoo'].includes(speciesId)) {
+      // --- UPRIGHT TUXEDO PENGUINS (Capable of Turbo Belly-Slide!) ---
       const torso = new THREE.Mesh(g.sphere, matBody);
       torso.scale.set(0.46, 0.68, 0.44);
       torso.position.set(0, 0.74, 0);
@@ -565,6 +588,13 @@ window.HH.MODELS3D = (() => {
       headPivot.position.set(0, 1.36, 0.04);
       const hd = new THREE.Mesh(g.sphere, matBody);
       hd.scale.setScalar(0.34); headPivot.add(hd);
+      if (speciesId === 'rockhopper') {
+        [-0.22, 0.22].forEach(cx => {
+          const cr = new THREE.Mesh(g.cone, makeMat('#facc15'));
+          cr.scale.set(0.08, 0.32, 0.08); cr.rotation.z = cx > 0 ? -0.6 : 0.6; cr.position.set(cx, 0.24, 0.08);
+          headPivot.add(cr);
+        });
+      }
       const beak = new THREE.Mesh(g.cone, makeMat('#f97316'));
       beak.scale.set(0.11, 0.26, 0.11); beak.rotation.x = Math.PI / 2; beak.position.set(0, -0.02, 0.36);
       headPivot.add(beak);
@@ -575,72 +605,80 @@ window.HH.MODELS3D = (() => {
         fl.scale.set(0.12, 0.48, 0.22); fl.position.set(side * 0.48, 0.76, 0); fl.rotation.z = side * 0.25;
         bodyPivot.add(fl);
       });
-    } else if (speciesId === 'trex') {
-      // --- APEX BIPEDAL 3D T-REX (Huge Jaws, Tiny Arms, Colossal Balancing Tail!) ---
+    } else if (['trex', 'spinosaurus', 'velociraptor'].includes(speciesId)) {
+      // --- APEX BIPEDAL 3D DINOSAURS (T-Rex, Sail Spinosaurus, Feathered Velociraptor!) ---
+      const isRaptor = speciesId === 'velociraptor';
+      const isSpino = speciesId === 'spinosaurus';
+      const scD = isRaptor ? 0.66 : 1.0;
       const torso = new THREE.Mesh(g.sphere, matBody);
-      torso.scale.set(0.76, 0.82, 1.38); torso.position.set(0, 1.75, 0); torso.rotation.x = -0.22; torso.castShadow = true;
+      torso.scale.set(0.76 * scD, 0.82 * scD, 1.38 * scD); torso.position.set(0, 1.75 * scD, 0); torso.rotation.x = -0.22; torso.castShadow = true;
       bodyPivot.add(torso);
       const belly = new THREE.Mesh(g.sphere, matBelly);
-      belly.scale.set(0.62, 0.62, 1.15); belly.position.set(0, 1.56, 0.14);
+      belly.scale.set(0.62 * scD, 0.62 * scD, 1.15 * scD); belly.position.set(0, 1.56 * scD, 0.14 * scD);
       bodyPivot.add(belly);
-      // Iconic Dorsal Spines
-      for (let i = 0; i < 6; i++) {
-        const sp = new THREE.Mesh(g.cone, matEar);
-        sp.scale.set(0.10, 0.34, 0.16); sp.position.set(0, 2.48 - i * 0.14, 0.72 - i * 0.38);
-        bodyPivot.add(sp);
+      if (isSpino) {
+        const sail = new THREE.Mesh(g.sphere, makeMat(earCol, { emissive: '#991b1b', emissiveIntensity: 0.25 }));
+        sail.scale.set(0.14, 1.25, 1.35); sail.position.set(0, 2.55, -0.15); sail.castShadow = true;
+        bodyPivot.add(sail);
+      } else {
+        for (let i = 0; i < 6; i++) {
+          const sp = new THREE.Mesh(g.cone, matEar);
+          sp.scale.set(0.10 * scD, 0.34 * scD, 0.16 * scD); sp.position.set(0, (2.48 - i * 0.14) * scD, (0.72 - i * 0.38) * scD);
+          bodyPivot.add(sp);
+        }
       }
-      // Massive Jaw Head
-      headPivot.position.set(0, 2.68, 1.12);
+      headPivot.position.set(0, 2.68 * scD, 1.12 * scD);
       const skull = new THREE.Mesh(g.box, matBody);
-      skull.scale.set(0.78, 0.64, 1.28); skull.position.set(0, 0.12, 0.36); skull.castShadow = true; headPivot.add(skull);
+      skull.scale.set(0.78 * scD, 0.64 * scD, (isSpino ? 1.58 : 1.28) * scD); skull.position.set(0, 0.12 * scD, 0.36 * scD); skull.castShadow = true; headPivot.add(skull);
       const jaw = new THREE.Mesh(g.box, matBelly);
-      jaw.scale.set(0.68, 0.24, 1.05); jaw.position.set(0, -0.24, 0.42); headPivot.add(jaw);
+      jaw.scale.set(0.68 * scD, 0.24 * scD, 1.05 * scD); jaw.position.set(0, -0.24 * scD, 0.42 * scD); headPivot.add(jaw);
       const teeth = new THREE.Mesh(g.box, makeMat('#ffffff'));
-      teeth.scale.set(0.62, 0.12, 0.85); teeth.position.set(0, -0.10, 0.48); headPivot.add(teeth);
-      addEyes(headPivot, 0.38, 0.28, 0.32, 0.10, true);
+      teeth.scale.set(0.62 * scD, 0.12 * scD, 0.85 * scD); teeth.position.set(0, -0.10 * scD, 0.48 * scD); headPivot.add(teeth);
+      addEyes(headPivot, 0.38 * scD, 0.28 * scD, 0.32 * scD, 0.10 * scD, true);
       bodyPivot.add(headPivot);
-      // Tiny T-Rex Arms
-      [-0.56, 0.56].forEach(ax => {
+      [-0.56 * scD, 0.56 * scD].forEach(ax => {
         const arm = new THREE.Mesh(g.cyl, matBody);
-        arm.scale.set(0.10, 0.42, 0.10); arm.rotation.x = 0.8; arm.position.set(ax, 1.68, 0.92);
+        arm.scale.set(0.10 * scD, (isRaptor ? 0.68 : 0.42) * scD, 0.10 * scD); arm.rotation.x = 0.8; arm.position.set(ax, 1.68 * scD, 0.92 * scD);
         bodyPivot.add(arm);
       });
-      // Two Colossal Muscular Hind Legs
-      [-0.52, 0.52].forEach((lx, idx) => {
-        const lp = new THREE.Group(); lp.position.set(lx, 1.32, -0.12);
-        const leg = new THREE.Mesh(g.cyl, matBody); leg.scale.set(0.28, 1.32, 0.32); leg.position.y = -0.66; leg.castShadow = true; lp.add(leg);
-        const foot = new THREE.Mesh(g.box, matPaw); foot.scale.set(0.46, 0.18, 0.66); foot.position.set(0, -1.26, 0.16); lp.add(foot);
+      [-0.52 * scD, 0.52 * scD].forEach((lx, idx) => {
+        const lp = new THREE.Group(); lp.position.set(lx, 1.32 * scD, -0.12 * scD);
+        const leg = new THREE.Mesh(g.cyl, matBody); leg.scale.set(0.28 * scD, 1.32 * scD, 0.32 * scD); leg.position.y = -0.66 * scD; leg.castShadow = true; lp.add(leg);
+        const foot = new THREE.Mesh(g.box, matPaw); foot.scale.set(0.46 * scD, 0.18 * scD, 0.66 * scD); foot.position.set(0, -1.26 * scD, 0.16 * scD); lp.add(foot);
         bodyPivot.add(lp); legs.push({ pivot: lp, phase: idx * Math.PI });
       });
-      // Massive Balancing Tail
-      tailPivot = new THREE.Group(); tailPivot.position.set(0, 1.65, -1.18);
+      tailPivot = new THREE.Group(); tailPivot.position.set(0, 1.65 * scD, -1.18 * scD);
       const tMesh = new THREE.Mesh(g.cone, matBody);
-      tMesh.scale.set(0.55, 2.35, 0.55); tMesh.rotation.x = -Math.PI / 2 + 0.12; tMesh.position.set(0, 0.08, -1.15); tMesh.castShadow = true;
+      tMesh.scale.set(0.55 * scD, 2.35 * scD, 0.55 * scD); tMesh.rotation.x = -Math.PI / 2 + 0.12; tMesh.position.set(0, 0.08 * scD, -1.15 * scD); tMesh.castShadow = true;
       tailPivot.add(tMesh); bodyPivot.add(tailPivot);
     } else {
       // --- REALISTIC 3D ARTICULATED QUADRUPEDS & LAND CREATURES ---
-      const isElephant = speciesId === 'elephant';
+      const isElephant = speciesId === 'elephant' || speciesId === 'mammoth';
       const isRhino = speciesId === 'rhino';
       const isHippo = speciesId === 'hippo';
-      const isBuffalo = speciesId === 'buffalo';
-      const isMoose = speciesId === 'moose';
+      const isBuffalo = ['buffalo', 'bison', 'yak', 'muskox', 'triceratops', 'gazelle'].includes(speciesId);
+      const isMoose = speciesId === 'moose' || speciesId === 'reindeer';
       const isCamel = speciesId === 'camel';
-      const isWalrus = speciesId === 'walrus';
-      const isSpiky = speciesId === 'hedgehog' || speciesId === 'porcupine';
-      const isArmadillo = speciesId === 'armadillo';
+      const isWalrus = speciesId === 'walrus' || speciesId === 'sabertooth';
+      const isSpiky = ['hedgehog', 'porcupine', 'echidna', 'stegosaurus', 'ankylosaurus'].includes(speciesId);
+      const isArmadillo = speciesId === 'armadillo' || speciesId === 'pangolin';
       const isGiraffe = speciesId === 'giraffe';
-      const isTallNeck = isGiraffe || speciesId === 'ostrich' || speciesId === 'llama';
-      const isGorilla = speciesId === 'gorilla' || speciesId === 'chimpanzee';
+      const isTallNeck = isGiraffe || ['ostrich', 'llama', 'cassowary'].includes(speciesId);
+      const isGorilla = ['gorilla', 'chimpanzee', 'orangutan', 'mandrill', 'baboon', 'gibbon'].includes(speciesId);
       const isPanda = speciesId === 'panda';
       const isKangaroo = speciesId === 'kangaroo';
-      const isBear = speciesId === 'bear' || isPanda || speciesId === 'sloth';
-      const isLion = speciesId === 'lion';
+      const isBear = ['bear', 'grizzlybear', 'panda', 'sloth'].includes(speciesId);
+      const isLion = ['lion', 'whitelion', 'liger'].includes(speciesId);
       const isStag = speciesId === 'stag' || isMoose;
-      const isHamster = ['hamster', 'bunny', 'rabbit', 'hedgehog', 'meerkat', 'squirrel', 'frog', 'koala'].includes(speciesId);
-      const isOtter = ['otter', 'ferret', 'beaver', 'platypus', 'seal', 'walrus', 'chameleon'].includes(speciesId);
-      const isGiant = isElephant || isRhino || isHippo || isBuffalo;
-      const isLong = ['wolf', 'jaguar', 'fox', 'dog', 'tiger', 'cheetah', 'snowleopard', 'zebra',
-        'panther', 'cougar', 'lynx', 'hyena', 'coyote', 'jackal', 'bobcat', 'caracal', 'wolverine', 'boar', 'camel'].includes(speciesId) || isLion || isStag || isGiraffe;
+      const isHamster = ['hamster', 'goldenhamster', 'robohamster', 'bunny', 'rabbit', 'dwarfrabbit', 'arctichare', 'jackrabbit',
+        'hedgehog', 'echidna', 'meerkat', 'squirrel', 'redsquirrel', 'chipmunk', 'prairiedog', 'groundhog', 'mole',
+        'guineapig', 'chinchilla', 'gerbil', 'gopher', 'wombat', 'capybara', 'quokka', 'jerboa', 'marmot', 'pika',
+        'frog', 'koala', 'skunk', 'honeybadger', 'tasdevil'].includes(speciesId);
+      const isOtter = ['otter', 'seaotter', 'ferret', 'beaver', 'platypus', 'seal', 'harpseal', 'leopardseal', 'elephantseal', 'weddellseal', 'furseal', 'sealion', 'walrus', 'chameleon', 'axolotl', 'mongoose'].includes(speciesId);
+      const isGiant = isElephant || isRhino || isHippo || isBuffalo || speciesId === 'stegosaurus' || speciesId === 'ankylosaurus';
+      const isLong = ['wolf', 'direwolf', 'manedwolf', 'dingo', 'wilddog', 'jaguar', 'fox', 'arcticfox', 'fennec', 'dog',
+        'tiger', 'whitetiger', 'cheetah', 'snowleopard', 'zebra', 'ocelot', 'serval', 'cloudleopard', 'sabertooth',
+        'panther', 'cougar', 'lynx', 'hyena', 'coyote', 'jackal', 'bobcat', 'caracal', 'wolverine', 'boar', 'camel', 'anteater'].includes(speciesId) || isLion || isStag || isGiraffe;
 
       const bodyW = isElephant ? 1.02 : (isRhino || isHippo || isBuffalo) ? 0.88 : isWalrus ? 0.78 : isGorilla ? 0.84 : isBear ? 0.76 : isLion ? 0.60 : isHamster ? 0.56 : isOtter ? 0.46 : 0.52;
       const bodyH = isElephant ? 0.96 : (isRhino || isHippo || isBuffalo) ? 0.78 : isWalrus ? 0.62 : isGorilla ? 0.82 : isBear ? 0.68 : isLion ? 0.56 : isHamster ? 0.52 : isOtter ? 0.38 : 0.48;
@@ -847,12 +885,12 @@ window.HH.MODELS3D = (() => {
             ear.position.set(side * (headR * 0.92), -0.02, 0.02);
             ear.rotation.z = side * 0.22;
             headPivot.add(ear);
-          } else if (speciesId === 'bunny' || speciesId === 'rabbit' || isKangaroo) {
+          } else if (['bunny', 'rabbit', 'dwarfrabbit', 'arctichare', 'jackrabbit', 'jerboa', 'fennec'].includes(speciesId) || isKangaroo) {
             const ear = new THREE.Mesh(g.sphere, matBody);
             ear.scale.set(0.11, 0.46, 0.11);
             ear.position.set(side * 0.18, headR * 1.18, -0.04);
             headPivot.add(ear);
-          } else if (['cat', 'fox', 'wolf', 'jaguar', 'raccoon', 'tiger', 'cheetah', 'snowleopard', 'zebra'].includes(speciesId)) {
+          } else if (['cat', 'fox', 'arcticfox', 'wolf', 'direwolf', 'manedwolf', 'dingo', 'wilddog', 'jaguar', 'raccoon', 'tiger', 'whitetiger', 'cheetah', 'snowleopard', 'zebra', 'ocelot', 'serval', 'cloudleopard', 'panther', 'cougar', 'lynx', 'bobcat', 'caracal', 'hyena', 'coyote', 'jackal', 'sabertooth'].includes(speciesId)) {
             const ear = new THREE.Mesh(g.cone, matEar);
             ear.scale.set(0.16, 0.34, 0.14);
             ear.position.set(side * (headR * 0.62), headR * 0.88, -0.04);
@@ -1164,10 +1202,38 @@ window.HH.MODELS3D = (() => {
   // =========================================================================
   // REAL-TIME 3D PROCEDURAL ANIMATION
   // =========================================================================
-  function animateRig(rig, dt, moveSpeed, zHeight, attackTimer, t, flyPitch = 0, flyBank = 0, climbing = false) {
+  function animateRig(rig, dt, moveSpeed, zHeight, attackTimer, t, flyPitch = 0, flyBank = 0, climbing = false, poseMode = 'normal') {
     const moving = moveSpeed > 0.4;
     if (moving) rig.runCycle += dt * (4.5 + moveSpeed * 0.45);
     const amp = Math.min(0.85, moveSpeed * 0.065);
+
+    if (poseMode === 'roll') {
+      // --- CURL UP INTO A SPINNING 3D BALL & ROLL! ---
+      rig.bodyPivot.scale.lerp(new THREE.Vector3(0.86, 0.86, 0.72), Math.min(1, dt * 14));
+      rig.bodyPivot.position.y = 0.56;
+      rig.bodyPivot.rotation.x += dt * (moving ? 15.5 : 8.5);
+      rig.bodyPivot.rotation.z *= 0.85;
+      if (rig.legs) rig.legs.forEach(l => { l.pivot.rotation.x = 1.1; });
+      if (rig.headPivot) rig.headPivot.rotation.x = 0.55;
+      return;
+    }
+
+    if (poseMode === 'slide') {
+      // --- PENGUIN / SEAL / OTTER TURBO BELLY SLIDE! ---
+      const isPenguin = ['penguin', 'kingpenguin', 'rockhopper', 'adelie', 'gentoo'].includes(rig.speciesId);
+      rig.bodyPivot.scale.lerp(new THREE.Vector3(1.04, 0.86, 1.12), Math.min(1, dt * 12));
+      const targetPitch = isPenguin ? 1.32 : 0.14;
+      rig.bodyPivot.rotation.x += (targetPitch - rig.bodyPivot.rotation.x) * Math.min(1, dt * 12);
+      rig.bodyPivot.position.y = isPenguin ? 0.36 + Math.sin(t * 16) * 0.04 : -0.18 + Math.sin(t * 16) * 0.03;
+      rig.bodyPivot.rotation.z = Math.sin(t * 12) * 0.08;
+      if (rig.legs) rig.legs.forEach(l => { l.pivot.rotation.x = 1.15; });
+      if (rig.headPivot) rig.headPivot.rotation.x = isPenguin ? -0.95 : -0.22;
+      if (rig.tailPivot) rig.tailPivot.rotation.y = Math.sin(t * 14) * 0.35;
+      return;
+    }
+
+    // Smoothly restore normal scale & pitch when not sliding or rolling!
+    rig.bodyPivot.scale.lerp(new THREE.Vector3(1, 1, 1), Math.min(1, dt * 12));
 
     if (rig.legs) {
       for (let i = 0; i < rig.legs.length; i++) {
@@ -1196,8 +1262,10 @@ window.HH.MODELS3D = (() => {
       rig.bodyPivot.rotation.x += (flyPitch - rig.bodyPivot.rotation.x) * Math.min(1, dt * 10);
       rig.bodyPivot.rotation.z += (flyBank - rig.bodyPivot.rotation.z) * Math.min(1, dt * 10);
     } else {
-      // Natural running gallop bounce
+      // Natural running gallop bounce + smooth pitch reset
       rig.bodyPivot.position.y = moving && zHeight < 0.1 ? Math.abs(Math.sin(rig.runCycle)) * 0.16 : 0;
+      rig.bodyPivot.rotation.x += (0 - rig.bodyPivot.rotation.x) * Math.min(1, dt * 12);
+      rig.bodyPivot.rotation.z += (0 - rig.bodyPivot.rotation.z) * Math.min(1, dt * 12);
     }
 
     if (rig.tailPivot) {

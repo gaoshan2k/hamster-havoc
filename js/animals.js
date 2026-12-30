@@ -616,6 +616,161 @@ window.HH.ANIMALS = (() => {
     mk('trex',       'Crystal T-Rex',    '🦖',  'Apex Prehistoric Titan', '#059669', '#a7f3d0', '#065f46', 210, 1.12, 1.42, {}, ['Rex Crunch','Meteor Charge','Jurassic Roar','Tail Devastator','Extinction King'],                ['🦖','☄️','💥','🌀','👑'], ['#10b981','#f97316','#ef4444','#a855f7','#facc15']);
   })();
 
+  // --- 100 BRAND-NEW PLAYABLE ARTICULATED 3D ANIMALS (TOTAL: 190 ANIMALS · 950 UNIQUE MOVES!) ---
+  (function append100NewPlayableAnimals() {
+    const mk = (id, name, icon, title, baseCoat, belly, earCol, hp, speed, atk, opts, mNames, mIcons, mCol) => {
+      const perks = [];
+      if (opts.isBird) perks.push('🪽 FLY');
+      if (opts.isOceanOnly) perks.push('🌊 OCEAN · 💦 WATER');
+      else if (opts.isAquatic) perks.push('🫧 DIVE · 💦 WATER');
+      if (opts.canSlide) perks.push('🛷 BELLY SLIDE');
+      if (opts.canBurrow) perks.push('🕳️ BURROW');
+      if (opts.canRoll) perks.push('🌀 CURL & ROLL');
+      if (opts.canPounce) perks.push(`⚡ POUNCE ${opts.pounceMax || 32}m`);
+      if (!perks.length) perks.push(`🛡️ ${hp} HP TITAN`);
+      const d1 = Math.round(21 * atk), d2 = Math.round(35 * atk), d3 = Math.round(26 * atk), d4 = Math.round(28 * atk), d5 = Math.round(58 * atk);
+      PLAYABLE.push({
+        id, name, icon, title,
+        ...opts,
+        desc: `${title}! ${perks.join(' · ')} — unlock 5 unique survival moves!`,
+        baseCoat, belly, earCol,
+        stats: { hp, speed, atk },
+        perk: perks.join(' · '),
+        moves: [
+          { id: 'm1', key: 'Space', label: mNames[0], icon: mIcons[0], kind: 'melee', unlockLvl: 1, cd: 0.36, cost: 3,  dmg: d1, color: mCol[0], desc: `${name} primary strike!` },
+          { id: 'm2', key: 'Q',     label: mNames[1], icon: mIcons[1], kind: 'lunge', unlockLvl: 2, cd: 1.9,  cost: 9,  dmg: d2, color: mCol[1], desc: `${name} turbo ambush dash!` },
+          { id: 'm3', key: 'E',     label: mNames[2], icon: mIcons[2], kind: 'nova',  unlockLvl: 3, cd: 3.4,  cost: 12, dmg: d3, rad: 235, color: mCol[2], desc: `${name} shockwave burst!` },
+          { id: 'm4', key: 'R',     label: mNames[3], icon: mIcons[3], kind: 'spin',  unlockLvl: 4, cd: 4.4,  cost: 14, dmg: d4, color: mCol[3], desc: `${name} cyclone frenzy!` },
+          { id: 'm5', key: 'F',     label: mNames[4], icon: mIcons[4], kind: 'surge', unlockLvl: 5, cd: 8.2,  cost: 18, dmg: d5, color: mCol[4], desc: `${name} ultimate apex power!` }
+        ]
+      });
+    };
+
+    // A) 12 BELLY-SLIDING PENGUINS, SEALS & ICE GLIDERS (canSlide: true!)
+    mk('kingpenguin',  'King Penguin',      '🐧', 'Royal Belly Slider',     '#0f172a', '#ffffff', '#f59e0b', 124, 1.18, 1.12, { isAquatic: true, canSlide: true }, ['Flipper Slap','Royal Belly Slide','Frost Trumpet','Ice Pirouette','Emperor Tide'],        ['🐧','🛷','❄️','🌀','👑'], ['#38bdf8','#f59e0b','#7dd3fc','#0ea5e9','#facc15']);
+    mk('rockhopper',   'Rockhopper Penguin','🐧', 'Spiky-Crest Ice Hopper', '#1e293b', '#f8fafc', '#facc15', 112, 1.24, 1.14, { isAquatic: true, canSlide: true }, ['Crest Peck','Turbo Toboggan','Cliff Bounce','Glacier Spin','Surf Sovereign'],              ['🐧','🛷','⚡','🌀','🔥'], ['#facc15','#38bdf8','#f97316','#0ea5e9','#fde047']);
+    mk('adelie',       'Adelie Penguin',    '🐧', 'Feisty Ice Torpedo',     '#0f172a', '#f8fafc', '#334155', 108, 1.26, 1.16, { isAquatic: true, canSlide: true }, ['Snowball Peck','Ice Rocket Slide','Pebble Blast','Tuxedo Whirl','Antarctic Fury'],        ['🐧','🛷','❄️','🌀','💥'], ['#38bdf8','#60a5fa','#bae6fd','#2563eb','#facc15']);
+    mk('gentoo',       'Gentoo Penguin',    '🐧', 'Fastest Swimmer Penguin','#1e293b', '#ffffff', '#ea580c', 116, 1.30, 1.12, { isAquatic: true, canSlide: true }, ['Rapid Flipper','Mach Belly Glide','Hydro Splash','Jetstream Spin','Polar Express'],        ['🐧','🛷','🌊','🌀','⚡'], ['#0ea5e9','#f97316','#38bdf8','#0284c7','#facc15']);
+    mk('harpseal',     'Harp Seal',         '🦭', 'Snowy Glacier Slider',   '#e2e8f0', '#ffffff', '#64748b', 128, 1.20, 1.10, { isAquatic: true, canSlide: true }, ['Snow Flipper','Blizzard Belly Slide','Ice Bark','Drift Roll','Arctic Halo'],              ['🦭','🛷','❄️','🌀','✨'], ['#bae6fd','#38bdf8','#e0f2fe','#60a5fa','#facc15']);
+    mk('leopardseal',  'Leopard Seal',      '🦭', 'Apex Ice-Floe Hunter',   '#475569', '#cbd5e1', '#1e293b', 158, 1.22, 1.28, { isAquatic: true, canSlide: true }, ['Glacier Bite','Predator Belly Slide','Iceberg Crush','Riptide Spin','Polar Apex'],        ['🦭','🛷','🦷','🌀','🔥'], ['#64748b','#38bdf8','#ef4444','#0ea5e9','#facc15']);
+    mk('elephantseal', 'Elephant Seal',     '🦭', 'Colossal Blubber Tank',  '#78716c', '#d6d3d1', '#44403c', 205, 1.06, 1.30, { isAquatic: true, canSlide: true }, ['Titan Belly Flop','Avalanche Slide','Booming Roar','Tidal Roll','Beach King'],            ['🦭','🛷','💥','🌀','👑'], ['#a8a29e','#38bdf8','#f97316','#0ea5e9','#facc15']);
+    mk('weddellseal',  'Weddell Seal',      '🦭', 'Deep Ice-Hole Diver',    '#64748b', '#f1f5f9', '#334155', 142, 1.18, 1.16, { isAquatic: true, canSlide: true }, ['Ice Fin Slap','Frosty Slide','Sonar Chirp','Sub-Zero Spin','Abyssal Chill'],              ['🦭','🛷','🔊','🌀','❄️'], ['#38bdf8','#94a3b8','#22d3ee','#0284c7','#facc15']);
+    mk('furseal',      'Arctic Fur Seal',   '🦭', 'Acrobatic Surf Slider',  '#57534e', '#e7e5e4', '#292524', 130, 1.24, 1.16, { isAquatic: true, canSlide: true }, ['Swift Flipper','Wave Belly Slide','Surf Bark','Barrel Spin','Coastal Legend'],            ['🦭','🛷','🌊','🌀','⚡'], ['#78716c','#38bdf8','#0ea5e9','#f59e0b','#facc15']);
+    mk('sealion',      'Sea Lion',          '🦭', 'Showtime Wave Cruiser',  '#92400e', '#fde68a', '#451a03', 144, 1.24, 1.20, { isAquatic: true, canSlide: true }, ['Mane Slap','Turbo Coast Slide','Sea Roar','Riptide Twirl','Harbor Sovereign'],            ['🦭','🛷','🔊','🌀','👑'], ['#d97706','#38bdf8','#f59e0b','#0ea5e9','#facc15']);
+    mk('seaotter',     'Giant Sea Otter',   '🦦', 'Kelp Forest Slider',     '#713f12', '#fef3c7', '#422006', 126, 1.22, 1.16, { isAquatic: true, canSlide: true }, ['Shell Smash','Kelp Belly Slide','Splash Pop','Otter Barrel','Tide Guardian'],             ['🦦','🛷','💦','🌀','✨'], ['#a16207','#38bdf8','#22c55e','#0ea5e9','#facc15']);
+    mk('puffin',       'Arctic Puffin',     '🐧', 'Flying & Sliding Ace',   '#0f172a', '#ffffff', '#f97316', 106, 1.26, 1.12, { isBird: true, canSlide: true },    ['Rainbow Beak','Snow-Skid Slide','Sea Cliff Cry','Wing Whirl','North Star'],               ['🐧','🛷','🪽','🌀','⚡'], ['#f97316','#38bdf8','#facc15','#0ea5e9','#ef4444']);
+
+    // B) 24 LITTLE BURROWERS & CURL-UP ROLLERS (canBurrow: true, canRoll: true!)
+    mk('goldenhamster','Golden Hamster',    '🐹', 'Burrow & Roll Legend',   '#f59e0b', '#fef3c7', '#b45309', 110, 1.22, 1.12, { canBurrow: true, canRoll: true }, ['Seed Swipe','Cheddar Cannonball','Cheek Burst','Turbo Wheel','Golden Burrow'],             ['🐹','🌀','💥','⚡','👑'], ['#f59e0b','#facc15','#fb923c','#eab308','#fef08a']);
+    mk('robohamster',  'Robo Hamster',      '🐹', 'Hyper-Speed Mini Ball',  '#cbd5e1', '#ffffff', '#38bdf8', 102, 1.34, 1.10, { canBurrow: true, canRoll: true }, ['Spark Nibble','Mach Pinball','Volt Squeak','Gyro Spin','Hyper Overdrive'],                ['🐹','🌀','⚡','💨','🔥'], ['#38bdf8','#22d3ee','#a855f7','#0ea5e9','#facc15']);
+    mk('dwarfrabbit',  'Dwarf Bunny',       '🐰', 'Tunnel Hopper & Roller', '#f5f5f4', '#ffffff', '#fda4af', 100, 1.28, 1.08, { canBurrow: true, canRoll: true }, ['Cotton Kick','Fluffball Roll','Thump Quake','Bunny Cyclone','Carrot Surge'],              ['🐰','🌀','🕳️','⚡','✨'], ['#f472b6','#fb7185','#facc15','#a855f7','#fda4af']);
+    mk('arctichare',   'Arctic Snow Hare',  '🐇', 'Snow-Tunnel Sprinter',   '#f8fafc', '#e0f2fe', '#94a3b8', 106, 1.34, 1.12, { canBurrow: true, canRoll: true }, ['Frost Kick','Snowball Roll','Drift Thump','Blizzard Spin','Winter Flash'],                ['🐇','🌀','❄️','💨','⚡'], ['#e0f2fe','#38bdf8','#bae6fd','#60a5fa','#facc15']);
+    mk('jackrabbit',   'Turbo Jackrabbit',  '🐇', 'Desert Tunnel Rocket',   '#b48a64', '#fef3c7', '#5c3a21', 108, 1.36, 1.14, { canBurrow: true, canRoll: true, canPounce: true, pounceMax: 35 }, ['Canyon Kick','Tumbleweed Roll','Mesa Thump','Dust Tornado','Sonic Hare'], ['🐇','🌀','🏜️','⚡','🔥'], ['#f59e0b','#ea580c','#fbbf24','#d97706','#facc15']);
+    mk('pangolin',     'Armored Pangolin',  '🛡️', 'Scale-Armor Roll Tank',  '#92400e', '#d6c1b0', '#451a03', 162, 1.18, 1.22, { canBurrow: true, canRoll: true }, ['Scale Slash','Iron Wrecking Ball','Quake Curl','Blade Wheel','Diamond Scales'],           ['🛡️','🌀','💥','⚔️','👑'], ['#b45309','#f59e0b','#ef4444','#eab308','#facc15']);
+    mk('prairiedog',   'Prairie Dog',       '🐿️', 'Master Tunnel Network',  '#c28b59', '#fef3c7', '#78350f', 106, 1.22, 1.08, { canBurrow: true, canRoll: true }, ['Dig Claw','Burrow Bowling','Yip Alarm','Dirt Vortex','Tunnel King'],                      ['🕳️','🌀','🔊','💨','👑'], ['#d97706','#f59e0b','#eab308','#b45309','#facc15']);
+    mk('groundhog',    'Mega Groundhog',    '🦫', 'Shadow-Day Excavator',   '#78522d', '#e7cfa6', '#443225', 136, 1.14, 1.16, { canBurrow: true, canRoll: true }, ['Earth Bash','Boulder Roll','Shadow Quake','Mud Cyclone','Spring Titan'],                  ['🦫','🌀','💥','🕳️','☀️'], ['#92400e','#d97706','#f59e0b','#78350f','#facc15']);
+    mk('mole',         'Star-Nosed Mole',   '🐾', 'Subterranean Speedster', '#3f3f46', '#fda4af', '#18181b', 114, 1.26, 1.16, { canBurrow: true, canRoll: true }, ['Drill Claw','Tunnel Torpedo','Tremor Sense','Earth Drill','Subterranean'],                ['🕳️','🌀','⚡','💥','🔥'], ['#71717a','#f472b6','#a855f7','#f59e0b','#facc15']);
+    mk('chipmunk',     'Hyper Chipmunk',    '🐿️', 'Striped Acorn Roller',   '#b45309', '#fef3c7', '#451a03',  96, 1.36, 1.08, { canBurrow: true, canRoll: true }, ['Acorn Jab','Turbo Nut Roll','Hyper Chirp','Stripe Blur','Caffeine Rush'],                 ['🐿️','🌀','⚡','💨','🔥'], ['#ea580c','#facc15','#f97316','#fbbf24','#ef4444']);
+    mk('redsquirrel',  'Red Squirrel',      '🐿️', 'Tuft-Ear Canopy Roller', '#c2410c', '#ffedd5', '#7c2d12',  98, 1.32, 1.10, { canBurrow: true, canRoll: true, canPounce: true, pounceMax: 33 }, ['Pinecone Smack','Fireball Roll','Chatter Wave','Tail Twister','Forest Flash'], ['🐿️','🌀','🔥','⚡','✨'], ['#ea580c','#f97316','#f59e0b','#ef4444','#facc15']);
+    mk('flyingsquirrel','Flying Squirrel',  '🐿️', 'Gliding Sky Burrower',   '#854d0e', '#fef3c7', '#422006', 100, 1.30, 1.10, { isBird: true, canBurrow: true, canRoll: true }, ['Glide Swipe','Aero Ball Roll','Night Squeak','Wing Spin','Canopy Phantom'],  ['🐿️','🪽','🌀','⚡','✨'], ['#a16207','#38bdf8','#f59e0b','#22c55e','#facc15']);
+    mk('guineapig',    'Turbo Guinea Pig',  '🐹', 'Wheeking Roll Champion', '#f97316', '#ffffff', '#78350f', 112, 1.22, 1.10, { canBurrow: true, canRoll: true }, ['Veggie Bonk','Potato Cannonball','Mega Wheek','Popcorn Spin','Cavy King'],                ['🐹','🌀','🔊','⚡','👑'], ['#f97316','#22c55e','#facc15','#fb923c','#fde047']);
+    mk('chinchilla',   'Cloud Chinchilla',  '🐭', 'Velvet Dust-Bath Roller','#cbd5e1', '#f8fafc', '#94a3b8', 104, 1.30, 1.10, { canBurrow: true, canRoll: true }, ['Velvet Kick','Dust-Cloud Roll','Silver Squeak','Puff Cyclone','Andes Mist'],              ['🐭','🌀','💨','✨','⚡'], ['#cbd5e1','#38bdf8','#a5b4fc','#94a3b8','#facc15']);
+    mk('gerbil',       'Desert Gerbil',     '🐭', 'Sand-Tunnel Jumper',     '#d4a359', '#fef9c3', '#92400e',  96, 1.32, 1.08, { canBurrow: true, canRoll: true }, ['Sand Flick','Dune Marble Roll','Foot Drum','Sandstorm Spin','Oasis Dash'],                ['🐭','🌀','🏜️','⚡','☀️'], ['#eab308','#f59e0b','#fbbf24','#d97706','#fde047']);
+    mk('gopher',       'Pocket Gopher',     '🦫', 'Lawn-Tunnel Boss',       '#92400e', '#fde68a', '#451a03', 118, 1.20, 1.14, { canBurrow: true, canRoll: true }, ['Bucktooth Bite','Tunnel Bowling','Dirt Geyser','Clod Tornado','Turf King'],               ['🕳️','🌀','💥','🌿','👑'], ['#b45309','#22c55e','#f59e0b','#78350f','#facc15']);
+    mk('wombat',       'Cube Wombat',       '🐻', 'Armored Burrow Bulldozer','#78624f','#d6c7b8', '#44362a', 154, 1.14, 1.22, { canBurrow: true, canRoll: true }, ['Armor Bump','Bulldozer Roll','Outback Quake','Cube Spin','Burrow Fortress'],              ['🛡️','🌀','💥','🕳️','👑'], ['#a16207','#f59e0b','#ef4444','#78716c','#facc15']);
+    mk('capybara',     'Chill Capybara',    '🦫', 'Zen River Burrower',     '#9a6b44', '#e7cfa6', '#5c3a21', 150, 1.16, 1.14, { isAquatic: true, canBurrow: true, canRoll: true }, ['Chill Bump','Coconut Roll','Zen Aura','Spa Whirlpool','Maximum Chill'],    ['🦫','🌀','🫧','✨','👑'], ['#22c55e','#38bdf8','#f59e0b','#10b981','#facc15']);
+    mk('quokka',       'Happy Quokka',      '🐹', 'Smiling Selfie Roller',  '#b47b4a', '#fef3c7', '#78350f', 114, 1.26, 1.10, { canBurrow: true, canRoll: true }, ['Happy Hop','Smile Ball Roll','Flash Pop','Joy Twister','Island Star'],                    ['😊','🌀','✨','⚡','👑'], ['#facc15','#f97316','#22c55e','#38bdf8','#fbbf24']);
+    mk('jerboa',       'Spring Jerboa',     '🐭', 'Rocket-Leg Sand Hopper', '#e2b77d', '#fffbeb', '#a16207',  94, 1.38, 1.08, { canBurrow: true, canRoll: true, canPounce: true, pounceMax: 36 }, ['Spring Kick','Ricochet Roll','Dune Boing','Tail Helix','Desert Rocket'], ['🐭','🌀','🚀','⚡','☀️'], ['#f59e0b','#facc15','#fb923c','#ea580c','#fde047']);
+    mk('marmot',       'Alpine Marmot',     '🦫', 'Screaming Peak Burrower','#7c5838', '#e7d3be', '#3f2a18', 132, 1.16, 1.16, { canBurrow: true, canRoll: true }, ['Peak Paw','Snowball Roll','Alpine Yell','Boulder Spin','Summit King'],                    ['🏔️','🌀','🔊','❄️','👑'], ['#92400e','#38bdf8','#f59e0b','#64748b','#facc15']);
+    mk('pika',         'Mountain Pika',     '🐰', 'Tiny Lightning Roller',  '#a89279', '#f5f0e6', '#574a3c',  96, 1.34, 1.14, { canBurrow: true, canRoll: true }, ['Spark Nip','Volt Ball Roll','Thunder Eep','Static Spin','Peak Lightning'],                ['⚡','🌀','🔊','💨','🔥'], ['#facc15','#38bdf8','#f59e0b','#eab308','#fde047']);
+    mk('echidna',      'Spiky Echidna',     '🦔', 'Spine-Ball Tunnel Tank', '#573619', '#d6b38c', '#1c1917', 142, 1.18, 1.24, { canBurrow: true, canRoll: true }, ['Spine Punch','Needle Cannonball','Quill Quake','Spike Drill','Iron Echidna'],             ['🦔','🌀','⚔️','💥','🔥'], ['#ef4444','#f97316','#f59e0b','#b91c1c','#facc15']);
+    mk('honeybadger',  'Iron Honey Badger', '🦡', 'Fearless Burrow Brawler','#18181b', '#f8fafc', '#3f3f46', 160, 1.20, 1.30, { canBurrow: true, canRoll: true }, ['Badger Rend','Honey Wrecking Roll','Zero-Fear Roar','Fury Cyclone','Unbreakable'],        ['🦡','🌀','🔥','💥','👑'], ['#ef4444','#facc15','#f97316','#dc2626','#fde047']);
+
+    // C) 20 AGILE POUNCERS, BIG CATS, CANINES & PRIMATES
+    mk('ocelot',       'Jungle Ocelot',     '🐆', 'Spotted Canopy Pouncer', '#eab308', '#fef9c3', '#713f12', 114, 1.28, 1.18, { canPounce: true, pounceMax: 37 }, ['Spot Slash','Vine Pounce','Rainforest Hiss','Rosette Spin','Jungle Phantom'],             ['🐆','⚡','🌿','🌀','✨'], ['#eab308','#22c55e','#f59e0b','#16a34a','#facc15']);
+    mk('serval',       'Tall-Ear Serval',   '🐆', 'Sky-Vertical Leap Cat',  '#d99b43', '#fef3c7', '#451a03', 112, 1.30, 1.18, { canPounce: true, pounceMax: 40 }, ['High Swipe','Vertical Rocket','Radar Chirp','Savanna Spin','Apex Leaper'],                ['🐆','🚀','⚡','🌀','👑'], ['#f59e0b','#facc15','#fb923c','#ea580c','#fde047']);
+    mk('cloudleopard', 'Clouded Leopard',   '🐆', 'Misty Peak Stalker',     '#94a3b8', '#f1f5f9', '#475569', 122, 1.26, 1.22, { canPounce: true, pounceMax: 39 }, ['Cloud Fang','Mist Pounce','Summit Snarl','Fog Cyclone','Sky Stalker'],                    ['🐆','☁️','⚡','🌀','💎'], ['#94a3b8','#38bdf8','#a5b4fc','#64748b','#facc15']);
+    mk('whitetiger',   'Royal White Tiger', '🐯', 'Glacier Stripe Monarch', '#f8fafc', '#ffffff', '#0f172a', 152, 1.22, 1.30, { canPounce: true, pounceMax: 38 }, ['Frost Claw','Royal Ice Leap','Palace Roar','Snow Stripe Spin','White Emperor'],           ['🐯','❄️','⚡','🌀','👑'], ['#38bdf8','#e0f2fe','#60a5fa','#0ea5e9','#facc15']);
+    mk('whitelion',    'Solar White Lion',  '🦁', 'Radiant Savanna King',   '#f5f5f4', '#ffffff', '#d97706', 156, 1.20, 1.30, { canPounce: true, pounceMax: 36 }, ['Sun Fang','Radiant Pounce','Golden Roar','Mane Nova','Legend King'],                      ['🦁','☀️','⚡','🌀','👑'], ['#facc15','#fef08a','#f59e0b','#fbbf24','#fde047']);
+    mk('liger',        'Colossal Liger',    '🦁', 'Hybrid Apex Giant Cat',  '#d97706', '#fef3c7', '#78350f', 176, 1.18, 1.34, { canPounce: true, pounceMax: 36 }, ['Titan Claw','Mega Hybrid Leap','Earth Roar','Apex Cyclone','Ultimate Cat'],               ['🦁','💥','⚡','🌀','👑'], ['#f97316','#ef4444','#f59e0b','#dc2626','#facc15']);
+    mk('sabertooth',   'Sabertooth Cat',    '🐯', 'Prehistoric Fang Legend','#b47b4a', '#fef3c7', '#451a03', 164, 1.24, 1.36, { canPounce: true, pounceMax: 39 }, ['Saber Rend','Ice-Age Pounce','Primal Roar','Fang Tempest','Smilodon King'],               ['🦷','❄️','⚡','🌀','🔥'], ['#ef4444','#f97316','#38bdf8','#dc2626','#facc15']);
+    mk('direwolf',     'Frost Dire Wolf',   '🐺', 'Colossal Pack Sovereign','#cbd5e1', '#ffffff', '#334155', 154, 1.22, 1.30, { canPounce: true, pounceMax: 34 }, ['Dire Bite','Blizzard Pounce','Alpha Howl','Frost Pack Spin','Winter King'],               ['🐺','❄️','🌙','🌀','👑'], ['#38bdf8','#818cf8','#60a5fa','#0ea5e9','#facc15']);
+    mk('arcticfox',    'Snow Arctic Fox',   '🦊', 'Snow-Burrowing Sprinter','#f8fafc', '#ffffff', '#bae6fd', 106, 1.30, 1.14, { canPounce: true, pounceMax: 32, canBurrow: true }, ['Snow Nip','Glacier Dive','Frost Yip','Blizzard Tail','Aurora Fox'],       ['🦊','❄️','🕳️','🌀','✨'], ['#e0f2fe','#38bdf8','#7dd3fc','#2dd4bf','#facc15']);
+    mk('fennec',       'Fennec Fox',        '🦊', 'Mega-Ear Sand Burrower', '#fde68a', '#fffbeb', '#d97706',  98, 1.34, 1.10, { canPounce: true, pounceMax: 33, canBurrow: true, canRoll: true }, ['Ear Flap','Sand Burrow Leap','Radar Yip','Dune Roll','Sun Spirit'], ['🦊','🏜️','🕳️','🌀','☀️'], ['#facc15','#f59e0b','#fbbf24','#ea580c','#fde047']);
+    mk('manedwolf',    'Maned Wolf',        '🦊', 'Stilt-Legged Sprinter',  '#c2410c', '#18181b', '#09090b', 120, 1.28, 1.16, { canPounce: true, pounceMax: 36 }, ['Long-Leg Kick','Grassland Vault','Roar Bark','Crimson Spin','Pampas King'],               ['🦊','⚡','🔊','🌀','🔥'], ['#ea580c','#ef4444','#f97316','#dc2626','#facc15']);
+    mk('dingo',        'Outback Dingo',     '🐕', 'Red-Earth Pack Hunter',  '#d97706', '#fef3c7', '#92400e', 122, 1.24, 1.18, { canPounce: true, pounceMax: 32 }, ['Outback Snap','Red-Dust Lunge','Desert Howl','Dingo Whirl','Wild Alpha'],                 ['🐕','🏜️','🌙','🌀','🔥'], ['#d97706','#f97316','#f59e0b','#ea580c','#facc15']);
+    mk('wilddog',      'Painted Wild Dog',  '🐕', 'Relentless Pack Chaser', '#92400e', '#facc15', '#18181b', 126, 1.28, 1.20, { canPounce: true, pounceMax: 33 }, ['Pack Fang','Relay Pounce','Painted Rally','Savanna Spin','Endurance King'],               ['🐕','💨','⚡','🌀','👑'], ['#f59e0b','#ef4444','#eab308','#f97316','#facc15']);
+    mk('mongoose',     'Cobra Mongoose',    '🦡', 'Lightning Reflex Hunter','#85684e', '#e7dfd5', '#3f2e21', 108, 1.34, 1.22, { canPounce: true, canBurrow: true, pounceMax: 31 }, ['Venom Dodge','Viper Counter','Reflex Pop','Blur Spin','Rikki-Tikki'],    ['⚡','🐍','🕳️','🌀','🔥'], ['#22c55e','#facc15','#38bdf8','#10b981','#f97316']);
+    mk('tasdevil',     'Tasmanian Devil',   '🦡', 'Spinning Tornado Beast', '#18181b', '#f8fafc', '#dc2626', 132, 1.24, 1.28, { canPounce: true, pounceMax: 29, canRoll: true }, ['Bone Chomp','Taz Charge','Devil Screech','Mega Tornado','Whirlwind King'],  ['🌪️','🦷','🔊','🌀','🔥'], ['#ef4444','#f97316','#a855f7','#dc2626','#facc15']);
+    mk('mandrill',     'Prism Mandrill',    '🐒', 'Rainbow Jungle Brawler', '#475569', '#38bdf8', '#ef4444', 140, 1.18, 1.24, { canPounce: true, pounceMax: 31 }, ['Color Smash','Canopy Charge','Tribe Roar','Prism Spin','Jungle Chief'],                   ['🐒','🌈','💥','🌀','👑'], ['#ef4444','#38bdf8','#facc15','#a855f7','#22c55e']);
+    mk('baboon',       'Savanna Baboon',    '🐒', 'Cliff Troop Warrior',    '#78624f', '#d6c7b8', '#44362a', 134, 1.20, 1.20, { canPounce: true, pounceMax: 32 }, ['Troop Slap','Rock Leap','Cliff Bark','Troop Cyclone','Alpha Baboon'],                     ['🐒','🏔️','🔊','🌀','🔥'], ['#a16207','#f59e0b','#ea580c','#d97706','#facc15']);
+    mk('gibbon',       'Acrobat Gibbon',    '🐒', 'High-Fly Tree Swinger',  '#27272a', '#e4e4e7', '#09090b', 106, 1.32, 1.12, { canPounce: true, pounceMax: 40 }, ['Long-Arm Slap','Mega Swing Leap','Echo Song','Acrobat Spin','Canopy Ace'],                ['🐒','🚀','🔊','🌀','✨'], ['#38bdf8','#22c55e','#a855f7','#0ea5e9','#facc15']);
+    mk('orangutan',    'Canopy Orangutan',  '🦧', 'Wise Rainforest Titan',  '#c2410c', '#fb923c', '#7c2d12', 162, 1.12, 1.26, { canPounce: true, pounceMax: 30 }, ['Heavy Knuckle','Branch Slam','Forest Boom','Treetop Whirl','Rainforest Sage'],            ['🦧','🌿','💥','🌀','👑'], ['#ea580c','#22c55e','#f97316','#16a34a','#facc15']);
+    mk('velociraptor', 'Velociraptor',      '🦖', 'Feathered Pack Pouncer', '#15803d', '#fde047', '#052e16', 136, 1.32, 1.32, { canPounce: true, pounceMax: 40 }, ['Sickle Claw','Jurassic Pounce','Raptor Call','Pack Cyclone','Clever Girl'],               ['🦖','⚡','🔊','🌀','🔥'], ['#22c55e','#facc15','#ef4444','#10b981','#f97316']);
+
+    // D) 14 TRUE FLYING SKY RULERS (isBird: true!)
+    mk('baldeagle',    'Bald Eagle',        '🦅', 'Freedom Peak Sovereign', '#451a03', '#ffffff', '#facc15', 124, 1.28, 1.24, { isBird: true }, ['Liberty Talon','Summit Dive','Eagle Screech','Wind Vortex','Sky Sovereign'],              ['🦅','⚡','🔊','🌀','👑'], ['#facc15','#38bdf8','#ef4444','#f59e0b','#fde047']);
+    mk('harpyeagle',   'Harpy Eagle',       '🦅', 'Colossal Jungle Raptor', '#334155', '#f8fafc', '#0f172a', 138, 1.24, 1.30, { isBird: true }, ['Crown Talon','Canopy Crush','Harpy Shriek','Gale Tempest','Apex Raptor'],                 ['🦅','⚔️','💥','🌀','🔥'], ['#64748b','#22c55e','#ef4444','#0ea5e9','#facc15']);
+    mk('osprey',       'River Osprey',      '🦅', 'Water-Diving Sky Fisher','#475569', '#ffffff', '#1e293b', 114, 1.28, 1.18, { isBird: true, isAquatic: true }, ['Hydro Talon','River Plunge','Splash Gust','Wave Cyclone','Tide Hawk'],      ['🦅','💦','🌊','🌀','⚡'], ['#0ea5e9','#38bdf8','#60a5fa','#0284c7','#facc15']);
+    mk('bluejay',      'Cobalt Blue Jay',   '🐦', 'Bold Electric Sky Dart', '#2563eb', '#f8fafc', '#1e3a8a',  96, 1.34, 1.12, { isBird: true }, ['Cobalt Peck','Spark Swoop','Jay Mimic','Blue Cyclone','Sky Bolt'],                        ['🐦','⚡','🔊','🌀','✨'], ['#2563eb','#38bdf8','#60a5fa','#1d4ed8','#facc15']);
+    mk('cardinal',     'Crimson Cardinal',  '🐦', 'Blazing Forest Flier',   '#dc2626', '#ef4444', '#18181b',  98, 1.32, 1.14, { isBird: true }, ['Ruby Beak','Flame Dart','Scarlet Song','Red Whirl','Crimson Nova'],                       ['🐦','🔥','🔊','🌀','✨'], ['#dc2626','#ef4444','#f97316','#b91c1c','#facc15']);
+    mk('cockatoo',     'Crested Cockatoo',  '🦜', 'Party Punk Rock Flier',  '#ffffff', '#fef9c3', '#facc15', 108, 1.24, 1.12, { isBird: true }, ['Crest Bonk','Stage Dive','Mega Squawk','Mohawk Spin','Rockstar Surge'],                   ['🦜','🎸','🔊','🌀','⚡'], ['#facc15','#f472b6','#38bdf8','#f97316','#fde047']);
+    mk('kingfisher',   'Sapphire Kingfisher','🐦','Bullet-Dive Sky Jewel',  '#0284c7', '#f97316', '#0369a1',  98, 1.36, 1.16, { isBird: true, isAquatic: true }, ['Jewel Spear','Mach Splash','Sapphire Pulse','River Spin','Azure Flash'],    ['💎','🚀','💦','🌀','⚡'], ['#0ea5e9','#f97316','#38bdf8','#22d3ee','#facc15']);
+    mk('stork',        'Sky Stork',         '🦢', 'High-Cloud Express Bird','#f8fafc', '#18181b', '#ef4444', 118, 1.24, 1.12, { isBird: true }, ['Long Bill','Cloud Express','Wing Clap','Thermal Spin','Sky Courier'],                     ['🦢','☁️','💨','🌀','✨'], ['#f8fafc','#ef4444','#38bdf8','#facc15','#bae6fd']);
+    mk('heron',        'Great Blue Heron',  '🦢', 'Silent Marsh Sky Lancer','#64748b', '#cbd5e1', '#1e293b', 118, 1.24, 1.18, { isBird: true }, ['Marsh Spear','Silent Glide','Reeds Gust','Feather Slash','Lagoon King'],                  ['🦢','⚔️','🌊','🌀','💎'], ['#64748b','#38bdf8','#22c55e','#0ea5e9','#facc15']);
+    mk('crane',        'Crowned Crane',     '🦢', 'Golden-Crest Sky Dancer','#475569', '#f8fafc', '#facc15', 116, 1.26, 1.16, { isBird: true }, ['Crane Kick','Golden Swoop','Royal Call','Sky Ballet','Crown Radiance'],                   ['👑','🪽','✨','🌀','☀️'], ['#facc15','#38bdf8','#f59e0b','#a855f7','#fde047']);
+    mk('hornbill',     'Great Hornbill',    '🦜', 'Helmet-Beak Sky Crusher','#18181b', '#facc15', '#f97316', 128, 1.20, 1.20, { isBird: true }, ['Casque Bash','Jungle Ram','Booming Call','Canopy Whirl','Titan Bill'],                    ['🦜','💥','🔊','🌀','🔥'], ['#facc15','#f97316','#ef4444','#eab308','#fde047']);
+    mk('pterodactyl',  'Sky Pterodactyl',   '🦖', 'Prehistoric Sky Tyrant', '#7c3aed', '#ddd6fe', '#4c1d95', 148, 1.30, 1.28, { isBird: true }, ['Beak Skewer','Jurassic Swoop','Prehistoric Cry','Wing Storm','Sky Dino'],                 ['🦖','🪽','⚡','🌀','🔥'], ['#8b5cf6','#a855f7','#ec4899','#7c3aed','#facc15']);
+    mk('frostdragon',  'Glacier Frost Dragon','🐉','Ice-Breathing Sky King','#38bdf8', '#e0f2fe', '#0284c7', 168, 1.26, 1.34, { isBird: true }, ['Frost Claw','Ice-Breath Dive','Blizzard Nova','Crystal Vortex','Glacier Lord'],           ['🐉','❄️','💎','🌀','👑'], ['#38bdf8','#22d3ee','#818cf8','#0ea5e9','#facc15']);
+    mk('thunderroc',   'Thunder Roc',       '🦅', 'Mythic Storm Colossus',  '#1e3a8a', '#facc15', '#38bdf8', 162, 1.30, 1.32, { isBird: true }, ['Lightning Talon','Storm Dive','Thunderclap','Tempest Cyclone','Sky Titan'],               ['⚡','🌩️','💥','🌀','👑'], ['#facc15','#38bdf8','#6366f1','#eab308','#fde047']);
+
+    // E) 15 DEEP OCEAN & ATLANTEAN AQUATICS (isAquatic: true!)
+    mk('tigershark',   'Tiger Shark',       '🦈', 'Striped Ocean Crusher',  '#475569', '#f1f5f9', '#1e293b', 175, 1.24, 1.32, { isAquatic: true, isOceanOnly: true }, ['Striped Jaws','Reef Torpedo','Chomp Quake','Frenzy Spin','Ocean Terror'],      ['🦈','🦷','🌊','🌀','🔥'], ['#64748b','#f97316','#38bdf8','#ef4444','#facc15']);
+    mk('whaleshark',   'Whale Shark',       '🐋', 'Star-Spotted Sea Giant', '#1e40af', '#bae6fd', '#1e3a8a', 225, 1.12, 1.26, { isAquatic: true, isOceanOnly: true }, ['Star Tail','Ocean Vacuum','Deep Hum','Galaxy Swirl','Abyssal Giant'],          ['🐋','✨','🌊','🌀','👑'], ['#2563eb','#38bdf8','#818cf8','#0ea5e9','#facc15']);
+    mk('megalodon',    'Ancient Megalodon', '🦈', 'Colossal Prehistoric Shark','#334155','#e2e8f0','#0f172a', 240, 1.20, 1.44, { isAquatic: true, isOceanOnly: true }, ['Mega Jaws','Abyssal Breach','Tsunami Roar','Maelstrom Bite','Apex Meg'],       ['🦈','💥','🌊','🌀','👑'], ['#ef4444','#38bdf8','#f97316','#0284c7','#facc15']);
+    mk('beluga',       'Arctic Beluga',     '🐳', 'Sonar Snow-White Whale', '#f8fafc', '#ffffff', '#bae6fd', 165, 1.20, 1.18, { isAquatic: true, isOceanOnly: true }, ['Melon Bump','Ice Surge','Sonar Pulse','Frost Barrel','Arctic Canary'],         ['🐳','🔊','❄️','🌀','✨'], ['#e0f2fe','#38bdf8','#bae6fd','#60a5fa','#facc15']);
+    mk('electriceel',  'Volt Electric Eel', '⚡', 'High-Voltage Reef Zap',  '#1e293b', '#facc15', '#38bdf8', 118, 1.30, 1.28, { isAquatic: true, isOceanOnly: true }, ['Shock Whip','Bolt Dash','EMP Discharge','Tesla Coil','1000-Volt Surge'],       ['⚡','💥','🌊','🌀','🔥'], ['#facc15','#38bdf8','#eab308','#22d3ee','#fde047']);
+    mk('barracuda',    'Razor Barracuda',   '🐟', 'Silver Reef Interceptor','#94a3b8', '#f8fafc', '#334155', 112, 1.38, 1.24, { isAquatic: true, isOceanOnly: true }, ['Silver Fang','Torpedo Dart','Flash Burst','Chrome Spin','Mach Fish'],          ['🐟','🚀','⚡','🌀','✨'], ['#94a3b8','#38bdf8','#e2e8f0','#0ea5e9','#facc15']);
+    mk('sailfish',     'Jet Sailfish',      '🐟', 'Fastest Ocean Sprinter', '#0369a1', '#bae6fd', '#facc15', 122, 1.40, 1.24, { isAquatic: true, isOceanOnly: true }, ['Sail Spear','Supersonic Swim','Riptide Slice','Ocean Drill','Poseidon Jet'],   ['🐟','🚀','🌊','🌀','👑'], ['#0284c7','#38bdf8','#facc15','#22d3ee','#fde047']);
+    mk('clownfish',    'Anemone Clownfish', '🐠', 'Coral Reef Speedster',   '#f97316', '#ffffff', '#18181b',  96, 1.30, 1.10, { isAquatic: true, isOceanOnly: true }, ['Coral Fin','Anemone Dash','Bubble Ring','Reef Twirl','Nemo Turbo'],            ['🐠','🫧','✨','🌀','⚡'], ['#f97316','#ffffff','#38bdf8','#fb923c','#facc15']);
+    mk('pufferfish',   'Spiky Pufferfish',  '🐡', 'Inflatable Spike Ball',  '#eab308', '#fef9c3', '#a16207', 138, 1.14, 1.24, { isAquatic: true, isOceanOnly: true, canRoll: true }, ['Spine Puff','Spiky Sea Ball','Puff Nova','Needle Spin','Mega Inflate'], ['🐡','🌀','💥','☠️','⚡'], ['#facc15','#f97316','#38bdf8','#eab308','#ef4444']);
+    mk('anglerfish',   'Abyssal Anglerfish','🐟', 'Glowing Deep-Sea Hunter','#312e81', '#22d3ee', '#1e1b4b', 142, 1.16, 1.30, { isAquatic: true, isOceanOnly: true }, ['Lantern Chomp','Abyss Lunge','Biolume Flash','Trench Spin','Deep Terror'],     ['💡','🦷','🌊','🌀','🔥'], ['#22d3ee','#818cf8','#a855f7','#06b6d4','#facc15']);
+    mk('kingcrab',     'Armored King Crab', '🦀', 'Titan Pincer Fortress',  '#dc2626', '#fecaca', '#7f1d1d', 162, 1.12, 1.28, { isAquatic: true }, ['Crusher Claw','Sideways Scuttle','Shell Shock','Pincer Cyclone','Crustacean King'],        ['🦀','⚔️','💥','🌀','👑'], ['#dc2626','#ef4444','#f97316','#38bdf8','#facc15']);
+    mk('lobster',      'Royal Reef Lobster','🦞', 'Claw-Snapping Sea Knight','#b91c1c','#fca5a5', '#7f1d1d', 144, 1.16, 1.24, { isAquatic: true, isOceanOnly: true }, ['Sonic Snap','Tail Jet','Bubble Shock','Shell Spin','Reef Knight'],             ['🦞','💥','🫧','🌀','👑'], ['#ef4444','#f97316','#38bdf8','#dc2626','#facc15']);
+    mk('manatee',      'Gentle Manatee',    '🦭', 'Atlantean Sea Cow Tank', '#64748b', '#cbd5e1', '#475569', 188, 1.08, 1.14, { isAquatic: true, isOceanOnly: true }, ['Paddle Bump','Lagoon Glide','Gentle Wave','Seagrass Spin','Ocean Spirit'],     ['🦭','🌊','🌿','🌀','✨'], ['#64748b','#22c55e','#38bdf8','#94a3b8','#facc15']);
+    mk('axolotl',      'Neon Axolotl',      '🦎', 'Regenerating Water Gem', '#f472b6', '#fce7f3', '#db2777', 124, 1.24, 1.16, { isAquatic: true }, ['Frill Splash','Axo Dash','Regen Pulse','Neon Twirl','Crystal Salamander'],                 ['🦎','💖','💦','🌀','✨'], ['#f472b6','#ec4899','#38bdf8','#a855f7','#facc15']);
+    mk('alligator',    'Bayou Alligator',   '🐊', 'Armored Swamp Ambush',   '#166534', '#bbf7d0', '#052e16', 168, 1.12, 1.30, { isAquatic: true }, ['Bayou Clamp','Swamp Torpedo','Marsh Quake','Gator Roll','Apex Reptile'],                   ['🐊','🦷','💥','🌀','🔥'], ['#16a34a','#22c55e','#4ade80','#15803d','#facc15']);
+
+    // F) 15 COLOSSAL LAND TITANS, DINOSAURS & WILD LEGENDS
+    mk('triceratops',  'Horned Triceratops','🦕', '3-Horn Dino Juggernaut', '#0d9488', '#ccfbf1', '#115e59', 220, 1.08, 1.36, {}, ['Triple Gore','Dino Stampede','Shield Quake','Horn Cyclone','Cretaceous King'],                   ['🦕','⚔️','💥','🌀','👑'], ['#14b8a6','#f59e0b','#ef4444','#0d9488','#facc15']);
+    mk('stegosaurus',  'Spike Stegosaurus', '🦕', 'Tail-Spike Plate Titan', '#65a30d', '#ecfccb', '#f59e0b', 208, 1.06, 1.34, {}, ['Thagomizer','Plate Charge','Jurassic Quake','Spike Tail Spin','Armor Dino'],                     ['🦕','💥','⚡','🌀','🔥'], ['#84cc16','#f59e0b','#22c55e','#eab308','#facc15']);
+    mk('spinosaurus',  'Sail Spinosaurus',  '🦖', 'Amphibious River Dino',  '#0f766e', '#fde047', '#dc2626', 225, 1.14, 1.40, { isAquatic: true }, ['River Jaws','Sail Torpedo','Tsunami Roar','Titan Roll','Apex Spino'],                      ['🦖','🌊','💥','🌀','👑'], ['#0d9488','#ef4444','#38bdf8','#f59e0b','#facc15']);
+    mk('ankylosaurus', 'Mace Ankylosaurus', '🦕', 'Club-Tail Rolling Tank', '#78716c', '#e7e5e4', '#d97706', 235, 1.04, 1.36, { canRoll: true }, ['Tail Club','Armored Meteor Roll','Shell Quake','Mace Tornado','Living Tank'],                ['🛡️','🌀','💥','⚔️','👑'], ['#a8a29e','#f59e0b','#ef4444','#d97706','#facc15']);
+    mk('mammoth',      'Woolly Mammoth',    '🦣', 'Ice-Age Tusk Colossus',  '#78350f', '#d6c1b0', '#451a03', 240, 1.04, 1.38, {}, ['Ivory Sweep','Glacier Stampede','Ice-Age Quake','Tusk Tempest','Mammoth King'],                  ['🦣','❄️','💥','🌀','👑'], ['#92400e','#38bdf8','#f59e0b','#78350f','#facc15']);
+    mk('grizzlybear',  'Timber Grizzly',    '🐻', 'Forest Powerhouse Titan','#78350f', '#d6b38c', '#451a03', 195, 1.08, 1.32, {}, ['Timber Maul','Grizzly Charge','Forest Quake','Bear Cyclone','Apex Grizzly'],                     ['🐻','💥','🌿','🌀','🔥'], ['#92400e','#f97316','#ef4444','#b45309','#facc15']);
+    mk('bison',        'Prairie Bison',     '🦬', 'Shaggy Stampede Tank',   '#573619', '#a88b73', '#291a0d', 200, 1.12, 1.30, {}, ['Horn Ram','Prairie Stampede','Thunder Hoof','Dust Cyclone','Plains King'],                       ['🦬','💨','💥','🌀','👑'], ['#78350f','#f59e0b','#ef4444','#d97706','#facc15']);
+    mk('yak',          'Himalayan Yak',     '🐃', 'High-Peak Frost Tank',   '#27272a', '#71717a', '#09090b', 188, 1.10, 1.26, {}, ['Frost Horn','Summit Charge','Avalanche Stomp','Wool Whirl','Peak Monarch'],                      ['🐃','❄️','💥','🌀','👑'], ['#52525b','#38bdf8','#7dd3fc','#f59e0b','#facc15']);
+    mk('reindeer',     'Arctic Reindeer',   '🦌', 'Aurora Antler Sprinter', '#85583a', '#f5f0e6', '#4a301e', 148, 1.28, 1.20, { canPounce: true, pounceMax: 34 }, ['Antler Dash','Sleigh Leap','Aurora Ring','Snow Gallop','North Legend'],        ['🦌','❄️','✨','🌀','👑'], ['#a16207','#38bdf8','#2dd4bf','#facc15','#ef4444']);
+    mk('muskox',       'Tundra Musk Ox',    '🐃', 'Frozen Shield Charger',  '#3f2e21', '#a68265', '#1c1917', 194, 1.08, 1.28, {}, ['Shield Bash','Tundra Ram','Permafrost Quake','Oxen Ring','Ice Fortress'],                        ['🐃','🛡️','❄️','🌀','🔥'], ['#78350f','#38bdf8','#60a5fa','#a16207','#facc15']);
+    mk('komodo',       'Komodo Dragon',     '🦎', 'Venomous Island Titan',  '#57534e', '#a8a29e', '#292524', 166, 1.14, 1.32, {}, ['Venom Bite','Tail Whip Lunge','Toxic Hiss','Dragon Thrash','Island Apex'],                       ['🦎','☠️','💥','🌀','🔥'], ['#65a30d','#84cc16','#22c55e','#78716c','#facc15']);
+    mk('anteater',     'Giant Anteater',    '🐾', 'Razor-Claw Striker',     '#52525b', '#e4e4e7', '#18181b', 146, 1.16, 1.22, { canBurrow: true }, ['Sabre Claw','Snout Rush','Mound Smash','Plume Tail Spin','Termite Titan'],            ['🐾','🕳️','💥','🌀','⚡'], ['#71717a','#f59e0b','#a8a29e','#52525b','#facc15']);
+    mk('gazelle',      'Turbo Gazelle',     '🦌', 'Supersonic Savanna Leap','#d4a359', '#ffffff', '#78350f', 114, 1.38, 1.14, { canPounce: true, pounceMax: 39 }, ['Horn Flick','Mach Pronk','Savanna Gust','Wind Stride','Golden Flash'],         ['🦌','🚀','💨','🌀','⚡'], ['#f59e0b','#facc15','#fbbf24','#38bdf8','#fde047']);
+    mk('cassowary',    'Armored Cassowary', '🦤', 'Helmeted Jungle Kicker', '#0f172a', '#2563eb', '#dc2626', 144, 1.32, 1.28, {}, ['Dagger Kick','Casque Charge','Booming Drum','Feather Fury','Dino Bird'],                         ['🦤','⚡','💥','🌀','🔥'], ['#2563eb','#ef4444','#0ea5e9','#f97316','#facc15']);
+    mk('skunk',        'Shadow Skunk',      '🦨', 'Stink-Cloud Burrower',   '#18181b', '#ffffff', '#09090b', 112, 1.20, 1.18, { canBurrow: true, canRoll: true }, ['Stripe Swipe','Spray Dash','Mega Stink Bomb','Tail Fog','Bio-Hazard'],        ['🦨','💨','☠️','🌀','⚡'], ['#22c55e','#a855f7','#84cc16','#facc15','#34d399']);
+  })();
+
+  // Tag existing Penguins, Seals, Walruses & Otters with Belly-Slide (`canSlide`), and Hamster, Rabbit, Hedgehog, Armadillo, Porcupine & little burrowers with `canBurrow` & `canRoll`!
+  (function applySpecialMovementTraits() {
+    const SLIDERS = new Set(['penguin', 'seal', 'walrus', 'otter', 'platypus']);
+    const BURROWERS = new Set(['hamster', 'rabbit', 'hedgehog', 'armadillo', 'porcupine', 'meerkat', 'ferret', 'squirrel', 'beaver', 'wolverine', 'raccoon', 'fox']);
+    const ROLLERS = new Set(['hamster', 'rabbit', 'hedgehog', 'armadillo', 'porcupine', 'meerkat', 'ferret', 'squirrel', 'panda', 'koala']);
+    PLAYABLE.forEach(sp => {
+      if (SLIDERS.has(sp.id)) sp.canSlide = true;
+      if (BURROWERS.has(sp.id)) sp.canBurrow = true;
+      if (ROLLERS.has(sp.id)) sp.canRoll = true;
+    });
+  })();
+
   const COAT_TINTS = [
     { name: 'Natural',  body: null,      belly: null },
     { name: 'Golden',   body: '#f59e0b', belly: '#fef3c7' },
@@ -754,9 +909,8 @@ window.HH.ANIMALS = (() => {
       ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(-12, -28 + wag * 0.4, 5, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Bird / Sky Drake / Griffin / Bat Flapping 3D Wings!
-    const isBirdDraw = ['eagle', 'owl', 'toucan', 'falcon', 'phoenix', 'hawk', 'parrot', 'dragon',
-      'raven', 'flamingo', 'peacock', 'pelican', 'albatross', 'condor', 'bat', 'griffin', 'hummingbird', 'swan'].includes(speciesId);
+    // Bird / Sky Drake / Griffin / Bat / Pterodactyl Flapping 3D Wings!
+    const isBirdDraw = !!(sp && sp.isBird);
     if (isBirdDraw) {
       const flap = Math.sin(performance.now() / 85) * 14;
       ctx.fillStyle = speciesId === 'phoenix' ? '#f97316' : speciesId === 'parrot' ? '#2563eb' : speciesId === 'dragon' ? '#10b981' : speciesId === 'peacock' ? '#0d9488' : speciesId === 'griffin' ? '#facc15' : body;
@@ -765,14 +919,14 @@ window.HH.ANIMALS = (() => {
       ctx.beginPath(); ctx.ellipse(16, -4 - flap * 0.5, 16, 8, 0.4 - flap * 0.03, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     }
 
-    // Peacock Fan / Hedgehog & Porcupine Spines behind body!
+    // Peacock Fan / Hedgehog, Porcupine, Echidna, Pufferfish & Stegosaurus Spines behind body!
     if (speciesId === 'peacock') {
       ctx.fillStyle = '#0d9488'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.2;
       for (let i = -3; i <= 3; i++) {
         const a = -Math.PI / 2 + i * 0.34;
         ctx.beginPath(); ctx.ellipse(Math.cos(a) * 20, -2 + Math.sin(a) * 20, 6, 12, a + Math.PI / 2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       }
-    } else if (speciesId === 'hedgehog' || speciesId === 'porcupine') {
+    } else if (['hedgehog', 'porcupine', 'echidna', 'pufferfish', 'stegosaurus', 'ankylosaurus'].includes(speciesId)) {
       ctx.fillStyle = earCol; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2;
       for (let i = 0; i < 9; i++) {
         const a = Math.PI + (i / 8) * Math.PI;
@@ -784,26 +938,26 @@ window.HH.ANIMALS = (() => {
       }
     }
 
-    // Lion Fluffy Mane behind body!
-    if (speciesId === 'lion' || speciesId === 'griffin') {
-      ctx.fillStyle = '#92400e'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.6;
+    // Lion / White Lion / Liger / Griffin Fluffy Mane behind body!
+    if (['lion', 'whitelion', 'liger', 'griffin'].includes(speciesId)) {
+      ctx.fillStyle = speciesId === 'whitelion' ? '#e7e5e4' : '#92400e'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.6;
       for (let i = 0; i < 10; i++) {
         const a = (i / 10) * Math.PI * 2;
         ctx.beginPath(); ctx.arc(Math.cos(a) * 19, Math.sin(a) * 18, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       }
     }
 
-    // Elephant Giant Flapping Ears behind body!
-    if (speciesId === 'elephant') {
+    // Elephant / Mammoth Giant Flapping Ears behind body!
+    if (speciesId === 'elephant' || speciesId === 'mammoth') {
       ctx.fillStyle = earCol; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.6;
       ctx.beginPath(); ctx.ellipse(-20, -2, 13, 17, 0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.ellipse(18, -2, 11, 15, -0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     }
 
-    // Aquatic Tails / Tentacles / Dorsal Fins / Manta Wings for Picker Portraits!
-    if (['dolphin', 'shark', 'orca', 'bluewhale', 'hammerhead', 'narwhal', 'swordfish'].includes(speciesId)) {
+    // Aquatic Tails / Tentacles / Dorsal Fins / Manta Wings / Armored Shells for Picker Portraits!
+    if (['dolphin', 'shark', 'orca', 'bluewhale', 'hammerhead', 'narwhal', 'swordfish', 'tigershark', 'whaleshark', 'megalodon', 'beluga', 'barracuda', 'sailfish', 'spinosaurus'].includes(speciesId)) {
       ctx.fillStyle = earCol; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.4;
-      ctx.beginPath(); ctx.moveTo(-4, -14); ctx.lineTo(-10, speciesId === 'orca' || speciesId === 'bluewhale' ? -36 : -32); ctx.lineTo(8, -16); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-4, -14); ctx.lineTo(-10, speciesId === 'orca' || speciesId === 'bluewhale' || speciesId === 'megalodon' || speciesId === 'spinosaurus' ? -36 : -32); ctx.lineTo(8, -16); ctx.closePath(); ctx.fill(); ctx.stroke();
     } else if (speciesId === 'mantaray') {
       ctx.fillStyle = body; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.4;
       ctx.beginPath(); ctx.moveTo(-28, 2); ctx.lineTo(0, -14); ctx.lineTo(28, 2); ctx.lineTo(0, 16); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -812,9 +966,14 @@ window.HH.ANIMALS = (() => {
       for (let t = -2; t <= 2; t++) {
         ctx.beginPath(); ctx.ellipse(t * 7, 19 + Math.abs(t) * 1.5, 4, 8, t * 0.22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       }
-    } else if (speciesId === 'turtle' || speciesId === 'armadillo') {
-      ctx.fillStyle = speciesId === 'armadillo' ? '#78716c' : '#166534'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.5;
+    } else if (['turtle', 'armadillo', 'pangolin'].includes(speciesId)) {
+      ctx.fillStyle = speciesId === 'armadillo' ? '#78716c' : speciesId === 'pangolin' ? '#92400e' : '#166534'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.ellipse(-2, -10, 17, 11, 0, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (speciesId === 'axolotl') {
+      ctx.strokeStyle = '#db2777'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+      [-1, 1].forEach(sd => {
+        ctx.beginPath(); ctx.moveTo(sd * 16, -8); ctx.lineTo(sd * 27, -14); ctx.moveTo(sd * 16, -2); ctx.lineTo(sd * 28, -2); ctx.moveTo(sd * 16, 4); ctx.lineTo(sd * 26, 9); ctx.stroke();
+      });
     }
 
     // 3D Bouncy Paws
@@ -824,8 +983,10 @@ window.HH.ANIMALS = (() => {
     ctx.beginPath(); ctx.ellipse(10 - step, 19, 8.5, 5.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
     // 3D Cel-Shaded Volumetric Body
-    const rx = ['croc', 'viper', 'trex', 'chameleon'].includes(speciesId) ? 26 : ['bear', 'elephant', 'rhino', 'hippo', 'gorilla', 'panda', 'buffalo', 'bluewhale', 'walrus', 'moose', 'camel'].includes(speciesId) ? 24 : 21;
-    const ry = ['croc', 'viper', 'chameleon'].includes(speciesId) ? 17 : ['bear', 'elephant', 'rhino', 'hippo', 'gorilla', 'panda', 'buffalo', 'bluewhale', 'walrus', 'trex'].includes(speciesId) ? 23 : 20;
+    const rx = ['croc', 'alligator', 'viper', 'trex', 'spinosaurus', 'velociraptor', 'komodo', 'chameleon'].includes(speciesId) ? 26
+      : ['bear', 'grizzlybear', 'elephant', 'mammoth', 'rhino', 'hippo', 'gorilla', 'panda', 'buffalo', 'bison', 'yak', 'muskox', 'bluewhale', 'whaleshark', 'megalodon', 'walrus', 'elephantseal', 'moose', 'camel', 'triceratops', 'stegosaurus', 'ankylosaurus'].includes(speciesId) ? 24 : 21;
+    const ry = ['croc', 'alligator', 'viper', 'chameleon', 'komodo'].includes(speciesId) ? 17
+      : ['bear', 'grizzlybear', 'elephant', 'mammoth', 'rhino', 'hippo', 'gorilla', 'panda', 'buffalo', 'bison', 'yak', 'muskox', 'bluewhale', 'whaleshark', 'megalodon', 'walrus', 'elephantseal', 'trex', 'triceratops'].includes(speciesId) ? 23 : 20;
     ctx.fillStyle = body; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 3.2;
     ctx.beginPath(); ctx.ellipse(0, 2, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
     ctx.save(); ctx.clip();
@@ -841,13 +1002,13 @@ window.HH.ANIMALS = (() => {
     ctx.beginPath(); ctx.ellipse(2, 7, 13, 11, 0, 0, Math.PI * 2); ctx.fill();
 
     // Species Markings (Spots, Stripes, Panda Eye Patches, Orca Eye Patch, Giraffe Patches!)
-    if (['jaguar', 'cheetah', 'snowleopard', 'giraffe', 'hyena'].includes(speciesId)) {
-      ctx.fillStyle = speciesId === 'snowleopard' ? '#475569' : '#713f12';
+    if (['jaguar', 'cheetah', 'snowleopard', 'giraffe', 'hyena', 'ocelot', 'serval', 'cloudleopard', 'leopardseal', 'whaleshark', 'wilddog'].includes(speciesId)) {
+      ctx.fillStyle = speciesId === 'whaleshark' ? '#e0f2fe' : speciesId === 'snowleopard' || speciesId === 'cloudleopard' ? '#475569' : '#713f12';
       for (const [sx, sy] of [[-11, -4], [-8, 8], [12, -5], [-2, -13]]) {
         ctx.beginPath(); ctx.arc(sx, sy, speciesId === 'giraffe' ? 4.2 : 3.2, 0, Math.PI * 2); ctx.fill();
       }
-    } else if (['tiger', 'zebra', 'lemur'].includes(speciesId)) {
-      ctx.strokeStyle = '#18181b'; ctx.lineWidth = 3;
+    } else if (['tiger', 'whitetiger', 'liger', 'zebra', 'lemur', 'chipmunk', 'clownfish', 'tigershark', 'skunk', 'honeybadger'].includes(speciesId)) {
+      ctx.strokeStyle = speciesId === 'clownfish' || speciesId === 'skunk' || speciesId === 'honeybadger' ? '#ffffff' : '#18181b'; ctx.lineWidth = 3;
       for (const sx of [-13, -7, 13]) {
         ctx.beginPath(); ctx.moveTo(sx, -12); ctx.lineTo(sx - 2, 10); ctx.stroke();
       }
@@ -857,7 +1018,7 @@ window.HH.ANIMALS = (() => {
     } else if (speciesId === 'orca') {
       ctx.fillStyle = '#ffffff';
       ctx.beginPath(); ctx.ellipse(-10, -6, 6, 3.4, -0.25, 0, Math.PI * 2); ctx.fill();
-    } else if (speciesId === 'raccoon' || speciesId === 'ferret' || speciesId === 'meerkat') {
+    } else if (['raccoon', 'ferret', 'meerkat'].includes(speciesId)) {
       ctx.fillStyle = '#18181b';
       window.HH.GFX.roundRect(ctx, -13, -11, 28, 10, 5); ctx.fill();
     } else if (speciesId === 'redpanda') {
@@ -867,27 +1028,30 @@ window.HH.ANIMALS = (() => {
 
     // Species Ears / Antlers / Horns / Crests!
     ctx.fillStyle = earCol; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.8;
-    if (speciesId === 'stag' || speciesId === 'moose') {
+    if (['stag', 'moose', 'reindeer'].includes(speciesId)) {
       ctx.strokeStyle = '#451a03'; ctx.lineWidth = speciesId === 'moose' ? 4.2 : 3.2; ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(-7, -15); ctx.lineTo(-17, -32); ctx.moveTo(-11, -23); ctx.lineTo(-5, -28);
       ctx.moveTo(7, -15); ctx.lineTo(17, -32); ctx.moveTo(11, -23); ctx.lineTo(5, -28);
       ctx.stroke();
-    } else if (speciesId === 'buffalo') {
+    } else if (['buffalo', 'bison', 'yak', 'muskox', 'triceratops', 'gazelle'].includes(speciesId)) {
       ctx.strokeStyle = '#e7e5e4'; ctx.lineWidth = 4.5; ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(-12, -14); ctx.quadraticCurveTo(-24, -18, -18, -30);
       ctx.moveTo(12, -14); ctx.quadraticCurveTo(24, -18, 18, -30);
       ctx.stroke();
+      if (speciesId === 'triceratops') {
+        ctx.beginPath(); ctx.moveTo(0, -14); ctx.lineTo(0, -29); ctx.stroke();
+      }
     } else if (speciesId === 'giraffe') {
       ctx.strokeStyle = '#78350f'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(-6, -15); ctx.lineTo(-9, -29); ctx.moveTo(6, -15); ctx.lineTo(9, -29); ctx.stroke();
       ctx.fillStyle = '#78350f'; ctx.beginPath(); ctx.arc(-9, -29, 3.2, 0, Math.PI * 2); ctx.arc(9, -29, 3.2, 0, Math.PI * 2); ctx.fill();
-    } else if (speciesId === 'dragon' || speciesId === 'bat') {
+    } else if (['dragon', 'frostdragon', 'bat', 'pterodactyl'].includes(speciesId)) {
       ctx.fillStyle = speciesId === 'bat' ? earCol : '#facc15'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.2;
       ctx.beginPath(); ctx.moveTo(-12, -14); ctx.lineTo(-19, -31); ctx.lineTo(-4, -16); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(12, -14); ctx.lineTo(19, -31); ctx.lineTo(4, -16); ctx.closePath(); ctx.fill(); ctx.stroke();
-    } else if (speciesId === 'phoenix' || speciesId === 'chameleon') {
+    } else if (['phoenix', 'chameleon', 'cockatoo', 'crane', 'cassowary', 'rockhopper'].includes(speciesId)) {
       ctx.fillStyle = speciesId === 'chameleon' ? '#047857' : '#facc15'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(-6, -15); ctx.lineTo(0, -30); ctx.lineTo(6, -15); ctx.closePath(); ctx.fill(); ctx.stroke();
     } else if (speciesId === 'owl') {
@@ -897,49 +1061,54 @@ window.HH.ANIMALS = (() => {
     } else if (speciesId === 'dog') {
       ctx.beginPath(); ctx.ellipse(-17, -4, 7, 13, 0.25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.ellipse(15, -4, 6, 12, -0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    } else if (['cat', 'fox', 'wolf', 'jaguar', 'raccoon', 'redpanda', 'tiger', 'cheetah', 'snowleopard', 'zebra',
-        'panther', 'cougar', 'lynx', 'hyena', 'coyote', 'jackal', 'bobcat', 'caracal', 'squirrel', 'llama'].includes(speciesId)) {
-      const h = (speciesId === 'fox' || speciesId === 'caracal' || speciesId === 'lynx') ? 17 : 13;
+    } else if (['cat', 'fox', 'arcticfox', 'fennec', 'wolf', 'direwolf', 'manedwolf', 'dingo', 'wilddog', 'jaguar', 'raccoon', 'redpanda', 'tiger', 'whitetiger', 'cheetah', 'snowleopard', 'zebra',
+        'panther', 'cougar', 'lynx', 'hyena', 'coyote', 'jackal', 'bobcat', 'caracal', 'ocelot', 'serval', 'cloudleopard', 'sabertooth', 'squirrel', 'redsquirrel', 'flyingsquirrel', 'llama', 'tasdevil'].includes(speciesId)) {
+      const h = ['fox', 'fennec', 'caracal', 'lynx', 'serval'].includes(speciesId) ? 18 : 13;
       ctx.beginPath(); ctx.moveTo(-15, -12); ctx.lineTo(-17, -15 - h); ctx.lineTo(-4, -16); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(4, -16); ctx.lineTo(17, -15 - h); ctx.lineTo(15, -12); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#fda4af';
       ctx.beginPath(); ctx.moveTo(-13, -14); ctx.lineTo(-14, -12 - h * 0.65); ctx.lineTo(-7, -15); ctx.closePath(); ctx.fill();
       ctx.beginPath(); ctx.moveTo(7, -15); ctx.lineTo(14, -12 - h * 0.65); ctx.lineTo(13, -14); ctx.closePath(); ctx.fill();
-    } else if (speciesId === 'bunny' || speciesId === 'rabbit' || speciesId === 'kangaroo') {
+    } else if (['bunny', 'rabbit', 'dwarfrabbit', 'arctichare', 'jackrabbit', 'jerboa', 'kangaroo'].includes(speciesId)) {
       ctx.fillStyle = body;
       ctx.beginPath(); ctx.ellipse(-7, -26, 5, 13, -0.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.ellipse(7, -26, 5, 13, 0.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    } else if (['hamster', 'otter', 'bear', 'boar', 'lion', 'panda', 'gorilla', 'hippo', 'rhino',
-        'lemur', 'monkey', 'chimpanzee', 'ferret', 'meerkat', 'wolverine', 'koala', 'sloth', 'beaver', 'camel', 'seal', 'walrus'].includes(speciesId)) {
-      const er = ['bear', 'panda', 'gorilla', 'koala'].includes(speciesId) ? 8.5 : 6.5;
+    } else if (['hamster', 'goldenhamster', 'robohamster', 'guineapig', 'chinchilla', 'gerbil', 'gopher', 'chipmunk', 'prairiedog', 'groundhog', 'marmot', 'pika', 'quokka', 'wombat', 'capybara', 'mole', 'skunk', 'honeybadger', 'mongoose', 'anteater',
+        'otter', 'seaotter', 'bear', 'grizzlybear', 'boar', 'lion', 'whitelion', 'liger', 'panda', 'gorilla', 'hippo', 'rhino',
+        'lemur', 'monkey', 'chimpanzee', 'mandrill', 'baboon', 'gibbon', 'orangutan', 'ferret', 'meerkat', 'wolverine', 'koala', 'sloth', 'beaver', 'camel', 'seal', 'harpseal', 'leopardseal', 'elephantseal', 'weddellseal', 'furseal', 'sealion', 'walrus'].includes(speciesId)) {
+      const er = ['bear', 'grizzlybear', 'panda', 'gorilla', 'koala', 'chinchilla'].includes(speciesId) ? 8.5 : 6.5;
       ctx.beginPath(); ctx.arc(-14, -14, er, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.arc(14, -14, er, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#fda4af';
       ctx.beginPath(); ctx.arc(-14, -14, er * 0.5, 0, Math.PI * 2); ctx.arc(14, -14, er * 0.5, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Special Front Features (Elephant Trunk, Rhino Horn, Narwhal/Swordfish Spear, Hammerhead, Walrus/Boar Tusks!)
-    if (speciesId === 'elephant') {
+    // Special Front Features (Elephant/Mammoth Trunk, Rhino Horn, Narwhal/Swordfish/Sailfish Spear, Walrus/Sabertooth Tusks, Anglerfish Lure, Crab/Lobster Pincers!)
+    if (speciesId === 'elephant' || speciesId === 'mammoth') {
       ctx.strokeStyle = '#18181b'; ctx.lineWidth = 8.5; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(6, 2); ctx.quadraticCurveTo(22, 10, 18, 22); ctx.stroke();
       ctx.strokeStyle = body; ctx.lineWidth = 5;
       ctx.beginPath(); ctx.moveTo(6, 2); ctx.quadraticCurveTo(22, 10, 18, 22); ctx.stroke();
       ctx.fillStyle = '#fefce8'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(12, 4); ctx.lineTo(24, 1); ctx.lineTo(16, 10); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(12, 4); ctx.lineTo(speciesId === 'mammoth' ? 28 : 24, speciesId === 'mammoth' ? -4 : 1); ctx.lineTo(16, 10); ctx.closePath(); ctx.fill(); ctx.stroke();
     } else if (speciesId === 'rhino') {
       ctx.fillStyle = '#e7e5e4'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.2;
       ctx.beginPath(); ctx.moveTo(8, 2); ctx.lineTo(25, -12); ctx.lineTo(18, 6); ctx.closePath(); ctx.fill(); ctx.stroke();
-    } else if (speciesId === 'narwhal' || speciesId === 'swordfish') {
+    } else if (['narwhal', 'swordfish', 'sailfish'].includes(speciesId)) {
       ctx.fillStyle = speciesId === 'narwhal' ? '#fef3c7' : '#bae6fd'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(14, -2); ctx.lineTo(35, -8); ctx.lineTo(14, 4); ctx.closePath(); ctx.fill(); ctx.stroke();
-    } else if (speciesId === 'walrus') {
+    } else if (speciesId === 'walrus' || speciesId === 'sabertooth') {
       ctx.fillStyle = '#fefce8'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(0, 6); ctx.lineTo(-2, 22); ctx.lineTo(4, 10); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(10, 6); ctx.lineTo(12, 22); ctx.lineTo(6, 10); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (speciesId === 'anglerfish') {
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(4, -14); ctx.quadraticCurveTo(18, -28, 24, -12); ctx.stroke();
+      ctx.fillStyle = '#22d3ee'; ctx.beginPath(); ctx.arc(24, -12, 4.8, 0, Math.PI * 2); ctx.fill();
     } else if (speciesId === 'boar' || speciesId === 'hippo') {
       ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(14, 4); ctx.lineTo(24, -4); ctx.lineTo(18, 9); ctx.closePath(); ctx.fill(); ctx.stroke();
-    } else if (speciesId === 'scorpion') {
+    } else if (['scorpion', 'kingcrab', 'lobster'].includes(speciesId)) {
       ctx.fillStyle = body; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.arc(22, -6, 7, 0.4, Math.PI * 1.7); ctx.lineTo(22, -6); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.arc(22, 10, 7, 0.4, Math.PI * 1.7); ctx.lineTo(22, 10); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -957,22 +1126,22 @@ window.HH.ANIMALS = (() => {
     }
 
     // Snout / Beak / Whiskers
-    if (['toucan', 'parrot', 'pelican', 'platypus'].includes(speciesId)) {
+    if (['toucan', 'parrot', 'pelican', 'platypus', 'hornbill', 'puffin'].includes(speciesId)) {
       ctx.fillStyle = '#f97316'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.2;
       ctx.beginPath(); ctx.moveTo(4, -6); ctx.quadraticCurveTo(26, -5, 25, 6); ctx.lineTo(4, 7); ctx.closePath(); ctx.fill(); ctx.stroke();
-    } else if (speciesId === 'penguin' || speciesId === 'ostrich' || (isBirdDraw && speciesId !== 'dragon' && speciesId !== 'bat')) {
+    } else if (['penguin', 'kingpenguin', 'rockhopper', 'adelie', 'gentoo', 'ostrich', 'cassowary'].includes(speciesId) || (isBirdDraw && !['dragon', 'frostdragon', 'bat', 'flyingsquirrel'].includes(speciesId))) {
       ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.2;
       ctx.beginPath(); ctx.moveTo(2, -2); ctx.lineTo(15, 3); ctx.lineTo(2, 8); ctx.closePath(); ctx.fill(); ctx.stroke();
-    } else if (speciesId === 'croc' || speciesId === 'dragon' || speciesId === 'trex') {
+    } else if (['croc', 'alligator', 'dragon', 'frostdragon', 'trex', 'spinosaurus', 'velociraptor', 'megalodon', 'tigershark'].includes(speciesId)) {
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(10, 4, 4, 5); ctx.fillRect(16, 4, 4, 5);
-    } else if (speciesId !== 'elephant') {
-      ctx.fillStyle = ['hamster', 'rabbit', 'bunny'].includes(speciesId) ? '#f472b6' : '#18181b';
+    } else if (speciesId !== 'elephant' && speciesId !== 'mammoth') {
+      ctx.fillStyle = ['hamster', 'goldenhamster', 'robohamster', 'rabbit', 'bunny', 'dwarfrabbit', 'arctichare', 'jackrabbit', 'mole', 'axolotl', 'guineapig', 'chinchilla'].includes(speciesId) ? '#f472b6' : '#18181b';
       ctx.beginPath(); ctx.ellipse(4, 1, 4.2, 3, 0, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(1.5, 4, 3, 0, Math.PI * 0.85); ctx.stroke();
       ctx.beginPath(); ctx.arc(6.5, 4, 3, Math.PI * 0.15, Math.PI); ctx.stroke();
-      if (['cat', 'otter', 'hamster', 'jaguar', 'tiger', 'cheetah', 'snowleopard', 'panther', 'cougar', 'lynx', 'bobcat', 'caracal', 'seal', 'walrus'].includes(speciesId)) {
+      if (['cat', 'otter', 'seaotter', 'hamster', 'goldenhamster', 'robohamster', 'jaguar', 'tiger', 'whitetiger', 'cheetah', 'snowleopard', 'panther', 'cougar', 'lynx', 'bobcat', 'caracal', 'ocelot', 'serval', 'cloudleopard', 'seal', 'harpseal', 'leopardseal', 'elephantseal', 'weddellseal', 'furseal', 'sealion', 'walrus'].includes(speciesId)) {
         ctx.strokeStyle = 'rgba(24,24,27,0.6)'; ctx.lineWidth = 1.4;
         ctx.beginPath();
         ctx.moveTo(-10, 1); ctx.lineTo(-19, -1); ctx.moveTo(-10, 4); ctx.lineTo(-19, 5);

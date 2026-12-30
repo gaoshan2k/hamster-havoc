@@ -483,33 +483,78 @@ window.HH.WORLD3D_GEO = (() => {
     const updraftRings = [];
     const skyWaterfalls = [];
 
-    // Fast O(1) Spatial Hash Grid for 7,000+ Solid Colliders across 5400×4000m!
+    // Fast O(1) Spatial Hash Grid for Solid Circle + Exact Box Colliders across 5400×4000m!
     const CELL = 55;
     const grid = new Map();
-    function addCollider(x, z, r) {
+    const skyTrains = [];
+    const boxColliders = [];
+    let atlantisCore = null;
+
+    function addCollider(x, z, r, maxY = 120) {
       const cx = Math.floor(x / CELL), cz = Math.floor(z / CELL);
       const key = cx + ',' + cz;
       let arr = grid.get(key);
       if (!arr) { arr = []; grid.set(key, arr); }
-      arr.push({ x, z, r });
+      arr.push({ box: false, x, z, r, maxY });
+    }
+    function addBoxCollider(x, z, hw, hd, maxY = 120) {
+      const obj = { box: true, x, z, hw, hd, maxY };
+      boxColliders.push(obj);
+      const minCx = Math.floor((x - hw - 4) / CELL), maxCx = Math.floor((x + hw + 4) / CELL);
+      const minCz = Math.floor((z - hd - 4) / CELL), maxCz = Math.floor((z + hd + 4) / CELL);
+      for (let cx = minCx; cx <= maxCx; cx++) {
+        for (let cz = minCz; cz <= maxCz; cz++) {
+          const key = cx + ',' + cz;
+          let arr = grid.get(key);
+          if (!arr) { arr = []; grid.set(key, arr); }
+          arr.push(obj);
+        }
+      }
     }
     function resolveCollisions(ent, radius) {
       ent.x = Math.max(-HALF_W + 28, Math.min(HALF_W - 28, ent.x));
       ent.z = Math.max(-HALF_D + 28, Math.min(HALF_D - 28, ent.z));
-      const cx = Math.floor(ent.x / CELL), cz = Math.floor(ent.z / CELL);
-      for (let ox = -1; ox <= 1; ox++) {
-        for (let oz = -1; oz <= 1; oz++) {
-          const arr = grid.get((cx + ox) + ',' + (cz + oz));
-          if (!arr) continue;
-          for (let i = 0; i < arr.length; i++) {
-            const c = arr[i];
-            const dx = ent.x - c.x, dz = ent.z - c.z;
-            const minD = c.r + radius;
-            const d2 = dx * dx + dz * dz;
-            if (d2 < minD * minD && d2 > 0.0001) {
-              const d = Math.sqrt(d2);
-              ent.x = c.x + (dx / d) * minD;
-              ent.z = c.z + (dz / d) * minD;
+      const entY = typeof ent.y === 'number' ? ent.y : 0;
+      for (let pass = 0; pass < 2; pass++) {
+        const cx = Math.floor(ent.x / CELL), cz = Math.floor(ent.z / CELL);
+        for (let ox = -1; ox <= 1; ox++) {
+          for (let oz = -1; oz <= 1; oz++) {
+            const arr = grid.get((cx + ox) + ',' + (cz + oz));
+            if (!arr) continue;
+            for (let i = 0; i < arr.length; i++) {
+              const c = arr[i];
+              if (entY > c.maxY) continue; // High-flying birds soar safely over rooftops!
+              if (c.box) {
+                const minX = c.x - c.hw, maxX = c.x + c.hw;
+                const minZ = c.z - c.hd, maxZ = c.z + c.hd;
+                const qx = Math.max(minX, Math.min(maxX, ent.x));
+                const qz = Math.max(minZ, Math.min(maxZ, ent.z));
+                const dx = ent.x - qx, dz = ent.z - qz;
+                const d2 = dx * dx + dz * dz;
+                if (d2 === 0) {
+                  // Inside box — push cleanly out nearest face!
+                  const penL = (ent.x - minX), penR = (maxX - ent.x);
+                  const penT = (ent.z - minZ), penB = (maxZ - ent.z);
+                  const m = Math.min(penL, penR, penT, penB);
+                  if (m === penL) ent.x = minX - radius;
+                  else if (m === penR) ent.x = maxX + radius;
+                  else if (m === penT) ent.z = minZ - radius;
+                  else ent.z = maxZ + radius;
+                } else if (d2 < radius * radius) {
+                  const d = Math.sqrt(d2);
+                  ent.x = qx + (dx / d) * radius;
+                  ent.z = qz + (dz / d) * radius;
+                }
+              } else {
+                const dx = ent.x - c.x, dz = ent.z - c.z;
+                const minD = c.r + radius;
+                const d2 = dx * dx + dz * dz;
+                if (d2 < minD * minD && d2 > 0.0001) {
+                  const d = Math.sqrt(d2);
+                  ent.x = c.x + (dx / d) * minD;
+                  ent.z = c.z + (dz / d) * minD;
+                }
+              }
             }
           }
         }
@@ -727,7 +772,9 @@ window.HH.WORLD3D_GEO = (() => {
         .forEach(([wx, wy, wz, ry]) => {
           const win = new THREE.Mesh(winGeo, matWindow); win.position.set(wx, wy, wz); win.rotation.y = ry; grp.add(win);
         });
-      scene.add(grp); addCollider(x, z, Math.max(w, d) * 0.54 * scale);
+      scene.add(grp);
+      const rot90 = Math.abs(Math.sin(rotY)) > 0.7;
+      addBoxCollider(x, z, ((rot90 ? d : w) * 0.5 + 0.35) * scale, ((rot90 ? w : d) * 0.5 + 0.35) * scale, h + wallH + 3.5);
     }
 
     // Modern Glass & Steel Downtown Skyscraper (22m–56m tall!) with mullions, canopy, HVAC & optional Helipad!
@@ -780,7 +827,7 @@ window.HH.WORLD3D_GEO = (() => {
         bSign.position.set(0, 4.2 + hTower + 1.8, d * 0.36 + 0.25); grp.add(bSign);
       }
       scene.add(grp);
-      addCollider(x, z, Math.max(w, d) * 0.56);
+      addBoxCollider(x, z, w * 0.5 + 0.65, d * 0.5 + 0.65, baseY + hTower + stepH + 4.5);
     }
 
     // Realistic Multi-Story Brick & Stone Storefront Building with Showcase Window, Double Doors & Cornice!
@@ -791,13 +838,21 @@ window.HH.WORLD3D_GEO = (() => {
       kick.position.y = 0.38; kick.receiveShadow = true; grp.add(kick);
       const body = new THREE.Mesh(new THREE.BoxGeometry(w, hBlock, d), matBrick);
       body.position.y = hBlock / 2; body.castShadow = true; body.receiveShadow = true; grp.add(body);
-      // Decorative stone roof cornice & rooftop parapet + AC unit
+      // Decorative stone roof cornice & rooftop parapet + AC unit + classic wooden rooftop water tower on taller blocks!
       const ledge = new THREE.Mesh(new THREE.BoxGeometry(w + 0.75, 0.7, d + 0.75), matStone);
       ledge.position.y = hBlock + 0.3; ledge.castShadow = true; grp.add(ledge);
       const parapet = new THREE.Mesh(new THREE.BoxGeometry(w + 0.3, 0.65, d + 0.3), matDarkMetal);
       parapet.position.y = hBlock + 0.9; grp.add(parapet);
       const acBox = new THREE.Mesh(new THREE.BoxGeometry(2.1, 1.1, 1.8), matStone);
       acBox.position.set(w * 0.22, hBlock + 1.1, -d * 0.16); grp.add(acBox);
+      if (hBlock >= 13.5) {
+        const wtLegs = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.35, 1.8, 6), matDarkMetal);
+        wtLegs.position.set(-w * 0.24, hBlock + 1.5, -d * 0.15); grp.add(wtLegs);
+        const wtTank = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.35, 2.3, 10), matPlanks);
+        wtTank.position.set(-w * 0.24, hBlock + 3.4, -d * 0.15); grp.add(wtTank);
+        const wtCap = new THREE.Mesh(new THREE.ConeGeometry(1.5, 1.1, 10), matRoofSlate);
+        wtCap.position.set(-w * 0.24, hBlock + 5.05, -d * 0.15); grp.add(wtCap);
+      }
       // Recessed warm lit storefront display windows + framed wooden double entrance door
       const shopFrame = new THREE.Mesh(new THREE.BoxGeometry(w * 0.86, 2.9, 0.25), matDarkMetal);
       shopFrame.position.set(0, 1.65, d / 2 + 0.04); grp.add(shopFrame);
@@ -840,7 +895,8 @@ window.HH.WORLD3D_GEO = (() => {
         });
       }
       scene.add(grp);
-      addCollider(x, z, Math.max(w, d) * 0.54);
+      const rot90 = Math.abs(Math.sin(rotY)) > 0.7;
+      addBoxCollider(x, z, (rot90 ? d : w) * 0.5 + 0.35, (rot90 ? w : d) * 0.5 + 0.35, baseY + hBlock + 2.0);
     }
 
     function buildTrafficLight(x, z, baseY, rotY = 0) {
@@ -1194,7 +1250,113 @@ window.HH.WORLD3D_GEO = (() => {
           clockRoof.rotation.y = Math.PI / 4; clockRoof.position.y = 27.0; ch.add(clockRoof);
           const chSign = makeSignMesh('🏛️ PAWVILLE CITY HALL', '#1e293b', '#facc15', 14.5, 2.2);
           chSign.position.set(0, 11.1, 5.7); ch.add(chSign);
-          scene.add(ch); addCollider(c.x, c.z - 15.5, 11.0);
+          scene.add(ch); addBoxCollider(c.x, c.z - 15.5, 12.2, 6.8, y + 30);
+        }
+
+        // 1b) NEXT-LEVEL METROPOLIS CIVIC LANDMARKS: HOSPITAL, FIRE DEPT, POLICE HQ, GRAND CINEMA, MEGA MALL, SKYBRIDGE & ELEVATED SKYTRAIN!
+        {
+          // Twin-Skyscraper High Glass Pedestrian Skybridge spanning above Main Downtown Plaza!
+          const skyBridge = new THREE.Mesh(
+            new THREE.BoxGeometry(28, 3.4, 4.2),
+            new THREE.MeshStandardMaterial({ color: '#bae6fd', emissive: '#0284c7', emissiveIntensity: 0.25, roughness: 0.15, metalness: 0.45 })
+          );
+          skyBridge.position.set(c.x, y + 26.5, c.z - 72); skyBridge.castShadow = true; scene.add(skyBridge);
+          const sbRoof = new THREE.Mesh(new THREE.BoxGeometry(28.4, 0.5, 4.6), matDarkMetal);
+          sbRoof.position.set(c.x, y + 28.4, c.z - 72); scene.add(sbRoof);
+
+          // 🏥 PAWVILLE GENERAL HOSPITAL (West Midtown Plaza: ox = -90, oz = -14) + Parked White/Red Ambulance!
+          const hosp = new THREE.Group(); hosp.position.set(c.x - 90, y + 0.22, c.z - 14);
+          const hWall = new THREE.Mesh(new THREE.BoxGeometry(22, 18.5, 15), matMarble);
+          hWall.position.y = 9.25; hWall.castShadow = true; hWall.receiveShadow = true; hosp.add(hWall);
+          const hWin = new THREE.Mesh(new THREE.BoxGeometry(19, 12.5, 15.2), matWindow);
+          hWin.position.y = 10.5; hosp.add(hWin);
+          const crossMat = new THREE.MeshBasicMaterial({ color: '#ef4444' });
+          const cV = new THREE.Mesh(new THREE.BoxGeometry(1.4, 4.6, 0.4), crossMat); cV.position.set(0, 14.5, 7.8); hosp.add(cV);
+          const cH = new THREE.Mesh(new THREE.BoxGeometry(4.6, 1.4, 0.4), crossMat); cH.position.set(0, 14.5, 7.8); hosp.add(cH);
+          const hSign = makeSignMesh('🏥 PAWVILLE HOSPITAL', '#ffffff', '#ef4444', 18, 2.4);
+          hSign.position.set(0, 6.2, 7.8); hosp.add(hSign);
+          scene.add(hosp); addBoxCollider(c.x - 90, c.z - 14, 11.4, 7.9, y + 20);
+          placeParkedCar(c.x - 90, c.z - 0.5, Math.PI / 2, '#f8fafc', y, 'suv');
+
+          // 🚒 PAWVILLE FIRE STATION (South-West Civic Block: ox = -152, oz = 14) + Parked Red Fire Truck!
+          const fire = new THREE.Group(); fire.position.set(c.x - 152, y + 0.22, c.z + 14);
+          const fBody = new THREE.Mesh(new THREE.BoxGeometry(18, 11.5, 13), new THREE.MeshStandardMaterial({ color: '#b91c1c', roughness: 0.72 }));
+          fBody.position.y = 5.75; fBody.castShadow = true; fire.add(fBody);
+          [-4.2, 4.2].forEach(gx => {
+            const gd = new THREE.Mesh(new THREE.BoxGeometry(5.2, 4.8, 0.4), matDarkMetal);
+            gd.position.set(gx, 2.4, 6.6); fire.add(gd);
+          });
+          const fSign = makeSignMesh('🚒 PAWVILLE FIRE DEPT', '#7f1d1d', '#facc15', 16, 2.3);
+          fSign.position.set(0, 8.8, 6.7); fire.add(fSign);
+          scene.add(fire); addBoxCollider(c.x - 152, c.z + 14, 9.4, 6.9, y + 13);
+          placeParkedCar(c.x - 147, c.z + 27.5, Math.PI / 2, '#dc2626', y, 'bus');
+
+          // 🚔 PAWVILLE POLICE HQ (North-West Civic Block: ox = -152, oz = -14) + Parked Police Cruiser!
+          const pol = new THREE.Group(); pol.position.set(c.x - 152, y + 0.22, c.z - 14);
+          const pBody = new THREE.Mesh(new THREE.BoxGeometry(18, 14.5, 13), new THREE.MeshStandardMaterial({ color: '#1e3a8a', roughness: 0.65 }));
+          pBody.position.y = 7.25; pBody.castShadow = true; pol.add(pBody);
+          const pTrim = new THREE.Mesh(new THREE.BoxGeometry(18.6, 1.2, 13.6), matMarble);
+          pTrim.position.y = 14.8; pol.add(pTrim);
+          const pSign = makeSignMesh('🚔 POLICE HQ', '#0f172a', '#38bdf8', 14.5, 2.4);
+          pSign.position.set(0, 10.2, 6.7); pol.add(pSign);
+          scene.add(pol); addBoxCollider(c.x - 152, c.z - 14, 9.4, 6.9, y + 16);
+          placeParkedCar(c.x - 152, c.z - 1.5, Math.PI / 2, '#1e293b', y, 'police');
+
+          // 🎬 PAW CINEMA & 🛍️ PAWVILLE MEGA MALL (Dedicated South Boulevard Landmarks: ox = -88 & 0, oz = 146!)
+          const cine = new THREE.Group(); cine.position.set(c.x - 88, y + 0.22, c.z + 146);
+          const cBody = new THREE.Mesh(new THREE.BoxGeometry(21, 14.0, 15), new THREE.MeshStandardMaterial({ color: '#4c1d95', roughness: 0.62 }));
+          cBody.position.y = 7.0; cBody.castShadow = true; cine.add(cBody);
+          const marq = makeSignMesh('🎬 PAW CINEMA · NOW PLAYING', '#1e1b4b', '#facc15', 20, 3.0);
+          marq.position.set(0, 8.8, -7.8); marq.rotation.y = Math.PI; cine.add(marq);
+          const redCarp = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.14, 6.5), new THREE.MeshStandardMaterial({ color: '#dc2626', roughness: 0.85 }));
+          redCarp.position.set(0, 0.12, -10.0); cine.add(redCarp);
+          scene.add(cine); addBoxCollider(c.x - 88, c.z + 146, 10.9, 7.9, y + 15);
+
+          const mall = new THREE.Group(); mall.position.set(c.x, y + 0.22, c.z + 146);
+          const mBody = new THREE.Mesh(new THREE.BoxGeometry(40, 13.5, 17), matMarble);
+          mBody.position.y = 6.75; mBody.castShadow = true; mall.add(mBody);
+          const mDome = new THREE.Mesh(
+            new THREE.SphereGeometry(11.5, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.5),
+            new THREE.MeshStandardMaterial({ color: '#7dd3fc', roughness: 0.15, metalness: 0.45, transparent: true, opacity: 0.82 })
+          );
+          mDome.position.y = 13.5; mall.add(mDome);
+          const mSign = makeSignMesh('🛍️ PAWVILLE MEGA MALL', '#0284c7', '#facc15', 28, 3.2);
+          mSign.position.set(0, 9.6, -8.8); mSign.rotation.y = Math.PI; mall.add(mSign);
+          scene.add(mall); addBoxCollider(c.x, c.z + 146, 20.4, 8.9, y + 24);
+
+          // 🚝 ELEVATED METRO SKYTRAIN LINE + LIVE MOVING 4-CAR 3D EXPRESS TRAIN (Overhead at dz = -110, Y = 11.2m!)
+          const railY = y + 10.8;
+          const railLen = 270;
+          const railCenterX = c.x - 82;
+          const railZ = c.z - 110;
+          const railDeck = new THREE.Mesh(new THREE.BoxGeometry(railLen, 1.35, 4.4), matStone);
+          railDeck.position.set(railCenterX, railY, railZ); railDeck.castShadow = true; scene.add(railDeck);
+          [-1.8, 1.8].forEach(rz => {
+            const rail = new THREE.Mesh(new THREE.BoxGeometry(railLen, 0.45, 0.35), matDarkMetal);
+            rail.position.set(railCenterX, railY + 0.85, railZ + rz); scene.add(rail);
+          });
+          // Concrete elevated support pillars placed cleanly between intersections
+          [-195, -162, -98, -72, -16, 16, 52].forEach(ox => {
+            const pier = new THREE.Mesh(new THREE.BoxGeometry(2.0, 10.6, 2.0), matStone);
+            pier.position.set(c.x + ox, y + 5.4, railZ); pier.castShadow = true; scene.add(pier);
+            addBoxCollider(c.x + ox, railZ, 1.15, 1.15, railY);
+          });
+          // Sleek 4-Car Silver & Cyan Moving 3D Skytrain!
+          const trainGrp = new THREE.Group();
+          const tBodyMat = new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.25, metalness: 0.55 });
+          const tStripeMat = new THREE.MeshBasicMaterial({ color: '#0ea5e9' });
+          for (let carI = 0; carI < 4; carI++) {
+            const cxOff = (carI - 1.5) * 11.4;
+            const coach = new THREE.Mesh(new THREE.BoxGeometry(10.4, 2.9, 3.1), tBodyMat);
+            coach.position.set(cxOff, 1.9, 0); coach.castShadow = true; trainGrp.add(coach);
+            const stripe = new THREE.Mesh(new THREE.BoxGeometry(10.46, 0.45, 3.16), tStripeMat);
+            stripe.position.set(cxOff, 1.2, 0); trainGrp.add(stripe);
+            const win = new THREE.Mesh(new THREE.BoxGeometry(9.2, 1.05, 3.18), matWindow);
+            win.position.set(cxOff, 2.35, 0); trainGrp.add(win);
+          }
+          trainGrp.position.set(railCenterX, railY + 0.65, railZ);
+          scene.add(trainGrp);
+          skyTrains.push({ mesh: trainGrp, minX: railCenterX - 102, maxX: railCenterX + 102, y: railY + 0.65, z: railZ, speed: 24, dir: 1 });
         }
 
         // Central Park Shade Trees, Benches & Flowerbeds
@@ -1208,7 +1370,7 @@ window.HH.WORLD3D_GEO = (() => {
         [[-12, 14, 0], [12, 14, 0], [-14, 6, Math.PI / 2], [14, 6, -Math.PI / 2], [-18, -6, Math.PI], [18, -6, Math.PI]]
           .forEach(([bx, bz, rot]) => buildParkBench(c.x + bx, c.z + bz, rot, y + 0.24));
 
-        // 2) 26 TOWERING DOWNTOWN SKYSCRAPERS (26m–56m TALL!) WITH MULLIONS, BILLBOARDS & HELIPAD!
+        // 2) 19 TOWERING DOWNTOWN SKYSCRAPERS (26m–56m TALL!) ON DEDICATED NON-OVERLAPPING BLOCKS WITH MULLIONS, BILLBOARDS & HELIPAD!
         const towers = [
           [-22, -72, 17, 15, 48, 0, true, { text: '🏙️ PAW CORP', bg: '#0f172a', border: '#38bdf8' }, false],
           [ 22, -72, 17, 15, 54, 1, false, { text: '📺 SKY NEWS', bg: '#1e1b4b', border: '#facc15' }, true],
@@ -1219,26 +1381,17 @@ window.HH.WORLD3D_GEO = (() => {
           [-172, -72, 16, 15, 36, 3, true, { text: '⚡ MEGA BANK', bg: '#0f172a', border: '#eab308' }, false],
           [-172, -148, 16, 14, 30, 2, false, null, false],
           [-172,  0,  17, 16, 44, 0, true, null, false],
-          [-88,  -12, 16, 14, 38, 2, true, null, false],
           [-172, 72,  16, 15, 33, 1, true, null, false],
           [-172, 148, 16, 14, 28, 3, false, null, false],
-          [-88,  148, 17, 15, 35, 0, true, null, false],
-          [-22,  148, 17, 15, 40, 1, true, null, false],
-          [ 22,  148, 16, 15, 34, 2, true, null, false],
           [-188, -35, 14, 14, 27, 3, false, null, false],
           [-188,  35, 14, 14, 29, 0, true, null, false],
           [-64, -148, 14, 14, 32, 1, false, null, false],
           [  0, -150, 16, 15, 50, 0, true, null, false],
           [-112, -148, 14, 14, 31, 2, false, null, false],
-          [-112,  148, 14, 14, 30, 3, false, null, false],
-          [-64,   148, 14, 14, 33, 0, true, null, false],
-          [  0,   148, 15, 14, 38, 3, true, null, false],
-          [-150, -12, 15, 14, 34, 1, true, null, false],
-          [-150,  14, 15, 14, 30, 2, false, null, false],
-          [ 22,  -12, 14, 14, 42, 0, false, null, false]
+          [-114,  148, 14, 14, 30, 3, false, null, false],
+          [-62,   148, 14, 14, 33, 0, true, null, false],
+          [-150, -148, 15, 14, 36, 0, true, null, false]
         ];
-        // Note: skip [22, -12] if inside Central Park — move it to Downtown North-West [-150, -148] instead!
-        towers[25] = [-150, -148, 15, 14, 36, 0, true, null, false];
         towers.forEach(([ox, oz, w, d, ht, mi, sp, rSign, heli]) =>
           buildSkyscraper(c.x + ox, c.z + oz, w, d, ht, mi, y + 0.18, sp, rSign, heli)
         );
@@ -1310,6 +1463,8 @@ window.HH.WORLD3D_GEO = (() => {
             wall.position.set(mx, y + 1.3, mz); wall.rotation.y = ang; wall.castShadow = true; scene.add(wall);
             const hedge = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.1, len), matHedge);
             hedge.position.set(mx, y + 2.75, mz); hedge.rotation.y = ang; scene.add(hedge);
+            if (Math.abs(dx) >= Math.abs(dz)) addBoxCollider(mx, mz, len * 0.5, 0.85, y + 4.0);
+            else addBoxCollider(mx, mz, 0.85, len * 0.5, y + 4.0);
           }
           const xL = zx - zooW / 2, xR = zx + zooW / 2, zT = zz - zooD / 2, zB = zz + zooD / 2;
           addZooPerimeter(xL, zT, xR, zT);
@@ -1549,7 +1704,7 @@ window.HH.WORLD3D_GEO = (() => {
             const kn = new THREE.Mesh(new THREE.SphereGeometry(1.65, 8, 8), matGold);
             kn.position.set(bx, by, 0); petBldg.add(kn);
           });
-          scene.add(petBldg); addCollider(px, pz - 28, 19.5);
+          scene.add(petBldg); addBoxCollider(px, pz - 28, 20.6, 10.2, y + 20);
 
           // Outdoor Fenced Pet Adoption & Agility Play Park!
           const yardLawn = new THREE.Mesh(new THREE.BoxGeometry(92, 0.16, 56), matParkGrass);
@@ -1850,28 +2005,138 @@ window.HH.WORLD3D_GEO = (() => {
       scene.add(shg);
     }
 
-    // 8b. Underwater Atlantis Ruined Marble Temple (Guarded by 👑 Kraken Leviathan!)
+    // 8b. COLOSSAL EXPANDED UNDERWATER ATLANTIS METROPOLIS (240m × 220m Sunken Empire — Guarded by 👑 Kraken Leviathan!)
     {
       const at = OCEAN_SITES.atlantis;
       const ay = getHeight(at.x, at.z);
       const ag = new THREE.Group();
       ag.position.set(at.x, ay, at.z);
-      const floor = new THREE.Mesh(new THREE.CylinderGeometry(20, 22, 1.6, 14), matMarble);
-      floor.position.y = 0.8; ag.add(floor);
-      for (let i = 0; i < 10; i++) {
-        const a = (i / 10) * Math.PI * 2;
-        const hCol = i % 3 === 0 ? 7.5 : 13.0; // Some broken ancient columns!
-        const col = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.05, hCol, 10), matMarble);
-        col.position.set(Math.cos(a) * 15, hCol / 2 + 1.2, Math.sin(a) * 15);
+      const matAtlanGlow = new THREE.MeshStandardMaterial({ color: '#38bdf8', emissive: '#0ea5e9', emissiveIntensity: 1.25, roughness: 0.12 });
+      const matAtlanCyan = new THREE.MeshStandardMaterial({ color: '#22d3ee', emissive: '#06b6d4', emissiveIntensity: 0.95, roughness: 0.18 });
+      const matAtlanGold = new THREE.MeshStandardMaterial({ color: '#facc15', emissive: '#ca8a04', emissiveIntensity: 0.55, roughness: 0.25, metalness: 0.78 });
+
+      // 1) GRAND CENTRAL POSEIDON PALACE (56m Diameter Stepped Marble Citadel!)
+      const base1 = new THREE.Mesh(new THREE.CylinderGeometry(30, 33, 2.0, 20), matMarble);
+      base1.position.y = 1.0; ag.add(base1);
+      const base2 = new THREE.Mesh(new THREE.CylinderGeometry(22, 24, 2.2, 16), matMarble);
+      base2.position.y = 3.0; ag.add(base2);
+      const glowFloorRing = new THREE.Mesh(new THREE.TorusGeometry(25.5, 0.55, 8, 32), matAtlanGlow);
+      glowFloorRing.rotation.x = Math.PI / 2; glowFloorRing.position.y = 2.2; ag.add(glowFloorRing);
+
+      for (let i = 0; i < 16; i++) {
+        const a = (i / 16) * Math.PI * 2;
+        const hCol = i % 5 === 0 ? 11.5 : 17.5;
+        const col = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.25, hCol, 10), matMarble);
+        col.position.set(Math.cos(a) * 20.5, hCol / 2 + 3.8, Math.sin(a) * 20.5);
         ag.add(col);
+        addCollider(at.x + Math.cos(a) * 20.5, at.z + Math.sin(a) * 20.5, 1.35, ay + hCol + 4);
       }
-      const core = new THREE.Mesh(
-        new THREE.OctahedronGeometry(3.2, 0),
-        new THREE.MeshStandardMaterial({ color: '#38bdf8', emissive: '#0ea5e9', emissiveIntensity: 1.2, roughness: 0.1 })
-      );
-      core.position.y = 7.5; ag.add(core);
-      const aLight = new THREE.PointLight('#38bdf8', 2.2, 68, 1.3);
-      aLight.position.set(0, 10, 0); ag.add(aLight);
+      // Palace Marble Crown Ring + Open Golden-Ribbed Dome + Towering Glowing Trident Spire!
+      const crownRing = new THREE.Mesh(new THREE.TorusGeometry(20.5, 1.35, 8, 28), matMarble);
+      crownRing.rotation.x = Math.PI / 2; crownRing.position.y = 21.6; ag.add(crownRing);
+      const dome = new THREE.Mesh(new THREE.SphereGeometry(18.5, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.42), new THREE.MeshStandardMaterial({ color: '#0ea5e9', emissive: '#0284c7', emissiveIntensity: 0.35, transparent: true, opacity: 0.42, roughness: 0.12 }));
+      dome.position.y = 21.2; ag.add(dome);
+      const tridentShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.65, 15.0, 8), matAtlanGold);
+      tridentShaft.position.y = 33.5; ag.add(tridentShaft);
+      [-2.2, 0, 2.2].forEach((tx, idx) => {
+        const prong = new THREE.Mesh(new THREE.ConeGeometry(0.42, idx === 1 ? 5.2 : 3.8, 6), matAtlanGold);
+        prong.position.set(tx, idx === 1 ? 42.5 : 41.4, 0); ag.add(prong);
+      });
+      const tridentBar = new THREE.Mesh(new THREE.BoxGeometry(4.8, 0.55, 0.55), matAtlanGold);
+      tridentBar.position.y = 39.4; ag.add(tridentBar);
+
+      // Levitating Rotating Atlantean Crystal Core!
+      atlantisCore = new THREE.Mesh(new THREE.OctahedronGeometry(4.8, 0), matAtlanGlow);
+      atlantisCore.position.y = 12.2; ag.add(atlantisCore);
+      const coreHalo = new THREE.Mesh(new THREE.TorusGeometry(6.8, 0.38, 8, 24), matAtlanGold);
+      coreHalo.rotation.x = Math.PI / 2.4; coreHalo.position.y = 12.2; ag.add(coreHalo);
+
+      // 2) 4 GRAND MARBLE CAUSEWAYS + AQUEDUCT ARCHES + 28 GLOWING UNDERWATER PEARL LAMPS!
+      [[0, -1], [0, 1], [-1, 0], [1, 0]].forEach(([dx, dz]) => {
+        const len = 104;
+        const road = new THREE.Mesh(new THREE.BoxGeometry(dx !== 0 ? len : 14, 1.4, dz !== 0 ? len : 14), matMarble);
+        road.position.set(dx * 74, 0.7, dz * 74); ag.add(road);
+        // Sunken Marble Aqueduct Arches & Glowing Pearl Street Lamps lining each boulevard!
+        for (let k = 1; k <= 3; k++) {
+          const dist = 36 + k * 24;
+          [-8.5, 8.5].forEach(side => {
+            const lx = dx * dist + (dz !== 0 ? side : 0);
+            const lz = dz * dist + (dx !== 0 ? side : 0);
+            const lampPost = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.62, 8.5, 8), matMarble);
+            lampPost.position.set(lx, 4.6, lz); ag.add(lampPost);
+            const pearl = new THREE.Mesh(new THREE.SphereGeometry(1.15, 10, 8), matAtlanCyan);
+            pearl.position.set(lx, 9.5, lz); ag.add(pearl);
+          });
+          if (k === 2) {
+            const archBeam = new THREE.Mesh(new THREE.BoxGeometry(dx !== 0 ? 2.4 : 18.5, 2.2, dz !== 0 ? 2.4 : 18.5), matMarble);
+            archBeam.position.set(dx * dist, 12.5, dz * dist); ag.add(archBeam);
+            [-8.5, 8.5].forEach(side => {
+              const ap = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.3, 12.5, 10), matMarble);
+              ap.position.set(dx * dist + (dz !== 0 ? side : 0), 6.25, dz * dist + (dx !== 0 ? side : 0)); ag.add(ap);
+            });
+          }
+        }
+      });
+
+      // 3) 4 SURROUNDING SUNKEN ATLANTIS DISTRICTS (North Oracle Temple, South Grand Gateway, West Colosseum, East Royal Treasury!)
+      // West Sunken Colosseum Amphitheater
+      {
+        const wx = -94, wz = 0;
+        const cFloor = new THREE.Mesh(new THREE.CylinderGeometry(28, 30, 1.6, 20), matMarble);
+        cFloor.position.set(wx, 0.8, wz); ag.add(cFloor);
+        for (let i = 0; i < 14; i++) {
+          const a = (i / 14) * Math.PI * 2;
+          if (Math.abs(Math.cos(a) - 1) < 0.25) continue; // Open Eastern entrance!
+          const seg = new THREE.Mesh(new THREE.BoxGeometry(4.5, 11.5 + (i % 2) * 3, 2.4), matMarble);
+          seg.position.set(wx + Math.cos(a) * 24, 6.2, wz + Math.sin(a) * 24);
+          seg.rotation.y = -a + Math.PI / 2; ag.add(seg);
+        }
+      }
+      // East Royal Golden Treasury Vault (8 Gleaming Sunken Treasure Chests & Pillars!)
+      {
+        const ex = 94, ez = 0;
+        const tFloor = new THREE.Mesh(new THREE.BoxGeometry(42, 1.8, 38), matMarble);
+        tFloor.position.set(ex, 0.9, ez); ag.add(tFloor);
+        const tRoof = new THREE.Mesh(new THREE.ConeGeometry(28, 9.5, 4), matAtlanGold);
+        tRoof.rotation.y = Math.PI / 4; tRoof.position.set(ex, 18.5, ez); ag.add(tRoof);
+        [[-16, -14], [16, -14], [-16, 14], [16, 14], [0, -14], [0, 14]].forEach(([px, pz]) => {
+          const col = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.3, 14.0, 10), matMarble);
+          col.position.set(ex + px, 8.2, ez + pz); ag.add(col);
+        });
+        for (let ch = 0; ch < 8; ch++) {
+          const chest = new THREE.Mesh(new THREE.BoxGeometry(2.8, 1.9, 2.0), matAtlanGold);
+          chest.position.set(ex - 9 + (ch % 4) * 6, 2.7, ez + (ch < 4 ? -5.5 : 5.5)); ag.add(chest);
+        }
+      }
+      // North Oracle Temple & South Grand Sea-Gate Portal!
+      [[0, -94, true], [0, 94, false]].forEach(([ox, oz, isNorth]) => {
+        const pFloor = new THREE.Mesh(new THREE.CylinderGeometry(24, 26, 1.8, 16), matMarble);
+        pFloor.position.set(ox, 0.9, oz); ag.add(pFloor);
+        for (let i = 0; i < 8; i++) {
+          const a = (i / 8) * Math.PI * 2;
+          const col = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.15, 14.5, 10), matMarble);
+          col.position.set(ox + Math.cos(a) * 18, 8.4, oz + Math.sin(a) * 18); ag.add(col);
+        }
+        const gem = new THREE.Mesh(new THREE.OctahedronGeometry(isNorth ? 4.2 : 3.6, 0), isNorth ? matAtlanCyan : matAtlanGold);
+        gem.position.set(ox, 11.5, oz); ag.add(gem);
+      });
+
+      // 4) 6 TOWERING SUNKEN MARBLE OBELISKS ringing Outer Atlantis + Underwater Point Lights!
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2 + 0.52;
+        const obX = Math.cos(a) * 82, obZ = Math.sin(a) * 82;
+        const ob = new THREE.Mesh(new THREE.BoxGeometry(4.2, 24.0, 4.2), matMarble);
+        ob.position.set(obX, 12.0, obZ); ag.add(ob);
+        const cap = new THREE.Mesh(new THREE.ConeGeometry(3.1, 5.2, 4), matAtlanGlow);
+        cap.rotation.y = Math.PI / 4; cap.position.set(obX, 26.5, obZ); ag.add(cap);
+        addBoxCollider(at.x + obX, at.z + obZ, 2.4, 2.4, ay + 28);
+      }
+
+      [[0, 16, 0, 2.6, 130], [-94, 14, 0, 1.8, 95], [94, 14, 0, 1.8, 95], [0, 14, -94, 1.6, 95], [0, 14, 94, 1.6, 95]]
+        .forEach(([lx, ly, lz, inten, dist]) => {
+          const al = new THREE.PointLight('#38bdf8', inten, dist, 1.25);
+          al.position.set(lx, ly, lz); ag.add(al);
+        });
       scene.add(ag);
     }
 
@@ -2573,8 +2838,8 @@ window.HH.WORLD3D_GEO = (() => {
       berries.push({ x, y, z, mesh: bg, berryMeshes, cooldown: 0 });
     }
 
-    // 12b. 360+ STEALTH HIDING BUSHES (Walk inside to become INVISIBLE to Predators, Guards & Tranquilizer Hunters — AND Predators & Humans hide in them too!)
-    const maxHideBush = 360;
+    // 12b. 1,250+ STEALTH HIDING BUSHES ACROSS THE ENTIRE MAP! (Hide from Predators, Guards & Hunters — AND they hide in them too!)
+    const maxHideBush = 1250;
     const hideBushOuter = new THREE.InstancedMesh(
       new THREE.IcosahedronGeometry(2.55, 1),
       new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.88, transparent: true, opacity: 0.86 }),
@@ -2589,7 +2854,7 @@ window.HH.WORLD3D_GEO = (() => {
     function placeHideBush(x, z, isCity = false, customY = null) {
       if (hbIdx >= maxHideBush) return;
       const y = customY !== null ? customY : getHeight(x, z);
-      const sc = isCity ? (0.95 + rng() * 0.25) : (1.0 + rng() * 0.42);
+      const sc = isCity ? (0.95 + rng() * 0.25) : (1.0 + rng() * 0.45);
       const b = isCity ? 'meadow' : getBiome(x, z);
       dummy.position.set(x, y + 1.35 * sc, z);
       dummy.rotation.set(0, rng() * 6.28, 0);
@@ -2607,27 +2872,36 @@ window.HH.WORLD3D_GEO = (() => {
       colTmp.set(outerHex); hideBushOuter.setColorAt(hbIdx, colTmp);
       colTmp.set(topHex);   hideBushTop.setColorAt(hbIdx, colTmp);
 
-      hidingBushes.push({ x, y, z, r: 2.85 * sc, isCity, occupant: null });
+      hidingBushes.push({ x, y, z, r: 2.95 * sc, isCity, occupant: null });
       hbIdx++;
     }
 
-    // 1) Pawville Metropolis Stealth Hiding Bushes (Central Park, Sidewalk Corners, Zoo Promenade & Pet Park — ZERO on roads!)
+    // 1) Pawville Metropolis Stealth Hiding Bushes (Central Park, Sidewalks, Civic Squares, Zoo & Pet Park — ZERO on roads!)
     const pc = CITIES[0];
     [
-      [-20, -10], [20, -10], [-20, 14], [20, 14], [-31, -18], [31, -18], [-31, 18], [31, 18],
-      [-58, 0], [-98, -22], [-78, 52], [-118, 52], [-30, 56], [30, 56], [-30, -56], [30, -56],
-      [62, -135], [62, -75], [62, 70], [62, 128], [-148, 0], [-148, 96],
-      [-88, -124], [0, 124], [88, 152], [184, 152]
+      [-20, -10], [20, -10], [-20, 14], [20, 14], [-31, -18], [31, -18], [-31, 18], [31, 18], [0, 21],
+      [-58, 0], [-98, -26], [-78, 52], [-118, 52], [-30, 56], [30, 56], [-30, -56], [30, -56],
+      [62, -135], [62, -75], [62, 70], [62, 128], [-148, 0], [-148, 96], [-172, -92], [-172, 92],
+      [-88, -124], [0, 124], [88, 152], [184, 152], [-56, 128], [34, 128], [-122, -124], [34, -124],
+      [-58, -56], [-120, -56], [-58, 92], [-120, 92], [58, -18], [58, 18]
     ].forEach(([ox, oz]) => placeHideBush(pc.x + ox, pc.z + oz, true, pc.baseH + 0.24));
 
-    // 2) Nearby Stealth Bushes right around Player Den for instant hiding & ambush gameplay!
-    [[-16, 10], [16, -14], [-22, -18], [26, 18], [-36, 4], [12, 30], [-14, -36], [34, -22]]
+    // 2) Dense Stealth Bushes ringing Player Den & Metropolis Outskirts for instant stealth gameplay!
+    [[-16, 10], [16, -14], [-22, -18], [26, 18], [-36, 4], [12, 30], [-14, -36], [34, -22],
+     [-44, 24], [44, -8], [20, 42], [-28, 38], [52, 22], [-52, -26], [8, -52], [38, 44]]
       .forEach(([ox, oz]) => placeHideBush(DEN_POS.x + ox, DEN_POS.z + oz, false));
+    for (let i = 0; i < 85 && hbIdx < maxHideBush; i++) {
+      const a = (i / 85) * Math.PI * 2 + rng() * 0.08;
+      const rx = 235 + rng() * 145, rz = 205 + rng() * 135;
+      const bx = pc.x + Math.cos(a) * rx, bz = pc.z + Math.sin(a) * rz;
+      if (!isClearLand(bx, bz, 5)) continue;
+      placeHideBush(bx, bz, false);
+    }
 
-    // 3) 310+ Stealth Hiding Bushes scattered across all 10 Biomes!
-    for (let i = 0; i < 1600 && hbIdx < maxHideBush; i++) {
-      const x = (rng() - 0.5) * (HALF_W * 2 - 140), z = (rng() - 0.5) * (HALF_D * 2 - 140);
-      if (!isClearLand(x, z, 5)) continue;
+    // 3) 1,100+ Stealth Hiding Bushes blanketed across ALL 10 Biomes!
+    for (let i = 0; i < 6500 && hbIdx < maxHideBush; i++) {
+      const x = (rng() - 0.5) * (HALF_W * 2 - 110), z = (rng() - 0.5) * (HALF_D * 2 - 110);
+      if (!isClearLand(x, z, 4)) continue;
       placeHideBush(x, z, false);
     }
     hideBushOuter.count = hbIdx; hideBushOuter.instanceMatrix.needsUpdate = true;
@@ -2637,7 +2911,7 @@ window.HH.WORLD3D_GEO = (() => {
     if (hideBushTop.instanceColor) hideBushTop.instanceColor.needsUpdate = true;
     scene.add(hideBushTop);
 
-    // 13. REAL-TIME ATMOSPHERE, MOVING CITY CARS & UNDERWATER VISION UPDATER
+    // 13. REAL-TIME ATMOSPHERE, MOVING CITY CARS, ELEVATED SKYTRAIN & UNDERWATER VISION UPDATER
     const fogDayColors = {
       meadow: new THREE.Color('#9ecdf2'),
       jungle: new THREE.Color('#7db59b'),
@@ -2677,6 +2951,18 @@ window.HH.WORLD3D_GEO = (() => {
         car.mesh.rotation.y = Math.atan2(curB.x - curA.x, curB.z - curA.z);
       }
 
+      // Animate Elevated Metro Skytrain smoothly back and forth above Pawville Metropolis!
+      for (let i = 0; i < skyTrains.length; i++) {
+        const tr = skyTrains[i];
+        tr.mesh.position.x += tr.dir * tr.speed * dt;
+        if (tr.mesh.position.x > tr.maxX) { tr.mesh.position.x = tr.maxX; tr.dir = -1; }
+        else if (tr.mesh.position.x < tr.minX) { tr.mesh.position.x = tr.minX; tr.dir = 1; }
+      }
+      if (atlantisCore) {
+        atlantisCore.rotation.y = t * 1.1;
+        atlantisCore.position.y = 12.2 + Math.sin(t * 2.2) * 0.9;
+      }
+
       for (let i = 0; i < clouds.length; i++) {
         const cl = clouds[i];
         cl.position.x += cl.userData.speed * dt;
@@ -2700,12 +2986,12 @@ window.HH.WORLD3D_GEO = (() => {
 
       if (isUnderwater) {
         fog.color.lerp(fogUnderwater, Math.min(1, dt * 8));
-        fog.density += (0.0145 - fog.density) * Math.min(1, dt * 8);
-        sunLight.color.set('#38bdf8');
-        sunLight.intensity = 1.05;
+        fog.density += (0.0048 - fog.density) * Math.min(1, dt * 8);
+        sunLight.color.set('#7dd3fc');
+        sunLight.intensity = 1.25;
         hemiLight.color.set('#38bdf8');
         hemiLight.groundColor.set('#082f49');
-        hemiLight.intensity = 0.85;
+        hemiLight.intensity = 0.92;
         skyDome.position.set(playerPos.x, 0, playerPos.z);
         return;
       }
@@ -2767,7 +3053,7 @@ window.HH.WORLD3D_GEO = (() => {
 
     return {
       HALF_W, HALF_D, WATER_Y, CITIES, ZOO_POS, PETSTORE_POS, SHOPS_POS, LAKES, LANDMARKS, OCEAN_SITES, SKY_ISLANDS, UPDRAFTS, DEN_POS,
-      terrain, water, clouds, aurora, berries, shopFoods, hidingBushes, cityCars, resolveCollisions,
+      terrain, water, clouds, aurora, berries, shopFoods, hidingBushes, cityCars, skyTrains, boxColliders, resolveCollisions,
       getHeight, getSkyFloorAt, isInSkyKingdom, getBiome, riverX, riverHalfWidth, jungleTribZ, isInJungleBranch, isInRiver, isInLake, isInOcean, isWaterAt, updateEnvironment
     };
   }
