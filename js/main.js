@@ -402,7 +402,7 @@ window.HH = window.HH || {};
               <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#facc15] text-[#18181b]">★ 240 ANIMALS · 11 BIOMES · 8 BOSSES · 🦕 EXTINCT ISLAND</span>
             </div>
             <p class="text-xs sm:text-sm text-white/95 font-semibold leading-snug max-w-3xl">
-              Explore the new <strong>🦁 Golden Savanna</strong> (Watering Hole, Flat-Topped Acacias &amp; <strong>Pride Rock</strong>)! Animals now <strong>travel in living groups</strong> — <strong>Zebra Herds</strong> stampede together, <strong>Wolf Packs &amp; Lion Prides</strong> hunt together, and <strong>Elephant &amp; Giraffe Herds</strong> defend their family if provoked!
+              Explore the <strong>🦁 Golden Savanna</strong> (Watering Hole, Acacias &amp; <strong>Pride Rock</strong>) with <strong>32 living herds &amp; wolf packs</strong>! <strong>Prey animals</strong> are <strong>3× faster</strong> &amp; cannot attack — escape predators using <strong>🧗 Tree Climbing</strong>, <strong>🕳️ Burrowing</strong>, <strong>🌀 Rolling</strong>, <strong>🛷 Belly Sliding</strong> &amp; <strong>🌿 Bushes</strong>!
             </p>
           </div>
           <span class="shrink-0 h-10 px-5 rounded-xl bg-[#facc15] text-[#18181b] text-xs sm:text-sm font-black inline-flex items-center justify-center shadow">
