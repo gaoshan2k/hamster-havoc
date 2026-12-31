@@ -368,7 +368,7 @@ window.HH.WILDWORLD = (() => {
                 <span>XP 0/55</span>
                 <span class="text-rose-300">🍖 0</span>
                 <span>KOs 0</span>
-                <span class="text-amber-300">👑 0/7</span>
+                <span class="text-amber-300">👑 0/8</span>
               </div>
             </div>
 
@@ -386,7 +386,7 @@ window.HH.WILDWORLD = (() => {
 
             <!-- Center Floating Event Banner -->
             <div id="ww-banner" class="pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 z-10 px-3.5 py-1 rounded-xl bg-slate-950/85 border border-amber-400/70 text-amber-300 text-[11px] sm:text-xs font-black shadow-2xl text-center max-w-[42%] transition-opacity duration-300">
-              ${canClimb ? '🧗 TREE CLIMBER! Walk up to any tree & press T or hold 🧗 CLIMB to scramble safely up into the treetops! Beware stronger Predators!' : canSlide ? '🛷 HOLD SHIFT/V or SLIDE to Belly Slide super fast (2.2× on Arctic snow/ice)! Swim far south in the ocean to find 🦕 Lost Extinct Island!' : canBurrow && canRoll ? '🕳️ Press C/G or BURROW to tunnel underground! Hold SHIFT/V or ROLL to Curl Up & Roll super fast!' : canBurrow ? '🕳️ Press C/G or BURROW to dig underground and hide from stronger Predators & Hunters!' : canRoll ? '🌀 Hold SHIFT/V or ROLL to Curl Up & Roll at turbo speed!' : canPounce ? '🐾 HOLD P to aim Pounce! Watch out for stronger Predators & Chill animals (they fight back if attacked!)' : isOceanOnly ? '🌊 OCEAN ANIMAL! Swim far south into the middle of the deep ocean to discover 🦕 Lost Extinct Island & unlock 26 Extinct Animals!' : isAquatic ? '🫧 AMPHIBIOUS! Tap 💦 WATER (P/B) & swim far south into the open ocean to find 🦕 Lost Extinct Island!' : isBird ? '🪽 SOARING 276m SKY KINGDOM! Fly high above the clouds or soar far south across the ocean to discover 🦕 Lost Extinct Island!' : '🌍 3× BIGGER WORLD (64.8 km²)! Meet Prey & Chill animals, beware Stronger Predators, and seek 🦕 Lost Extinct Island far south in the ocean!'}
+              ${canClimb ? '🧗 TREE CLIMBER! Climb Meadow, Jungle & Savanna Acacia trees (T or 🧗)! Watch out for Wolf Packs & Lion Prides!' : canSlide ? '🛷 HOLD SHIFT/V or SLIDE to Belly Slide super fast (2.2× on Arctic snow/ice)! Visit 🦁 Savanna herds or seek 🦕 Lost Extinct Island!' : canBurrow && canRoll ? '🕳️ Press C/G or BURROW to tunnel underground! Hold SHIFT/V or ROLL to Curl Up & Roll super fast! Watch for Wolf Packs!' : canBurrow ? '🕳️ Press C/G or BURROW to dig underground and hide from Wolf Packs, Lion Prides & Hunters!' : canRoll ? '🌀 Hold SHIFT/V or ROLL to Curl Up & Roll at turbo speed!' : canPounce ? '🐾 HOLD P to aim Pounce! Explore the new 🦁 Golden Savanna with Zebra Herds, Giraffe Towers & Lion Prides!' : isOceanOnly ? '🌊 OCEAN ANIMAL! Swim with Reef Fish Schools & head far south into the deep ocean to discover 🦕 Lost Extinct Island!' : isAquatic ? '🫧 AMPHIBIOUS! Tap 💦 WATER (P/B) & explore the Savanna Watering Hole or swim far south to 🦕 Lost Extinct Island!' : isBird ? '🪽 SOARING 276m SKY KINGDOM! Fly over the 🦁 Golden Savanna herds & Pride Rock or soar south to 🦕 Lost Extinct Island!' : '🦁 NEW GOLDEN SAVANNA & LIVING HERDS/PACKS! Watch Zebra Herds, Wolf Packs, Elephant Herds & Lion Prides travel together!'}
             </div>
 
             <!-- LEFT-SIDE MULTI-TOUCH VIRTUAL ANALOG JOYSTICK -->
@@ -478,14 +478,14 @@ window.HH.WILDWORLD = (() => {
               <div class="w-full max-w-[650px] rounded-2xl bg-[var(--card)] border-2 border-[#38bdf8] p-3.5 shadow-2xl space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
                   <div>
-                    <div class="text-[10px] font-black uppercase tracking-widest text-[#38bdf8]">9360m × 6920m (3× BIGGER · 64.8 km²) · 10 BIOMES + DEEP OCEAN + 🦕 LOST EXTINCT ISLAND + 276m SKY</div>
+                    <div class="text-[10px] font-black uppercase tracking-widest text-[#38bdf8]">9360m × 6920m (64.8 km²) · 11 BIOMES (incl. 🦁 GOLDEN SAVANNA) + 🦕 LOST EXTINCT ISLAND + 276m SKY</div>
                     <h3 class="text-base sm:text-lg font-black">🗺️ 3D Wild World Giant Satellite Atlas</h3>
                   </div>
                   <button id="btn-atlas-close" type="button" class="act-btn h-8 px-3 rounded-lg bg-[var(--muted)] border border-[var(--border)] text-xs font-black cursor-pointer">✕ Close (M)</button>
                 </div>
                 <canvas id="ww-atlas-cv" width="600" height="450" class="w-full h-auto rounded-xl border border-[var(--border)]"></canvas>
                 <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] font-bold text-[var(--muted-foreground)]">
-                  <span>🌿 Prey (Green) · 😌 Chill (Blue) · 🔥 Predator (Red) · 🦕 Find Lost Island far south in Ocean!</span>
+                  <span>🌿 Herds & Prey (Green) · 😌 Chill Herds (Blue) · 🔥 Packs & Prides (Red) · 🦁 Visit Savanna!</span>
                   <span id="atlas-stats" class="text-amber-400 font-black"></span>
                 </div>
               </div>
@@ -496,8 +496,9 @@ window.HH.WILDWORLD = (() => {
           <div class="px-3 py-2 bg-[#0d1220] border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-1.5 flex-wrap">
               <button id="btn-ww-map" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-[#38bdf8]/20 border border-[#38bdf8]/50 text-[#7dd3fc] text-[11px] font-black cursor-pointer">🗺️ Map (M)</button>
+              <button id="btn-ww-savanna" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-yellow-500/25 border border-yellow-400/60 text-yellow-200 text-[11px] font-black cursor-pointer">🦁 Savanna</button>
               <button id="btn-ww-city" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-200 text-[11px] font-black cursor-pointer">🏙️ 10× City</button>
-              <button id="btn-ww-zoo" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-lime-500/20 border border-lime-400/50 text-lime-200 text-[11px] font-black cursor-pointer">🦁 Zoo</button>
+              <button id="btn-ww-zoo" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-lime-500/20 border border-lime-400/50 text-lime-200 text-[11px] font-black cursor-pointer">🦓 Zoo</button>
               <button id="btn-ww-petstore" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-orange-500/20 border border-orange-400/50 text-orange-200 text-[11px] font-black cursor-pointer">🐾 Pet Store</button>
               <button id="btn-ww-crystal" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-violet-500/25 border border-violet-400/60 text-violet-200 text-[11px] font-black cursor-pointer">💎 Crystal</button>
               ${isBird ? `<button id="btn-ww-sky" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-sky-500/25 border border-sky-400/60 text-sky-200 text-[11px] font-black cursor-pointer">☁️ Sky 276m</button>` : ''}
@@ -778,13 +779,15 @@ window.HH.WILDWORLD = (() => {
         meats.push({ x, y, z, heal: healAmt, life: 55, mesh });
       }
 
-      // --- ABUNDANT 3-TIER ECOSYSTEM (PREY + CHILL NEUTRAL + STRONGER PREDATORS) ACROSS 10 BIOMES + OCEAN + LOST EXTINCT ISLAND! ---
+      // --- ABUNDANT 3-TIER ECOSYSTEM + LIVING ANIMAL GROUPS (HERDS, PACKS, PRIDES, FLOCKS & PODS) ACROSS 11 BIOMES + OCEAN + LOST EXTINCT ISLAND! ---
       const wilds = [];
+      const groups = [];
       const biomePools = {
-        meadow:   ['bunny', 'meadow_deer', 'wild_squirrel', 'wild_koala', 'zebra_prey', 'wild_impala', 'wild_quokka', 'chill_capybara', 'chill_giraffe', 'chill_bison', 'chill_tortoise', 'raccoon', 'wild_cougar'],
+        meadow:   ['bunny', 'meadow_deer', 'wild_squirrel', 'wild_koala', 'wild_quokka', 'chill_capybara', 'chill_bison', 'chill_tortoise', 'raccoon', 'timber_wolf', 'wild_cougar'],
+        savanna:  ['zebra_prey', 'wild_impala', 'savanna_wildebeest', 'wild_gazelle', 'chill_giraffe', 'chill_elephant', 'chill_rhino', 'savanna_ostrich', 'savanna_warthog', 'savanna_lion', 'savanna_cheetah', 'wild_hyena'],
         jungle:   ['jungle_monkey', 'wild_koala', 'wild_squirrel', 'wild_flamingo', 'chill_gorilla', 'chill_elephant', 'chill_hippo', 'chill_capybara', 'croc', 'viper', 'boar', 'wild_panther'],
         arctic:   ['arctic_hare', 'penguin', 'wild_squirrel', 'chill_walrus', 'chill_moose', 'chill_yak', 'icewolf', 'grizzly'],
-        desert:   ['meerkat_prey', 'wild_gazelle', 'wild_impala', 'wild_quokka', 'desert_camel', 'chill_kangaroo', 'chill_rhino', 'chill_tortoise', 'scorpion', 'coyote', 'komodo', 'wild_hyena'],
+        desert:   ['meerkat_prey', 'wild_gazelle', 'wild_impala', 'wild_quokka', 'desert_camel', 'chill_kangaroo', 'chill_tortoise', 'scorpion', 'coyote', 'komodo'],
         sakura:   ['sakura_stag', 'bunny', 'wild_squirrel', 'wild_koala', 'wild_flamingo', 'chill_capybara', 'bamboo_panda', 'chill_giraffe', 'sakura_fox', 'wild_cougar'],
         volcano:  ['wild_gazelle', 'desert_camel', 'chill_rhino', 'chill_bison', 'lava_drake', 'ember_lion'],
         swamp:    ['swamp_frog', 'wild_turtle', 'wild_flamingo', 'chill_hippo', 'chill_capybara', 'chill_tortoise', 'swamp_gator', 'viper', 'croc'],
@@ -795,7 +798,7 @@ window.HH.WILDWORLD = (() => {
 
       function spawnWild(specKey, x, z, isBoss = false, customY = null, extraOpts = null) {
         const spec = AN.WILD_SPECIES[specKey];
-        if (!spec) return;
+        if (!spec) return null;
         const y = customY !== null ? customY : Math.max(GEO.WATER_Y, GEO.getHeight(x, z));
         const role = extraOpts?.roleOverride || spec.role || (spec.hostile ? 'predator' : 'prey');
         const isPredator = role === 'predator';
@@ -821,13 +824,17 @@ window.HH.WILDWORLD = (() => {
 
         const maxHp = Math.round((extraOpts?.hpOverride || spec.hp) * (isWildDiff ? 1.0 : 0.80));
         const baseScale = rig.root.scale.x || 1;
-        wilds.push({
+        const wObj = {
           key: specKey, spec, displayName, role, isPredator, isChill, isBoss,
           flying: !!spec.flying, aquatic: !!spec.aquatic,
           enclosure: extraOpts?.enclosure || null,
+          group: extraOpts?.group || null,
+          isLeader: !!extraOpts?.isLeader,
+          formAngle: extraOpts?.formAngle || 0,
+          formDist: extraOpts?.formDist || 0,
           rig, bar, baseScale,
           x, y, z, homeX: x, homeY: y, homeZ: z,
-          yaw: Math.random() * Math.PI * 2,
+          yaw: extraOpts?.yawOverride ?? (Math.random() * Math.PI * 2),
           hp: maxHp, maxHp,
           dmg: Math.round((extraOpts?.dmgOverride ?? spec.dmg) * (isWildDiff ? 1.0 : 0.78)),
           spd: (spec.spd / 14) * (isWildDiff ? 1.0 : 0.88),
@@ -836,13 +843,91 @@ window.HH.WILDWORLD = (() => {
           wanderA: Math.random() * Math.PI * 2,
           wanderT: 1 + Math.random() * 3,
           alive: true, respawnT: 0
-        });
+        };
+        wilds.push(wObj);
+        return wObj;
       }
 
-      // 7 Colossal Alpha Bosses (Jungle, Arctic, Desert, High Sky Kingdom, Atlantis Ocean, Crystal Canyon & 🦕 LOST EXTINCT ISLAND!)
+      // Spawn a Living Traveling Animal Group (Herd, Pack, Pride, Clan, Tower, Flock, Pod, Colony or School!)
+      function spawnGroup(specKey, count, cx, cz, groupLabel, spread = 13, customY = null, tagPrefixOverride = null) {
+        const spec = AN.WILD_SPECIES[specKey];
+        if (!spec || count < 2) return null;
+        const role = spec.role || (spec.hostile ? 'predator' : 'prey');
+        const isPredator = role === 'predator';
+        const isChill = role === 'chill';
+        const baseYaw = Math.random() * Math.PI * 2;
+        const travelRange = spec.aquatic ? 85 : (isPredator ? 120 : 100);
+        const initA = baseYaw;
+        const initDist = 38 + Math.random() * 35;
+        let wpX = cx + Math.sin(initA) * initDist;
+        let wpZ = cz + Math.cos(initA) * initDist;
+        if (!spec.aquatic && !spec.flying && GEO.isWaterAt(wpX, wpZ)) { wpX = cx; wpZ = cz; }
+
+        const g = {
+          id: 'grp_' + groups.length,
+          specKey,
+          label: groupLabel,
+          role,
+          aquatic: !!spec.aquatic,
+          flying: !!spec.flying,
+          homeX: cx, homeZ: cz,
+          wpX, wpZ,
+          wpTimer: 4 + Math.random() * 4,
+          travelRange,
+          alertTimer: 0,
+          fleeTimer: 0,
+          fleeDirX: 1, fleeDirZ: 0,
+          provokedTimer: 0,
+          leader: null,
+          members: []
+        };
+
+        const groupTag = tagPrefixOverride || (
+          spec.aquatic ? '🌊 School · '
+          : isPredator ? (groupLabel.includes('Pride') ? '🔥 Pride · ' : groupLabel.includes('Clan') ? '🔥 Clan · ' : '🔥 Pack · ')
+          : isChill ? (groupLabel.includes('Tower') ? '😌 Tower · ' : groupLabel.includes('Pod') ? '😌 Pod · ' : groupLabel.includes('Flock') ? '😌 Flock · ' : '😌 Herd · ')
+          : (groupLabel.includes('Colony') ? '🌿 Colony · ' : groupLabel.includes('Mob') ? '🌿 Mob · ' : '🌿 Herd · ')
+        );
+
+        for (let m = 0; m < count; m++) {
+          let formAngle = 0, formDist = 0, mx = cx, mz = cz;
+          if (m > 0) {
+            const ring = Math.floor((m - 1) / 4) + 1;
+            const slotIdx = (m - 1) % 4;
+            // Natural traveling formation fanning behind & beside the leader
+            formAngle = Math.PI + (slotIdx - 1.5) * 0.62 + ((m % 2 === 0 ? 1 : -1) * 0.14);
+            formDist = 4.6 + ring * (spread * 0.36) + (slotIdx % 2) * 1.4;
+            const worldA = baseYaw + formAngle;
+            mx = cx + Math.sin(worldA) * formDist;
+            mz = cz + Math.cos(worldA) * formDist;
+            if (!spec.aquatic && !spec.flying && GEO.getHeight(mx, mz) < GEO.WATER_Y + 0.35) {
+              mx = cx + (Math.random() - 0.5) * 4;
+              mz = cz + (Math.random() - 0.5) * 4;
+            }
+          }
+          const my = customY !== null ? customY + (m % 3 - 1) * 0.8 : null;
+          const member = spawnWild(specKey, mx, mz, false, my, {
+            tagPrefix: groupTag,
+            group: g,
+            isLeader: m === 0,
+            formAngle,
+            formDist,
+            yawOverride: baseYaw
+          });
+          if (member) {
+            g.members.push(member);
+            if (m === 0) g.leader = member;
+          }
+        }
+        if (g.members.length > 0) groups.push(g);
+        return g;
+      }
+
+      // 8 Colossal Alpha Bosses (Jungle, Arctic, Desert, 🦁 GOLDEN SAVANNA PRIDE ROCK, High Sky Kingdom, Atlantis Ocean, Crystal Canyon & 🦕 LOST EXTINCT ISLAND!)
       spawnWild('boss_jungle',  GEO.LANDMARKS[0].x + 32, GEO.LANDMARKS[0].z + 28, true);
       spawnWild('boss_arctic',  GEO.LANDMARKS[1].x + 28, GEO.LANDMARKS[1].z - 24, true);
       spawnWild('boss_desert',  GEO.LANDMARKS[2].x + 32, GEO.LANDMARKS[2].z - 26, true);
+      spawnWild('boss_savanna', GEO.LANDMARKS[4].x - 24, GEO.LANDMARKS[4].z + 24, true);
       spawnWild('boss_sky',     GEO.SKY_ISLANDS[0].x, GEO.SKY_ISLANDS[0].z - 34, true, GEO.SKY_ISLANDS[0].y + 14);
       spawnWild('boss_ocean',   GEO.OCEAN_SITES.atlantis.x + 16, GEO.OCEAN_SITES.atlantis.z + 12, true, -11.5);
       spawnWild('boss_crystal', GEO.LANDMARKS[3].x + 30, GEO.LANDMARKS[3].z + 26, true);
@@ -856,7 +941,7 @@ window.HH.WILDWORLD = (() => {
       spawnWild('sky_griffin', GEO.SKY_ISLANDS[0].x + 28, GEO.SKY_ISLANDS[0].z + 18, false, GEO.SKY_ISLANDS[0].y + 9);
       spawnWild('sky_swan',    GEO.SKY_ISLANDS[0].x - 26, GEO.SKY_ISLANDS[0].z + 18, false, GEO.SKY_ISLANDS[0].y + 8);
 
-      // 50 Underwater 3D Creatures across Dive Lagoon, 6 Scenic Lakes, Atlantis, Shipwreck, Deep Ocean & Lost Extinct Island Seas!
+      // 50 Underwater 3D Creatures across Dive Lagoon, 7 Scenic Lakes, Atlantis, Shipwreck, Deep Ocean & Lost Extinct Island Seas!
       const oceanPool = ['reef_fish', 'reef_fish', 'manta', 'jellyfish', 'chill_whale', 'wild_shark', 'wild_hammer', 'sea_octopus'];
       for (let i = 0; i < 50; i++) {
         let ox, oz, pickKey = oceanPool[i % oceanPool.length];
@@ -913,7 +998,53 @@ window.HH.WILDWORLD = (() => {
         });
       }
 
-      // 195 Wild Land Prey, Chill Neutral & Fierce Predators across ALL 10 Biomes (3× Map!)
+      // =========================================================================
+      // 🦁 LIVING TRAVELING ANIMAL GROUPS — GOLDEN AFRICAN SAVANNA & WORLDWIDE!
+      // Herds, Packs, Prides, Clans, Towers, Flocks, Pods, Colonies & Fish Schools!
+      // =========================================================================
+      // --- 🦁 GOLDEN AFRICAN SAVANNA HERDS, PRIDES & CLANS (East of Pawville, around Savanna Watering Hole & Pride Rock!) ---
+      spawnGroup('zebra_prey',         6, 1300, -170, 'Savanna Zebra Herd',      14);
+      spawnGroup('zebra_prey',         6, 1210,  -40, 'Watering Hole Zebra Herd',14);
+      spawnGroup('savanna_wildebeest', 5, 1140, -320, 'Wildebeest Stampede Herd',15);
+      spawnGroup('wild_impala',        5, 1390,   60, 'Savanna Impala Herd',     13);
+      spawnGroup('wild_gazelle',       5, 1740,   45, 'Golden Gazelle Herd',     13);
+      spawnGroup('chill_giraffe',      4, 1415, -260, 'Savanna Giraffe Tower',   16);
+      spawnGroup('chill_elephant',     4, 1585, -105, 'Savanna Elephant Herd',   18);
+      spawnGroup('chill_hippo',        3, 1465,  -22, 'Watering Hole Hippo Pod', 14);
+      spawnGroup('chill_rhino',        3, 1850, -190, 'Armored Rhino Crash',     15);
+      spawnGroup('savanna_ostrich',    4, 1185,  125, 'Savanna Ostrich Flock',   14);
+      spawnGroup('savanna_warthog',    3, 1060,  -85, 'Savanna Warthog Sounder', 12);
+      spawnGroup('savanna_lion',       4, 1630, -215, 'Pride Rock Lion Pride',   14);
+      spawnGroup('savanna_lion',       3, 1910, -430, 'Eastern Savanna Pride',   14);
+      spawnGroup('wild_hyena',         4, 1745, -470, 'Spotted Hyena Clan',      13);
+      spawnGroup('savanna_cheetah',    3, 1085, -455, 'Savanna Cheetah Coalition',14);
+
+      // --- 🐺 WORLDWIDE PACKS, HERDS, COLONIES & SCHOOLS ACROSS ALL OTHER BIOMES! ---
+      // Near-Den & Meadow-to-Savanna border groups so players spot living herds & wolf packs right away!
+      spawnGroup('zebra_prey',         4,  545,   15, 'Border Zebra Herd',       12);
+      spawnGroup('meadow_deer',        4,  495,  148, 'Meadow Deer Herd',        12);
+      spawnGroup('timber_wolf',        5,  585, -225, 'Timber Wolf Pack',        13);
+      spawnGroup('timber_wolf',        4, -680, -340, 'Forest Timber Wolf Pack', 13);
+      spawnGroup('chill_bison',        4,  790,  210, 'Prairie Bison Herd',      15);
+      spawnGroup('chill_capybara',     4,  360,  215, 'Chill Capybara Squad',    12);
+      // Arctic Packs & Colonies
+      spawnGroup('icewolf',            5, 1680, -1240,'Dire Snow Wolf Pack',     14);
+      spawnGroup('penguin',            5, 2210,  -980,'Emperor Penguin Colony',  12);
+      spawnGroup('chill_walrus',       3, 2360, -1120,'Arctic Walrus Pod',       14);
+      // Crystal Canyon Pack
+      spawnGroup('crystal_wolf',       4, GEO.LANDMARKS[3].x + 95, GEO.LANDMARKS[3].z - 70, 'Prism Crystal Wolf Pack', 14);
+      // Desert Packs & Caravans
+      spawnGroup('coyote',             4, -180, 1140, 'Desert Coyote Pack',      13);
+      spawnGroup('desert_camel',       3,  240, 1180, 'Desert Camel Caravan',    14);
+      spawnGroup('meerkat_prey',       4, -460, 1210, 'Desert Meerkat Mob',      11);
+      // Lost Extinct Island Dinosaur Packs & Herds!
+      spawnGroup('ext_raptor',         4, GEO.EXTINCT_ISLAND.x + 88, GEO.EXTINCT_ISLAND.z - 62, 'Velociraptor Pack', 12);
+      spawnGroup('ext_tricera',        3, GEO.EXTINCT_ISLAND.x - 95, GEO.EXTINCT_ISLAND.z - 42, 'Triceratops Herd',  14);
+      spawnGroup('ext_para',           4, GEO.EXTINCT_ISLAND.x + 68, GEO.EXTINCT_ISLAND.z + 86, 'Parasaur Herd',     13);
+      // Underwater Ocean Fish School near Atlantis!
+      spawnGroup('reef_fish',          6, GEO.OCEAN_SITES.atlantis.x + 55, GEO.OCEAN_SITES.atlantis.z - 35, 'Coral Reef Fish School', 10, -8.5);
+
+      // 195 Wild Land Prey, Chill Neutral & Fierce Predators across ALL 11 Biomes (3× Map!)
       for (let i = 0; i < 195; i++) {
         let wx = 0, wz = 0, ok = false;
         for (let tries = 0; tries < 25; tries++) {
@@ -946,9 +1077,7 @@ window.HH.WILDWORLD = (() => {
       spawnWild('wild_squirrel',  GEO.DEN_POS.x + 16, GEO.DEN_POS.z + 14, false);
       spawnWild('wild_koala',     GEO.DEN_POS.x + 24, GEO.DEN_POS.z - 8,  false);
       spawnWild('meadow_deer',    GEO.DEN_POS.x + 18, GEO.DEN_POS.z + 24, false);
-      spawnWild('zebra_prey',     GEO.DEN_POS.x + 32, GEO.DEN_POS.z - 16, false);
       spawnWild('chill_capybara', GEO.DEN_POS.x - 14, GEO.DEN_POS.z - 20, false);
-      spawnWild('chill_giraffe',  GEO.DEN_POS.x + 36, GEO.DEN_POS.z + 22, false);
       spawnWild('wild_cougar',    GEO.DEN_POS.x - 36, GEO.DEN_POS.z + 36, false);
 
       // --- 🦁 16 LIVE 3D ZOO ANIMALS INSIDE PAWVILLE GRAND ZOO ENCLOSURES! ---
@@ -1409,6 +1538,7 @@ window.HH.WILDWORLD = (() => {
           camTarget.set(player.x, player.y + 1.8, player.z);
           humans.forEach(h => { h.angryTimer = 0; });
           wilds.forEach(w => { w.provokedTimer = 0; });
+          groups.forEach(g => { g.alertTimer = 0; g.provokedTimer = 0; g.fleeTimer = 0; });
           showBanner('🏠 Knocked out! Woke up fully healed at your Home!', 3.8);
         }
       }
@@ -1416,13 +1546,35 @@ window.HH.WILDWORLD = (() => {
       function hitWild(w, dmg, knock) {
         if (!w.alive) return;
         w.hp -= dmg; w.stun = Math.max(w.stun, 0.25);
-        // Chill animals are peaceful until attacked — attacking them provokes them to fight back!
+        // Chill animals are peaceful until attacked — attacking one provokes them (and their whole herd!) to fight back!
         if (w.isChill) {
           const newlyProvoked = w.provokedTimer <= 0;
           w.provokedTimer = 28;
-          if (newlyProvoked && w.hp > 0) {
+          if (w.group) {
+            const groupNewly = w.group.provokedTimer <= 0;
+            w.group.provokedTimer = 28;
+            w.group.members.forEach(m => {
+              if (!m.alive) return;
+              m.provokedTimer = Math.max(m.provokedTimer, 28);
+              m.bar.sprite.visible = true;
+              m.bar.update(m.hp, m.maxHp, '#ef4444');
+            });
+            if (groupNewly) {
+              showBanner(`⚠️ PROVOKED THE ${w.group.label.toUpperCase()}! The whole herd is defending together!`, 3.4);
+            }
+          } else if (newlyProvoked && w.hp > 0) {
             showBanner(`⚠️ PROVOKED ${w.displayName}! Chill animals fight back if you attack them!`, 3.0);
           }
+        } else if (w.isPredator && w.group) {
+          w.group.alertTimer = Math.max(w.group.alertTimer, 14);
+          w.group.members.forEach(m => {
+            if (m.alive) { m.hiddenInBush = false; m.bushHome = null; m.bar.sprite.visible = true; }
+          });
+        } else if (w.role === 'prey' && w.group) {
+          const fdx = w.x - player.x, fdz = w.z - player.z, fd = Math.hypot(fdx, fdz) || 1;
+          w.group.fleeTimer = 5.5;
+          w.group.fleeDirX = fdx / fd;
+          w.group.fleeDirZ = fdz / fd;
         }
         w.bar.sprite.visible = true;
         w.bar.update(w.hp, w.maxHp, w.isBoss ? '#facc15' : (w.isPredator || w.provokedTimer > 0) ? '#ef4444' : '#38bdf8');
@@ -1621,6 +1773,7 @@ window.HH.WILDWORLD = (() => {
               if (b === 'jungle') ctx.fillStyle = elev > 11 ? '#166534' : '#1e7a3d';
               else if (b === 'arctic') ctx.fillStyle = elev > 18 ? '#f1f5f9' : '#cbd5e1';
               else if (b === 'desert') ctx.fillStyle = elev > 7 ? '#c27a38' : '#dca252';
+              else if (b === 'savanna') ctx.fillStyle = elev > 5.2 ? '#b8822e' : '#d4a72c';
               else if (b === 'sakura') ctx.fillStyle = '#ec90b6';
               else if (b === 'volcano') ctx.fillStyle = elev > 11 ? '#b91c1c' : '#3f3b45';
               else if (b === 'swamp') ctx.fillStyle = '#2d4f33';
@@ -1668,8 +1821,9 @@ window.HH.WILDWORLD = (() => {
 
         if (full) {
           ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#e0f2fe';
-          GEO.LAKES.slice(0, 5).forEach(lk => {
-            ctx.fillText('💧 ' + lk.name.replace(' Lake', ''), toX(lk.x), toY(lk.z) + 3);
+          GEO.LAKES.forEach(lk => {
+            if (lk.id === 'bayou_lake') return;
+            ctx.fillText('💧 ' + lk.name.replace(' Lake', '').replace(' Watering', ''), toX(lk.x), toY(lk.z) + 3);
           });
 
           ctx.font = '900 11px sans-serif'; ctx.textAlign = 'center';
@@ -1678,6 +1832,7 @@ window.HH.WILDWORLD = (() => {
           ctx.fillStyle = '#f5d0fe'; ctx.fillText('🍄 MUSHROOM', w * 0.52, h * 0.13);
           ctx.fillStyle = '#1e293b'; ctx.fillText('❄️ ARCTIC', w * 0.80, h * 0.20);
           ctx.fillStyle = '#831843'; ctx.fillText('🌸 SAKURA', w * 0.13, h * 0.50);
+          ctx.fillStyle = '#451a03'; ctx.fillText('🦁 GOLDEN SAVANNA', toX(1520), toY(180));
           ctx.fillStyle = '#fed7aa'; ctx.fillText('🌋 VOLCANO', w * 0.87, h * 0.51);
           ctx.fillStyle = '#a7f3d0'; ctx.fillText('🌿 SWAMP', w * 0.14, h * 0.68);
           ctx.fillStyle = '#052e16'; ctx.fillText('🎋 BAMBOO', w * 0.68, h * 0.68);
@@ -1739,7 +1894,7 @@ window.HH.WILDWORLD = (() => {
         if (atlasOpen) {
           renderSatelliteMap(atlasCtx, 600, 450, true);
           const st = document.getElementById('atlas-stats');
-          if (st) st.textContent = `LV ${player.lvl} · Meat: ${player.meatEaten} · KOs: ${player.kos} · Bosses: ${player.bossesDefeated.size}/7${extinctUnlocked ? ' · 🦕 Extinct UNLOCKED!' : ' · ❓ Find Lost Island in Ocean!'}`;
+          if (st) st.textContent = `LV ${player.lvl} · Meat: ${player.meatEaten} · KOs: ${player.kos} · Bosses: ${player.bossesDefeated.size}/8${extinctUnlocked ? ' · 🦕 Extinct UNLOCKED!' : ' · ❓ Find Lost Island in Ocean!'}`;
         }
       }
 
@@ -1800,13 +1955,18 @@ window.HH.WILDWORLD = (() => {
         hudTick = 0.2;
         showBanner(msg, 4.4);
       }
+      document.getElementById('btn-ww-savanna')?.addEventListener('click', () => {
+        const sx = 1335, sz = -175;
+        const sy = Math.max(GEO.WATER_Y + 0.5, GEO.getHeight(sx, sz)) + (isBird ? 2.5 : 0.2);
+        warpPlayerTo(sx, sz, sy, Math.PI * 0.42, '🦁 GOLDEN AFRICAN SAVANNA! Watch Zebra Herds, Giraffe Towers & Elephants at the Watering Hole — and beware Pride Rock Lions!');
+      });
       document.getElementById('btn-ww-city')?.addEventListener('click', () => {
         const c = GEO.CITIES[0];
         warpPlayerTo(c.x - 45, c.z + 42, c.baseH + 0.35 + (isBird ? 1.2 : 0), Math.PI * 0.85, '🏙️ PAWVILLE METROPOLIS! Elevated Skytrain, Skybridge, Hospital, Fire Dept, Police HQ, Mall, Cinema & 16 Shops!');
       });
       document.getElementById('btn-ww-zoo')?.addEventListener('click', () => {
         const z = GEO.ZOO_POS, y = GEO.CITIES[0].baseH + 0.35 + (isBird ? 1.2 : 0);
-        warpPlayerTo(z.x - 84, z.z, y, Math.PI / 2, '🦁 PAWVILLE GRAND ZOO! Enter through the Ticket Plaza to visit 4 Glass-Walled Habitats & 16 Live Zoo Animals!');
+        warpPlayerTo(z.x - 84, z.z, y, Math.PI / 2, '🦓 PAWVILLE GRAND ZOO! Enter through the Ticket Plaza to visit 4 Glass-Walled Habitats & 16 Live Zoo Animals!');
       });
       document.getElementById('btn-ww-petstore')?.addEventListener('click', () => {
         const p = GEO.PETSTORE_POS, y = GEO.CITIES[0].baseH + 0.35 + (isBird ? 1.2 : 0);
@@ -1815,7 +1975,7 @@ window.HH.WILDWORLD = (() => {
       document.getElementById('btn-ww-crystal')?.addEventListener('click', () => {
         const lm = GEO.LANDMARKS[3];
         const cx = lm.x + 42, cz = lm.z + 42;
-        warpPlayerTo(cx, cz, GEO.getHeight(cx, cz) + (isBird ? 1.5 : 0.2), Math.atan2(-42, -42), '💎 CRYSTAL CANYON! Beware the 👑 CRYSTAL T-REX TITAN & Prism Wolves!');
+        warpPlayerTo(cx, cz, GEO.getHeight(cx, cz) + (isBird ? 1.5 : 0.2), Math.atan2(-42, -42), '💎 CRYSTAL CANYON! Beware the 👑 CRYSTAL T-REX TITAN & Prism Wolf Pack!');
       });
       document.getElementById('btn-ww-sky')?.addEventListener('click', () => {
         if (!isBird) return;
@@ -1870,7 +2030,7 @@ window.HH.WILDWORLD = (() => {
       const elStats = document.getElementById('hud-stats');
 
       const biomeNames = {
-        meadow: '🌿 MEADOW', jungle: '🌴 JUNGLE', arctic: '❄️ ARCTIC', desert: '🏜️ DESERT',
+        meadow: '🌿 MEADOW', savanna: '🦁 GOLDEN SAVANNA', jungle: '🌴 JUNGLE', arctic: '❄️ ARCTIC', desert: '🏜️ DESERT',
         sakura: '🌸 SAKURA', volcano: '🌋 VOLCANO', swamp: '🌿 SWAMP',
         mushroom: '🍄 MUSHROOM', bamboo: '🎋 BAMBOO', crystal: '💎 CRYSTAL CANYON',
         ocean: '🌊 CORAL OCEAN', underwater: '🤿 UNDERWATER', extinct: '🦕 LOST EXTINCT ISLAND', sky: '☁️ SKY KINGDOM'
@@ -2416,13 +2576,118 @@ window.HH.WILDWORLD = (() => {
           if (m.life <= 0) { scene.remove(m.mesh); meats.splice(i, 1); }
         }
 
-        // --- LIVE 3-TIER ECOSYSTEM: PREY + CHILL (NEUTRAL) + STRONGER PREDATORS + BUSH AMBUSH! ---
+        // --- LIVING ANIMAL GROUPS MANAGER (HERDS, PACKS, PRIDES, CLANS, FLOCKS, PODS & SCHOOLS!) ---
+        function pickGroupWaypoint(g) {
+          for (let tries = 0; tries < 10; tries++) {
+            const a = Math.random() * Math.PI * 2;
+            const r = 34 + Math.random() * (g.travelRange - 34);
+            const tx = g.homeX + Math.sin(a) * r;
+            const tz = g.homeZ + Math.cos(a) * r;
+            if (Math.abs(tx) > GEO.HALF_W - 140 || Math.abs(tz) > GEO.HALF_D - 140) continue;
+            if (g.aquatic) {
+              if (GEO.getHeight(tx, tz) < GEO.WATER_Y - 2.2) { g.wpX = tx; g.wpZ = tz; return; }
+            } else if (!g.flying) {
+              if (GEO.isWaterAt(tx, tz) || GEO.getHeight(tx, tz) < GEO.WATER_Y + 0.6) continue;
+              let inCity = false;
+              for (let ci = 0; ci < GEO.CITIES.length; ci++) {
+                const c = GEO.CITIES[ci];
+                if (Math.abs(tx - c.x) < c.rx + 18 && Math.abs(tz - c.z) < c.rz + 18) { inCity = true; break; }
+              }
+              if (inCity) continue;
+              g.wpX = tx; g.wpZ = tz; return;
+            } else {
+              g.wpX = tx; g.wpZ = tz; return;
+            }
+          }
+          g.wpX = g.homeX; g.wpZ = g.homeZ;
+        }
+
+        for (let gi = 0; gi < groups.length; gi++) {
+          const g = groups[gi];
+          if (g.alertTimer > 0) g.alertTimer = Math.max(0, g.alertTimer - dt);
+          if (g.fleeTimer > 0) g.fleeTimer = Math.max(0, g.fleeTimer - dt);
+          if (g.provokedTimer > 0) g.provokedTimer = Math.max(0, g.provokedTimer - dt);
+          // Promote next alive member if group leader was KO'd
+          if (!g.leader || !g.leader.alive) {
+            g.leader = null;
+            for (let mi = 0; mi < g.members.length; mi++) {
+              if (g.members[mi].alive) { g.leader = g.members[mi]; g.leader.isLeader = true; break; }
+            }
+          }
+          if (!g.leader) continue;
+          const gDist = Math.hypot(player.x - g.leader.x, player.z - g.leader.z);
+          if (gDist > 265) continue;
+
+          // Smooth group migration across the plains / forests / ocean!
+          g.wpTimer -= dt;
+          const wpDist = Math.hypot(g.wpX - g.leader.x, g.wpZ - g.leader.z);
+          if (g.wpTimer <= 0 || wpDist < 7.5) {
+            pickGroupWaypoint(g);
+            g.wpTimer = 7.5 + Math.random() * 6.5;
+          }
+        }
+
+        function steerInGroup(w, pace) {
+          const g = w.group;
+          const ldr = g.leader;
+          if (!ldr || !ldr.alive) return 0;
+          let mx = 0, mz = 0, spdOut = 0;
+          if (w === ldr) {
+            const tx = g.wpX - w.x, tz = g.wpZ - w.z;
+            const td = Math.hypot(tx, tz);
+            if (td > 2.2) {
+              const step = w.spd * pace;
+              mx = (tx / td) * step * dt;
+              mz = (tz / td) * step * dt;
+              w.x += mx; w.z += mz;
+              w.yaw = Math.atan2(mx, mz);
+              spdOut = step;
+            }
+          } else {
+            // Dynamic traveling formation slot anchored behind & beside the group leader!
+            const a = ldr.yaw + w.formAngle;
+            const slotX = ldr.x + Math.sin(a) * w.formDist;
+            const slotZ = ldr.z + Math.cos(a) * w.formDist;
+            const tx = slotX - w.x, tz = slotZ - w.z;
+            const td = Math.hypot(tx, tz);
+            if (td > 1.8) {
+              const catchMult = td > 9 ? Math.min(0.96, pace * 1.65) : td > 4.5 ? Math.min(0.84, pace * 1.25) : pace;
+              const step = w.spd * catchMult;
+              mx = (tx / td) * step * dt;
+              mz = (tz / td) * step * dt;
+              w.x += mx; w.z += mz;
+              w.yaw = Math.atan2(mx, mz);
+              spdOut = step;
+            } else {
+              // Settled in formation — smoothly face the leader's travel direction
+              const dYaw = Math.atan2(Math.sin(ldr.yaw - w.yaw), Math.cos(ldr.yaw - w.yaw));
+              w.yaw += dYaw * Math.min(1, dt * 4);
+              spdOut = 0;
+            }
+          }
+          if (w.flying || w.aquatic) {
+            w.y += (w.homeY + Math.sin(t * 2 + w.formDist) * 1.8 - w.y) * Math.min(1, dt * 2.5);
+          }
+          return spdOut;
+        }
+
+        // --- LIVE 3-TIER ECOSYSTEM: PREY + CHILL (NEUTRAL) + STRONGER PREDATORS + GROUPS + BUSH AMBUSH! ---
         for (let i = 0; i < wilds.length; i++) {
           const w = wilds[i];
           if (!w.alive) {
             w.respawnT -= dt;
             if (w.respawnT <= 0) {
-              w.alive = true; w.hp = w.maxHp; w.x = w.homeX; w.y = w.homeY; w.z = w.homeZ;
+              w.alive = true; w.hp = w.maxHp;
+              if (w.group && w.group.leader && w.group.leader.alive && w !== w.group.leader) {
+                const a = w.group.leader.yaw + w.formAngle;
+                const rx = w.group.leader.x + Math.sin(a) * w.formDist;
+                const rz = w.group.leader.z + Math.cos(a) * w.formDist;
+                w.x = (!w.aquatic && !w.flying && GEO.isWaterAt(rx, rz)) ? w.group.leader.x : rx;
+                w.z = (!w.aquatic && !w.flying && GEO.isWaterAt(rx, rz)) ? w.group.leader.z : rz;
+                w.y = w.aquatic || w.flying ? w.homeY : GEO.getHeight(w.x, w.z);
+              } else {
+                w.x = w.homeX; w.y = w.homeY; w.z = w.homeZ;
+              }
               w.hiddenInBush = false; w.bushHome = null; w.provokedTimer = 0;
               w.rig.root.visible = true; w.rig.root.scale.setScalar(w.baseScale);
               w.bar.sprite.visible = w.isBoss || !!w.enclosure;
@@ -2443,18 +2708,24 @@ window.HH.WILDWORLD = (() => {
 
           const dx = player.x - w.x, dy = player.y - w.y, dz = player.z - w.z;
           const dist = Math.hypot(dx, dy, dz);
-          if (dist > 310 && !w.isBoss) { w.rig.root.visible = false; continue; }
+          const groupNearDist = (w.group && w.group.leader && w.group.leader.alive)
+            ? Math.min(dist, Math.hypot(player.x - w.group.leader.x, player.z - w.group.leader.z))
+            : dist;
+          if (groupNearDist > 255 && !w.isBoss) { w.rig.root.visible = false; continue; }
           w.rig.root.visible = true;
 
           const canSeePlayer = !player.burrowed && (!player.hiddenInBush || dist < 4.2);
+          const packAlert = !!(w.group && w.isPredator && w.group.alertTimer > 0);
+          const herdDefend = !!(w.group && w.isChill && w.group.provokedTimer > 0);
+          if (herdDefend && w.provokedTimer < w.group.provokedTimer) w.provokedTimer = w.group.provokedTimer;
           const hostileNow = w.isPredator || (w.isChill && w.provokedTimer > 0);
-          const aggroRange = w.isBoss ? 56 : (w.enclosure ? 18 : w.isChill ? 40 : 36);
+          const aggroRange = w.isBoss ? 56 : (w.enclosure ? 18 : packAlert ? 68 : w.isChill ? 46 : 36);
           const reachableHeight = w.flying || w.aquatic || Math.abs(dy) < 5.5;
           let spdNow = 0;
           const prevWx = w.x, prevWz = w.z;
 
-          // PREDATOR BUSH AMBUSH: Wild land predators near a hiding bush crouch inside & ambush when you walk close!
-          if (w.isPredator && !w.isBoss && !w.flying && !w.aquatic && !w.enclosure) {
+          // PREDATOR BUSH AMBUSH: Solo wild land predators near a hiding bush crouch inside & ambush when you walk close!
+          if (w.isPredator && !w.isBoss && !w.group && !w.flying && !w.aquatic && !w.enclosure) {
             if (w.hiddenInBush) {
               if (dist < 13.5 && canSeePlayer && Math.abs(dy) < 5.5) {
                 w.hiddenInBush = false; w.bushHome = null; w.ambushCd = 16;
@@ -2482,9 +2753,20 @@ window.HH.WILDWORLD = (() => {
           }
 
           if (hostileNow && canSeePlayer && dist < aggroRange && dist > 2.2 && reachableHeight) {
-            // Fierce Predator OR Provoked Chill Animal relentlessly chases Player!
+            // Fierce Predator (or ENTIRE Pack/Pride!) OR Provoked Chill Herd relentlessly chases Player!
+            if (w.isPredator && w.group && w.group.alertTimer < 6) {
+              w.group.alertTimer = 10;
+            }
             const chaseMult = (w.isChill && w.provokedTimer > 0) ? 1.15 : 1.0;
-            const mx = (dx / dist) * w.spd * chaseMult * dt, mz = (dz / dist) * w.spd * chaseMult * dt;
+            // Subtle flanking offset for pack followers so packs fan out cleanly instead of stacking
+            let dirX = dx / dist, dirZ = dz / dist;
+            if (w.group && !w.isLeader && dist > 6.5) {
+              const flank = Math.sin(w.formAngle) * 0.24;
+              const cf = Math.cos(flank), sf = Math.sin(flank);
+              const rx = dirX * cf - dirZ * sf, rz = dirX * sf + dirZ * cf;
+              dirX = rx; dirZ = rz;
+            }
+            const mx = dirX * w.spd * chaseMult * dt, mz = dirZ * w.spd * chaseMult * dt;
             w.x += mx; w.z += mz;
             if (w.flying || w.aquatic) w.y += (dy / dist) * w.spd * 0.8 * dt;
             w.yaw = Math.atan2(mx, mz); spdNow = w.spd * chaseMult;
@@ -2507,11 +2789,19 @@ window.HH.WILDWORLD = (() => {
                 w.hitCd = 1.3; w.atkAnim = 0.35;
                 preyTarget.hp -= Math.round(w.dmg * 0.7);
                 spawnBurstVfx(preyTarget.x, preyTarget.y + 0.8, preyTarget.z, '#ef4444', 5);
+                if (preyTarget.group) {
+                  preyTarget.group.fleeTimer = 5.0;
+                  preyTarget.group.fleeDirX = pdx / pd;
+                  preyTarget.group.fleeDirZ = pdz / pd;
+                }
                 if (preyTarget.hp <= 0) {
                   preyTarget.alive = false; preyTarget.rig.root.visible = false; preyTarget.respawnT = 24;
                   spawnMeat(preyTarget.x, GEO.getHeight(preyTarget.x, preyTarget.z), preyTarget.z, 32);
                 }
               }
+            } else if (w.group) {
+              // Wolf Pack / Lion Pride / Hyena Clan / Raptor Pack patrols together in formation!
+              spdNow = steerInGroup(w, 0.56);
             } else {
               w.wanderT -= dt;
               if (w.wanderT <= 0) {
@@ -2525,19 +2815,23 @@ window.HH.WILDWORLD = (() => {
               w.yaw = w.wanderA; spdNow = w.spd * factor;
             }
           } else if (w.isChill) {
-            // CHILL (NEUTRAL) AI: Peacefully grazes & strolls — NEVER attacks unless attacked first!
-            w.wanderT -= dt;
-            if (w.wanderT <= 0) {
-              w.wanderT = 2.4 + Math.random() * 4.0;
-              const hd = Math.hypot(w.homeX - w.x, w.homeZ - w.z);
-              w.wanderA = hd > (w.enclosure ? 14 : 44) ? Math.atan2(w.homeX - w.x, w.homeZ - w.z) : Math.random() * Math.PI * 2;
+            // CHILL (NEUTRAL) AI: Peacefully travels in herds/towers/pods or grazes — NEVER attacks unless attacked first!
+            if (w.group) {
+              spdNow = steerInGroup(w, 0.42);
+            } else {
+              w.wanderT -= dt;
+              if (w.wanderT <= 0) {
+                w.wanderT = 2.4 + Math.random() * 4.0;
+                const hd = Math.hypot(w.homeX - w.x, w.homeZ - w.z);
+                w.wanderA = hd > (w.enclosure ? 14 : 44) ? Math.atan2(w.homeX - w.x, w.homeZ - w.z) : Math.random() * Math.PI * 2;
+              }
+              const factor = (w.flying || w.aquatic) ? 0.58 : 0.28;
+              w.x += Math.sin(w.wanderA) * w.spd * factor * dt; w.z += Math.cos(w.wanderA) * w.spd * factor * dt;
+              if (w.flying || w.aquatic) w.y += (w.homeY + Math.sin(t * 1.8 + i) * 2.0 - w.y) * Math.min(1, dt * 2.5);
+              w.yaw = w.wanderA; spdNow = w.spd * factor;
             }
-            const factor = (w.flying || w.aquatic) ? 0.58 : 0.28;
-            w.x += Math.sin(w.wanderA) * w.spd * factor * dt; w.z += Math.cos(w.wanderA) * w.spd * factor * dt;
-            if (w.flying || w.aquatic) w.y += (w.homeY + Math.sin(t * 1.8 + i) * 2.0 - w.y) * Math.min(1, dt * 2.5);
-            w.yaw = w.wanderA; spdNow = w.spd * factor;
           } else if (!w.isPredator) {
-            // PREY AI: Flee from Player (if visible) OR from any nearby Predator!
+            // PREY AI: Flee from Player (if visible) OR from any nearby Predator — AND trigger whole-herd stampedes!
             let fleeX = 0, fleeZ = 0, fleeing = false;
             if (canSeePlayer && dist < 17 && (w.flying || w.aquatic || Math.abs(dy) < 7)) {
               fleeX = -dx / (dist || 1); fleeZ = -dz / (dist || 1); fleeing = true;
@@ -2549,9 +2843,22 @@ window.HH.WILDWORLD = (() => {
                 if (pd < 22) { fleeX = (w.x - pr.x) / (pd || 1); fleeZ = (w.z - pr.z) / (pd || 1); fleeing = true; break; }
               }
             }
+            if (fleeing && w.group) {
+              w.group.fleeTimer = Math.max(w.group.fleeTimer, 4.5);
+              w.group.fleeDirX = fleeX;
+              w.group.fleeDirZ = fleeZ;
+            } else if (!fleeing && w.group && w.group.fleeTimer > 0) {
+              // Whole Zebra / Wildebeest / Impala / Deer herd stampedes together!
+              fleeX = w.group.fleeDirX;
+              fleeZ = w.group.fleeDirZ;
+              fleeing = true;
+            }
             if (fleeing) {
               w.x += fleeX * w.spd * 1.15 * dt; w.z += fleeZ * w.spd * 1.15 * dt;
               w.yaw = Math.atan2(fleeX, fleeZ); spdNow = w.spd * 1.15;
+            } else if (w.group) {
+              // Zebra Herd / Wildebeest Herd / Impala Herd / Penguin Colony / Fish School migrates together!
+              spdNow = steerInGroup(w, w.aquatic ? 0.68 : 0.50);
             } else {
               w.wanderT -= dt;
               if (w.wanderT <= 0) {
@@ -2565,16 +2872,37 @@ window.HH.WILDWORLD = (() => {
               w.yaw = w.wanderA; spdNow = w.spd * factor;
             }
           } else {
-            w.wanderT -= dt;
-            if (w.wanderT <= 0) {
-              w.wanderT = 2 + Math.random() * 3.5;
-              const hd = Math.hypot(w.homeX - w.x, w.homeZ - w.z);
-              w.wanderA = hd > (w.enclosure ? 14 : 42) ? Math.atan2(w.homeX - w.x, w.homeZ - w.z) : Math.random() * Math.PI * 2;
+            if (w.group) {
+              spdNow = steerInGroup(w, 0.54);
+            } else {
+              w.wanderT -= dt;
+              if (w.wanderT <= 0) {
+                w.wanderT = 2 + Math.random() * 3.5;
+                const hd = Math.hypot(w.homeX - w.x, w.homeZ - w.z);
+                w.wanderA = hd > (w.enclosure ? 14 : 42) ? Math.atan2(w.homeX - w.x, w.homeZ - w.z) : Math.random() * Math.PI * 2;
+              }
+              const factor = (w.flying || w.aquatic) ? 0.65 : 0.35;
+              w.x += Math.sin(w.wanderA) * w.spd * factor * dt; w.z += Math.cos(w.wanderA) * w.spd * factor * dt;
+              if (w.flying || w.aquatic) w.y += (w.homeY + Math.sin(t * 2 + i) * 2.0 - w.y) * Math.min(1, dt * 2.5);
+              w.yaw = w.wanderA; spdNow = w.spd * factor;
             }
-            const factor = (w.flying || w.aquatic) ? 0.65 : 0.35;
-            w.x += Math.sin(w.wanderA) * w.spd * factor * dt; w.z += Math.cos(w.wanderA) * w.spd * factor * dt;
-            if (w.flying || w.aquatic) w.y += (w.homeY + Math.sin(t * 2 + i) * 2.0 - w.y) * Math.min(1, dt * 2.5);
-            w.yaw = w.wanderA; spdNow = w.spd * factor;
+          }
+
+          // Boids Personal-Space Separation so group members travel cleanly side-by-side without stacking!
+          if (w.group) {
+            const members = w.group.members;
+            for (let mi = 0; mi < members.length; mi++) {
+              const other = members[mi];
+              if (other === w || !other.alive) continue;
+              const sdx = w.x - other.x, sdz = w.z - other.z;
+              const sd = Math.hypot(sdx, sdz);
+              const minSep = Math.max(3.2, (w.spec.r + other.spec.r) * 0.095);
+              if (sd > 0.01 && sd < minSep) {
+                const push = ((minSep - sd) / minSep) * 5.2 * dt;
+                w.x += (sdx / sd) * push;
+                w.z += (sdz / sd) * push;
+              }
+            }
           }
 
           // Keep Zoo & Pet Store animals inside their enclosures!
@@ -2587,12 +2915,14 @@ window.HH.WILDWORLD = (() => {
             const sf = GEO.getHeight(w.x, w.z);
             if (sf > GEO.WATER_Y - 1.5) {
               w.x = prevWx; w.z = prevWz; w.wanderA += Math.PI * 0.85;
+              if (w.group && w === w.group.leader) w.group.wpTimer = 0;
             } else {
               w.y = Math.max(sf + 1.2, Math.min(GEO.WATER_Y - 1.6, w.y));
             }
           } else if (!w.flying) {
             if (GEO.getHeight(w.x, w.z) < GEO.WATER_Y + 0.15) {
               w.x = prevWx; w.z = prevWz; w.wanderA += Math.PI * 0.85;
+              if (w.group && w === w.group.leader) w.group.wpTimer = 0;
             }
             world.resolveCollisions(w, w.isBoss ? 1.8 : 0.9);
             w.y = GEO.getHeight(w.x, w.z);
@@ -2839,6 +3169,7 @@ window.HH.WILDWORLD = (() => {
         ambPoints.position.set(player.x, player.y, player.z);
         ambMat.color.set(
           camUnderwater ? '#bae6fd'
+          : curBiome === 'savanna' ? '#fcd34d'
           : curBiome === 'extinct' ? '#fbbf24'
           : curBiome === 'sky' ? '#fef08a'
           : curBiome === 'crystal' ? '#c084fc'
@@ -2945,7 +3276,7 @@ window.HH.WILDWORLD = (() => {
           const depthAlt = isSubmergedNow
             ? `<span class="text-cyan-300">🤿 ${Math.round(player.y)}m</span>`
             : (isBird || player.climbingTree || player.perchedTree) ? `<span class="text-sky-300">⬆️ ${Math.round(player.y)}m</span>` : '';
-          elStats.innerHTML = `<span>XP ${player.lvl >= 5 ? 'MAX' : `${player.xp}/${player.nextXp}`}</span><span class="text-rose-300">🍖 ${player.meatEaten}</span><span>KOs ${player.kos}</span><span class="text-amber-300">👑 ${player.bossesDefeated.size}/7</span>${depthAlt}`;
+          elStats.innerHTML = `<span>XP ${player.lvl >= 5 ? 'MAX' : `${player.xp}/${player.nextXp}`}</span><span class="text-rose-300">🍖 ${player.meatEaten}</span><span>KOs ${player.kos}</span><span class="text-amber-300">👑 ${player.bossesDefeated.size}/8</span>${depthAlt}`;
           if (cdChanged) renderMoveButtons();
           drawLiveRadar();
         }
@@ -2954,7 +3285,7 @@ window.HH.WILDWORLD = (() => {
       }
 
       window.__HH_WW_LIVE = {
-        player, world, sp, wilds, keys,
+        player, world, sp, wilds, groups, keys,
         enterBurrow, exitBurrow, toggleBurrow,
         startClimbingNearestTree, dismountTree,
         hitWild, warpPlayerTo, isExtinctUnlocked,

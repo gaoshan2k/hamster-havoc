@@ -1,6 +1,6 @@
-// 3× EVEN BIGGER REAL-WORLD 3D CONTINENT (9360m × 6920m = 64.8 km² · 10 Ground Biomes + Deep Coral Ocean + Remote Lost Extinct Island + High Sky Kingdom!)
+// 3× EVEN BIGGER REAL-WORLD 3D CONTINENT (9360m × 6920m = 64.8 km² · 11 Ground Biomes incl. Golden African Savanna + Deep Coral Ocean + Remote Lost Extinct Island + High Sky Kingdom!)
 // 10× BIGGER PAWVILLE METROPOLIS (440m × 380m!) with Downtown Skyscrapers, 14 Neon Shops, Pawville Grand Zoo & Paw Palace Pet Store!
-// Ultra-Fast Instanced 3D Climbable Trees + 1,550+ Stealth Hiding Bushes!
+// Ultra-Fast Instanced 3D Climbable Trees (incl. Flat-Topped Savanna Acacias!) + 1,650+ Stealth Hiding Bushes!
 window.HH = window.HH || {};
 
 window.HH.WORLD3D_GEO = (() => {
@@ -20,21 +20,23 @@ window.HH.WORLD3D_GEO = (() => {
   const PETSTORE_POS = { x: 292, z: 66,   rx: 68, rz: 54 };
   const SHOPS_POS    = { x: 75,  z: 32 };
 
-  // 6 Deep Scenic 3D Lakes across the 3× continent
+  // 7 Deep Scenic 3D Lakes across the 3× continent (including the Golden Savanna Watering Hole!)
   const LAKES = [
     { id: 'emerald_lake', name: 'Crystal Emerald Lake',  x: -1480, z: -120,  r: 145, depth: -14.5 },
     { id: 'glacial_lake', name: 'Frozen Glacial Lake',   x: 2420,  z: -820,  r: 135, depth: -13.5 },
     { id: 'koi_lake',     name: 'Bamboo Koi Lake',       x: 1620,  z: 1060,  r: 125, depth: -12.5 },
     { id: 'oasis_pond',   name: 'Desert Oasis Lake',     x: 820,   z: 1220,  r: 64,  depth: -9.5  },
     { id: 'crystal_lake', name: 'Sapphire Crystal Lake', x: -3100, z: -2150, r: 140, depth: -15.0 },
-    { id: 'bayou_lake',   name: 'Emerald Bayou Lake',    x: -2020, z: 1080,  r: 118, depth: -12.0 }
+    { id: 'bayou_lake',   name: 'Emerald Bayou Lake',    x: -2020, z: 1080,  r: 118, depth: -12.0 },
+    { id: 'savanna_hole', name: 'Savanna Watering Hole', x: 1460,  z: -140,  r: 92,  depth: -7.5  }
   ];
 
   const LANDMARKS = [
-    { id: 'temple',  name: 'Ancient Jungle Ziggurat', biome: 'jungle',  x: -1880, z: -1020, r: 30 },
-    { id: 'spire',   name: 'Arctic Aurora Citadel',   biome: 'arctic',  x: 2780,  z: -1880, r: 28 },
-    { id: 'pyramid', name: 'Great Golden Pyramid',    biome: 'desert',  x: -920,  z: 1280,  r: 34 },
-    { id: 'crystal', name: 'Grand Amethyst Citadel',  biome: 'crystal', x: -2680, z: -1720, r: 30 }
+    { id: 'temple',     name: 'Ancient Jungle Ziggurat', biome: 'jungle',  x: -1880, z: -1020, r: 30 },
+    { id: 'spire',      name: 'Arctic Aurora Citadel',   biome: 'arctic',  x: 2780,  z: -1880, r: 28 },
+    { id: 'pyramid',    name: 'Great Golden Pyramid',    biome: 'desert',  x: -920,  z: 1280,  r: 34 },
+    { id: 'crystal',    name: 'Grand Amethyst Citadel',  biome: 'crystal', x: -2680, z: -1720, r: 30 },
+    { id: 'pride_rock', name: 'Pride Rock Kopje',        biome: 'savanna', x: 1680,  z: -280,  r: 34 }
   ];
 
   // Underwater Ocean & Dive Lagoon Landmarks
@@ -137,7 +139,7 @@ window.HH.WORLD3D_GEO = (() => {
     return t * t * (3 - 2 * t);
   }
 
-  // 10 Distinct Ground Biomes + Deep Coral Ocean + Remote Lost Extinct Island!
+  // 11 Distinct Ground Biomes (including Golden African Savanna!) + Deep Coral Ocean + Remote Lost Extinct Island!
   function getBiome(x, z) {
     if (isOnExtinctIsland(x, z)) return 'extinct';
     if (isInOcean(x, z)) return 'ocean';
@@ -153,6 +155,8 @@ window.HH.WORLD3D_GEO = (() => {
 
     if (z < -860 + zWave && x > -960 + wWave && x < 1050 + wWave) return 'mushroom';
     if (x > 820 + wWave && x < 2450 + wWave && z > 420 + zWave && z < 1580 + zWave) return 'bamboo';
+    // 🦁 GOLDEN AFRICAN SAVANNA (Wide-open sunlit plains east of Pawville with Acacia Trees, Watering Hole & Pride Rock!)
+    if (x > 740 + wWave && x < 2220 + wWave && z > -760 + zWave && z < 440 + zWave) return 'savanna';
     if (x < -2100 + wWave && z > -880 + zWave && z < 920 + zWave) return 'sakura';
     if (x > 2200 + wWave && z > -820 + zWave && z < 1040 + zWave) return 'volcano';
     if (x < -1780 + wWave && z >= 920 + zWave) return 'swamp';
@@ -168,11 +172,12 @@ window.HH.WORLD3D_GEO = (() => {
     const wCrystal = (1 - wMeadow) * (1 - smoothstep(-1980, -1660, x)) * (1 - smoothstep(-1040, -720, z));
     const wMushroom = (1 - wMeadow) * (1 - wCrystal) * (1 - smoothstep(-1020, -720, z)) * smoothstep(-1120, -800, x) * (1 - smoothstep(900, 1200, x));
     const wBamboo = (1 - wMeadow) * smoothstep(680, 960, x) * (1 - smoothstep(2300, 2600, x)) * smoothstep(300, 540, z) * (1 - smoothstep(1460, 1680, z));
+    const wSavanna = (1 - wMeadow) * (1 - wBamboo) * smoothstep(620, 880, x) * (1 - smoothstep(2080, 2340, x)) * smoothstep(-880, -640, z) * (1 - smoothstep(320, 540, z));
     const wSakura = (1 - wMeadow) * (1 - wCrystal) * (1 - smoothstep(-2260, -1940, x)) * smoothstep(-1020, -740, z) * (1 - smoothstep(780, 1060, z));
-    const wVolcano = (1 - wMeadow) * smoothstep(2040, 2360, x) * smoothstep(-960, -680, z) * (1 - smoothstep(900, 1180, z));
+    const wVolcano = (1 - wMeadow) * (1 - wSavanna) * smoothstep(2040, 2360, x) * smoothstep(-960, -680, z) * (1 - smoothstep(900, 1180, z));
     const wSwamp = (1 - wMeadow) * (1 - smoothstep(-1940, -1620, x)) * smoothstep(780, 1060, z);
 
-    const specialSum = Math.min(1, wMeadow + wCrystal + wMushroom + wBamboo + wSakura + wVolcano + wSwamp);
+    const specialSum = Math.min(1, wMeadow + wCrystal + wMushroom + wBamboo + wSavanna + wSakura + wVolcano + wSwamp);
     const rem = Math.max(0, 1 - specialSum);
 
     const desertLine = 700 + Math.sin(x * 0.0024) * 115;
@@ -185,12 +190,13 @@ window.HH.WORLD3D_GEO = (() => {
     const wJungle = remNorth * wJungleRaw;
     const wArctic = remNorth * (1 - wJungleRaw);
 
-    const total = wMeadow + wCrystal + wMushroom + wBamboo + wSakura + wVolcano + wSwamp + wDesert + wJungle + wArctic || 1;
+    const total = wMeadow + wCrystal + wMushroom + wBamboo + wSavanna + wSakura + wVolcano + wSwamp + wDesert + wJungle + wArctic || 1;
     return {
       meadow: wMeadow / total,
       crystal: wCrystal / total,
       mushroom: wMushroom / total,
       bamboo: wBamboo / total,
+      savanna: wSavanna / total,
       sakura: wSakura / total,
       volcano: wVolcano / total,
       swamp: wSwamp / total,
@@ -218,13 +224,15 @@ window.HH.WORLD3D_GEO = (() => {
     const hSwamp = 0.85 + n2 * 0.42 + n3 * 0.25;
     const hMushroom = 4.5 + Math.sin(x * 0.006 + z * 0.005) * 6.2 + n2 * 0.9;
     const hBamboo = 3.5 + Math.abs(Math.cos(x * 0.005 - z * 0.004)) * 8.2 + n2 * 0.7;
+    // Wide-Open Rolling Golden African Savanna Plains with gentle red-earth kopje rises!
+    const hSavanna = 2.9 + Math.sin(x * 0.0042 + 0.5) * Math.cos(z * 0.0045) * 3.8 + n2 * 0.42 + n3 * 0.22;
     // Dramatic Stepped Crystal Canyon Mesas & Shimmering Gorges!
     const canyonRaw = Math.abs(Math.sin(x * 0.0046 - z * 0.0042)) * 18.0 + Math.cos(x * 0.012) * 3.5;
     const hCrystal = 4.6 + Math.floor(canyonRaw / 4.2) * 3.2 + (canyonRaw % 4.2) * 0.55 + n3 * 0.6;
 
     let h = hMeadow * bw.meadow + hJungle * bw.jungle + hArctic * bw.arctic + hDesert * bw.desert
           + hSakura * bw.sakura + hVolcano * bw.volcano + hSwamp * bw.swamp
-          + hMushroom * bw.mushroom + hBamboo * bw.bamboo + hCrystal * bw.crystal;
+          + hMushroom * bw.mushroom + hBamboo * bw.bamboo + hSavanna * bw.savanna + hCrystal * bw.crystal;
 
     // Outer perimeter mountains (except Southern Open Coral Ocean coast!)
     const edgeX = Math.max(0, Math.abs(x) - (HALF_W - 180)) / 180;
@@ -645,6 +653,8 @@ window.HH.WORLD3D_GEO = (() => {
     const cMushroomMoss = new THREE.Color('#2f856e');
     const cBamboo = new THREE.Color('#3a8c44');
     const cBambooJade = new THREE.Color('#22704a');
+    const cSavanna = new THREE.Color('#c7a23b');
+    const cSavannaDry = new THREE.Color('#b56c35');
     const cCrystal = new THREE.Color('#4338ca');
     const cCrystalGlow = new THREE.Color('#06b6d4');
     const cExtinct = new THREE.Color('#146b42');
@@ -669,12 +679,13 @@ window.HH.WORLD3D_GEO = (() => {
       const vCol = cVolcano.clone().lerp(cVolcanoLava, smoothstep(8, 20, h) * 0.35);
       const muCol = cMushroom.clone().lerp(cMushroomMoss, varN * 0.6);
       const baCol = cBamboo.clone().lerp(cBambooJade, varN * 0.55);
+      const saCol = cSavanna.clone().lerp(cSavannaDry, smoothstep(4.2, 8.8, h) * 0.58 + varN * 0.24);
       const crCol = cCrystal.clone().lerp(cCrystalGlow, smoothstep(5, 18, h) * 0.72 + varN * 0.2);
 
       tmp.setRGB(
-        mCol.r * bw.meadow + cJungle.r * bw.jungle + aCol.r * bw.arctic + dCol.r * bw.desert + sCol.r * bw.sakura + vCol.r * bw.volcano + cSwamp.r * bw.swamp + muCol.r * bw.mushroom + baCol.r * bw.bamboo + crCol.r * bw.crystal,
-        mCol.g * bw.meadow + cJungle.g * bw.jungle + aCol.g * bw.arctic + dCol.g * bw.desert + sCol.g * bw.sakura + vCol.g * bw.volcano + cSwamp.g * bw.swamp + muCol.g * bw.mushroom + baCol.g * bw.bamboo + crCol.g * bw.crystal,
-        mCol.b * bw.meadow + cJungle.b * bw.jungle + aCol.b * bw.arctic + dCol.b * bw.desert + sCol.b * bw.sakura + vCol.b * bw.volcano + cSwamp.b * bw.swamp + muCol.b * bw.mushroom + baCol.b * bw.bamboo + crCol.b * bw.crystal
+        mCol.r * bw.meadow + cJungle.r * bw.jungle + aCol.r * bw.arctic + dCol.r * bw.desert + sCol.r * bw.sakura + vCol.r * bw.volcano + cSwamp.r * bw.swamp + muCol.r * bw.mushroom + baCol.r * bw.bamboo + saCol.r * bw.savanna + crCol.r * bw.crystal,
+        mCol.g * bw.meadow + cJungle.g * bw.jungle + aCol.g * bw.arctic + dCol.g * bw.desert + sCol.g * bw.sakura + vCol.g * bw.volcano + cSwamp.g * bw.swamp + muCol.g * bw.mushroom + baCol.g * bw.bamboo + saCol.g * bw.savanna + crCol.g * bw.crystal,
+        mCol.b * bw.meadow + cJungle.b * bw.jungle + aCol.b * bw.arctic + dCol.b * bw.desert + sCol.b * bw.sakura + vCol.b * bw.volcano + cSwamp.b * bw.swamp + muCol.b * bw.mushroom + baCol.b * bw.bamboo + saCol.b * bw.savanna + crCol.b * bw.crystal
       );
 
       // Lush Prehistoric Emerald & Volcanic Basalt Coloring on Lost Extinct Island!
@@ -2005,12 +2016,12 @@ window.HH.WORLD3D_GEO = (() => {
       const b2 = new THREE.Mesh(new THREE.BoxGeometry(11.4, 0.7, 0.8), matRedWood); b2.position.y = 8.9; sg.add(b2);
       scene.add(sg);
     }
-    [[1680, 90, 26], [1920, 260, 22], [1560, 380, 20], [2080, -110, 24]].forEach(([lx, lz, lr]) => {
+    [[2680, 120, 28], [3120, 360, 24], [2560, 580, 22], [3380, -180, 26]].forEach(([lx, lz, lr]) => {
       const ly = getHeight(lx, lz);
       const pool = new THREE.Mesh(new THREE.CylinderGeometry(lr, lr * 1.05, 0.45, 16), matLava);
       pool.position.set(lx, ly + 0.15, lz); scene.add(pool);
     });
-    // 7e. NEW BIOME LANDMARK: 💎 Grand Amethyst Crystal Citadel (Guarded by 👑 Crystal T-Rex Titan!)
+    // 7e. BIOME LANDMARK: 💎 Grand Amethyst Crystal Citadel (Guarded by 👑 Crystal T-Rex Titan!)
     {
       const lm = LANDMARKS[3], cg = new THREE.Group(); cg.position.set(lm.x, getHeight(lm.x, lm.z), lm.z);
       const matAmethyst = new THREE.MeshStandardMaterial({ color: '#a855f7', emissive: '#7c3aed', emissiveIntensity: 0.62, roughness: 0.16, metalness: 0.35 });
@@ -2055,6 +2066,54 @@ window.HH.WORLD3D_GEO = (() => {
       const cLight = new THREE.PointLight('#22d3ee', 2.4, 120, 1.25);
       cLight.position.set(0, 28, 0); cg.add(cLight);
       scene.add(cg); addCollider(lm.x, lm.z, 17);
+    }
+
+    // 7f. NEW GOLDEN SAVANNA LANDMARK: 🦁 Pride Rock Kopje (Overlooking the Savanna Watering Hole, guarded by 👑 Savanna Emperor Lion!)
+    {
+      const lm = LANDMARKS[4], pr = new THREE.Group(); pr.position.set(lm.x, getHeight(lm.x, lm.z), lm.z);
+      const matKopje = new THREE.MeshStandardMaterial({ color: '#b4653a', roughness: 0.92 });
+      const matKopjeHi = new THREE.MeshStandardMaterial({ color: '#d48d56', roughness: 0.88 });
+      const matKopjeDark = new THREE.MeshStandardMaterial({ color: '#6b3a22', roughness: 0.95 });
+      const matAcaciaLeaf = new THREE.MeshStandardMaterial({ color: '#5c8c2c', roughness: 0.84 });
+
+      // Broad stepped African sandstone kopje base
+      const base1 = new THREE.Mesh(new THREE.CylinderGeometry(22, 29, 6.8, 9), matKopje);
+      base1.position.y = 3.2; base1.castShadow = true; base1.receiveShadow = true; pr.add(base1);
+      const base2 = new THREE.Mesh(new THREE.CylinderGeometry(14.5, 20.5, 7.6, 8), matKopjeHi);
+      base2.position.set(3.0, 9.2, -2.5); base2.castShadow = true; base2.receiveShadow = true; pr.add(base2);
+      // Iconic dramatic slanted Pride Rock promontory jutting out toward the Savanna Watering Hole (SW)!
+      const jut = new THREE.Mesh(new THREE.BoxGeometry(24, 4.4, 11.5), matKopjeHi);
+      jut.position.set(-10.5, 14.2, 6.5);
+      jut.rotation.set(0.10, 0.56, -0.24);
+      jut.castShadow = true; jut.receiveShadow = true; pr.add(jut);
+      // High jagged rear granite spire backing the promontory
+      const backPeak = new THREE.Mesh(new THREE.ConeGeometry(9.2, 16.5, 7), matKopje);
+      backPeak.position.set(8.5, 18.5, -6.5); backPeak.castShadow = true; pr.add(backPeak);
+      // Shaded Lion's Den Cave Arch underneath the promontory
+      const cave = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.6, 7.5, 8), matKopjeDark);
+      cave.rotation.z = Math.PI / 2; cave.rotation.y = 0.55;
+      cave.position.set(-8.2, 3.0, 6.8); pr.add(cave);
+      // Ring of sun-baked sandstone kopje boulders framing the outcrop
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2;
+        const rad = 24 + (i % 3) * 4.5;
+        const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(3.2 + (i % 3) * 1.1, 0), i % 2 ? matKopje : matKopjeHi);
+        rock.scale.set(1.3, 0.72, 1.1);
+        rock.position.set(Math.cos(a) * rad, 1.6, Math.sin(a) * rad);
+        rock.castShadow = true; pr.add(rock);
+      }
+      // Iconic Flat-Topped Umbrella Acacia Guardian Tree beside Pride Rock
+      const gTrunk = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.9, 11.5, 7), matBark);
+      gTrunk.position.set(-22, 5.7, -14); gTrunk.rotation.z = 0.14; gTrunk.castShadow = true; pr.add(gTrunk);
+      const gCanopy = new THREE.Mesh(new THREE.CylinderGeometry(9.5, 5.2, 2.2, 9), matAcaciaLeaf);
+      gCanopy.position.set(-23.2, 12.2, -14); gCanopy.castShadow = true; pr.add(gCanopy);
+      const gCanopy2 = new THREE.Mesh(new THREE.CylinderGeometry(6.8, 3.8, 1.8, 8), matAcaciaLeaf);
+      gCanopy2.position.set(-19.5, 13.6, -12.2); pr.add(gCanopy2);
+      // Warm Golden Sunbeam beacon atop the promontory
+      const prLight = new THREE.PointLight('#fbbf24', 1.8, 95, 1.3);
+      prLight.position.set(-12, 20, 8); pr.add(prLight);
+
+      scene.add(pr); addCollider(lm.x, lm.z, 21);
     }
 
     // =========================================================================
@@ -2533,6 +2592,60 @@ window.HH.WORLD3D_GEO = (() => {
     );
     let boIdx = 0;
 
+    // F2) 480+ ICONIC FLAT-TOPPED AFRICAN SAVANNA ACACIA TREES (Climbable!) + 180 RED-CLAY TERMITE MOUNDS!
+    const maxAcacia = 480;
+    const acTrunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.42, 0.85, 9.6, 7), matBark, maxAcacia);
+    const acCanopy1 = new THREE.InstancedMesh(new THREE.CylinderGeometry(7.8, 3.6, 2.0, 9), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.84 }), maxAcacia);
+    const acCanopy2 = new THREE.InstancedMesh(new THREE.CylinderGeometry(5.2, 2.6, 1.5, 8), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.82 }), maxAcacia);
+    acTrunks.castShadow = true; acCanopy1.castShadow = true;
+    let acIdx = 0;
+
+    function addAcaciaTree(x, z, scMult = 1.0) {
+      if (acIdx >= maxAcacia) return;
+      const y = getHeight(x, z);
+      const sc = (0.88 + rng() * 0.65) * scMult;
+      const lean = (rng() - 0.5) * 0.16;
+      const rot = rng() * Math.PI * 2;
+      const trunkH = 9.6 * sc;
+      dummy.position.set(x, y + trunkH * 0.48, z);
+      dummy.rotation.set(lean * 0.6, rot, lean);
+      dummy.scale.set(sc, sc, sc);
+      dummy.updateMatrix();
+      acTrunks.setMatrixAt(acIdx, dummy.matrix);
+
+      const topY = y + trunkH * 0.96;
+      dummy.position.set(x - lean * trunkH * 0.4, topY, z + lean * trunkH * 0.25);
+      dummy.rotation.set(0, rot, 0);
+      dummy.scale.set(sc, sc, sc);
+      dummy.updateMatrix();
+      acCanopy1.setMatrixAt(acIdx, dummy.matrix);
+
+      dummy.position.set(x + (rng() - 0.5) * 3.4 * sc, topY + 1.45 * sc, z + (rng() - 0.5) * 3.4 * sc);
+      dummy.scale.set(sc * 0.95, sc, sc * 0.95);
+      dummy.updateMatrix();
+      acCanopy2.setMatrixAt(acIdx, dummy.matrix);
+
+      const leafHex = rng() < 0.45 ? '#5c8c2c' : rng() < 0.78 ? '#6e9a2e' : '#7ea832';
+      colTmp.set(leafHex);
+      acCanopy1.setColorAt(acIdx, colTmp);
+      colTmp.offsetHSL(0.02, 0.04, 0.05);
+      acCanopy2.setColorAt(acIdx, colTmp);
+
+      const canopyTop = topY + 2.2 * sc;
+      addCollider(x, z, 1.05 * sc, canopyTop - 1.2);
+      addClimbTree(x, z, y, canopyTop, 1.05 * sc, 'acacia');
+      acIdx++;
+    }
+
+    const maxTermite = 180;
+    const termiteMesh = new THREE.InstancedMesh(
+      new THREE.ConeGeometry(1.65, 4.4, 7),
+      new THREE.MeshStandardMaterial({ color: '#b45328', roughness: 0.95 }),
+      maxTermite
+    );
+    termiteMesh.castShadow = true;
+    let tmIdx = 0;
+
     // 10 Climbable Meadow Trees right near the Player Den so Koalas & Squirrels can climb immediately!
     [[22, -6], [28, 18], [-18, 28], [14, -26], [38, -22], [44, 14], [10, 38], [-24, -24], [52, -4], [32, 36]]
       .forEach(([ox, oz]) => {
@@ -2562,6 +2675,16 @@ window.HH.WORLD3D_GEO = (() => {
       addDecidTree(tx, tz, 'meadow', 1.18);
     }
 
+    // Scenic Ring of Iconic Umbrella Acacias framing the Savanna Watering Hole & Pride Rock Vista!
+    const savHole = LAKES[6];
+    for (let i = 0; i < 28 && acIdx < maxAcacia; i++) {
+      const a = (i / 28) * Math.PI * 2 + rng() * 0.14;
+      const rad = savHole.r + 18 + rng() * 68;
+      const tx = savHole.x + Math.cos(a) * rad, tz = savHole.z + Math.sin(a) * rad;
+      if (!isClearLand(tx, tz, 5)) continue;
+      addAcaciaTree(tx, tz, 1.12);
+    }
+
     // Scatter dense towering biome-authentic flora across the 3× continent (9360m × 6920m!)
     for (let tries = 0; tries < 22000; tries++) {
       const x = (rng() - 0.5) * (HALF_W * 2 - 110);
@@ -2580,6 +2703,15 @@ window.HH.WORLD3D_GEO = (() => {
         addCollider(x, z, 1.15 * sc, pineTop - 1.5);
         addClimbTree(x, z, y, pineTop, 1.15 * sc, 'pine');
         pIdx++;
+      } else if (b === 'savanna') {
+        if (acIdx < maxAcacia && rng() < 0.62) {
+          addAcaciaTree(x, z, 1.0);
+        } else if (tmIdx < maxTermite && rng() < 0.35) {
+          const sc = 0.78 + rng() * 0.9;
+          dummy.position.set(x, y + 2.0 * sc, z); dummy.rotation.set(0, rng() * 6.28, 0);
+          dummy.scale.set(sc * 1.1, sc * (0.9 + rng() * 0.5), sc); dummy.updateMatrix();
+          termiteMesh.setMatrixAt(tmIdx, dummy.matrix); addCollider(x, z, 1.55 * sc); tmIdx++;
+        }
       } else if (b === 'desert' && cIdx < maxCacti) {
         const sc = 0.85 + rng() * 0.85;
         const rot = rng() * Math.PI * 2;
@@ -2639,6 +2771,21 @@ window.HH.WORLD3D_GEO = (() => {
       }
     }
 
+    // Extra dense Golden Savanna Umbrella Acacias & Red-Clay Termite Mounds across the African Plains!
+    for (let i = 0; i < 650 && acIdx < maxAcacia; i++) {
+      const x = 760 + rng() * 1440, z = -740 + rng() * 1160;
+      if (!isClearLand(x, z, 6) || getBiome(x, z) !== 'savanna') continue;
+      addAcaciaTree(x, z, 1.0);
+    }
+    for (let i = 0; i < 240 && tmIdx < maxTermite; i++) {
+      const x = 780 + rng() * 1400, z = -720 + rng() * 1120;
+      if (!isClearLand(x, z, 4) || getBiome(x, z) !== 'savanna') continue;
+      const y = getHeight(x, z), sc = 0.78 + rng() * 0.92;
+      dummy.position.set(x, y + 2.0 * sc, z); dummy.rotation.set(0, rng() * 6.28, 0);
+      dummy.scale.set(sc * 1.1, sc * (0.9 + rng() * 0.55), sc); dummy.updateMatrix();
+      termiteMesh.setMatrixAt(tmIdx, dummy.matrix); addCollider(x, z, 1.55 * sc); tmIdx++;
+    }
+
     // Extra dense Crystal Canyon Spires, Cactus, Bamboo & Giant Mushroom boosts inside their dedicated 3× biomes!
     for (let i = 0; i < 620 && crIdx < maxCrystal; i++) {
       const x = -4450 + rng() * 2550, z = -3320 + rng() * 2400;
@@ -2693,7 +2840,8 @@ window.HH.WORLD3D_GEO = (() => {
       [pineTrunks, pIdx], [pineBody, pIdx], [pineSnow, pIdx],
       [cacMain, cIdx], [cacArmL, cIdx], [cacArmR, cIdx],
       [bamMesh, bIdx], [mushStems, mIdx], [mushCaps, mIdx], [spireMesh, sIdx],
-      [crystalMesh, crIdx], [boulderMesh, boIdx]
+      [crystalMesh, crIdx], [boulderMesh, boIdx],
+      [acTrunks, acIdx], [acCanopy1, acIdx], [acCanopy2, acIdx], [termiteMesh, tmIdx]
     ].forEach(([mesh, count]) => {
       mesh.count = count;
       mesh.instanceMatrix.needsUpdate = true;
@@ -2768,7 +2916,7 @@ window.HH.WORLD3D_GEO = (() => {
       return g;
     }
 
-    const grassCount = 4200;
+    const grassCount = 4900;
     const grassMesh = new THREE.InstancedMesh(
       makeGrassClumpGeo(),
       new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.88, side: THREE.DoubleSide }),
@@ -2789,6 +2937,18 @@ window.HH.WORLD3D_GEO = (() => {
       colTmp.set(rng() < 0.4 ? '#4ade80' : '#3f9c38');
       grassMesh.setColorAt(gIdx, colTmp); gIdx++;
     }
+    // Tall Sunlit Golden Savanna Grass Tufts swaying across the African Plains!
+    for (let i = 0; i < 900 && gIdx < grassCount; i++) {
+      const x = 760 + rng() * 1440, z = -740 + rng() * 1160;
+      if (!isClearLand(x, z, 2) || getBiome(x, z) !== 'savanna') continue;
+      const s = 1.05 + rng() * 1.35;
+      dummy.position.set(x, getHeight(x, z) - 0.05, z);
+      dummy.rotation.set((rng() - 0.5) * 0.14, rng() * 6.28, (rng() - 0.5) * 0.14);
+      dummy.scale.set(s * 1.35, s * 1.15, s * 1.35); dummy.updateMatrix();
+      grassMesh.setMatrixAt(gIdx, dummy.matrix);
+      colTmp.set(rng() < 0.5 ? '#d4a72c' : rng() < 0.8 ? '#ca8a04' : '#a18c2a');
+      grassMesh.setColorAt(gIdx, colTmp); gIdx++;
+    }
     for (let i = 0; i < 6800 && gIdx < grassCount; i++) {
       const x = (rng() - 0.5) * (HALF_W * 2 - 80), z = (rng() - 0.5) * (HALF_D * 2 - 80);
       if (!isClearLand(x, z, 2)) continue;
@@ -2799,7 +2959,7 @@ window.HH.WORLD3D_GEO = (() => {
       dummy.rotation.set((rng() - 0.5) * 0.14, rng() * 6.28, (rng() - 0.5) * 0.14);
       dummy.scale.set(s * 1.25, s, s * 1.25); dummy.updateMatrix();
       grassMesh.setMatrixAt(gIdx, dummy.matrix);
-      colTmp.set(b === 'jungle' ? '#15803d' : b === 'bamboo' ? '#22c55e' : b === 'mushroom' ? '#2dd4bf' : b === 'swamp' ? '#4d7c0f' : '#55a638');
+      colTmp.set(b === 'savanna' ? '#d4a72c' : b === 'jungle' ? '#15803d' : b === 'bamboo' ? '#22c55e' : b === 'mushroom' ? '#2dd4bf' : b === 'swamp' ? '#4d7c0f' : '#55a638');
       grassMesh.setColorAt(gIdx, colTmp); gIdx++;
     }
     grassMesh.count = gIdx; grassMesh.instanceMatrix.needsUpdate = true;
@@ -3021,8 +3181,8 @@ window.HH.WORLD3D_GEO = (() => {
       berries.push({ x, y, z, mesh: bg, berryMeshes, cooldown: 0 });
     }
 
-    // 12b. 1,550+ STEALTH HIDING BUSHES ACROSS THE ENTIRE 3× MAP & LOST EXTINCT ISLAND!
-    const maxHideBush = 1550;
+    // 12b. 1,650+ STEALTH HIDING BUSHES ACROSS THE ENTIRE 3× MAP, GOLDEN SAVANNA & LOST EXTINCT ISLAND!
+    const maxHideBush = 1650;
     const hideBushOuter = new THREE.InstancedMesh(
       new THREE.IcosahedronGeometry(2.55, 1),
       new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.88, transparent: true, opacity: 0.86 }),
@@ -3050,8 +3210,8 @@ window.HH.WORLD3D_GEO = (() => {
       dummy.updateMatrix();
       hideBushTop.setMatrixAt(hbIdx, dummy.matrix);
 
-      const outerHex = b === 'extinct' ? '#065f46' : b === 'crystal' ? '#312e81' : b === 'sakura' ? '#be185d' : b === 'arctic' ? '#334155' : b === 'desert' ? '#4d7c0f' : b === 'mushroom' ? '#4c1d95' : '#14532d';
-      const topHex   = b === 'extinct' ? '#34d399' : b === 'crystal' ? '#22d3ee' : b === 'sakura' ? '#f472b6' : b === 'arctic' ? '#94a3b8' : b === 'desert' ? '#84cc16' : b === 'mushroom' ? '#2dd4bf' : '#22c55e';
+      const outerHex = b === 'savanna' ? '#854d0e' : b === 'extinct' ? '#065f46' : b === 'crystal' ? '#312e81' : b === 'sakura' ? '#be185d' : b === 'arctic' ? '#334155' : b === 'desert' ? '#4d7c0f' : b === 'mushroom' ? '#4c1d95' : '#14532d';
+      const topHex   = b === 'savanna' ? '#ca8a04' : b === 'extinct' ? '#34d399' : b === 'crystal' ? '#22d3ee' : b === 'sakura' ? '#f472b6' : b === 'arctic' ? '#94a3b8' : b === 'desert' ? '#84cc16' : b === 'mushroom' ? '#2dd4bf' : '#22c55e';
       colTmp.set(outerHex); hideBushOuter.setColorAt(hbIdx, colTmp);
       colTmp.set(topHex);   hideBushTop.setColorAt(hbIdx, colTmp);
 
@@ -3092,7 +3252,15 @@ window.HH.WORLD3D_GEO = (() => {
       if (i > 90 && hbIdx > 190) break;
     }
 
-    // 3) 1,350+ Stealth Hiding Bushes blanketed across ALL 10 Biomes of the 3× Continent!
+    // 2c) 90 Tall Golden Savanna Ambush Scrub Bushes around the Watering Hole & Plains!
+    for (let i = 0; i < 240 && hbIdx < maxHideBush; i++) {
+      const bx = 780 + rng() * 1400, bz = -720 + rng() * 1120;
+      if (!isClearLand(bx, bz, 4) || getBiome(bx, bz) !== 'savanna') continue;
+      placeHideBush(bx, bz, false);
+      if (hbIdx > 280) break;
+    }
+
+    // 3) 1,350+ Stealth Hiding Bushes blanketed across ALL 11 Biomes of the 3× Continent!
     for (let i = 0; i < 8800 && hbIdx < maxHideBush; i++) {
       const x = (rng() - 0.5) * (HALF_W * 2 - 120), z = (rng() - 0.5) * (HALF_D * 2 - 120);
       if (!isClearLand(x, z, 4)) continue;
@@ -3111,6 +3279,7 @@ window.HH.WORLD3D_GEO = (() => {
       jungle: new THREE.Color('#7db59b'),
       arctic: new THREE.Color('#d2e4f5'),
       desert: new THREE.Color('#e6c997'),
+      savanna: new THREE.Color('#ecd09b'),
       sakura: new THREE.Color('#f0c9dc'),
       volcano: new THREE.Color('#6b483d'),
       swamp: new THREE.Color('#6b8778'),
@@ -3209,7 +3378,7 @@ window.HH.WORLD3D_GEO = (() => {
       if (skyKey !== lastSkyKey) {
         lastSkyKey = skyKey;
         const horiz = dayPhase === 0
-          ? (playerBiome === 'extinct' ? '#bbf7d0' : playerBiome === 'crystal' ? '#c4b5fd' : playerBiome === 'desert' ? '#f5dca8' : playerBiome === 'sakura' ? '#fce7f3' : playerBiome === 'mushroom' ? '#ddd6fe' : playerBiome === 'volcano' ? '#9a5b47' : '#d4ecff')
+          ? (playerBiome === 'savanna' ? '#fde68a' : playerBiome === 'extinct' ? '#bbf7d0' : playerBiome === 'crystal' ? '#c4b5fd' : playerBiome === 'desert' ? '#f5dca8' : playerBiome === 'sakura' ? '#fce7f3' : playerBiome === 'mushroom' ? '#ddd6fe' : playerBiome === 'volcano' ? '#9a5b47' : '#d4ecff')
           : skyColors[2];
         paintSkyGrad(skyColors[0], skyColors[1], horiz);
       }

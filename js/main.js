@@ -375,18 +375,18 @@ window.HH = window.HH || {};
                 240 LIFELIKE ANIMALS · 3× GIANT 3D WORLD + 40 MINI-GAMES
               </span>
               <span class="hidden sm:inline-flex px-3 py-1 rounded-full bg-black/55 border border-white/15 text-cyan-300 text-[11px] font-black tracking-wider uppercase backdrop-blur-sm">
-                🦕 LOST EXTINCT ISLAND · 🧗 TREE CLIMBING · 😌 CHILL ANIMALS · ☁️ 276m SKY
+                🦁 GOLDEN SAVANNA · 🦓 HERDS &amp; 🐺 PACKS · 🦕 EXTINCT ISLAND · ☁️ 276m SKY
               </span>
             </div>
             <div class="text-center my-auto pb-5 sm:pb-10">
               <div class="hidden sm:inline-block px-3 py-0.5 rounded-md bg-[#22c55e] text-[#052e16] text-[11px] font-black tracking-widest uppercase mb-1.5 shadow">
-                240 LIFELIKE 3D ANIMALS · 3× BIGGER MAP · LOST EXTINCT ISLAND · 276m SKY KINGDOM
+                🦁 NEW GOLDEN SAVANNA · 🦓 HERDS &amp; 🐺 WOLF PACKS · 240 LIFELIKE 3D ANIMALS
               </div>
               <h1 class="text-2xl sm:text-6xl font-black tracking-tight text-white drop-shadow-[0_4px_0_rgba(0,0,0,0.8)]">
                 HAMSTER <span class="text-[#facc15]">HAVOC 3D</span>
               </h1>
               <p class="hidden sm:block mt-1.5 text-sm font-bold text-slate-200 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] max-w-2xl mx-auto">
-                Roam a 3× Bigger 3D World (64.8 km²) as 240 lifelike animals — Climb Trees as Koalas &amp; Squirrels, meet Chill Neutral animals, survive Stronger Predators, soar to the 276m Sky Kingdom, and discover the remote Lost Extinct Island in the middle of the ocean!
+                Roam 11 giant 3D biomes including the new Golden African Savanna with Pride Rock &amp; Acacia trees — watch Zebra Herds, Wolf Packs, Lion Prides, Giraffe Towers &amp; Elephant Herds travel together!
               </p>
             </div>
             <div></div>
@@ -398,11 +398,11 @@ window.HH = window.HH || {};
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-2xl">🌍</span>
-              <span class="text-lg sm:text-xl font-black tracking-tight">3× GIANT 3D SURVIVAL · 🦕 LOST EXTINCT ISLAND + 🧗 CLIMB TREES + ☁️ 276m SKY</span>
-              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#facc15] text-[#18181b]">★ 240 ANIMALS · 1,200 MOVES · 😌 CHILL · 🔥 STRONGER PREDATORS</span>
+              <span class="text-lg sm:text-xl font-black tracking-tight">3× GIANT 3D SURVIVAL · 🦁 GOLDEN SAVANNA + 🦓 LIVING HERDS &amp; 🐺 WOLF PACKS</span>
+              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#facc15] text-[#18181b]">★ 240 ANIMALS · 11 BIOMES · 8 BOSSES · 🦕 EXTINCT ISLAND</span>
             </div>
             <p class="text-xs sm:text-sm text-white/95 font-semibold leading-snug max-w-3xl">
-              Play as <strong>240 lifelike 3D animals</strong>! <strong>Climb Trees</strong> as Koalas &amp; Squirrels to escape <strong>Stronger Predators</strong> (Prey are weaker!), roam with <strong>Abundant Prey &amp; Chill Neutral animals</strong>, soar to the <strong>276m Sky Kingdom</strong>, and cross the deep ocean to find <strong>Lost Extinct Island</strong> &amp; unlock <strong>26 Extinct legends</strong>!
+              Explore the new <strong>🦁 Golden Savanna</strong> (Watering Hole, Flat-Topped Acacias &amp; <strong>Pride Rock</strong>)! Animals now <strong>travel in living groups</strong> — <strong>Zebra Herds</strong> stampede together, <strong>Wolf Packs &amp; Lion Prides</strong> hunt together, and <strong>Elephant &amp; Giraffe Herds</strong> defend their family if provoked!
             </p>
           </div>
           <span class="shrink-0 h-10 px-5 rounded-xl bg-[#facc15] text-[#18181b] text-xs sm:text-sm font-black inline-flex items-center justify-center shadow">

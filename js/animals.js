@@ -892,9 +892,10 @@ window.HH.ANIMALS = (() => {
     // --- PREY SPECIES (Abundant herds! Graze, roam, flee from Predators & Player, drop juicy Meat!) ---
     bunny:         { name: 'Meadow Bunny',       role: 'prey',     biome: 'meadow',   col: '#f5f5f4', belly: '#ffffff', hp: 32,  dmg: 0,  spd: 148, xp: 18, r: 15, hostile: false, shape: 'bunny' },
     meadow_deer:   { name: 'Meadow Deer',        role: 'prey',     biome: 'meadow',   col: '#c28b59', belly: '#fef3c7', hp: 56,  dmg: 0,  spd: 164, xp: 28, r: 21, hostile: false, shape: 'stag' },
-    zebra_prey:    { name: 'Plains Zebra',       role: 'prey',     biome: 'meadow',   col: '#f8fafc', belly: '#e2e8f0', hp: 68,  dmg: 0,  spd: 172, xp: 34, r: 23, hostile: false, shape: 'zebra' },
+    zebra_prey:    { name: 'Plains Zebra',       role: 'prey',     biome: 'savanna',  col: '#f8fafc', belly: '#e2e8f0', hp: 68,  dmg: 0,  spd: 174, xp: 34, r: 23, hostile: false, shape: 'zebra' },
     wild_squirrel: { name: 'Forest Squirrel',    role: 'prey',     biome: 'meadow',   col: '#c2410c', belly: '#ffedd5', hp: 30,  dmg: 0,  spd: 168, xp: 18, r: 14, hostile: false, shape: 'squirrel' },
-    wild_impala:   { name: 'Savanna Impala',     role: 'prey',     biome: 'meadow',   col: '#d99b43', belly: '#ffffff', hp: 54,  dmg: 0,  spd: 178, xp: 28, r: 20, hostile: false, shape: 'gazelle' },
+    wild_impala:   { name: 'Savanna Impala',     role: 'prey',     biome: 'savanna',  col: '#d99b43', belly: '#ffffff', hp: 54,  dmg: 0,  spd: 178, xp: 28, r: 20, hostile: false, shape: 'gazelle' },
+    savanna_wildebeest: { name: 'Savanna Wildebeest', role: 'prey', biome: 'savanna', col: '#574c45', belly: '#a89f96', hp: 82, dmg: 0, spd: 170, xp: 38, r: 25, hostile: false, shape: 'buffalo' },
     jungle_monkey: { name: 'Canopy Monkey',      role: 'prey',     biome: 'jungle',   col: '#92400e', belly: '#fde68a', hp: 48,  dmg: 0,  spd: 168, xp: 26, r: 18, hostile: false, shape: 'monkey' },
     wild_koala:    { name: 'Eucalyptus Koala',   role: 'prey',     biome: 'jungle',   col: '#94a3b8', belly: '#f1f5f9', hp: 52,  dmg: 0,  spd: 132, xp: 26, r: 18, hostile: false, shape: 'koala' },
     arctic_hare:   { name: 'Snow Hare',          role: 'prey',     biome: 'arctic',   col: '#f8fafc', belly: '#e0f2fe', hp: 36,  dmg: 0,  spd: 170, xp: 22, r: 16, hostile: false, shape: 'rabbit' },
@@ -917,11 +918,13 @@ window.HH.ANIMALS = (() => {
     // --- CHILL (NEUTRAL) SPECIES — DON'T ATTACK UNLESS YOU ATTACK THEM FIRST! ---
     chill_capybara:{ name: 'Chill Capybara',     role: 'chill',    biome: 'meadow',   col: '#9a6b44', belly: '#e7cfa6', hp: 135, dmg: 22, spd: 138, xp: 42, r: 22, hostile: false, shape: 'capybara' },
     chill_bison:   { name: 'Prairie Bison',      role: 'chill',    biome: 'meadow',   col: '#573619', belly: '#a88b73', hp: 210, dmg: 38, spd: 146, xp: 64, r: 28, hostile: false, shape: 'bison' },
-    chill_elephant:{ name: 'Savanna Elephant',   role: 'chill',    biome: 'meadow',   col: '#94a3b8', belly: '#cbd5e1', hp: 260, dmg: 44, spd: 132, xp: 78, r: 32, hostile: false, shape: 'elephant' },
-    chill_giraffe: { name: 'Gentle Giraffe',     role: 'chill',    biome: 'meadow',   col: '#f59e0b', belly: '#fef3c7', hp: 185, dmg: 32, spd: 154, xp: 56, r: 27, hostile: false, shape: 'giraffe' },
+    chill_elephant:{ name: 'Savanna Elephant',   role: 'chill',    biome: 'savanna',  col: '#94a3b8', belly: '#cbd5e1', hp: 260, dmg: 44, spd: 132, xp: 78, r: 32, hostile: false, shape: 'elephant' },
+    chill_giraffe: { name: 'Gentle Giraffe',     role: 'chill',    biome: 'savanna',  col: '#f59e0b', belly: '#fef3c7', hp: 185, dmg: 32, spd: 154, xp: 56, r: 27, hostile: false, shape: 'giraffe' },
+    savanna_ostrich:{ name: 'Savanna Ostrich',   role: 'chill',    biome: 'savanna',  col: '#1e293b', belly: '#f8fafc', hp: 120, dmg: 24, spd: 182, xp: 44, r: 22, hostile: false, shape: 'ostrich' },
+    savanna_warthog:{ name: 'Savanna Warthog',   role: 'chill',    biome: 'savanna',  col: '#785a46', belly: '#d6c1b0', hp: 145, dmg: 30, spd: 158, xp: 48, r: 22, hostile: false, shape: 'warthog' },
     chill_gorilla: { name: 'Jungle Silverback',  role: 'chill',    biome: 'jungle',   col: '#334155', belly: '#94a3b8', hp: 215, dmg: 40, spd: 148, xp: 66, r: 27, hostile: false, shape: 'gorilla' },
     chill_hippo:   { name: 'River Hippo',        role: 'chill',    biome: 'swamp',    col: '#7c6f78', belly: '#d6ced4', hp: 240, dmg: 42, spd: 136, xp: 70, r: 30, hostile: false, shape: 'hippo' },
-    chill_rhino:   { name: 'Armored Rhino',      role: 'chill',    biome: 'volcano',  col: '#64748b', belly: '#cbd5e1', hp: 255, dmg: 45, spd: 142, xp: 76, r: 31, hostile: false, shape: 'rhino' },
+    chill_rhino:   { name: 'Armored Rhino',      role: 'chill',    biome: 'savanna',  col: '#64748b', belly: '#cbd5e1', hp: 255, dmg: 45, spd: 142, xp: 76, r: 31, hostile: false, shape: 'rhino' },
     chill_walrus:  { name: 'Arctic Walrus',      role: 'chill',    biome: 'arctic',   col: '#785a46', belly: '#d6c1b0', hp: 195, dmg: 36, spd: 126, xp: 58, r: 28, hostile: false, shape: 'walrus' },
     chill_moose:   { name: 'Tundra Moose',       role: 'chill',    biome: 'arctic',   col: '#573619', belly: '#a88b73', hp: 205, dmg: 38, spd: 150, xp: 62, r: 28, hostile: false, shape: 'moose' },
     desert_camel:  { name: 'Chill Dune Camel',   role: 'chill',    biome: 'desert',   col: '#d4a359', belly: '#fef3c7', hp: 155, dmg: 28, spd: 148, xp: 48, r: 25, hostile: false, shape: 'camel' },
@@ -933,7 +936,10 @@ window.HH.ANIMALS = (() => {
 
     // --- FIERCE PREDATOR SPECIES (MUCH HIGHER HEALTH & MUCH STRONGER ATTACKS!) ---
     raccoon:       { name: 'Feral Raccoon',      role: 'predator', biome: 'meadow',   col: '#52525b', belly: '#e4e4e7', hp: 155, dmg: 34, spd: 164, xp: 48, r: 20, hostile: true,  shape: 'raccoon' },
+    timber_wolf:   { name: 'Timber Pack Wolf',   role: 'predator', biome: 'meadow',   col: '#64748b', belly: '#e2e8f0', hp: 215, dmg: 42, spd: 188, xp: 68, r: 23, hostile: true,  shape: 'wolf' },
     wild_cougar:   { name: 'Alpha Cougar',       role: 'predator', biome: 'meadow',   col: '#c28b59', belly: '#f5e1c8', hp: 235, dmg: 46, spd: 186, xp: 72, r: 24, hostile: true,  shape: 'cougar' },
+    savanna_lion:  { name: 'Savanna Pride Lion', role: 'predator', biome: 'savanna',  col: '#d97706', belly: '#fef3c7', hp: 275, dmg: 52, spd: 182, xp: 86, r: 26, hostile: true,  shape: 'lion' },
+    savanna_cheetah:{ name: 'Savanna Cheetah',   role: 'predator', biome: 'savanna',  col: '#f59e0b', belly: '#fef9c3', hp: 210, dmg: 44, spd: 208, xp: 76, r: 23, hostile: true,  shape: 'cheetah' },
     croc:          { name: 'Apex Swamp Croc',    role: 'predator', biome: 'jungle',   col: '#15803d', belly: '#bbf7d0', hp: 245, dmg: 48, spd: 150, xp: 76, r: 25, hostile: true,  shape: 'croc' },
     viper:         { name: 'Venom Viper',        role: 'predator', biome: 'jungle',   col: '#84cc16', belly: '#ecfccb', hp: 165, dmg: 42, spd: 178, xp: 58, r: 20, hostile: true,  shape: 'viper' },
     boar:          { name: 'Razor Tusk Boar',    role: 'predator', biome: 'jungle',   col: '#78350f', belly: '#d6d3d1', hp: 250, dmg: 48, spd: 162, xp: 74, r: 24, hostile: true,  shape: 'boar' },
@@ -943,7 +949,7 @@ window.HH.ANIMALS = (() => {
     scorpion:      { name: 'Dread Scorpion',     role: 'predator', biome: 'desert',   col: '#b91c1c', belly: '#fca5a5', hp: 235, dmg: 48, spd: 166, xp: 74, r: 24, hostile: true,  shape: 'scorpion' },
     coyote:        { name: 'Pack Coyote',        role: 'predator', biome: 'desert',   col: '#d97706', belly: '#fef3c7', hp: 195, dmg: 40, spd: 188, xp: 64, r: 21, hostile: true,  shape: 'fox' },
     komodo:        { name: 'Apex Sand Komodo',   role: 'predator', biome: 'desert',   col: '#a16207', belly: '#fde047', hp: 275, dmg: 52, spd: 152, xp: 86, r: 26, hostile: true,  shape: 'croc' },
-    wild_hyena:    { name: 'Spotted Hyena',      role: 'predator', biome: 'desert',   col: '#a16207', belly: '#fde68a', hp: 225, dmg: 46, spd: 182, xp: 72, r: 22, hostile: true,  shape: 'hyena' },
+    wild_hyena:    { name: 'Spotted Hyena',      role: 'predator', biome: 'savanna',  col: '#a16207', belly: '#fde68a', hp: 225, dmg: 46, spd: 182, xp: 72, r: 22, hostile: true,  shape: 'hyena' },
     sakura_fox:    { name: 'Sakura Kitsune',     role: 'predator', biome: 'sakura',   col: '#f472b6', belly: '#fff1f2', hp: 210, dmg: 42, spd: 186, xp: 68, r: 22, hostile: true,  shape: 'fox' },
     lava_drake:    { name: 'Magma Komodo',       role: 'predator', biome: 'volcano',  col: '#dc2626', belly: '#fb923c', hp: 305, dmg: 58, spd: 164, xp: 94, r: 26, hostile: true,  shape: 'croc' },
     ember_lion:    { name: 'Obsidian Lion',      role: 'predator', biome: 'volcano',  col: '#991b1b', belly: '#facc15', hp: 295, dmg: 56, spd: 178, xp: 92, r: 26, hostile: true,  shape: 'lion' },
@@ -977,10 +983,11 @@ window.HH.ANIMALS = (() => {
     ext_megalodon: { name: 'Ancient Megalodon',     role: 'predator', biome: 'ocean',   col: '#334155', belly: '#e2e8f0', hp: 420, dmg: 70, spd: 186, xp: 148, r: 35, hostile: true,  aquatic: true, shape: 'megalodon' },
     ext_plesio:    { name: 'Deep Plesiosaur',       role: 'chill',    biome: 'ocean',   col: '#0369a1', belly: '#bae6fd', hp: 280, dmg: 44, spd: 164, xp: 90, r: 30, hostile: false, aquatic: true, shape: 'plesiosaur' },
 
-    // --- 7 COLOSSAL ALPHA BOSSES (Even Stronger!) ---
+    // --- 8 COLOSSAL ALPHA BOSSES (Including Pride Rock's Savanna Emperor Lion!) ---
     boss_jungle:  { name: '👑 KING JUNGLE TIGER',    role: 'predator', biome: 'jungle',  col: '#f97316', belly: '#fef3c7', hp: 580, dmg: 64, spd: 176, xp: 240, r: 38, hostile: true, boss: true, shape: 'tiger' },
     boss_arctic:  { name: '👑 ARCTIC YETI BEAR',     role: 'predator', biome: 'arctic',  col: '#e0f2fe', belly: '#ffffff', hp: 660, dmg: 68, spd: 160, xp: 260, r: 42, hostile: true, boss: true, shape: 'bear' },
     boss_desert:  { name: '👑 SCORPION EMPEROR',     role: 'predator', biome: 'desert',  col: '#dc2626', belly: '#fde047', hp: 620, dmg: 66, spd: 170, xp: 250, r: 40, hostile: true, boss: true, shape: 'scorpion' },
+    boss_savanna: { name: '👑 SAVANNA EMPEROR LION', role: 'predator', biome: 'savanna', col: '#d97706', belly: '#fde68a', hp: 680, dmg: 68, spd: 184, xp: 285, r: 42, hostile: true, boss: true, shape: 'lion' },
     boss_sky:     { name: '👑 SKY SOVEREIGN PHOENIX',role: 'predator', biome: 'sky',     col: '#f59e0b', belly: '#fef08a', hp: 640, dmg: 64, spd: 190, xp: 280, r: 40, hostile: true, boss: true, flying: true, shape: 'phoenix' },
     boss_ocean:   { name: '👑 KRAKEN LEVIATHAN',     role: 'predator', biome: 'ocean',   col: '#7c3aed', belly: '#38bdf8', hp: 720, dmg: 70, spd: 172, xp: 295, r: 44, hostile: true, boss: true, aquatic: true, shape: 'octopus' },
     boss_crystal: { name: '👑 CRYSTAL T-REX TITAN',  role: 'predator', biome: 'crystal', col: '#06b6d4', belly: '#c084fc', hp: 780, dmg: 74, spd: 174, xp: 320, r: 45, hostile: true, boss: true, shape: 'trex' },
