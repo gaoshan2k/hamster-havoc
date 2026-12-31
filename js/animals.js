@@ -833,7 +833,7 @@ window.HH.ANIMALS = (() => {
       'snowleopard', 'cloudleopard', 'panther', 'lynx', 'ocelot', 'bobcat', 'chameleon', 'bear', 'grizzlybear',
       'treefrog', 'iguana', 'sugarglider', 'tarsier', 'opossum', 'pinemarten', 'kinkajou', 'binturong', 'fossa',
       'snowmonkey', 'bushbaby', 'gecko', 'tamandua', 'margay', 'treeporcupine', 'giantgroundsloth', 'sunbear',
-      'spectacledbear', 'fieldmouse', 'dormouse'
+      'spectacledbear', 'fieldmouse', 'dormouse', 'gorilla'
     ]);
     const EXTINCT = new Set([
       'trex', 'triceratops', 'stegosaurus', 'spinosaurus', 'ankylosaurus', 'velociraptor', 'mammoth', 'pterodactyl',
@@ -847,8 +847,8 @@ window.HH.ANIMALS = (() => {
       'mole', 'guineapig', 'chinchilla', 'gerbil', 'gopher', 'quokka', 'jerboa', 'marmot', 'pika', 'koala', 'frog',
       'treefrog', 'sugarglider', 'tarsier', 'opossum', 'bushbaby', 'gecko', 'fieldmouse', 'dormouse', 'lemming',
       'stag', 'gazelle', 'reindeer', 'zebra', 'impala', 'springbok', 'dikdik', 'fawn', 'penguin', 'kingpenguin',
-      'rockhopper', 'adelie', 'gentoo', 'puffin', 'harpseal', 'flamingo', 'hummingbird', 'swan', 'bluejay', 'cardinal',
-      'cockatoo', 'parrot', 'toucan', 'peacock', 'stork', 'crane', 'robin', 'dodo', 'parasaurolophus',
+      'rockhopper', 'adelie', 'gentoo', 'puffin', 'harpseal', 'hummingbird', 'bluejay', 'cardinal',
+      'robin', 'dodo', 'parasaurolophus',
       'clownfish', 'seahorse', 'parrotfish', 'axolotl', 'chameleon', 'lemur', 'monkey', 'spidermonkey'
     ]);
     const CHILL_IDS = new Set([
@@ -860,7 +860,8 @@ window.HH.ANIMALS = (() => {
       'beluga', 'narwhal', 'turtle', 'archelon', 'gianttortoise', 'mantaray', 'dolphin', 'pufferfish',
       'triceratops', 'stegosaurus', 'ankylosaurus', 'mammoth', 'brachiosaurus', 'diplodocus', 'plesiosaur',
       'megaloceros', 'woollyrhino', 'waterbuffalo', 'tapir', 'okapi', 'warthog', 'sunbear', 'spectacledbear',
-      'wildhorse', 'iguana', 'kinkajou', 'binturong', 'kangaroo', 'boar', 'redpanda'
+      'wildhorse', 'iguana', 'kinkajou', 'binturong', 'kangaroo', 'boar', 'redpanda',
+      'flamingo', 'swan', 'cockatoo', 'parrot', 'toucan', 'peacock', 'stork', 'crane'
     ]);
 
     PLAYABLE.forEach(sp => {

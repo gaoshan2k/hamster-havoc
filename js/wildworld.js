@@ -194,11 +194,11 @@ window.HH.WILDWORLD = (() => {
                 ${curSp.ecoRole === 'prey' ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/25 border border-emerald-400/60 text-emerald-200 text-[10px] font-black">🌿 PREY · 3× SPEED · NO ATTACK</span>`
                   : curSp.ecoRole === 'chill' ? `<span class="px-2 py-0.5 rounded-md bg-sky-500/20 border border-sky-400/50 text-sky-200 text-[10px] font-black">😌 CHILL ANIMAL</span>`
                   : `<span class="px-2 py-0.5 rounded-md bg-rose-500/20 border border-rose-400/50 text-rose-200 text-[10px] font-black">🔥 PREDATOR</span>`}
-                ${curSp.canClimb ? `<span class="px-2 py-0.5 rounded-md bg-lime-500/25 border border-lime-400/50 text-lime-200 text-[10px] font-black">🧗 TREE CLIMBER</span>` : ''}
+                ${curSp.canClimb ? `<span class="px-2 py-0.5 rounded-md bg-lime-500/25 border border-lime-400/50 text-lime-200 text-[10px] font-black">🧗 TREE CLIMBER · 🌿 VINE SWING</span>` : ''}
                 ${curSp.canSlide ? `<span class="px-2 py-0.5 rounded-md bg-teal-500/25 border border-teal-400/50 text-teal-200 text-[10px] font-black">🛷 BELLY SLIDE</span>` : ''}
                 ${curSp.canBurrow ? `<span class="px-2 py-0.5 rounded-md bg-orange-500/25 border border-orange-400/50 text-orange-200 text-[10px] font-black">🕳️ BURROW</span>` : ''}
                 ${curSp.canRoll ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/25 border border-amber-400/50 text-amber-200 text-[10px] font-black">🌀 CURL &amp; ROLL</span>` : ''}
-                ${curSp.isBird ? `<span class="px-2 py-0.5 rounded-md bg-sky-500/20 border border-sky-400/50 text-sky-300 text-[10px] font-black">🪽 TRUE 3D FLIGHT</span>`
+                ${curSp.isBird ? `<span class="px-2 py-0.5 rounded-md bg-sky-500/20 border border-sky-400/50 text-sky-300 text-[10px] font-black">🪽 TRUE 3D FLIGHT${curSp.ecoRole !== 'prey' ? ' · 🦅 SWOOP GRAB' : ''}</span>`
                   : curSp.isOceanOnly ? `<span class="px-2 py-0.5 rounded-md bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 text-[10px] font-black">🌊 OCEAN ONLY${curSp.ecoRole === 'prey' ? '' : ' · 💦 WATER'}</span>`
                   : curSp.isAquatic ? `<span class="px-2 py-0.5 rounded-md bg-teal-500/20 border border-teal-400/50 text-teal-300 text-[10px] font-black">🫧 AMPHIBIOUS${curSp.ecoRole === 'prey' ? '' : ' · 💦 WATER'}</span>`
                   : curSp.canPounce ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[10px] font-black">⚡ ${curSp.ecoRole === 'prey' ? 'LEAP' : 'POUNCE'} ${curSp.pounceMax}m</span>` : ''}
@@ -224,7 +224,7 @@ window.HH.WILDWORLD = (() => {
                     ? `${curSp.icon} ${curSp.name.toUpperCase()} — 3× SPEED ESCAPE PREY (❤️ ${curHpDisplay} HP · NO ATTACK)`
                     : `${curSp.icon} ${curSp.name.toUpperCase()}'S UNIQUE 5 UNLOCKABLE MOVES (❤️ ${curHpDisplay} HP)`}
                 </div>
-                <span class="text-[11px] font-extrabold ${curSp.ecoRole === 'prey' ? 'text-emerald-300' : 'text-rose-400'}">${curLocked ? '🔒 Travel far south across the deep ocean to Lost Extinct Island to unlock!' : curSp.ecoRole === 'prey' ? '⚡ 3× Faster than other animals! Cannot attack — use Abilities, Bushes & Berries to survive!' : '🍖 Hunt Prey, Predators & Humans for 3D Meat · Don\'t provoke Chill titans!'}</span>
+                <span class="text-[11px] font-extrabold ${curSp.ecoRole === 'prey' ? 'text-emerald-300' : 'text-rose-400'}">${curLocked ? '🔒 Travel far south across the deep ocean to Lost Extinct Island to unlock!' : curSp.ecoRole === 'prey' ? '⚡ 3× Faster! Prey never flee each other! Press Y to make a Pack!' : '🍖 Hunt for Meat · Press Y to make a Pack · Die by humans → ⛓️ Pawville Pound!'}</span>
               </div>
               ${curSp.ecoRole === 'prey' ? `
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
@@ -235,18 +235,18 @@ window.HH.WILDWORLD = (() => {
                   </div>
                   <div class="p-2 rounded-xl bg-[var(--muted)] border border-[var(--border)] text-center">
                     <div class="text-base">${curSp.canClimb ? '🧗' : curSp.canBurrow ? '🕳️' : curSp.canSlide ? '🛷' : curSp.isBird ? '🪽' : curSp.canPounce ? '🐾' : '🌿'}</div>
-                    <div class="text-[11px] font-black text-[var(--foreground)]">${curSp.canClimb ? 'Climb Trees (T)' : curSp.canBurrow ? 'Burrow (C / G)' : curSp.canSlide ? 'Belly Slide (V)' : curSp.isBird ? 'True 3D Flight' : curSp.canPounce ? 'Escape Leap (P)' : 'Bush Stealth'}</div>
+                    <div class="text-[11px] font-black text-[var(--foreground)]">${curSp.canClimb ? 'Trees (T) & Vines (U)' : curSp.canBurrow ? 'Burrow (C / G)' : curSp.canSlide ? 'Belly Slide (V)' : curSp.isBird ? 'True 3D Flight' : curSp.canPounce ? 'Escape Leap (P)' : 'Bush Stealth'}</div>
                     <div class="text-[9px] font-mono font-bold text-emerald-400">Active Ability</div>
                   </div>
                   <div class="p-2 rounded-xl bg-[var(--muted)] border border-[var(--border)] text-center">
-                    <div class="text-base">${curSp.canRoll ? '🌀' : curSp.canBurrow && curSp.canClimb ? '🕳️' : '🫐'}</div>
-                    <div class="text-[11px] font-black text-[var(--foreground)]">${curSp.canRoll ? 'Curl & Roll (Shift)' : curSp.canBurrow && curSp.canClimb ? 'Burrow (C / G)' : 'Berry Healing'}</div>
-                    <div class="text-[9px] font-mono font-bold text-amber-300">${curSp.canRoll || (curSp.canBurrow && curSp.canClimb) ? 'Active Ability' : '+22 HP & +15 XP'}</div>
+                    <div class="text-base">${curSp.canRoll ? '🌀' : curSp.canBurrow && curSp.canClimb ? '🕳️' : '🐾'}</div>
+                    <div class="text-[11px] font-black text-[var(--foreground)]">${curSp.canRoll ? 'Curl & Roll (Shift)' : curSp.canBurrow && curSp.canClimb ? 'Burrow (C / G)' : 'Build a Pack (Y)'}</div>
+                    <div class="text-[9px] font-mono font-bold text-amber-300">${curSp.canRoll || (curSp.canBurrow && curSp.canClimb) ? 'Active Ability' : 'Up to 5 Allies!'}</div>
                   </div>
                   <div class="p-2 rounded-xl bg-slate-900/70 border border-slate-700 text-center">
-                    <div class="text-base">🚫</div>
-                    <div class="text-[11px] font-black text-slate-300">No Attacks</div>
-                    <div class="text-[9px] font-mono font-bold text-slate-400">Pure Survival!</div>
+                    <div class="text-base">🤝</div>
+                    <div class="text-[11px] font-black text-emerald-200">Prey Friendly</div>
+                    <div class="text-[9px] font-mono font-bold text-slate-400">No Attacks · Calm!</div>
                   </div>
                 </div>
               ` : `
@@ -262,7 +262,7 @@ window.HH.WILDWORLD = (() => {
               `}
               <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <span class="text-[11px] font-bold text-[var(--muted-foreground)]">
-                  ${curSp.canClimb ? '<strong class="text-lime-300">T / 🧗 CLIMB TREES</strong> · ' : ''}${curSp.canSlide ? '<strong class="text-teal-300">Hold Shift/V / 🛷 SLIDE</strong> · ' : ''}${curSp.canBurrow ? '<strong class="text-orange-300">C / 🕳️ BURROW</strong> · ' : ''}${curSp.canRoll ? '<strong class="text-amber-300">Hold V/Shift / 🌀 ROLL</strong> · ' : ''}${curSp.canPounce ? `<strong class="text-amber-300">Hold P / 🐾 ${curSp.ecoRole === 'prey' ? 'LEAP' : 'POUNCE'}</strong> · ` : ''}${curSp.isAquatic && curSp.ecoRole !== 'prey' ? '<strong class="text-cyan-300">P / 💦 WATER</strong> · ' : ''}🌿 1,650+ Bushes
+                  <strong class="text-amber-300">Y / 🐾 PACK</strong> · ${curSp.isBird && curSp.ecoRole !== 'prey' ? '<strong class="text-orange-300">X / 🦅 SWOOP GRAB</strong> · ' : ''}${curSp.canClimb ? '<strong class="text-lime-300">T / 🧗 CLIMB &amp; U / 🌿 VINES</strong> · ' : ''}${curSp.canSlide ? '<strong class="text-teal-300">Hold Shift/V / 🛷 SLIDE</strong> · ' : ''}${curSp.canBurrow ? '<strong class="text-orange-300">C / 🕳️ BURROW</strong> · ' : ''}${curSp.canRoll ? '<strong class="text-amber-300">Hold V/Shift / 🌀 ROLL</strong> · ' : ''}${curSp.canPounce ? `<strong class="text-amber-300">Hold P / 🐾 ${curSp.ecoRole === 'prey' ? 'LEAP' : 'POUNCE'}</strong> · ` : ''}${curSp.isAquatic && curSp.ecoRole !== 'prey' ? '<strong class="text-cyan-300">P / 💦 WATER</strong> · ' : ''}⛓️ Pawville Pound
                 </span>
                 <button id="btn-enter-world" type="button" ${curLocked ? 'disabled' : ''} class="act-btn h-11 px-7 rounded-xl text-sm sm:text-base font-black tracking-wide shadow-lg ${curLocked ? 'bg-amber-950/80 border-2 border-amber-500/70 text-amber-300 cursor-not-allowed' : 'bg-[#22c55e] text-[#052e16] cursor-pointer'}">
                   ${curLocked ? '🔒 FIND LOST EXTINCT ISLAND IN OCEAN TO UNLOCK!' : curSp.canClimb ? '🧗 CLIMB INTO 3× WORLD →' : curSp.canSlide ? '🛷 SLIDE INTO 3× WORLD →' : curSp.canBurrow ? '🕳️ BURROW INTO 3× WORLD →' : curSp.isBird ? '🪽 FLY INTO 276m SKY WORLD →' : curSp.isAquatic ? '🌊 SWIM TO FIND LOST ISLAND →' : '🌍 ENTER 3× MEGA 3D WORLD →'}
@@ -339,6 +339,8 @@ window.HH.WILDWORLD = (() => {
       const canRoll = !!sp.canRoll;
       const canClimb = !!sp.canClimb;
       const isPreyPlayer = sp.ecoRole === 'prey';
+      const canSwoop = isBird && !isPreyPlayer; // Predator & Chill Birds can Swoop, pick ANY target (Prey, Chill, or Predator!), grab it & ascend!
+      const canSwingVines = canClimb;           // Monkeys, Apes, Lemurs, Squirrels, Koalas & Climbers can swing on Jungle Vines & walk Tree Branches!
       const preySpeedMult = isPreyPlayer ? 3.0 : 1.0; // Prey animals are 3× FASTER than other animals!
       const playerAtkScale = isPreyPlayer ? 0 : 1.0;  // Prey animals cannot attack — abilities & speed only!
       const playerMaxHpInit = isPreyPlayer ? Math.max(40, Math.round(sp.stats.hp * 0.72)) : sp.stats.hp;
@@ -377,7 +379,7 @@ window.HH.WILDWORLD = (() => {
                   <span id="hud-en-txt" class="absolute inset-0 flex items-center justify-center text-[10px] font-black text-white drop-shadow">⚡ EN 100</span>
                 </div>
               </div>
-              <!-- Live Tree Climb / Stealth Bush / Tranquilized Status Badge -->
+              <!-- Live Tree Climb / Vine Swing / Swoop / Stealth Bush / Tranquilized Status Badge -->
               <div id="hud-status-wrap" class="hidden h-4 rounded-full bg-emerald-600/90 border border-emerald-300/80 flex items-center justify-center text-[9px] font-black text-white tracking-wide shadow">
                 🌿 HIDDEN IN BUSH (INVISIBLE!)
               </div>
@@ -397,6 +399,7 @@ window.HH.WILDWORLD = (() => {
               <div id="hud-stats" class="flex items-center justify-between text-[10px] font-mono font-bold text-slate-300">
                 <span>XP 0/55</span>
                 <span class="text-rose-300">🍖 0</span>
+                <span class="text-amber-300">🐾 0/5</span>
                 <span>KOs 0</span>
                 <span class="text-amber-300">👑 0/8</span>
               </div>
@@ -417,23 +420,39 @@ window.HH.WILDWORLD = (() => {
             <!-- Center Floating Event Banner -->
             <div id="ww-banner" class="pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 z-10 px-3.5 py-1 rounded-xl bg-slate-950/85 border border-amber-400/70 text-amber-300 text-[11px] sm:text-xs font-black shadow-2xl text-center max-w-[42%] transition-opacity duration-300">
               ${isPreyPlayer
-                ? (canClimb && canBurrow ? '🌿 3× SPEED PREY (NO ATTACK)! Outrun predators, 🧗 CLIMB trees (T) & 🕳️ BURROW underground (C/G) — eat 🫐 Berries to heal!'
-                  : canClimb ? '🌿 3× SPEED PREY (NO ATTACK)! Outrun predators & 🧗 CLIMB trees (T or 🧗) to perch safely in the treetops — eat 🫐 Berries to heal!'
+                ? (canClimb && canBurrow ? '🌿 3× SPEED PREY (NO ATTACK)! Outrun predators, 🧗 CLIMB trees (T), 🌿 SWING Jungle Vines (U) & 🕳️ BURROW (C/G) — Prey never flee each other!'
+                  : canClimb ? '🌿 3× SPEED PREY (NO ATTACK)! Outrun predators, 🧗 CLIMB trees (T) & 🌿 SWING Jungle Vines (U) — Prey never flee each other!'
                   : canBurrow && canRoll ? '🌿 3× SPEED PREY (NO ATTACK)! Outrun predators, 🕳️ BURROW underground (C/G) & 🌀 CURL-ROLL (Shift/V) — eat 🫐 Berries to heal!'
                   : canBurrow ? '🌿 3× SPEED PREY (NO ATTACK)! Outrun predators & 🕳️ BURROW underground (C/G) to vanish — eat 🫐 Berries to heal!'
                   : canSlide ? '🌿 3× SPEED PREY (NO ATTACK)! Outrun predators & 🛷 BELLY SLIDE (Shift/V) across Arctic ice — eat 🫐 Berries to heal!'
                   : isBird ? '🌿 3× SPEED FLYING PREY (NO ATTACK)! Soar super fast up to the 276m Sky Kingdom & outrun every sky predator!'
-                  : '🌿 3× SPEED PREY (NO ATTACK)! You are 3× faster than other animals — outrun Wolf Packs & Lion Prides, hide in 🌿 Bushes & eat 🫐 Berries!')
-                : canClimb ? '🧗 TREE CLIMBER! Climb Meadow, Jungle & Savanna Acacia trees (T or 🧗)! Watch out for Wolf Packs & Lion Prides!'
-                : canSlide ? '🛷 HOLD SHIFT/V or SLIDE to Belly Slide super fast (2.2× on Arctic snow/ice)! Visit 🦁 Savanna herds or seek 🦕 Lost Extinct Island!'
-                : canBurrow && canRoll ? '🕳️ Press C/G or BURROW to tunnel underground! Hold SHIFT/V or ROLL to Curl Up & Roll super fast! Watch for Wolf Packs!'
-                : canBurrow ? '🕳️ Press C/G or BURROW to dig underground and hide from Wolf Packs, Lion Prides & Hunters!'
-                : canRoll ? '🌀 Hold SHIFT/V or ROLL to Curl Up & Roll at turbo speed!'
-                : canPounce ? '🐾 HOLD P to aim Pounce! Explore the new 🦁 Golden Savanna with Zebra Herds, Giraffe Towers & Lion Prides!'
-                : isOceanOnly ? '🌊 OCEAN ANIMAL! Swim with Reef Fish Schools & head far south into the deep ocean to discover 🦕 Lost Extinct Island!'
-                : isAquatic ? '🫧 AMPHIBIOUS! Tap 💦 WATER (P/B) & explore the Savanna Watering Hole or swim far south to 🦕 Lost Extinct Island!'
-                : isBird ? '🪽 SOARING 276m SKY KINGDOM! Fly over the 🦁 Golden Savanna herds & Pride Rock or soar south to 🦕 Lost Extinct Island!'
-                : '🦁 NEW GOLDEN SAVANNA & LIVING HERDS/PACKS! Watch Zebra Herds, Wolf Packs, Elephant Herds & Lion Prides travel together!'}
+                  : '🌿 3× SPEED PREY (NO ATTACK)! Press Y to build a Pack! Wild Prey never run away from you — watch out for humans or you wake up in the ⛓️ Pound!')
+                : canSwoop ? '🦅 SWOOP BIRD! Press X or tap 🦅 SWOOP while flying to choose ANY Prey, Chill, or Predator animal, GRAB it & fly back into the air!'
+                : canClimb ? '🐒 TREE CLIMBER & VINE SWINGER! Press T to climb trees, U / 🌿 SWING on Jungle Vines & walk high Jungle Tree Branches! Press Y to form a Pack!'
+                : canSlide ? '🛷 HOLD SHIFT/V or SLIDE to Belly Slide super fast (2.2× on Arctic snow/ice)! Press Y to build a Pack! Beware the ⛓️ Pawville Pound!'
+                : canBurrow && canRoll ? '🕳️ Press C/G or BURROW to tunnel underground! Hold SHIFT/V or ROLL to Curl Up & Roll! Press Y to make a Pack!'
+                : canBurrow ? '🕳️ Press C/G or BURROW to dig underground and hide from Wolf Packs, Lion Prides & Pound Guards! Press Y to make a Pack!'
+                : canRoll ? '🌀 Hold SHIFT/V or ROLL to Curl Up & Roll at turbo speed! Press Y to recruit a Pack!'
+                : canPounce ? '🐾 HOLD P to aim Pounce! Press Y to recruit your own Pack! Beware Pawville humans — die to people & respawn in the ⛓️ Pound!'
+                : isOceanOnly ? '🌊 OCEAN ANIMAL! Swim with Reef Fish Schools, press Y to build a Pack & head south to discover 🦕 Lost Extinct Island!'
+                : isAquatic ? '🫧 AMPHIBIOUS! Tap 💦 WATER (P/B), press Y to build a Pack & explore Savanna Watering Hole or 🦕 Lost Extinct Island!'
+                : '🐾 Press Y to form a same-species Pack! Beware Pawville people — die by humans and you wake up in the ⛓️ Pawville Animal Pound!'}
+            </div>
+
+            <!-- 🦅 BIRD SWOOP TARGET LOCK SELECTOR OVERLAY (Choose ANY Prey, Chill, or Predator to Swoop & Grab!) -->
+            <div id="ww-swoop-picker" class="hidden absolute top-14 left-1/2 -translate-x-1/2 z-25 w-[92%] max-w-[540px] rounded-2xl bg-slate-950/92 backdrop-blur-md border-2 border-amber-400 p-2.5 shadow-2xl space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-[11px] sm:text-xs font-black text-amber-300">🦅 SWOOP TARGET LOCK — Choose Prey, Chill, or Predator to Grab!</div>
+                <button id="btn-swoop-cancel" type="button" class="act-btn h-6 px-2.5 rounded-lg bg-slate-800 border border-white/20 text-[10px] font-black text-slate-200 whitespace-nowrap shrink-0 cursor-pointer">✕ Cancel</button>
+              </div>
+              <div id="ww-swoop-list" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1">
+                  <button id="btn-swoop-prev" type="button" class="act-btn h-7 px-2.5 rounded-lg bg-slate-800 border border-white/20 text-[11px] font-black text-white cursor-pointer">◀ Prev</button>
+                  <button id="btn-swoop-next" type="button" class="act-btn h-7 px-2.5 rounded-lg bg-slate-800 border border-white/20 text-[11px] font-black text-white cursor-pointer">Next ▶</button>
+                </div>
+                <button id="btn-swoop-go" type="button" class="act-btn h-8 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 text-xs font-black shadow-lg cursor-pointer">🦅 DIVE &amp; GRAB! (X)</button>
+              </div>
             </div>
 
             <!-- LEFT-SIDE MULTI-TOUCH VIRTUAL ANALOG JOYSTICK -->
@@ -447,9 +466,21 @@ window.HH.WILDWORLD = (() => {
               <span class="text-[9px] font-black uppercase tracking-wider text-white/75 bg-black/45 px-2 py-0.5 rounded-full pointer-events-none">MOVE STICK</span>
             </div>
 
-            <!-- RIGHT-SIDE MULTI-TOUCH CLIMB / POUNCE / WATER SHOT / FLIGHT / DIVE / JUMP / ATTACK PAD -->
+            <!-- RIGHT-SIDE MULTI-TOUCH SWOOP / VINE SWING / CLIMB / POUNCE / WATER SHOT / FLIGHT / DIVE / JUMP / PACK / ATTACK PAD -->
             <div id="ww-touch-acts" class="absolute bottom-4 right-[168px] z-20 flex flex-col items-end gap-2 select-none" style="touch-action:none;">
-              <div class="flex items-center gap-1.5">
+              <div class="flex items-center gap-1.5 flex-wrap justify-end max-w-[440px]">
+                ${canSwoop ? `
+                  <button id="touch-swoop" type="button" title="Choose Prey, Chill, or Predator to Swoop, Grab & Fly Back Up (X)!" class="act-btn w-16 h-14 px-2 rounded-2xl bg-gradient-to-b from-amber-300 via-orange-400 to-rose-500 active:from-amber-200 border-2 border-white/90 text-slate-950 shadow-xl flex flex-col items-center justify-center cursor-pointer">
+                    <span class="text-lg leading-none">🦅</span>
+                    <span id="touch-swoop-lbl" class="text-[9px] font-black mt-0.5">SWOOP</span>
+                  </button>
+                ` : ''}
+                ${canSwingVines ? `
+                  <button id="touch-vine" type="button" title="Grab & Swing on Jungle Vines (U or T near Vine)!" class="act-btn w-15 h-14 px-2 rounded-2xl bg-gradient-to-b from-emerald-300 to-green-600 active:from-emerald-200 border-2 border-white/85 text-slate-950 shadow-xl flex flex-col items-center justify-center cursor-pointer">
+                    <span class="text-lg leading-none">🌿</span>
+                    <span id="touch-vine-lbl" class="text-[9px] font-black mt-0.5">SWING</span>
+                  </button>
+                ` : ''}
                 ${canClimb ? `
                   <button id="touch-climb" type="button" title="Climb Tree Trunks (T)!" class="act-btn w-15 h-14 px-2 rounded-2xl bg-gradient-to-b from-lime-300 to-emerald-500 active:from-lime-200 active:to-emerald-400 border-2 border-white/85 text-slate-950 shadow-xl flex flex-col items-center justify-center cursor-pointer">
                     <span class="text-lg leading-none">🧗</span>
@@ -505,6 +536,10 @@ window.HH.WILDWORLD = (() => {
                     <span class="text-[9px] font-black mt-0.5">DIVE</span>
                   </button>
                 `}
+                <button id="touch-pack" type="button" title="Call / Recruit same-species animal into your Pack (Y)!" class="act-btn w-15 h-14 px-2 rounded-2xl bg-gradient-to-b from-amber-300 to-yellow-500 active:from-amber-200 active:to-yellow-400 border-2 border-white/85 text-slate-950 shadow-xl flex flex-col items-center justify-center cursor-pointer">
+                  <span class="text-lg leading-none">🐾</span>
+                  <span class="text-[9px] font-black mt-0.5">PACK</span>
+                </button>
                 ${isPreyPlayer ? '' : `
                   <button id="touch-atk" type="button" class="act-btn w-15 h-14 px-2 rounded-2xl bg-rose-500/85 active:bg-rose-400 border-2 border-white/60 text-white shadow-xl flex flex-col items-center justify-center cursor-pointer">
                     <span class="text-lg leading-none">${playerMoves[0].icon}</span>
@@ -527,14 +562,14 @@ window.HH.WILDWORLD = (() => {
               <div class="w-full max-w-[650px] rounded-2xl bg-[var(--card)] border-2 border-[#38bdf8] p-3.5 shadow-2xl space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
                   <div>
-                    <div class="text-[10px] font-black uppercase tracking-widest text-[#38bdf8]">9360m × 6920m (64.8 km²) · 11 BIOMES (incl. 🦁 GOLDEN SAVANNA) + 🦕 LOST EXTINCT ISLAND + 276m SKY</div>
+                    <div class="text-[10px] font-black uppercase tracking-widest text-[#38bdf8]">9360m × 6920m (64.8 km²) · 11 BIOMES (incl. 🦁 SAVANNA &amp; 🌴 JUNGLE VINES) + ⛓️ POUND + 🦕 EXTINCT ISLAND</div>
                     <h3 class="text-base sm:text-lg font-black">🗺️ 3D Wild World Giant Satellite Atlas</h3>
                   </div>
                   <button id="btn-atlas-close" type="button" class="act-btn h-8 px-3 rounded-lg bg-[var(--muted)] border border-[var(--border)] text-xs font-black cursor-pointer">✕ Close (M)</button>
                 </div>
                 <canvas id="ww-atlas-cv" width="600" height="450" class="w-full h-auto rounded-xl border border-[var(--border)]"></canvas>
                 <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] font-bold text-[var(--muted-foreground)]">
-                  <span>🌿 Herds & Prey (Green) · 😌 Chill Herds (Blue) · 🔥 Packs & Prides (Red) · 🦁 Visit Savanna!</span>
+                  <span>🌿 Herds &amp; Prey (Green) · 😌 Chill Herds (Blue) · 🔥 Packs &amp; Prides (Red) · ⛓️ Pawville Pound</span>
                   <span id="atlas-stats" class="text-amber-400 font-black"></span>
                 </div>
               </div>
@@ -545,8 +580,12 @@ window.HH.WILDWORLD = (() => {
           <div class="px-3 py-2 bg-[#0d1220] border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-1.5 flex-wrap">
               <button id="btn-ww-map" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-[#38bdf8]/20 border border-[#38bdf8]/50 text-[#7dd3fc] text-[11px] font-black cursor-pointer">🗺️ Map (M)</button>
+              <button id="btn-ww-pack" type="button" title="Build a pack with your own animal species (Y)!" class="act-btn h-8 px-2.5 rounded-lg bg-amber-400/25 border border-amber-300/70 text-amber-200 text-[11px] font-black cursor-pointer">🐾 Pack (Y)</button>
+              ${canSwoop ? `<button id="btn-ww-swoop" type="button" title="Pick ANY Prey, Chill, or Predator animal to Swoop & Grab (X)!" class="act-btn h-8 px-2.5 rounded-lg bg-orange-500/25 border border-amber-400/70 text-amber-200 text-[11px] font-black cursor-pointer">🦅 Swoop (X)</button>` : ''}
+              <button id="btn-ww-jungle" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-green-600/25 border border-emerald-400/60 text-emerald-200 text-[11px] font-black cursor-pointer">🌴 Jungle Vines</button>
               <button id="btn-ww-savanna" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-yellow-500/25 border border-yellow-400/60 text-yellow-200 text-[11px] font-black cursor-pointer">🦁 Savanna</button>
               <button id="btn-ww-city" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-200 text-[11px] font-black cursor-pointer">🏙️ 10× City</button>
+              <button id="btn-ww-pound" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-rose-600/25 border border-rose-400/60 text-rose-200 text-[11px] font-black cursor-pointer">⛓️ Pound</button>
               <button id="btn-ww-zoo" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-lime-500/20 border border-lime-400/50 text-lime-200 text-[11px] font-black cursor-pointer">🦓 Zoo</button>
               <button id="btn-ww-petstore" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-orange-500/20 border border-orange-400/50 text-orange-200 text-[11px] font-black cursor-pointer">🐾 Pet Store</button>
               <button id="btn-ww-crystal" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-violet-500/25 border border-violet-400/60 text-violet-200 text-[11px] font-black cursor-pointer">💎 Crystal</button>
@@ -724,6 +763,27 @@ window.HH.WILDWORLD = (() => {
       burrowMound.add(burrowRing);
       scene.add(burrowMound);
 
+      // --- 🦅 3D SWOOP TARGET LOCK RETICLE & DIVE BEAM (For Predator & Chill Birds!) ---
+      const swoopReticleGroup = new THREE.Group();
+      swoopReticleGroup.visible = false;
+      const swoopRingOuter = new THREE.Mesh(
+        new THREE.RingGeometry(2.0, 2.75, 28),
+        new THREE.MeshBasicMaterial({ color: '#facc15', side: THREE.DoubleSide, transparent: true, opacity: 0.95 })
+      );
+      swoopRingOuter.rotation.x = -Math.PI / 2;
+      const swoopRingInner = new THREE.Mesh(
+        new THREE.RingGeometry(0.95, 1.45, 24),
+        new THREE.MeshBasicMaterial({ color: '#f97316', side: THREE.DoubleSide, transparent: true, opacity: 0.9 })
+      );
+      swoopRingInner.rotation.x = -Math.PI / 2;
+      const swoopBeacon = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.18, 0.55, 24, 8, 1, true),
+        new THREE.MeshBasicMaterial({ color: '#facc15', transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false })
+      );
+      swoopBeacon.position.y = 12;
+      swoopReticleGroup.add(swoopRingOuter, swoopRingInner, swoopBeacon);
+      scene.add(swoopReticleGroup);
+
       const player = {
         x: startX,
         y: startY,
@@ -773,6 +833,18 @@ window.HH.WILDWORLD = (() => {
         tranqSleep: 0,
         inSkyBannerShown: false,
         inOceanBannerShown: false,
+        packCd: 0,
+        poundCaptures: 0,
+        lastRespawn: 'home',
+        swoopPicking: false,
+        swoopCandidates: [],
+        swoopPickIdx: 0,
+        swoopState: null,      // { phase: 'dive'|'ascend', target, startX, startY, startZ, endX, endY, endZ, t, dur }
+        swoopCarry: null,      // { target, timer }
+        swoopCd: 0,
+        swingingVine: null,    // { vine, angle, angVel, swingDir, gripLen }
+        vineLaunch: null,      // { vx, vz, timer, lastVineId }
+        vineCd: 0,
         cds: { m1: 0, m2: 0, m3: 0, m4: 0, m5: 0 }
       };
 
@@ -1225,6 +1297,171 @@ window.HH.WILDWORLD = (() => {
         }
       });
 
+      // --- ⛓️ 6 VERY, VERY STRONG PAWVILLE ANIMAL POUND GUARDS (INCLUDING THE POUND WARDEN!) ---
+      {
+        const pd = GEO.POUND_POS;
+        const poundPosts = [
+          { ox:   0, oz:  29, warden: true,  label: '🚨 POUND WARDEN',       hp: 820, dmg: 85, spd: 16.5, dartDmg: 42, sc: 1.42 },
+          { ox: -10, oz:  24, warden: false, label: '⛓️ HEAVY POUND GUARD',  hp: 680, dmg: 72, spd: 15.6, dartDmg: 36, sc: 1.28 },
+          { ox:  10, oz:  24, warden: false, label: '⛓️ HEAVY POUND GUARD',  hp: 680, dmg: 72, spd: 15.6, dartDmg: 36, sc: 1.28 },
+          { ox: -16, oz:  10, warden: false, label: '⛓️ HEAVY POUND GUARD',  hp: 680, dmg: 72, spd: 15.6, dartDmg: 36, sc: 1.28 },
+          { ox:  18, oz:  10, warden: false, label: '⛓️ HEAVY POUND GUARD',  hp: 680, dmg: 72, spd: 15.6, dartDmg: 36, sc: 1.28 },
+          { ox:  20, oz:  -4, warden: false, label: '⛓️ HEAVY POUND GUARD',  hp: 680, dmg: 72, spd: 15.6, dartDmg: 36, sc: 1.28 }
+        ];
+        poundPosts.forEach((p, idx) => {
+          const hx = pd.x + p.ox, hz = pd.z + p.oz;
+          const hy = GEO.getHeight(hx, hz);
+          const rig = M3.createHumanRig('guard', p.warden ? '#7f1d1d' : '#991b1b');
+          rig.root.scale.setScalar(p.sc);
+          rig.root.position.set(hx, hy, hz);
+          scene.add(rig.root);
+          const bar = M3.createHealthBarSprite(p.label, p.warden);
+          bar.sprite.position.set(0, p.warden ? 3.9 : 3.45, 0);
+          bar.sprite.visible = true;
+          bar.update(1, 1, p.warden ? '#facc15' : '#ef4444');
+          rig.root.add(bar.sprite);
+          const maxHp = Math.round(p.hp * (isWildDiff ? 1.0 : 0.85));
+          humans.push({
+            city: { id: 'pound', x: pd.x, z: pd.z, rx: pd.rx + 26, rz: pd.rz + 26 },
+            role: 'guard', isGuard: true, isHunter: false,
+            isPoundGuard: true, isWarden: p.warden,
+            poundDmg: p.dmg, poundSpd: p.spd, poundDartDmg: p.dartDmg, baseScale: p.sc,
+            label: p.label, rig, bar,
+            x: hx, y: hy, z: hz, homeX: hx, homeZ: hz, yaw: idx % 2 === 0 ? 0 : Math.PI,
+            tx: hx, tz: hz, waitT: 1 + idx * 0.4,
+            angryTimer: 0, hitCd: 0, shootCd: 1.4 + idx * 0.3, atkAnim: 0, stun: 0,
+            hiddenInBush: false, bushHome: null, ambushCd: 999,
+            alive: true, respawnT: 0,
+            hp: maxHp, maxHp
+          });
+        });
+      }
+
+      // --- 🐾 MAKE A PACK WITH YOUR OWN ANIMAL SPECIES! (Recruit wild same-species OR call loyal packmates up to 5!) ---
+      const MAX_PACK = 5;
+      const playerPack = [];
+      let packTarget = null; // { kind: 'wild'|'human', ref }
+
+      function placePackAround(cx, cz, cy, yaw) {
+        for (let i = 0; i < playerPack.length; i++) {
+          const pm = playerPack[i];
+          if (!pm.alive) continue;
+          const a = yaw + pm.formAngle;
+          let tx = cx + Math.sin(a) * pm.formDist;
+          let tz = cz + Math.cos(a) * pm.formDist;
+          if (!isAquatic && !isBird && GEO.isWaterAt(tx, tz)) { tx = cx; tz = cz; }
+          pm.x = tx; pm.z = tz;
+          pm.y = (isBird || isAquatic) ? cy : Math.max(GEO.WATER_Y, GEO.getHeight(tx, tz));
+          pm.yaw = yaw;
+          pm.rig.root.position.set(pm.x, pm.y, pm.z);
+          pm.rig.root.rotation.y = pm.yaw;
+        }
+      }
+
+      function recruitPackMate() {
+        if (player.tranqSleep > 0) return false;
+        if (playerPack.length >= MAX_PACK) {
+          showBanner(`🐾 YOUR ${sp.name.toUpperCase()} PACK IS FULL (${MAX_PACK}/${MAX_PACK})! All ${MAX_PACK + 1} of you travel together!`, 2.6);
+          return false;
+        }
+        if (player.packCd > 0) {
+          showBanner(`🐾 Pack Call ready in ${player.packCd.toFixed(1)}s!`, 1.4);
+          return false;
+        }
+        if (player.energy < 15) {
+          showBanner('⚡ Need 15 Energy to call another packmate!', 1.8);
+          return false;
+        }
+
+        player.energy = Math.max(0, player.energy - 15);
+        player.packCd = 1.6;
+        const slotIdx = playerPack.length;
+        const ring = Math.floor(slotIdx / 2) + 1;
+        const side = slotIdx % 2 === 0 ? -1 : 1;
+        const formAngle = Math.PI + side * (0.55 + ring * 0.16);
+        const formDist = 4.4 + ring * 3.1;
+
+        // 1) Check if an alive wild animal of YOUR species is nearby (within 32m) — recruit them directly!
+        let recruitedWild = null, bestD = 32;
+        for (let i = 0; i < wilds.length; i++) {
+          const w = wilds[i];
+          if (!w.alive || w.isBoss || w.enclosure) continue;
+          const sameSpecies = (w.spec.shape === sp.id || w.key === sp.id || w.spec.name.toLowerCase().includes(sp.name.toLowerCase()));
+          if (!sameSpecies) continue;
+          const d = Math.hypot(w.x - player.x, w.z - player.z);
+          if (d < bestD) { bestD = d; recruitedWild = w; }
+        }
+
+        let spawnX, spawnZ, spawnY, rig, baseScale;
+        if (recruitedWild) {
+          spawnX = recruitedWild.x; spawnZ = recruitedWild.z; spawnY = recruitedWild.y;
+          recruitedWild.alive = false;
+          // Remove recruited wild animal from old wilds/group arrays so it becomes a permanent loyal packmate!
+          const wIdx = wilds.indexOf(recruitedWild);
+          if (wIdx >= 0) wilds.splice(wIdx, 1);
+          if (recruitedWild.group) {
+            const mIdx = recruitedWild.group.members.indexOf(recruitedWild);
+            if (mIdx >= 0) recruitedWild.group.members.splice(mIdx, 1);
+            if (recruitedWild.group.leader === recruitedWild) {
+              recruitedWild.group.leader = recruitedWild.group.members.find(m => m.alive) || null;
+              if (recruitedWild.group.leader) recruitedWild.group.leader.isLeader = true;
+            }
+          }
+          scene.remove(recruitedWild.rig.root);
+        } else {
+          const worldA = player.yaw + formAngle;
+          spawnX = player.x + Math.sin(worldA) * (formDist + 2.5);
+          spawnZ = player.z + Math.cos(worldA) * (formDist + 2.5);
+          if (!isAquatic && !isBird && GEO.isWaterAt(spawnX, spawnZ)) { spawnX = player.x; spawnZ = player.z; }
+          spawnY = (isBird || isAquatic) ? player.y : Math.max(GEO.WATER_Y, GEO.getHeight(spawnX, spawnZ));
+        }
+
+        const scaleVar = (scaleMap[sp.id] || 1.08) * (0.90 + (slotIdx % 3) * 0.05);
+        rig = M3.createAnimalRig(sp.id, {
+          bodyCol: (tint && tint.body) || sp.baseCoat,
+          bellyCol: (tint && tint.belly) || sp.belly,
+          earCol: sp.earCol,
+          scale: scaleVar,
+          angry: false
+        });
+        rig.root.position.set(spawnX, spawnY, spawnZ);
+        scene.add(rig.root);
+        baseScale = rig.root.scale.x || 1;
+
+        const bar = M3.createHealthBarSprite(`🐾 Pack · ${sp.name}`, false);
+        bar.sprite.position.set(0, 2.95, 0);
+        bar.sprite.visible = true;
+        bar.update(1, 1, '#22d3ee');
+        rig.root.add(bar.sprite);
+
+        const maxHp = Math.round(player.maxHp * 0.92);
+        const pm = {
+          id: 'pm_' + slotIdx,
+          name: `${sp.name} #${slotIdx + 1}`,
+          rig, bar, baseScale,
+          x: spawnX, y: spawnY, z: spawnZ,
+          yaw: player.yaw,
+          formAngle, formDist,
+          hp: maxHp, maxHp,
+          dmg: isPreyPlayer ? 0 : Math.round(20 * sp.stats.atk),
+          hitCd: 0, atkAnim: 0,
+          alive: true, respawnT: 0
+        };
+        playerPack.push(pm);
+
+        A.crown();
+        spawnRingVfx(spawnX, spawnY + 0.3, spawnZ, '#facc15', 0.8, 4.8, 0.45);
+        spawnBurstVfx(spawnX, spawnY + 0.8, spawnZ, '#22d3ee', 14);
+        showBanner(
+          recruitedWild
+            ? `🐾 RECRUITED A WILD ${sp.name.toUpperCase()} INTO YOUR PACK (${playerPack.length}/${MAX_PACK})!`
+            : `🐾 NEW ${sp.name.toUpperCase()} JOINED YOUR PACK (${playerPack.length}/${MAX_PACK})! ${isPreyPlayer ? '3× Speed Escape Herd!' : 'They fight right beside you!'}`,
+          3.2
+        );
+        hudTick = 0.2;
+        return true;
+      }
+
       // =====================================================================
       // MULTI-TOUCH JOYSTICK, CLIMB / POUNCE / DIVE / SWIM / FLY / ATTACK & KEYBOARD!
       // =====================================================================
@@ -1285,7 +1522,10 @@ window.HH.WILDWORLD = (() => {
         el.addEventListener('pointerleave', stop);
         el.addEventListener('pointercancel', stop);
       }
-      wireHoldBtn('touch-up', v => { touchState.holdUp = v; }, () => { if (!isBird && !player.climbingTree && player.y >= GEO.WATER_Y - 0.2) doJump(); });
+      wireHoldBtn('touch-up', v => { touchState.holdUp = v; }, () => {
+        if (player.swingingVine) releaseVine(true);
+        else if (!isBird && !player.climbingTree && player.y >= GEO.WATER_Y - 0.2) doJump();
+      });
       wireHoldBtn('touch-down', v => { touchState.holdDown = v; });
       wireHoldBtn('touch-pounce', v => {
         touchState.holdPounce = v;
@@ -1295,12 +1535,250 @@ window.HH.WILDWORLD = (() => {
       wireHoldBtn('touch-slide', v => { touchState.holdSlide = v; });
       wireHoldBtn('touch-roll', v => { touchState.holdRoll = v; });
       wireHoldBtn('touch-climb', v => { touchState.holdClimb = v; }, () => {
-        if (player.perchedTree) dismountTree(true);
+        if (player.swingingVine) releaseVine(true);
+        else if (player.perchedTree) dismountTree(true);
         else if (!player.climbingTree) startClimbingNearestTree();
       });
       document.getElementById('touch-burrow')?.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); A.unlock(); toggleBurrow(); });
       document.getElementById('touch-water')?.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); A.unlock(); shootWater(); });
       document.getElementById('touch-atk')?.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); A.unlock(); triggerMove('m1'); });
+      document.getElementById('touch-pack')?.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); A.unlock(); recruitPackMate(); });
+
+      // --- 🦅 PREDATOR & CHILL BIRD SWOOP (CHOOSE PREY, CHILL OR PREDATOR TARGET, DIVE, GRAB & FLY BACK UP!) ---
+      const elSwoopPicker = document.getElementById('ww-swoop-picker');
+      const elSwoopList = document.getElementById('ww-swoop-list');
+      const elSwoopTouchLbl = document.getElementById('touch-swoop-lbl');
+      const elVineTouchLbl = document.getElementById('touch-vine-lbl');
+
+      function closeSwoopPicker() {
+        player.swoopPicking = false;
+        player.swoopCandidates = [];
+        player.swoopPickIdx = 0;
+        swoopReticleGroup.visible = false;
+        elSwoopPicker?.classList.add('hidden');
+        if (elSwoopTouchLbl) elSwoopTouchLbl.textContent = player.swoopCarry ? 'DROP' : 'SWOOP';
+      }
+
+      function renderSwoopPicker() {
+        if (!elSwoopList || !player.swoopPicking) return;
+        elSwoopList.innerHTML = player.swoopCandidates.map((w, idx) => {
+          const active = idx === player.swoopPickIdx;
+          const dist = Math.round(Math.hypot(w.x - player.x, w.z - player.z));
+          const roleTag = w.isPredator
+            ? '<span class="text-rose-300">🩸 PRED</span>'
+            : w.isChill
+            ? '<span class="text-sky-300">😌 CHILL</span>'
+            : '<span class="text-emerald-300">🌿 PREY</span>';
+          return `
+            <button type="button" data-swoop-idx="${idx}" class="act-btn shrink-0 px-2.5 py-1.5 rounded-xl border text-left transition cursor-pointer ${active ? 'bg-amber-400/25 border-amber-300 shadow-lg ring-2 ring-amber-300/60' : 'bg-slate-900/90 border-white/15 hover:border-amber-300/50'}">
+              <div class="text-[11px] font-black text-white whitespace-nowrap">${w.displayName}</div>
+              <div class="text-[9px] font-mono font-bold flex items-center gap-1.5">${roleTag}<span class="text-amber-200">${dist}m</span><span class="text-slate-300">❤️${Math.ceil(w.hp)}</span></div>
+            </button>
+          `;
+        }).join('');
+        elSwoopList.querySelectorAll('[data-swoop-idx]').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            const idx = Number(btn.getAttribute('data-swoop-idx'));
+            if (idx === player.swoopPickIdx) {
+              executeSwoopDive();
+            } else {
+              player.swoopPickIdx = idx;
+              A.click();
+              renderSwoopPicker();
+            }
+          });
+        });
+      }
+
+      function openSwoopPicker() {
+        if (!canSwoop) {
+          showBanner('🦅 Only Predator & Chill Birds can Swoop! Switch to an Eagle, Hawk, Falcon, Toucan, Swan, Parrot, or Flamingo!', 2.6);
+          return false;
+        }
+        if (player.tranqSleep > 0 || player.swoopState) return false;
+        if (player.swoopCd > 0) {
+          showBanner(`🦅 Swoop ready in ${player.swoopCd.toFixed(1)}s!`, 1.4);
+          return false;
+        }
+        // Gather ALL alive wild animals within 135m (Prey, Chill, AND Predator!)
+        const cands = [];
+        for (let i = 0; i < wilds.length; i++) {
+          const w = wilds[i];
+          if (!w.alive || w.grabbedByPlayer) continue;
+          const d = Math.hypot(w.x - player.x, w.z - player.z);
+          if (d <= 135) cands.push({ w, d });
+        }
+        cands.sort((a, b) => a.d - b.d);
+        if (cands.length === 0) {
+          showBanner('🦅 No animals within 135m to swoop at! Fly closer to Prey, Chill, or Predator animals!', 2.4);
+          return false;
+        }
+        // Ensure bird is airborne so you swoop down from the sky!
+        const gY = Math.max(GEO.WATER_Y, GEO.getHeight(player.x, player.z));
+        if (player.y < gY + 12) {
+          player.y = gY + 14;
+          player.zHeight = Math.max(14, player.y - gY);
+        }
+        player.swoopPicking = true;
+        player.swoopCandidates = cands.slice(0, 12).map(c => c.w);
+        player.swoopPickIdx = 0;
+        elSwoopPicker?.classList.remove('hidden');
+        if (elSwoopTouchLbl) elSwoopTouchLbl.textContent = 'GRAB!';
+        renderSwoopPicker();
+        A.click();
+        showBanner('🦅 SWOOP TARGET LOCK! Pick ANY Prey, Chill, or Predator animal, then press X or tap 🦅 DIVE & GRAB!', 3.2);
+        return true;
+      }
+
+      function cycleSwoopTarget(delta) {
+        if (!player.swoopPicking || player.swoopCandidates.length === 0) return;
+        player.swoopPickIdx = (player.swoopPickIdx + delta + player.swoopCandidates.length) % player.swoopCandidates.length;
+        A.click();
+        renderSwoopPicker();
+      }
+
+      function releaseSwoopCarry(doDropSlam = true) {
+        if (!player.swoopCarry) return false;
+        const { target } = player.swoopCarry;
+        player.swoopCarry = null;
+        if (elSwoopTouchLbl) elSwoopTouchLbl.textContent = 'SWOOP';
+        if (target) {
+          target.grabbedByPlayer = false;
+          if (target.alive) {
+            const groundY = target.aquatic ? Math.min(GEO.WATER_Y - 1.5, target.homeY) : Math.max(GEO.WATER_Y + 0.1, GEO.getHeight(player.x, player.z));
+            const dropH = Math.max(0, player.y - groundY);
+            target.x = player.x;
+            target.z = player.z;
+            target.y = groundY;
+            target.rig.root.position.set(target.x, target.y, target.z);
+            if (doDropSlam && dropH > 3.5) {
+              const dropDmg = Math.round((22 + dropH * 2.1) * sp.stats.atk);
+              spawnRingVfx(target.x, groundY + 0.35, target.z, '#f97316', 1.0, 6.2, 0.48);
+              spawnBurstVfx(target.x, groundY + 0.9, target.z, '#facc15', 14);
+              A.boom();
+              hitWild(target, dropDmg, 2.2);
+              if (target.alive) {
+                showBanner(`🦅 SKY DROP! Dropped ${target.displayName} from ${Math.round(dropH)}m (-${dropDmg} HP)!`, 2.6);
+              }
+            }
+          }
+        }
+        return true;
+      }
+
+      function executeSwoopDive(targetOverride = null) {
+        if (!canSwoop) return false;
+        const target = targetOverride || (player.swoopPicking ? player.swoopCandidates[player.swoopPickIdx] : null);
+        closeSwoopPicker();
+        if (!target || !target.alive) {
+          showBanner('🦅 Swoop target got away!', 1.8);
+          return false;
+        }
+        if (player.energy < 14) {
+          showBanner('⚡ Need 14 Energy to Swoop!', 1.8);
+          return false;
+        }
+        player.energy = Math.max(0, player.energy - 14);
+        player.swoopCd = 2.0;
+        player.stealthBreakT = 2.2;
+        const gY = Math.max(GEO.WATER_Y, GEO.getHeight(player.x, player.z));
+        const startAirY = Math.max(player.y, gY + 14, target.y + 12);
+        player.y = startAirY;
+        const dist = Math.hypot(target.x - player.x, target.z - player.z);
+        const dur = Math.max(0.45, Math.min(1.05, dist / 68));
+        player.yaw = Math.atan2(target.x - player.x, target.z - player.z);
+        player.swoopState = {
+          phase: 'dive',
+          target,
+          startX: player.x, startY: startAirY, startZ: player.z,
+          endX: target.x, endY: target.y + 1.2, endZ: target.z,
+          t: 0, dur
+        };
+        A.whoosh();
+        spawnRingVfx(player.x, player.y, player.z, '#facc15', 0.8, 4.4, 0.35);
+        showBanner(`🦅 SWOOPING AT ${target.displayName.toUpperCase()}!`, 2.0);
+        return true;
+      }
+
+      function onSwoopButtonPressed() {
+        if (!canSwoop) return false;
+        if (player.swoopCarry) return releaseSwoopCarry(true);
+        if (player.swoopPicking) return executeSwoopDive();
+        return openSwoopPicker();
+      }
+
+      // --- 🌿🌴 JUNGLE VINE SWINGING (For Monkeys, Apes, Lemurs, Koalas, Squirrels & Climbers!) ---
+      function grabNearestVine(excludeId = null) {
+        if (!canSwingVines || player.tranqSleep > 0) return false;
+        const v = world.getNearestVine(player.x, player.y, player.z, 10.5, excludeId);
+        if (!v) {
+          showBanner('🌿 Move near a hanging Jungle Vine (look for the golden grab ring in the 🌴 Jungle!) to swing!', 2.4);
+          return false;
+        }
+        if (player.burrowed) exitBurrow(false);
+        player.climbingTree = null;
+        player.perchedTree = null;
+        player.pounceCharging = false;
+        player.pounceFlight = null;
+        pounceGuideGroup.visible = false;
+        player.vineLaunch = null;
+        v.activePlayerSwing = true;
+        const dir = Math.atan2(v.anchorX - player.x, v.anchorZ - player.z);
+        const swingDir = Math.hypot(v.anchorX - player.x, v.anchorZ - player.z) > 1.2 ? dir : player.yaw;
+        player.swingingVine = {
+          vine: v,
+          angle: -0.52,
+          angVel: 2.35,
+          swingDir,
+          gripLen: v.gripLen
+        };
+        player.yaw = swingDir;
+        if (elVineTouchLbl) elVineTouchLbl.textContent = 'LAUNCH!';
+        A.whoosh();
+        spawnBurstVfx(v.anchorX, v.grabY, v.anchorZ, '#4ade80', 10);
+        showBanner('🌿🐒 SWINGING ON JUNGLE VINE! Pump with W/S, steer with A/D & press J / Space / 🌿 LAUNCH to leap to the next vine or branch!', 3.2);
+        return true;
+      }
+
+      function releaseVine(withLaunch = true) {
+        if (!player.swingingVine) return false;
+        const sv = player.swingingVine;
+        sv.vine.activePlayerSwing = false;
+        player.swingingVine = null;
+        player.vineCd = 0.25;
+        if (elVineTouchLbl) elVineTouchLbl.textContent = 'SWING';
+        if (withLaunch) {
+          const swingSpd = Math.max(24, Math.min(44, 24 + Math.abs(sv.angVel) * 6.5));
+          const fwdSign = sv.angVel >= -0.2 ? 1 : -1;
+          const launchYaw = fwdSign > 0 ? sv.swingDir : sv.swingDir + Math.PI;
+          player.vineLaunch = {
+            vx: Math.sin(launchYaw) * swingSpd,
+            vz: Math.cos(launchYaw) * swingSpd,
+            timer: 1.55,
+            lastVineId: sv.vine.id
+          };
+          player.vy = 14.5 + Math.max(0, Math.sin(Math.abs(sv.angle)) * 6.5);
+          player.yaw = launchYaw;
+          A.hop();
+          spawnRingVfx(player.x, player.y, player.z, '#4ade80', 0.6, 3.8, 0.35);
+          showBanner('🐒 VINE LAUNCH! Fly toward another Jungle Vine to chain-swing or land on a high Tree Branch!', 2.2);
+        }
+        return true;
+      }
+
+      function onVineButtonPressed() {
+        if (!canSwingVines) return false;
+        if (player.swingingVine) return releaseVine(true);
+        return grabNearestVine();
+      }
+
+      document.getElementById('touch-swoop')?.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); A.unlock(); onSwoopButtonPressed(); });
+      document.getElementById('touch-vine')?.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); A.unlock(); onVineButtonPressed(); });
+      document.getElementById('btn-swoop-prev')?.addEventListener('click', e => { e.stopPropagation(); cycleSwoopTarget(-1); });
+      document.getElementById('btn-swoop-next')?.addEventListener('click', e => { e.stopPropagation(); cycleSwoopTarget(1); });
+      document.getElementById('btn-swoop-go')?.addEventListener('click', e => { e.stopPropagation(); executeSwoopDive(); });
+      document.getElementById('btn-swoop-cancel')?.addEventListener('click', e => { e.stopPropagation(); closeSwoopPicker(); });
 
       touchToggleBtn?.addEventListener('click', () => {
         A.click();
@@ -1562,7 +2040,7 @@ window.HH.WILDWORLD = (() => {
         }
       }
 
-      function damagePlayer(dmg, attackerName, skipInvuln = false) {
+      function damagePlayer(dmg, attackerName, skipInvuln = false, byHuman = false) {
         if (!skipInvuln && (player.invuln > 0 || player.spinTimer > 0 || player.burrowed)) return;
         const dmgMult = player.surgeTimer > 0 ? 0.55 : 1.0;
         const taken = Math.max(3, Math.round(dmg * dmgMult));
@@ -1575,27 +2053,68 @@ window.HH.WILDWORLD = (() => {
           ? `🫧 OUT OF AIR (-${taken} HP)! Swim UP to the surface to breathe!`
           : attackerName === 'Suffocating'
           ? `🌊 SUFFOCATING ON LAND (-${taken} HP)! Get back into a Lake, River or Ocean!`
-          : `💥 ${attackerName} hit you (-${taken} HP)! Hunt creatures for 🍖 Meat to heal!`, 2.6);
+          : byHuman
+          ? `🚨 ${attackerName} hit you (-${taken} HP)! Watch out — die by people and you wake up in the ⛓️ Pawville Pound!`
+          : `💥 ${attackerName} hit you (-${taken} HP)! ${isPreyPlayer ? 'Eat 🫐 Berries to heal!' : 'Hunt creatures for 🍖 Meat to heal!'}`, 2.6);
 
         if (player.hp <= 0) {
           A.ko();
+          if (player.swoopPicking) closeSwoopPicker();
+          if (player.swoopCarry) releaseSwoopCarry(false);
+          player.swoopState = null;
+          if (player.swingingVine) releaseVine(false);
+          player.vineLaunch = null;
+
           player.hp = player.maxHp; player.energy = player.maxEnergy; player.oxygen = 100;
-          player.x = startX; player.y = startY; player.z = startZ;
-          player.zHeight = isBird ? 1.2 : 0; player.vy = 0;
+          player.tranqTimer = 0; player.tranqSleep = 0;
+          player.vy = 0;
           player.climbingTree = null; player.perchedTree = null;
           player.burrowed = false; player.sliding = false; player.rolling = false;
           burrowMound.visible = false; playerRig.root.visible = true;
           player.pounceCharging = false; player.pounceFlight = null; pounceGuideGroup.visible = false;
-          camTarget.set(player.x, player.y + 1.8, player.z);
-          humans.forEach(h => { h.angryTimer = 0; });
-          wilds.forEach(w => { w.provokedTimer = 0; });
+          packTarget = null;
+          wilds.forEach(w => { w.provokedTimer = 0; w.grabbedByPlayer = false; });
           groups.forEach(g => { g.alertTimer = 0; g.provokedTimer = 0; g.fleeTimer = 0; });
-          showBanner('🏠 Knocked out! Woke up fully healed at your Home!', 3.8);
+
+          if (byHuman) {
+            // ⛓️ EVERY TIME YOU DIE BY PEOPLE, YOU RESPAWN INSIDE THE PAWVILLE ANIMAL POUND!
+            const pd = GEO.POUND_POS;
+            player.x = pd.x;
+            player.z = pd.z - 2;
+            player.y = pd.baseH + 0.35 + (isBird ? 1.0 : 0);
+            player.zHeight = isBird ? 1.0 : 0;
+            player.yaw = 0;
+            camYaw = 0; camPitch = 0.24; camDist = 16.5;
+            player.invuln = 2.6;
+            player.poundCaptures++;
+            player.lastRespawn = 'pound';
+            camTarget.set(player.x, player.y + 1.8, player.z);
+            humans.forEach(h => {
+              h.angryTimer = 0;
+              if (h.isPoundGuard) {
+                h.x = h.homeX; h.z = h.homeZ; h.y = GEO.getHeight(h.x, h.z);
+                h.shootCd = 2.4; h.hitCd = 1.4;
+                h.rig.root.position.set(h.x, h.y, h.z);
+              }
+            });
+            // Loyal packmates wait just outside the Pound's South Security Gate ready to help you break out!
+            placePackAround(pd.x, pd.z + 42, pd.baseH + 0.35, 0);
+            showBanner(`⛓️ CAPTURED BY PEOPLE! Woke up inside the PAWVILLE ANIMAL POUND (Capture #${player.poundCaptures}) — BREAK PAST THE SUPER-STRONG POUND GUARDS!`, 5.2);
+          } else {
+            player.x = startX; player.y = startY; player.z = startZ;
+            player.zHeight = isBird ? 1.2 : 0;
+            player.lastRespawn = 'home';
+            camTarget.set(player.x, player.y + 1.8, player.z);
+            humans.forEach(h => { h.angryTimer = 0; });
+            placePackAround(startX, startZ, startY, startYaw);
+            showBanner('🏠 Knocked out! Woke up fully healed at your Home!', 3.8);
+          }
         }
       }
 
       function hitWild(w, dmg, knock) {
         if (!w.alive) return;
+        if (!isPreyPlayer) packTarget = { kind: 'wild', ref: w };
         w.hp -= dmg; w.stun = Math.max(w.stun, 0.25);
         // Chill animals are peaceful until attacked — attacking one provokes them (and their whole herd!) to fight back!
         if (w.isChill) {
@@ -1628,14 +2147,17 @@ window.HH.WILDWORLD = (() => {
           w.group.fleeDirZ = fdz / fd;
         }
         w.bar.sprite.visible = true;
-        w.bar.update(w.hp, w.maxHp, w.isBoss ? '#facc15' : (w.isPredator || w.provokedTimer > 0) ? '#ef4444' : '#38bdf8');
+        w.bar.update(Math.max(0, w.hp), w.maxHp, w.isBoss ? '#facc15' : (w.isPredator || w.provokedTimer > 0) ? '#ef4444' : '#38bdf8');
         const dx = w.x - player.x, dz = w.z - player.z, d = Math.hypot(dx, dz) || 1;
-        w.x += (dx / d) * knock; w.z += (dz / d) * knock;
+        if (!w.grabbedByPlayer) {
+          w.x += (dx / d) * knock; w.z += (dz / d) * knock;
+        }
         spawnBurstVfx(w.x, w.y + 0.6, w.z, '#facc15', 7);
         A.pop(2);
 
         if (w.hp <= 0) {
-          w.alive = false; w.rig.root.visible = false;
+          w.alive = false; w.grabbedByPlayer = false; w.rig.root.visible = false;
+          if (player.swoopCarry?.target === w) { player.swoopCarry = null; if (elSwoopTouchLbl) elSwoopTouchLbl.textContent = 'SWOOP'; }
           w.respawnT = w.isBoss ? 75 : 28;
           player.kos++; A.boom();
           spawnBurstVfx(w.x, w.y + 1, w.z, '#4ade80', 14);
@@ -1653,44 +2175,56 @@ window.HH.WILDWORLD = (() => {
 
       function hitHuman(h, dmg) {
         if (!h.alive) return;
-        h.angryTimer = 18; h.stun = 0.25;
+        if (!isPreyPlayer) packTarget = { kind: 'human', ref: h };
+        h.angryTimer = 18; h.stun = h.isPoundGuard ? 0.14 : 0.25;
         h.hiddenInBush = false; h.bushHome = null;
         h.hp -= dmg;
-        h.bar.sprite.visible = true; h.bar.update(Math.max(0, h.hp), h.maxHp, h.isHunter ? '#a855f7' : '#f97316');
+        h.bar.sprite.visible = true;
+        h.bar.update(Math.max(0, h.hp), h.maxHp, h.isWarden ? '#facc15' : h.isPoundGuard ? '#dc2626' : h.isHunter ? '#a855f7' : '#f97316');
         spawnBurstVfx(h.x, h.y + 1, h.z, '#fb923c', 7);
         A.pop(2);
 
         if (h.hp <= 0) {
-          h.alive = false; h.rig.root.visible = false; h.respawnT = 45;
+          h.alive = false; h.rig.root.visible = false; h.respawnT = h.isPoundGuard ? 55 : 45;
           player.kos++; A.boom();
-          spawnBurstVfx(h.x, h.y + 1.2, h.z, '#ef4444', 16);
-          spawnMeat(h.x, GEO.getHeight(h.x, h.z), h.z, h.isHunter ? 55 : h.isGuard ? 45 : 35);
-          gainXp(h.isHunter ? 95 : h.isGuard ? 75 : 45);
-          showBanner(`💀 Defeated ${h.label}! Eat the 🍖 3D Meat for huge Health + XP!`, 3.0);
+          spawnBurstVfx(h.x, h.y + 1.2, h.z, '#ef4444', 18);
+          spawnMeat(h.x, GEO.getHeight(h.x, h.z), h.z, h.isPoundGuard ? 70 : h.isHunter ? 55 : h.isGuard ? 45 : 35);
+          gainXp(h.isWarden ? 240 : h.isPoundGuard ? 160 : h.isHunter ? 95 : h.isGuard ? 75 : 45);
+          showBanner(h.isPoundGuard
+            ? `🏆 DEFEATED ${h.label}! Huge +${h.isWarden ? 240 : 160} XP & 🍖 +70 HP Meat!`
+            : `💀 Defeated ${h.label}! Eat the 🍖 3D Meat for huge Health + XP!`, 3.4);
         } else {
           humans.forEach(other => {
-            if (other.alive && other.city === h.city && (other.isGuard || other.isHunter) && Math.hypot(other.x - h.x, other.z - h.z) < 85) {
-              other.angryTimer = 18; other.bar.sprite.visible = true; other.bar.update(other.hp, other.maxHp, other.isHunter ? '#a855f7' : '#ef4444');
+            if (!other.alive) return;
+            const sameZone = other.city === h.city || (h.isPoundGuard && other.isPoundGuard);
+            if (sameZone && (other.isGuard || other.isHunter || other.isPoundGuard) && Math.hypot(other.x - h.x, other.z - h.z) < 95) {
+              other.angryTimer = 18; other.bar.sprite.visible = true;
+              other.bar.update(other.hp, other.maxHp, other.isWarden ? '#facc15' : other.isPoundGuard ? '#dc2626' : other.isHunter ? '#a855f7' : '#ef4444');
             }
           });
-          showBanner(`🚨 ${h.label} (-${dmg} HP)! Nearby Guards & Tranquilizer Hunters alerted!`, 2.6);
+          showBanner(h.isPoundGuard
+            ? `🚨 ${h.label} (-${dmg} HP)! ALL HEAVY POUND GUARDS ARE CONVERGING!`
+            : `🚨 ${h.label} (-${dmg} HP)! Nearby Guards & Tranquilizer Hunters alerted!`, 2.6);
         }
       }
 
-      // 3D Glowing Tranquilizer Dart Projectile fired by City Hunters!
+      // 3D Glowing Tranquilizer & Pound Capture Dart Projectiles!
       const tDartGeo = new THREE.CylinderGeometry(0.11, 0.14, 1.45, 7);
       tDartGeo.rotateX(Math.PI / 2);
       const tDartMat = new THREE.MeshBasicMaterial({ color: '#c084fc' });
+      const tPoundDartMat = new THREE.MeshBasicMaterial({ color: '#ef4444' });
       const tTipGeo = new THREE.SphereGeometry(0.18, 6, 6);
       const tTipMat = new THREE.MeshBasicMaterial({ color: '#22d3ee' });
+      const tPoundTipMat = new THREE.MeshBasicMaterial({ color: '#facc15' });
 
       function fireTranqDart(h) {
+        const fromPound = !!h.isPoundGuard;
         const dx = player.x - h.x, dy = (player.y + 1.0) - (h.y + 1.65), dz = player.z - h.z;
         const d = Math.hypot(dx, dy, dz) || 1;
-        const spd = 52;
+        const spd = fromPound ? 58 : 52;
         const grp = new THREE.Group();
-        const body = new THREE.Mesh(tDartGeo, tDartMat);
-        const tip = new THREE.Mesh(tTipGeo, tTipMat);
+        const body = new THREE.Mesh(tDartGeo, fromPound ? tPoundDartMat : tDartMat);
+        const tip = new THREE.Mesh(tTipGeo, fromPound ? tPoundTipMat : tTipMat);
         tip.position.z = 0.72;
         grp.add(body, tip);
         const sx = h.x + (dx / d) * 1.4, sy = h.y + 1.65, sz = h.z + (dz / d) * 1.4;
@@ -1700,11 +2234,15 @@ window.HH.WILDWORLD = (() => {
         tranqDarts.push({
           mesh: grp, x: sx, y: sy, z: sz,
           vx: (dx / d) * spd, vy: (dy / d) * spd, vz: (dz / d) * spd,
-          life: 1.5, trailT: 0, dmg: isWildDiff ? 22 : 15
+          life: 1.5, trailT: 0,
+          fromPound,
+          dmg: fromPound ? (h.poundDartDmg || 36) : (isWildDiff ? 22 : 15)
         });
         A.whoosh();
-        spawnBurstVfx(sx, sy, sz, '#c084fc', 5);
-        showBanner('🎯 CITY HUNTER FIRED A TRANQUILIZER DART! Hide in a 🌿 Bush!', 2.2);
+        spawnBurstVfx(sx, sy, sz, fromPound ? '#ef4444' : '#c084fc', 5);
+        showBanner(fromPound
+          ? `⛓️ ${h.label} FIRED A HEAVY CAPTURE DART!`
+          : '🎯 CITY HUNTER FIRED A TRANQUILIZER DART! Hide in a 🌿 Bush!', 2.2);
       }
 
       function dist3D(ax, ay, az, bx, by, bz) {
@@ -1897,6 +2435,21 @@ window.HH.WILDWORLD = (() => {
           }
         });
 
+        // ⛓️ Pawville Animal Pound marker south of Pawville Metropolis
+        if (GEO.POUND_POS) {
+          const pd = GEO.POUND_POS;
+          const pdx = toX(pd.x), pdy = toY(pd.z);
+          const prw = Math.max(full ? 9 : 3.2, (pd.rx * 2 / (GEO.HALF_W * 2)) * w);
+          const prh = Math.max(full ? 7 : 2.6, (pd.rz * 2 / (GEO.HALF_D * 2)) * h);
+          ctx.fillStyle = '#991b1b';
+          ctx.fillRect(pdx - prw / 2, pdy - prh / 2, prw, prh);
+          if (full) {
+            ctx.strokeStyle = '#fca5a5'; ctx.lineWidth = 1.5; ctx.strokeRect(pdx - prw / 2, pdy - prh / 2, prw, prh);
+            ctx.fillStyle = '#fecaca'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('⛓️ POUND', pdx, pdy + prh / 2 + 10);
+          }
+        }
+
         if (full) {
           ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#e0f2fe';
           GEO.LAKES.forEach(lk => {
@@ -1906,7 +2459,7 @@ window.HH.WILDWORLD = (() => {
 
           ctx.font = '900 11px sans-serif'; ctx.textAlign = 'center';
           ctx.fillStyle = '#a5f3fc'; ctx.fillText('💎 CRYSTAL CANYON', w * 0.16, h * 0.16);
-          ctx.fillStyle = '#bbf7d0'; ctx.fillText('🌴 JUNGLE', w * 0.34, h * 0.24);
+          ctx.fillStyle = '#bbf7d0'; ctx.fillText('🌴 JUNGLE · VINES', w * 0.34, h * 0.24);
           ctx.fillStyle = '#f5d0fe'; ctx.fillText('🍄 MUSHROOM', w * 0.52, h * 0.13);
           ctx.fillStyle = '#1e293b'; ctx.fillText('❄️ ARCTIC', w * 0.80, h * 0.20);
           ctx.fillStyle = '#831843'; ctx.fillText('🌸 SAKURA', w * 0.13, h * 0.50);
@@ -1951,6 +2504,11 @@ window.HH.WILDWORLD = (() => {
             : wk.isChill ? '#38bdf8' : '#86efac';
           radarCtx.beginPath(); radarCtx.arc(toX(wk.x), toY(wk.z), wk.isBoss ? 2.8 : 1.1, 0, Math.PI * 2); radarCtx.fill();
         });
+        playerPack.forEach(pm => {
+          if (!pm.alive) return;
+          radarCtx.fillStyle = '#facc15';
+          radarCtx.beginPath(); radarCtx.arc(toX(pm.x), toY(pm.z), 2.1, 0, Math.PI * 2); radarCtx.fill();
+        });
         meats.forEach(m => {
           radarCtx.fillStyle = '#4ade80';
           radarCtx.beginPath(); radarCtx.arc(toX(m.x), toY(m.z), 2.3, 0, Math.PI * 2); radarCtx.fill();
@@ -1959,7 +2517,7 @@ window.HH.WILDWORLD = (() => {
         radarCtx.save();
         radarCtx.translate(px, py);
         radarCtx.rotate(Math.atan2(Math.sin(player.yaw), Math.cos(player.yaw)));
-        radarCtx.fillStyle = player.climbingTree || player.perchedTree ? '#a3e635' : player.burrowed ? '#d97706' : player.hiddenInBush ? '#10b981' : player.y < GEO.WATER_Y ? '#22d3ee' : (isBird && player.y > 190 ? '#38bdf8' : '#22c55e');
+        radarCtx.fillStyle = player.swingingVine ? '#4ade80' : player.climbingTree || player.perchedTree ? '#a3e635' : player.burrowed ? '#d97706' : player.hiddenInBush ? '#10b981' : player.y < GEO.WATER_Y ? '#22d3ee' : (isBird && player.y > 190 ? '#38bdf8' : '#22c55e');
         radarCtx.strokeStyle = '#ffffff'; radarCtx.lineWidth = 1.5;
         radarCtx.beginPath(); radarCtx.moveTo(0, 5.5); radarCtx.lineTo(-3.8, -3.5); radarCtx.lineTo(3.8, -3.5); radarCtx.closePath();
         radarCtx.fill(); radarCtx.stroke();
@@ -1972,29 +2530,52 @@ window.HH.WILDWORLD = (() => {
         if (atlasOpen) {
           renderSatelliteMap(atlasCtx, 600, 450, true);
           const st = document.getElementById('atlas-stats');
-          if (st) st.textContent = `LV ${player.lvl} · Meat: ${player.meatEaten} · KOs: ${player.kos} · Bosses: ${player.bossesDefeated.size}/8${extinctUnlocked ? ' · 🦕 Extinct UNLOCKED!' : ' · ❓ Find Lost Island in Ocean!'}`;
+          if (st) st.textContent = `LV ${player.lvl} · Pack: ${playerPack.length}/5 · Pound Captures: ${player.poundCaptures} · KOs: ${player.kos} · Bosses: ${player.bossesDefeated.size}/8`;
         }
       }
 
-      // Keyboard Events (T to Climb Trees, Shift/V/Z for Slide/Roll, C/G to Burrow, P for Pounce/Water Jet, J to Jump!)
+      // Keyboard Events (Y Pack, X Bird Swoop, U Jungle Vine Swing, T Climb/Vine, Shift/V/Z Slide/Roll, C/G Burrow, P Pounce/Water, J Jump!)
       const onKD = e => {
-        if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
+        if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'Tab'].includes(e.code)) e.preventDefault();
         keys[e.code] = true;
         if (e.repeat) return;
+        if (player.swoopPicking) {
+          if (e.code === 'Escape') { closeSwoopPicker(); return; }
+          if (e.code === 'ArrowLeft' || e.code === 'KeyA') { cycleSwoopTarget(-1); return; }
+          if (e.code === 'ArrowRight' || e.code === 'KeyD' || e.code === 'Tab') { cycleSwoopTarget(1); return; }
+          if (e.code === 'KeyX' || e.code === 'Enter' || e.code === 'Space') { executeSwoopDive(); return; }
+        }
         if (e.code === 'KeyM') toggleAtlas();
+        else if (e.code === 'KeyY') recruitPackMate();
+        else if (e.code === 'KeyX' && canSwoop) onSwoopButtonPressed();
+        else if (e.code === 'KeyU' && canSwingVines) onVineButtonPressed();
         else if (e.code === 'KeyT' && canClimb) {
-          if (player.climbingTree || player.perchedTree) dismountTree(true);
-          else startClimbingNearestTree();
+          if (player.swingingVine) releaseVine(true);
+          else if (player.climbingTree || player.perchedTree) dismountTree(true);
+          else {
+            const nearV = world.getNearestVine(player.x, player.y, player.z, 9.5);
+            const nearT = world.getNearestClimbTree(player.x, player.z, 4.2);
+            if (nearV && !nearT) grabNearestVine();
+            else startClimbingNearestTree();
+          }
         }
         else if ((e.code === 'KeyC' || e.code === 'KeyG') && canBurrow) toggleBurrow();
         else if (e.code === 'KeyP') { if (isAquatic && !isPreyPlayer) shootWater(); else if (canPounce) startPounceCharge(); }
         else if (e.code === 'KeyB' && isAquatic && !isPreyPlayer) shootWater();
-        else if (e.code === 'KeyJ') doJump();
-        else if (!canSlide && !canRoll && !isBird && player.y >= GEO.WATER_Y - 0.2 && (e.code === 'ShiftLeft' || e.code === 'ShiftRight')) {
-          if (canClimb && !player.climbingTree && !player.perchedTree && world.getNearestClimbTree(player.x, player.z, 3.8)) startClimbingNearestTree();
+        else if (e.code === 'KeyJ') {
+          if (player.swingingVine) releaseVine(true);
           else doJump();
         }
-        else if (e.code === 'Space') { if (isPreyPlayer) doJump(); else triggerMove('m1'); }
+        else if (!canSlide && !canRoll && !isBird && player.y >= GEO.WATER_Y - 0.2 && (e.code === 'ShiftLeft' || e.code === 'ShiftRight')) {
+          if (player.swingingVine) releaseVine(true);
+          else if (canClimb && !player.climbingTree && !player.perchedTree && world.getNearestClimbTree(player.x, player.z, 3.8)) startClimbingNearestTree();
+          else doJump();
+        }
+        else if (e.code === 'Space') {
+          if (player.swingingVine) releaseVine(true);
+          else if (isPreyPlayer) doJump();
+          else triggerMove('m1');
+        }
         else if (e.code === 'Digit1') triggerMove('m1');
         else if (e.code === 'KeyQ' || e.code === 'Digit2') triggerMove('m2');
         else if (e.code === 'KeyE' || e.code === 'Digit3') triggerMove('m3');
@@ -2011,6 +2592,8 @@ window.HH.WILDWORLD = (() => {
 
       // Bottom Dock & Header Buttons
       document.getElementById('btn-ww-map')?.addEventListener('click', () => { A.click(); toggleAtlas(); });
+      document.getElementById('btn-ww-pack')?.addEventListener('click', () => { A.click(); recruitPackMate(); });
+      document.getElementById('btn-ww-swoop')?.addEventListener('click', () => { A.click(); onSwoopButtonPressed(); });
       document.getElementById('ww-radar-box')?.addEventListener('click', () => { A.click(); toggleAtlas(); });
       document.getElementById('btn-atlas-close')?.addEventListener('click', () => { A.click(); toggleAtlas(); });
       document.getElementById('btn-cam-l')?.addEventListener('click', () => { camYaw += 0.55; });
@@ -2022,6 +2605,11 @@ window.HH.WILDWORLD = (() => {
       let hudTick = 0.2;
       function warpPlayerTo(tx, tz, ty, yaw, msg) {
         A.warp();
+        if (player.swoopPicking) closeSwoopPicker();
+        if (player.swoopCarry) releaseSwoopCarry(false);
+        player.swoopState = null;
+        if (player.swingingVine) releaseVine(false);
+        player.vineLaunch = null;
         if (player.burrowed) exitBurrow(false);
         player.climbingTree = null; player.perchedTree = null;
         player.x = tx; player.z = tz; player.y = ty;
@@ -2031,9 +2619,16 @@ window.HH.WILDWORLD = (() => {
         player.pounceCharging = false; player.pounceFlight = null; pounceGuideGroup.visible = false;
         player.yaw = yaw; camYaw = yaw; camPitch = 0.24; camDist = 16.5;
         camTarget.set(player.x, player.y + 1.8, player.z);
+        placePackAround(tx, tz, ty, yaw);
         hudTick = 0.2;
         showBanner(msg, 4.4);
       }
+      document.getElementById('btn-ww-jungle')?.addEventListener('click', () => {
+        const jc = GEO.JUNGLE_CANOPY_POS;
+        const jx = jc.x - 16, jz = jc.z + 12;
+        const jy = Math.max(GEO.WATER_Y + 0.5, GEO.getHeight(jx, jz)) + (isBird ? 8.0 : 0.25);
+        warpPlayerTo(jx, jz, jy, Math.PI * 0.25, '🌿🌴 JUNGLE VINE CANOPY! Monkeys & Climbers: press U or tap 🌿 SWING to swing vine-to-vine & walk high Tree Branches!');
+      });
       document.getElementById('btn-ww-savanna')?.addEventListener('click', () => {
         const sx = 1335, sz = -175;
         const sy = Math.max(GEO.WATER_Y + 0.5, GEO.getHeight(sx, sz)) + (isBird ? 2.5 : 0.2);
@@ -2042,6 +2637,10 @@ window.HH.WILDWORLD = (() => {
       document.getElementById('btn-ww-city')?.addEventListener('click', () => {
         const c = GEO.CITIES[0];
         warpPlayerTo(c.x - 45, c.z + 42, c.baseH + 0.35 + (isBird ? 1.2 : 0), Math.PI * 0.85, '🏙️ PAWVILLE METROPOLIS! Elevated Skytrain, Skybridge, Hospital, Fire Dept, Police HQ, Mall, Cinema & 16 Shops!');
+      });
+      document.getElementById('btn-ww-pound')?.addEventListener('click', () => {
+        const pd = GEO.POUND_POS;
+        warpPlayerTo(pd.x, pd.z + 46, pd.baseH + 0.35 + (isBird ? 1.8 : 0), Math.PI, '⛓️ PAWVILLE ANIMAL POUND! Beware the SUPER-STRONG Pound Guards & Pound Warden — die by people and you wake up inside!');
       });
       document.getElementById('btn-ww-zoo')?.addEventListener('click', () => {
         const z = GEO.ZOO_POS, y = GEO.CITIES[0].baseH + 0.35 + (isBird ? 1.2 : 0);
@@ -2059,6 +2658,9 @@ window.HH.WILDWORLD = (() => {
       document.getElementById('btn-ww-sky')?.addEventListener('click', () => {
         if (!isBird) return;
         A.warp();
+        if (player.swoopPicking) closeSwoopPicker();
+        if (player.swoopCarry) releaseSwoopCarry(false);
+        player.swoopState = null;
         if (player.burrowed) exitBurrow(false);
         player.climbingTree = null; player.perchedTree = null;
         const pal = GEO.SKY_ISLANDS[0];
@@ -2066,11 +2668,17 @@ window.HH.WILDWORLD = (() => {
         player.zHeight = 12.5; player.vy = 0; player.yaw = Math.PI;
         camYaw = Math.PI; camPitch = 0.16; camDist = 19.5;
         camTarget.set(player.x, player.y + 2.0, player.z);
+        placePackAround(player.x, player.z, player.y, player.yaw);
         hudTick = 0.2;
         showBanner('☁️ SOARING SKY KINGDOM (232m–276m HIGH ABOVE THE CLOUDS)! Explore 11 Floating Islands & the Grand Sky Palace!', 4.6);
       });
       document.getElementById('btn-ww-ocean')?.addEventListener('click', () => {
         A.warp();
+        if (player.swoopPicking) closeSwoopPicker();
+        if (player.swoopCarry) releaseSwoopCarry(false);
+        player.swoopState = null;
+        if (player.swingingVine) releaseVine(false);
+        player.vineLaunch = null;
         if (player.burrowed) exitBurrow(false);
         player.climbingTree = null; player.perchedTree = null;
         const at = GEO.OCEAN_SITES.atlantis;
@@ -2080,6 +2688,7 @@ window.HH.WILDWORLD = (() => {
         player.pounceCharging = false; player.pounceFlight = null; pounceGuideGroup.visible = false;
         camYaw = Math.PI + 0.18; camPitch = 0.22; camDist = 17.5;
         camTarget.set(player.x, player.y + 1.6, player.z);
+        placePackAround(player.x, player.z, player.y, player.yaw);
         hudTick = 0.2;
         showBanner(isAquatic
           ? '🔱 COLOSSAL SUNKEN ATLANTIS! Swim way further south into the open sea to hunt for the secret 🦕 Lost Extinct Island!'
@@ -2125,7 +2734,7 @@ window.HH.WILDWORLD = (() => {
 
       function tick(now) {
         if (stopped) return;
-        const dt = Math.min(0.05, (now - lastTs) / 1000);
+        const dt = Math.max(0.001, Math.min(0.05, (now - lastTs) / 1000));
         lastTs = now;
         const t = now / 1000;
 
@@ -2139,6 +2748,9 @@ window.HH.WILDWORLD = (() => {
         if (player.waterCd > 0) player.waterCd -= dt;
         if (player.rollHitCd > 0) player.rollHitCd -= dt;
         if (player.climbCd > 0) player.climbCd -= dt;
+        if (player.packCd > 0) player.packCd = Math.max(0, player.packCd - dt);
+        if (player.swoopCd > 0) player.swoopCd = Math.max(0, player.swoopCd - dt);
+        if (player.vineCd > 0) player.vineCd = Math.max(0, player.vineCd - dt);
         if (player.stealthBreakT > 0) player.stealthBreakT -= dt;
         if (player.tranqTimer > 0) player.tranqTimer -= dt;
         if (player.tranqSleep > 0) player.tranqSleep -= dt;
@@ -2175,8 +2787,8 @@ window.HH.WILDWORLD = (() => {
         // --- BELLY SLIDE & CURL-UP ROLL ---
         const holdSlideKey = !!(keys['ShiftLeft'] || keys['ShiftRight'] || keys['KeyV'] || keys['KeyZ'] || touchState.holdSlide);
         const holdRollKey = !!(keys['ShiftLeft'] || keys['ShiftRight'] || keys['KeyV'] || keys['KeyZ'] || touchState.holdRoll || (!canPounce && !isAquatic && keys['KeyP']));
-        player.sliding = canSlide && !player.climbingTree && !player.perchedTree && !player.burrowed && !inWaterZone && !player.pounceFlight && !player.pounceCharging && player.zHeight < 0.8 && player.tranqSleep <= 0 && holdSlideKey;
-        player.rolling = canRoll && !player.climbingTree && !player.perchedTree && !player.sliding && !player.burrowed && !inWaterZone && !player.pounceFlight && !player.pounceCharging && player.tranqSleep <= 0 && holdRollKey;
+        player.sliding = canSlide && !player.climbingTree && !player.perchedTree && !player.swingingVine && !player.burrowed && !inWaterZone && !player.pounceFlight && !player.pounceCharging && player.zHeight < 0.8 && player.tranqSleep <= 0 && holdSlideKey;
+        player.rolling = canRoll && !player.climbingTree && !player.perchedTree && !player.swingingVine && !player.sliding && !player.burrowed && !inWaterZone && !player.pounceFlight && !player.pounceCharging && player.tranqSleep <= 0 && holdRollKey;
 
         const swimMult = inWaterZone ? (isAquatic ? 1.55 : isBird ? 1.1 : 0.85) : 1.0;
         const airBoost = (isBird && player.zHeight > 1.5) ? 1.95 : 1.0;
@@ -2189,7 +2801,174 @@ window.HH.WILDWORLD = (() => {
         let yawRate = 0;
         let animPitch = 0, climbing = false;
 
-        if (player.climbingTree) {
+        // 🦅 Update Swoop Target Lock 3D Reticle while player is choosing a Prey, Chill, or Predator target!
+        if (player.swoopPicking) {
+          const sel = player.swoopCandidates[player.swoopPickIdx];
+          if (!sel || !sel.alive) {
+            closeSwoopPicker();
+          } else {
+            swoopReticleGroup.visible = true;
+            swoopReticleGroup.position.set(sel.x, sel.y + 0.35, sel.z);
+            swoopRingOuter.rotation.z = t * 2.8;
+            swoopRingInner.rotation.z = -t * 4.2;
+            const pulse = 1.0 + Math.sin(t * 7) * 0.12;
+            swoopRingOuter.scale.setScalar(pulse);
+          }
+        } else {
+          swoopReticleGroup.visible = false;
+        }
+
+        if (player.swoopState) {
+          // --- 🦅 HIGH-SPEED BIRD SWOOP DIVE → TALON GRAB → ASCEND BACK INTO AIR! ---
+          const ss = player.swoopState;
+          ss.t += dt;
+          const p = Math.min(1, ss.t / ss.dur);
+          if (ss.phase === 'dive') {
+            if (ss.target && ss.target.alive) {
+              ss.endX = ss.target.x;
+              ss.endY = ss.target.y + 1.25;
+              ss.endZ = ss.target.z;
+            }
+            const ease = p * p * (3 - 2 * p);
+            player.x = ss.startX + (ss.endX - ss.startX) * ease;
+            player.z = ss.startZ + (ss.endZ - ss.startZ) * ease;
+            player.y = ss.startY + (ss.endY - ss.startY) * Math.pow(p, 1.35);
+            player.yaw = Math.atan2(ss.endX - ss.startX, ss.endZ - ss.startZ);
+            player.zHeight = Math.max(0.5, player.y - GEO.getHeight(player.x, player.z));
+            player.speed = 64;
+            animPitch = 0.65;
+            if (Math.random() < dt * 28) spawnBurstVfx(player.x, player.y + 0.4, player.z, '#fef08a', 1);
+
+            if (p >= 1) {
+              const tgt = ss.target;
+              if (tgt && tgt.alive) {
+                const grabDmg = Math.round((tgt.isBoss ? 52 : 24) * sp.stats.atk * (player.surgeTimer > 0 ? 1.45 : 1.0));
+                spawnRingVfx(tgt.x, tgt.y + 0.4, tgt.z, '#facc15', 0.9, 5.2, 0.42);
+                spawnBurstVfx(tgt.x, tgt.y + 0.9, tgt.z, '#fb923c', 12);
+                A.boom();
+                if (!tgt.isBoss) {
+                  // Clamp talons onto Prey, Chill, OR Predator animal and carry it back up into the sky!
+                  const safeDmg = Math.min(grabDmg, Math.max(1, Math.floor(tgt.hp - 1)));
+                  if (tgt.hp > 1) hitWild(tgt, safeDmg, 0);
+                  if (tgt.alive) {
+                    tgt.grabbedByPlayer = true;
+                    tgt.hiddenInBush = false; tgt.bushHome = null;
+                    player.swoopCarry = { target: tgt, timer: 8.5 };
+                    if (elSwoopTouchLbl) elSwoopTouchLbl.textContent = 'DROP';
+                    showBanner(`🦅 TALON GRABBED ${tgt.displayName.toUpperCase()}! Soaring back into the sky — press X or tap 🦅 DROP to slam it down!`, 3.6);
+                  }
+                } else {
+                  hitWild(tgt, grabDmg, 2.0);
+                  showBanner(`🦅 AERIAL DIVE-BOMB ON ${tgt.displayName.toUpperCase()} (-${grabDmg} HP)! Pull up back into the sky!`, 3.0);
+                }
+              }
+              // Immediately pull up & climb back high into the air!
+              const fx = Math.sin(player.yaw), fz = Math.cos(player.yaw);
+              const baseG = Math.max(GEO.WATER_Y, GEO.getHeight(player.x + fx * 22, player.z + fz * 22));
+              player.swoopState = {
+                phase: 'ascend',
+                target: ss.target,
+                startX: player.x, startY: player.y, startZ: player.z,
+                endX: player.x + fx * 22,
+                endY: Math.max(player.y + 24, baseG + 24),
+                endZ: player.z + fz * 22,
+                t: 0, dur: 0.82
+              };
+              A.whoosh();
+            }
+          } else {
+            // ASCEND BACK INTO THE AIR carrying the grabbed animal!
+            const ease = 1 - Math.pow(1 - p, 2);
+            player.x = ss.startX + (ss.endX - ss.startX) * p;
+            player.z = ss.startZ + (ss.endZ - ss.startZ) * p;
+            player.y = ss.startY + (ss.endY - ss.startY) * ease;
+            player.zHeight = Math.max(2.0, player.y - GEO.getHeight(player.x, player.z));
+            player.speed = 46;
+            climbing = true;
+            animPitch = -0.45;
+            if (p >= 1) {
+              player.swoopState = null;
+              player.vy = 0;
+            }
+          }
+        } else if (player.swoopPicking) {
+          // Hover steadily in the sky while choosing which animal to swoop at!
+          const sel = player.swoopCandidates[player.swoopPickIdx];
+          if (sel) {
+            const targetYaw = Math.atan2(sel.x - player.x, sel.z - player.z);
+            let diff = targetYaw - player.yaw;
+            while (diff > Math.PI) diff -= Math.PI * 2;
+            while (diff < -Math.PI) diff += Math.PI * 2;
+            player.yaw += diff * Math.min(1, dt * 6);
+            camYaw += diff * Math.min(1, dt * 3.5);
+          }
+          player.y += Math.sin(t * 3.5) * 0.45 * dt;
+          player.zHeight = Math.max(8, player.y - GEO.getHeight(player.x, player.z));
+          player.vy = 0;
+          player.speed = 6;
+        } else if (player.swingingVine) {
+          // --- 🌿🐒 JUNGLE VINE PENDULUM SWING PHYSICS! ---
+          const sv = player.swingingVine;
+          const v = sv.vine;
+          const angAcc = -11.2 * Math.sin(sv.angle) + inFwd * 8.6;
+          sv.angVel = (sv.angVel + angAcc * dt) * Math.pow(0.988, dt * 60);
+          sv.angle = Math.max(-1.26, Math.min(1.26, sv.angle + sv.angVel * dt));
+          if (Math.abs(inRight) > 0.1) sv.swingDir -= inRight * 2.2 * dt;
+
+          const horiz = Math.sin(sv.angle) * sv.gripLen;
+          const vert = Math.cos(sv.angle) * sv.gripLen;
+          player.x = v.anchorX + Math.sin(sv.swingDir) * horiz;
+          player.z = v.anchorZ + Math.cos(sv.swingDir) * horiz;
+          player.y = v.anchorY - vert;
+          player.yaw = sv.swingDir;
+          player.vy = 0;
+          player.zHeight = Math.max(0.5, player.y - GEO.getHeight(player.x, player.z));
+          player.speed = Math.abs(sv.angVel) * sv.gripLen;
+          animPitch = -sv.angle * 0.65;
+
+          // Pivot the 3D Jungle Vine mesh cleanly in the player's swing plane!
+          v.group.rotation.order = 'YXZ';
+          v.group.rotation.y = sv.swingDir;
+          v.group.rotation.x = -sv.angle;
+          v.group.rotation.z = 0;
+        } else if (player.vineLaunch) {
+          // --- 🐒 AIRBORNE VINE LAUNCH ARC (CHAIN-GRAB NEXT VINE OR LAND ON TREE BRANCH!) ---
+          const vl = player.vineLaunch;
+          vl.timer -= dt;
+          player.x += vl.vx * dt;
+          player.z += vl.vz * dt;
+          player.y += player.vy * dt;
+          player.vy -= 22.0 * dt;
+          world.resolveCollisions(player, 1.15);
+          player.speed = Math.hypot(vl.vx, vl.vz);
+          animPitch = Math.max(-0.5, Math.min(0.5, -player.vy * 0.035));
+
+          // Auto-chain grab onto another Jungle Vine if you swing right into it mid-air!
+          if (player.vineCd <= 0) {
+            const nextV = world.getNearestVine(player.x, player.y, player.z, 6.8, vl.lastVineId);
+            if (nextV) {
+              grabNearestVine(vl.lastVineId);
+            }
+          }
+          if (player.vineLaunch) {
+            const bFloor = world.getBranchFloorAt(player.x, player.y, player.z);
+            const rawG = GEO.getHeight(player.x, player.z);
+            const landFloor = bFloor !== null ? Math.max(rawG, bFloor) : rawG;
+            if (player.y <= landFloor + 0.1 || vl.timer <= 0) {
+              player.y = Math.max(landFloor, player.y);
+              player.zHeight = Math.max(0, player.y - rawG);
+              player.vy = 0;
+              player.vineLaunch = null;
+              if (bFloor !== null && player.y >= bFloor - 0.35) {
+                A.hop();
+                spawnBurstVfx(player.x, player.y + 0.2, player.z, '#4ade80', 8);
+                showBanner('🌿 LANDED ON HIGH JUNGLE TREE BRANCH! Walk along branches or press U / 🌿 SWING onto another vine!', 2.8);
+              }
+            } else {
+              player.zHeight = Math.max(0, player.y - rawG);
+            }
+          }
+        } else if (player.climbingTree) {
           // --- 🧗 VERTICAL TREE TRUNK CLIMBING (Koalas, Squirrels, Monkeys, Sloths, Jaguars & Climbers!) ---
           const tr = player.climbingTree;
           const climbUp = (inFwd > 0.1 || keys['KeyT'] || touchState.holdClimb || touchState.holdUp) ? 1 : 0;
@@ -2403,8 +3182,9 @@ window.HH.WILDWORLD = (() => {
 
         // SOLID 3D BUILDING & WALL COLLISIONS ON EVERY FRAME
         const skyFloor = isBird ? GEO.getSkyFloorAt(player.x, player.y, player.z) : null;
+        const branchFloor = (canClimb || isBird) ? world.getBranchFloorAt(player.x, player.y, player.z) : null;
         let inWaterBody = false;
-        if (!player.pounceFlight && !player.climbingTree) {
+        if (!player.pounceFlight && !player.climbingTree && !player.swoopState && !player.swoopPicking && !player.swingingVine && !player.vineLaunch) {
           world.resolveCollisions(player, 1.25);
 
           const newTerrainY = GEO.getHeight(player.x, player.z);
@@ -2416,7 +3196,7 @@ window.HH.WILDWORLD = (() => {
           const wantUp = (overWater || isBird)
             ? !!(keys['ShiftLeft'] || keys['ShiftRight'] || keys['KeyV'] || touchState.holdUp)
             : !!touchState.holdUp;
-          const wantDown = !!(keys['ControlLeft'] || keys['ControlRight'] || keys['KeyX'] || touchState.holdDown);
+          const wantDown = !!(keys['ControlLeft'] || keys['ControlRight'] || (!canSwoop && keys['KeyX']) || touchState.holdDown);
           const birdFlyingAboveWater = isBird && player.y > GEO.WATER_Y + 0.45 && !wantDown;
 
           if (player.perchedTree) {
@@ -2477,7 +3257,8 @@ window.HH.WILDWORLD = (() => {
           } else if (isBird) {
             // --- HIGH-ALTITUDE 3D BIRD FLIGHT & SOARING SKY KINGDOM (Y = 232–276m, Ceiling 350m!) ---
             player.wasInWater = false;
-            const floorY = skyFloor !== null ? Math.max(newTerrainY, skyFloor) : newTerrainY;
+            let floorY = skyFloor !== null ? Math.max(newTerrainY, skyFloor) : newTerrainY;
+            if (branchFloor !== null) floorY = Math.max(floorY, branchFloor);
             let inUpdraft = false;
             for (let i = 0; i < GEO.UPDRAFTS.length; i++) {
               const u = GEO.UPDRAFTS[i];
@@ -2502,17 +3283,44 @@ window.HH.WILDWORLD = (() => {
               player.inSkyBannerShown = false;
             }
           } else {
-            // --- STANDARD DRY LAND JUMP & GRAVITY ---
+            // --- STANDARD DRY LAND + ELEVATED JUNGLE TREE BRANCH WALKING & GRAVITY ---
             player.wasInWater = false;
-            const landFloor = newTerrainY;
+            const landFloor = branchFloor !== null ? Math.max(newTerrainY, branchFloor) : newTerrainY;
             if (player.burrowed) {
               player.zHeight = 0; player.vy = 0;
-            } else if (player.zHeight > 0 || player.vy > 0) {
-              player.zHeight += player.vy * dt;
-              player.vy -= 28.0 * dt;
-              if (player.zHeight <= 0) { player.zHeight = 0; player.vy = 0; }
+              player.y = newTerrainY;
+            } else {
+              if (player.y > landFloor + 0.05 || player.vy > 0) {
+                player.y += player.vy * dt;
+                player.vy -= 28.0 * dt;
+                if (player.y <= landFloor) { player.y = landFloor; player.vy = 0; }
+              } else {
+                player.y = landFloor;
+                player.vy = 0;
+              }
+              player.zHeight = Math.max(0, player.y - landFloor);
             }
-            player.y = landFloor + player.zHeight;
+          }
+        }
+
+        // --- 🦅 KEEP TALON-GRABBED ANIMAL DANGLING UNDER BIRD WHILE SOARING! ---
+        if (player.swoopCarry) {
+          const sc = player.swoopCarry;
+          sc.timer -= dt;
+          if (!sc.target || !sc.target.alive) {
+            player.swoopCarry = null;
+            if (elSwoopTouchLbl) elSwoopTouchLbl.textContent = 'SWOOP';
+          } else {
+            sc.target.x = player.x;
+            sc.target.y = player.y - 1.6;
+            sc.target.z = player.z;
+            sc.target.yaw = player.yaw;
+            sc.target.rig.root.position.set(sc.target.x, sc.target.y, sc.target.z);
+            sc.target.rig.root.rotation.y = sc.target.yaw;
+            M3.animateRig(sc.target.rig, dt, 18, 4, 0, t);
+            if (sc.timer <= 0 && !player.swoopState) {
+              releaseSwoopCarry(true);
+            }
           }
         }
 
@@ -2781,6 +3589,7 @@ window.HH.WILDWORLD = (() => {
             }
             continue;
           }
+          if (w.grabbedByPlayer) continue;
           if (w.hitCd > 0) w.hitCd -= dt;
           if (w.atkAnim > 0) w.atkAnim -= dt;
           if (w.ambushCd > 0) w.ambushCd -= dt;
@@ -2917,9 +3726,9 @@ window.HH.WILDWORLD = (() => {
               w.yaw = w.wanderA; spdNow = w.spd * factor;
             }
           } else if (!w.isPredator) {
-            // PREY AI: Flee from Player (if visible) OR from any nearby Predator — AND trigger whole-herd stampedes!
+            // PREY AI: Flee from non-Prey Players OR from any nearby Predator — Prey animals NEVER run away from each other!
             let fleeX = 0, fleeZ = 0, fleeing = false;
-            if (canSeePlayer && dist < 17 && (w.flying || w.aquatic || Math.abs(dy) < 7)) {
+            if (!isPreyPlayer && canSeePlayer && dist < 17 && (w.flying || w.aquatic || Math.abs(dy) < 7)) {
               fleeX = -dx / (dist || 1); fleeZ = -dz / (dist || 1); fleeing = true;
             } else if (!w.enclosure && dist < 140) {
               for (let j = 0; j < wilds.length; j++) {
@@ -3025,7 +3834,122 @@ window.HH.WILDWORLD = (() => {
           M3.animateRig(w.rig, dt, spdNow, (w.flying || w.aquatic) ? 4 : 0, w.atkAnim, t);
         }
 
-        // --- KILLABLE & MUCH STRONGER CITY HUMANS, GUARDS & 🎯 TRANQUILIZER HUNTERS (WITH BUSH AMBUSH!) ---
+        // --- 🐾 PLAYER'S SAME-SPECIES PACK AI (V-FORMATION TRAVEL, BOIDS SEPARATION & COMBAT ASSIST!) ---
+        if (packTarget && (!packTarget.ref || !packTarget.ref.alive || Math.hypot(packTarget.ref.x - player.x, packTarget.ref.z - player.z) > 58)) {
+          packTarget = null;
+        }
+        if (!isPreyPlayer && !packTarget && playerPack.length > 0) {
+          let bestT = null, bestD = 26;
+          for (let j = 0; j < humans.length; j++) {
+            const hm = humans[j];
+            if (!hm.alive || hm.angryTimer <= 0) continue;
+            const hd = Math.hypot(hm.x - player.x, hm.z - player.z);
+            if (hd < bestD) { bestD = hd; bestT = { kind: 'human', ref: hm }; }
+          }
+          if (!bestT) {
+            for (let j = 0; j < wilds.length; j++) {
+              const wk = wilds[j];
+              if (!wk.alive || wk.enclosure || (!wk.isPredator && wk.provokedTimer <= 0)) continue;
+              const wd = Math.hypot(wk.x - player.x, wk.z - player.z);
+              if (wd < bestD) { bestD = wd; bestT = { kind: 'wild', ref: wk }; }
+            }
+          }
+          if (bestT) packTarget = bestT;
+        }
+        for (let i = 0; i < playerPack.length; i++) {
+          const pm = playerPack[i];
+          if (!pm.alive) {
+            pm.respawnT -= dt;
+            if (pm.respawnT <= 0) {
+              pm.alive = true; pm.hp = pm.maxHp; pm.rig.root.visible = true;
+              const a = player.yaw + pm.formAngle;
+              pm.x = player.x + Math.sin(a) * pm.formDist;
+              pm.z = player.z + Math.cos(a) * pm.formDist;
+              pm.y = (isBird || isAquatic) ? player.y : Math.max(GEO.WATER_Y, GEO.getHeight(pm.x, pm.z));
+              pm.bar.update(pm.hp, pm.maxHp, '#22d3ee');
+            }
+            continue;
+          }
+          if (pm.hitCd > 0) pm.hitCd -= dt;
+          if (pm.atkAnim > 0) pm.atkAnim -= dt;
+          if (pm.hp < pm.maxHp) {
+            pm.hp = Math.min(pm.maxHp, pm.hp + 4.0 * dt);
+            pm.bar.update(pm.hp, pm.maxHp, '#22d3ee');
+          }
+
+          const packSpd = Math.max(baseMoveSpd * 0.98, 22);
+          let spdNow = 0;
+          const prevPx = pm.x, prevPz = pm.z;
+
+          if (!isPreyPlayer && packTarget && packTarget.ref && packTarget.ref.alive) {
+            const tgt = packTarget.ref;
+            const tdx = tgt.x - pm.x, tdz = tgt.z - pm.z, td = Math.hypot(tdx, tdz) || 1;
+            pm.yaw = Math.atan2(tdx, tdz);
+            if (td > 2.6) {
+              pm.x += (tdx / td) * packSpd * 0.95 * dt;
+              pm.z += (tdz / td) * packSpd * 0.95 * dt;
+              spdNow = packSpd * 0.95;
+            }
+            if (td < 3.4 && pm.hitCd <= 0) {
+              pm.hitCd = 1.05; pm.atkAnim = 0.35;
+              if (packTarget.kind === 'wild') hitWild(tgt, pm.dmg, 1.6);
+              else hitHuman(tgt, pm.dmg);
+            }
+          } else {
+            const worldA = player.yaw + pm.formAngle;
+            const slotX = player.x + Math.sin(worldA) * pm.formDist;
+            const slotZ = player.z + Math.cos(worldA) * pm.formDist;
+            const sdx = slotX - pm.x, sdz = slotZ - pm.z, sd = Math.hypot(sdx, sdz);
+            if (sd > 65) {
+              // Catch up seamlessly if player soared or sprinted far ahead!
+              pm.x = slotX; pm.z = slotZ;
+            } else if (sd > 1.2) {
+              const step = Math.min(sd, packSpd * dt);
+              pm.x += (sdx / sd) * step;
+              pm.z += (sdz / sd) * step;
+              pm.yaw = Math.atan2(sdx, sdz);
+              spdNow = step / Math.max(0.001, dt);
+            } else {
+              let diff = player.yaw - pm.yaw;
+              while (diff > Math.PI) diff -= Math.PI * 2;
+              while (diff < -Math.PI) diff += Math.PI * 2;
+              pm.yaw += diff * Math.min(1, dt * 6);
+            }
+          }
+
+          // Boids personal-space separation between packmates so they never stack!
+          for (let j = 0; j < playerPack.length; j++) {
+            if (j === i || !playerPack[j].alive) continue;
+            const o = playerPack[j];
+            const ox = pm.x - o.x, oz = pm.z - o.z, od = Math.hypot(ox, oz);
+            const minSep = 3.0;
+            if (od > 0.01 && od < minSep) {
+              const push = ((minSep - od) / minSep) * 6.5 * dt;
+              pm.x += (ox / od) * push;
+              pm.z += (oz / od) * push;
+            }
+          }
+
+          if (isBird) {
+            const targetY = Math.max(GEO.getHeight(pm.x, pm.z) + 0.5, player.y + ((i % 2 === 0 ? 1 : -1) * 0.9));
+            pm.y += (targetY - pm.y) * Math.min(1, dt * 4.5);
+          } else if (isAquatic) {
+            const sf = GEO.getHeight(pm.x, pm.z);
+            const targetY = sf < GEO.WATER_Y - 0.5 ? Math.max(sf + 1.0, Math.min(GEO.WATER_Y - 1.2, player.y)) : sf;
+            pm.y += (targetY - pm.y) * Math.min(1, dt * 6.0);
+          } else {
+            if (GEO.getHeight(pm.x, pm.z) < GEO.WATER_Y + 0.15) { pm.x = prevPx; pm.z = prevPz; }
+            world.resolveCollisions(pm, 0.85);
+            pm.y = GEO.getHeight(pm.x, pm.z);
+          }
+
+          pm.rig.root.visible = !player.burrowed;
+          pm.rig.root.position.set(pm.x, pm.y, pm.z);
+          pm.rig.root.rotation.y = pm.yaw;
+          M3.animateRig(pm.rig, dt, spdNow, (isBird || isAquatic) ? 4 : 0, pm.atkAnim, t);
+        }
+
+        // --- KILLABLE & MUCH STRONGER CITY HUMANS, GUARDS, 🎯 TRANQUILIZER HUNTERS & ⛓️ SUPER-STRONG POUND GUARDS! ---
         for (let i = 0; i < humans.length; i++) {
           const h = humans[i];
           if (!h.alive) {
@@ -3033,8 +3957,9 @@ window.HH.WILDWORLD = (() => {
             if (h.respawnT <= 0) {
               h.alive = true; h.hp = h.maxHp; h.x = h.homeX; h.z = h.homeZ; h.y = GEO.getHeight(h.x, h.z);
               h.angryTimer = 0; h.hiddenInBush = false; h.bushHome = null;
-              h.rig.root.visible = true; h.rig.root.scale.setScalar(1);
-              h.bar.sprite.visible = h.isHunter; h.bar.update(h.hp, h.maxHp, h.isHunter ? '#a855f7' : '#ef4444');
+              h.rig.root.visible = true; h.rig.root.scale.setScalar(h.baseScale || 1);
+              h.bar.sprite.visible = h.isHunter || h.isPoundGuard;
+              h.bar.update(h.hp, h.maxHp, h.isWarden ? '#facc15' : h.isPoundGuard ? '#dc2626' : h.isHunter ? '#a855f7' : '#ef4444');
             }
             continue;
           }
@@ -3045,7 +3970,7 @@ window.HH.WILDWORLD = (() => {
           if (h.stun > 0) { h.stun -= dt; continue; }
           if (h.angryTimer > 0) {
             h.angryTimer -= dt;
-            if (h.angryTimer <= 0 && !h.isHunter) h.bar.sprite.visible = false;
+            if (h.angryTimer <= 0 && !h.isHunter && !h.isPoundGuard) h.bar.sprite.visible = false;
           }
 
           const dx = player.x - h.x, dz = player.z - h.z, dist = Math.hypot(dx, dz);
@@ -3054,11 +3979,11 @@ window.HH.WILDWORLD = (() => {
           const inTown = Math.abs(player.x - h.city.x) < h.city.rx + 18 && Math.abs(player.z - h.city.z) < h.city.rz + 18 && lowEnough;
           const canSeePlayer = !player.hiddenInBush && !player.burrowed && !player.perchedTree;
 
-          // HUMAN BUSH AMBUSH (City Tranquilizer Hunters & Guards also hide in City Bushes!)
-          if ((h.isHunter || h.isGuard) && h.hiddenInBush) {
+          // HUMAN BUSH AMBUSH (City Tranquilizer Hunters & Regular Guards hide in City Bushes — Pound Guards stay on security post!)
+          if (!h.isPoundGuard && (h.isHunter || h.isGuard) && h.hiddenInBush) {
             if (canSeePlayer && inTown && dist < (h.isHunter ? 28 : 14)) {
               h.hiddenInBush = false; h.bushHome = null; h.ambushCd = 20;
-              h.rig.root.scale.setScalar(1); h.bar.sprite.visible = true; h.angryTimer = 14;
+              h.rig.root.scale.setScalar(h.baseScale || 1); h.bar.sprite.visible = true; h.angryTimer = 14;
               spawnBurstVfx(h.x, h.y + 1.1, h.z, '#22c55e', 8);
               showBanner(`⚠️ BUSH AMBUSH! ${h.label} popped out of a city bush!`, 2.6);
               if (h.isHunter && h.shootCd <= 0) { h.shootCd = 2.4; h.atkAnim = 0.4; fireTranqDart(h); }
@@ -3068,7 +3993,7 @@ window.HH.WILDWORLD = (() => {
               h.rig.root.position.set(h.x, h.y - 0.15, h.z);
               continue;
             }
-          } else if ((h.isHunter || h.isGuard) && h.ambushCd <= 0 && dist > 20 && dist < 90 && Math.random() < dt * 0.16) {
+          } else if (!h.isPoundGuard && (h.isHunter || h.isGuard) && h.ambushCd <= 0 && dist > 20 && dist < 90 && Math.random() < dt * 0.16) {
             for (let bi = 0; bi < world.hidingBushes.length; bi++) {
               const hb = world.hidingBushes[bi];
               if (hb.isCity && Math.hypot(h.x - hb.x, h.z - hb.z) < 22) {
@@ -3083,7 +4008,10 @@ window.HH.WILDWORLD = (() => {
           if (!canSeePlayer) {
             h.angryTimer = Math.min(h.angryTimer, 0.2);
           } else {
-            if (h.isHunter && inTown && dist < 58) {
+            if (h.isPoundGuard && inTown && dist < 52 && player.invuln <= 0) {
+              h.angryTimer = 14; h.bar.sprite.visible = true;
+              h.bar.update(h.hp, h.maxHp, h.isWarden ? '#facc15' : '#dc2626');
+            } else if (h.isHunter && inTown && dist < 58) {
               h.angryTimer = 10; h.bar.sprite.visible = true; h.bar.update(h.hp, h.maxHp, '#a855f7');
             } else if (h.isGuard && inTown && dist < 24 && h.angryTimer <= 0) {
               h.angryTimer = 10; h.bar.sprite.visible = true; h.bar.update(h.hp, h.maxHp, '#ef4444');
@@ -3091,7 +4019,18 @@ window.HH.WILDWORLD = (() => {
           }
 
           let spdNow = 0;
-          if (h.isHunter && canSeePlayer && inTown && dist < 58) {
+          if (h.isPoundGuard && h.angryTimer > 0 && canSeePlayer && inTown && dist < 56 && lowEnough) {
+            // ⛓️ VERY, VERY STRONG PAWVILLE POUND GUARDS & WARDEN: Fast chase + Heavy Capture Darts + Brutal Melee!
+            h.yaw = Math.atan2(dx, dz);
+            const chaseSpd = h.poundSpd || 15.6;
+            if (dist > 2.0) {
+              h.x += (dx / dist) * chaseSpd * dt; h.z += (dz / dist) * chaseSpd * dt; spdNow = chaseSpd;
+            }
+            if (dist > 10 && dist < 48 && h.shootCd <= 0) {
+              h.shootCd = h.isWarden ? 2.2 : 2.8; h.atkAnim = 0.4;
+              fireTranqDart(h);
+            }
+          } else if (h.isHunter && canSeePlayer && inTown && dist < 58) {
             // 🎯 CITY TRANQUILIZER HUNTER: Aims & fires glowing 3D Tranquilizer Darts!
             h.yaw = Math.atan2(dx, dz);
             if (dist > 28) {
@@ -3111,18 +4050,24 @@ window.HH.WILDWORLD = (() => {
               h.waitT -= dt;
               if (h.waitT <= 0) {
                 h.waitT = 1.2 + Math.random() * 2.2;
-                h.tx = h.city.x + (Math.random() - 0.5) * (h.city.rx * 1.55);
-                h.tz = h.city.z + (Math.random() - 0.5) * (h.city.rz * 1.55);
+                if (h.isPoundGuard) {
+                  h.tx = h.homeX + (Math.random() - 0.5) * 12;
+                  h.tz = h.homeZ + (Math.random() - 0.5) * 10;
+                } else {
+                  h.tx = h.city.x + (Math.random() - 0.5) * (h.city.rx * 1.55);
+                  h.tz = h.city.z + (Math.random() - 0.5) * (h.city.rz * 1.55);
+                }
               }
             } else {
-              h.x += (tdx / td) * 4.4 * dt; h.z += (tdz / td) * 4.4 * dt; h.yaw = Math.atan2(tdx, tdz); spdNow = 4.4;
+              const pSpd = h.isPoundGuard ? 5.6 : 4.4;
+              h.x += (tdx / td) * pSpd * dt; h.z += (tdz / td) * pSpd * dt; h.yaw = Math.atan2(tdx, tdz); spdNow = pSpd;
             }
           }
 
-          if (h.angryTimer > 0 && canSeePlayer && dist < 2.6 && Math.abs(player.y - h.y) < 4.5 && h.hitCd <= 0) {
-            h.hitCd = 1.0; h.atkAnim = 0.4;
-            const meleeDmg = h.isHunter ? 24 : h.isGuard ? 26 : 16;
-            damagePlayer(meleeDmg, h.label);
+          if (h.angryTimer > 0 && canSeePlayer && dist < (h.isPoundGuard ? 3.2 : 2.6) && Math.abs(player.y - h.y) < 4.5 && h.hitCd <= 0) {
+            h.hitCd = h.isPoundGuard ? 0.82 : 1.0; h.atkAnim = 0.4;
+            const meleeDmg = h.isPoundGuard ? (h.poundDmg || 72) : h.isHunter ? 24 : h.isGuard ? 26 : 16;
+            damagePlayer(meleeDmg, h.label, false, true);
           }
           world.resolveCollisions(h, 0.7);
           h.y = GEO.getHeight(h.x, h.z);
@@ -3131,7 +4076,7 @@ window.HH.WILDWORLD = (() => {
           M3.animateRig(h.rig, dt, spdNow, 0, h.atkAnim, t);
         }
 
-        // --- UPDATE 3D TRANQUILIZER DART PROJECTILES! ---
+        // --- UPDATE 3D TRANQUILIZER & POUND CAPTURE DART PROJECTILES! ---
         for (let i = tranqDarts.length - 1; i >= 0; i--) {
           const td = tranqDarts[i];
           td.life -= dt; td.trailT += dt;
@@ -3139,7 +4084,7 @@ window.HH.WILDWORLD = (() => {
           td.mesh.position.set(td.x, td.y, td.z);
           if (td.trailT >= 0.05) {
             td.trailT = 0;
-            spawnBurstVfx(td.x, td.y - 0.4, td.z, '#c084fc', 1);
+            spawnBurstVfx(td.x, td.y - 0.4, td.z, td.fromPound ? '#ef4444' : '#c084fc', 1);
           }
           let remove = td.life <= 0 || td.y <= GEO.getHeight(td.x, td.z) + 0.1;
           if (!remove && !player.burrowed && dist3D(td.x, td.y, td.z, player.x, player.y + 1.0, player.z) < 2.3) {
@@ -3147,10 +4092,13 @@ window.HH.WILDWORLD = (() => {
             const wasTranq = player.tranqTimer > 0;
             player.tranqTimer = 5.5;
             if (wasTranq) player.tranqSleep = 1.8;
-            spawnRingVfx(player.x, player.y + 0.4, player.z, '#a855f7', 0.6, 4.5, 0.45);
-            spawnBurstVfx(player.x, player.y + 1.0, player.z, '#22d3ee', 12);
-            damagePlayer(td.dmg, '🎯 Tranquilizer Dart', true);
-            showBanner(wasTranq ? '😴 KNOCKED DROWSY BY TRANQUILIZER DARTS! Hide in a 🌿 Bush!' : '💤 HIT BY TRANQUILIZER DART! Speed halved — duck into a 🌿 Bush!', 3.2);
+            spawnRingVfx(player.x, player.y + 0.4, player.z, td.fromPound ? '#ef4444' : '#a855f7', 0.6, 4.5, 0.45);
+            spawnBurstVfx(player.x, player.y + 1.0, player.z, td.fromPound ? '#facc15' : '#22d3ee', 12);
+            const prevCap = player.poundCaptures;
+            damagePlayer(td.dmg, td.fromPound ? '⛓️ Pound Capture Dart' : '🎯 Tranquilizer Dart', true, true);
+            if (player.poundCaptures === prevCap) {
+              showBanner(wasTranq ? '😴 KNOCKED DROWSY BY CAPTURE DARTS! Hide in a 🌿 Bush!' : '💤 HIT BY CAPTURE DART! Speed halved — duck into a 🌿 Bush!', 3.2);
+            }
           }
           if (remove) {
             scene.remove(td.mesh);
@@ -3232,10 +4180,10 @@ window.HH.WILDWORLD = (() => {
           }
         }
 
-        // Smooth Third-Person 3D Camera (Follows smoothly on Land, Climbing Trunks, Treetops, High Sky & Underwater!)
+        // Smooth Third-Person 3D Camera (Follows smoothly on Land, Swinging Vines, Climbing Trunks, Treetops, Swoop & Underwater!)
         const desiredTarget = new THREE.Vector3(player.x, player.y + 1.6, player.z);
         camTarget.lerp(desiredTarget, Math.min(1, dt * 10));
-        const effCamDist = player.climbingTree ? Math.max(camDist, 20.5) : camDist;
+        const effCamDist = (player.climbingTree || player.swingingVine) ? Math.max(camDist, 20.5) : camDist;
         const horizDist = Math.cos(camPitch) * effCamDist;
         const camX = camTarget.x - Math.sin(camYaw) * horizDist;
         const camZ = camTarget.z - Math.cos(camYaw) * horizDist;
@@ -3291,7 +4239,7 @@ window.HH.WILDWORLD = (() => {
           elEnBar.style.width = Math.max(0, Math.min(100, (player.energy / player.maxEnergy) * 100)) + '%';
           elEnTxt.textContent = `⚡ EN ${Math.floor(player.energy)}`;
 
-          // Stealth Bush / Tree Climb / Burrow / Slide / Roll / Tranquilized Status Badge
+          // Swoop / Vine Swing / Stealth Bush / Tree Climb / Burrow / Slide / Roll / Tranquilized Status Badge
           if (player.tranqSleep > 0) {
             elStatusWrap.classList.remove('hidden');
             elStatusWrap.className = 'h-4 rounded-full bg-purple-700/95 border border-purple-300 flex items-center justify-center text-[9px] font-black text-white tracking-wide shadow';
@@ -3300,6 +4248,18 @@ window.HH.WILDWORLD = (() => {
             elStatusWrap.classList.remove('hidden');
             elStatusWrap.className = 'h-4 rounded-full bg-purple-600/90 border border-fuchsia-300 flex items-center justify-center text-[9px] font-black text-white tracking-wide shadow';
             elStatusWrap.textContent = `💤 TRANQUILIZED — SLOWED (${player.tranqTimer.toFixed(1)}s)`;
+          } else if (player.swoopCarry && player.swoopCarry.target) {
+            elStatusWrap.classList.remove('hidden');
+            elStatusWrap.className = 'min-h-[18px] py-0.5 px-2 rounded-full bg-amber-400/95 border border-white flex items-center justify-center text-[9px] font-black text-slate-950 tracking-wide shadow whitespace-nowrap overflow-hidden';
+            elStatusWrap.textContent = `🦅 CARRYING ${player.swoopCarry.target.spec.name.toUpperCase()} · PRESS X TO DROP!`;
+          } else if (player.swoopState) {
+            elStatusWrap.classList.remove('hidden');
+            elStatusWrap.className = 'min-h-[18px] py-0.5 px-2 rounded-full bg-orange-500/95 border border-amber-200 flex items-center justify-center text-[9px] font-black text-white tracking-wide shadow whitespace-nowrap overflow-hidden';
+            elStatusWrap.textContent = player.swoopState.phase === 'dive' ? '🦅 HIGH-SPEED SWOOP DIVE!' : '🦅 ASCENDING BACK INTO THE AIR!';
+          } else if (player.swingingVine) {
+            elStatusWrap.classList.remove('hidden');
+            elStatusWrap.className = 'min-h-[18px] py-0.5 px-2 rounded-full bg-emerald-500/95 border border-lime-200 flex items-center justify-center text-[9px] font-black text-slate-950 tracking-wide shadow whitespace-nowrap overflow-hidden';
+            elStatusWrap.textContent = '🌿🐒 VINE SWING · J / SPACE TO LAUNCH!';
           } else if (player.climbingTree) {
             elStatusWrap.classList.remove('hidden');
             elStatusWrap.className = 'h-4 rounded-full bg-lime-600/95 border border-lime-200 flex items-center justify-center text-[9px] font-black text-slate-950 tracking-wide shadow';
@@ -3361,8 +4321,8 @@ window.HH.WILDWORLD = (() => {
           elXpBar.style.width = (player.lvl >= 5 ? 100 : Math.min(100, (player.xp / player.nextXp) * 100)) + '%';
           const depthAlt = isSubmergedNow
             ? `<span class="text-cyan-300">🤿 ${Math.round(player.y)}m</span>`
-            : (isBird || player.climbingTree || player.perchedTree) ? `<span class="text-sky-300">⬆️ ${Math.round(player.y)}m</span>` : '';
-          elStats.innerHTML = `<span>XP ${player.lvl >= 5 ? 'MAX' : `${player.xp}/${player.nextXp}`}</span><span class="text-rose-300">🍖 ${player.meatEaten}</span><span>KOs ${player.kos}</span><span class="text-amber-300">👑 ${player.bossesDefeated.size}/8</span>${depthAlt}`;
+            : (isBird || player.climbingTree || player.perchedTree || player.swingingVine) ? `<span class="text-sky-300">⬆️ ${Math.round(player.y)}m</span>` : '';
+          elStats.innerHTML = `<span>XP ${player.lvl >= 5 ? 'MAX' : `${player.xp}/${player.nextXp}`}</span><span class="text-rose-300">🍖 ${player.meatEaten}</span><span class="text-amber-300">🐾 ${playerPack.length}/${MAX_PACK}</span><span>KOs ${player.kos}</span><span class="text-amber-300">👑 ${player.bossesDefeated.size}/8</span>${depthAlt}`;
           if (cdChanged) renderMoveButtons();
           drawLiveRadar();
         }
@@ -3371,12 +4331,15 @@ window.HH.WILDWORLD = (() => {
       }
 
       window.__HH_WW_LIVE = {
-        player, world, sp, wilds, groups, keys,
-        isPreyPlayer, preySpeedMult, triggerMove,
+        player, world, sp, wilds, groups, humans, playerPack, keys,
+        isPreyPlayer, preySpeedMult, canSwoop, canSwingVines, triggerMove,
+        recruitPackMate, damagePlayer,
+        openSwoopPicker, closeSwoopPicker, cycleSwoopTarget, executeSwoopDive, releaseSwoopCarry, onSwoopButtonPressed,
+        grabNearestVine, releaseVine, onVineButtonPressed,
         enterBurrow, exitBurrow, toggleBurrow,
         startClimbingNearestTree, dismountTree,
         startPounceCharge, releasePounce,
-        hitWild, warpPlayerTo, isExtinctUnlocked,
+        hitWild, hitHuman, warpPlayerTo, isExtinctUnlocked,
         setCam: (yaw, pitch, dist) => { camYaw = yaw; camPitch = pitch; camDist = dist; }
       };
       rafId = requestAnimationFrame(tick);

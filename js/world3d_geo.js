@@ -15,10 +15,11 @@ window.HH.WORLD3D_GEO = (() => {
     { id: 'oasis',     name: 'Oasis City',          biome: 'desert', x: 580,  z: 1220,  rx: 105, rz: 88,  baseH: 2.4 }
   ];
 
-  // Key Pawville Metropolis Districts (Zoo, Pet Store & Shopping Strip!)
+  // Key Pawville Metropolis Districts (Zoo, Pet Store, Shopping Strip & ⛓️ Pawville Animal Pound!)
   const ZOO_POS      = { x: 292, z: -145, rx: 74, rz: 66 };
   const PETSTORE_POS = { x: 292, z: 66,   rx: 68, rz: 54 };
   const SHOPS_POS    = { x: 75,  z: 32 };
+  const POUND_POS    = { x: 160, z: 204,  rx: 44, rz: 34, baseH: 2.2 };
 
   // 7 Deep Scenic 3D Lakes across the 3× continent (including the Golden Savanna Watering Hole!)
   const LAKES = [
@@ -38,6 +39,7 @@ window.HH.WORLD3D_GEO = (() => {
     { id: 'crystal',    name: 'Grand Amethyst Citadel',  biome: 'crystal', x: -2680, z: -1720, r: 30 },
     { id: 'pride_rock', name: 'Pride Rock Kopje',        biome: 'savanna', x: 1680,  z: -280,  r: 34 }
   ];
+  const JUNGLE_CANOPY_POS = { x: -1100, z: -980 };
 
   // Underwater Ocean & Dive Lagoon Landmarks
   const OCEAN_SITES = {
@@ -252,6 +254,17 @@ window.HH.WORLD3D_GEO = (() => {
       if (d < 55) {
         const blend = 1 - smoothstep(0, 55, d);
         h = h * (1 - blend) + c.baseH * blend;
+      }
+    }
+
+    // Flatten Pawville Animal Pound compound pad cleanly
+    {
+      const dx = Math.max(0, Math.abs(x - POUND_POS.x) - POUND_POS.rx);
+      const dz = Math.max(0, Math.abs(z - POUND_POS.z) - POUND_POS.rz);
+      const d = Math.hypot(dx, dz);
+      if (d < 34) {
+        const blend = 1 - smoothstep(0, 34, d);
+        h = h * (1 - blend) + POUND_POS.baseH * blend;
       }
     }
 
@@ -1838,6 +1851,123 @@ window.HH.WORLD3D_GEO = (() => {
           [[-36, 36], [36, 36]].forEach(([bx, bz]) => buildParkBench(px + bx, pz + bz, Math.PI, y + 0.28));
         }
 
+        // 5b) ⛓️ PAWVILLE ANIMAL POUND (High-Security Detention Compound South of Pawville Mega Mall!)
+        {
+          const px = POUND_POS.x, pz = POUND_POS.z, py = POUND_POS.baseH;
+          const matPoundPad = new THREE.MeshStandardMaterial({ color: '#475569', roughness: 0.92 });
+          const matPoundWall = new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.84 });
+          const matSteelBar = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.35, metalness: 0.72 });
+          const matSirenRed = new THREE.MeshStandardMaterial({ color: '#ef4444', emissive: '#dc2626', emissiveIntensity: 1.4, roughness: 0.2 });
+          const matSirenAmber = new THREE.MeshStandardMaterial({ color: '#f59e0b', emissive: '#d97706', emissiveIntensity: 1.2, roughness: 0.2 });
+
+          // Concrete Courtyard Pad + Access Driveway linking north to Pawville South Boulevard
+          const pPad = new THREE.Mesh(new THREE.BoxGeometry(86, 0.24, 66), matPoundPad);
+          pPad.position.set(px, py + 0.10, pz); pPad.receiveShadow = true; scene.add(pPad);
+          const pDrive = new THREE.Mesh(new THREE.BoxGeometry(16, 0.18, 28), matAsphalt);
+          pDrive.position.set(px, py + 0.14, pz - 44); pDrive.receiveShadow = true; scene.add(pDrive);
+
+          // Main Concrete Pound HQ Building (North side of compound)
+          const hq = new THREE.Group(); hq.position.set(px, py + 0.22, pz - 20);
+          const hqBody = new THREE.Mesh(new THREE.BoxGeometry(38, 12.5, 13), matPoundWall);
+          hqBody.position.y = 6.25; hqBody.castShadow = true; hqBody.receiveShadow = true; hq.add(hqBody);
+          const hqTrim = new THREE.Mesh(new THREE.BoxGeometry(39, 1.2, 14), matSteelBar);
+          hqTrim.position.y = 12.9; hq.add(hqTrim);
+          // Barred Detention Windows across HQ facade
+          [-12, -4, 4, 12].forEach(wx => {
+            const win = new THREE.Mesh(new THREE.BoxGeometry(4.2, 3.2, 0.35), matWindow);
+            win.position.set(wx, 5.2, 6.55); hq.add(win);
+            for (let b = -1.4; b <= 1.45; b += 0.7) {
+              const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 3.4, 6), matSteelBar);
+              bar.position.set(wx + b, 5.2, 6.78); hq.add(bar);
+            }
+          });
+          // Bold Pound HQ Sign + Twin Glowing Roof Sirens
+          const hqSign = makeSignMesh('⛓️ PAWVILLE ANIMAL POUND 🚨', '#7f1d1d', '#facc15', 26, 3.0);
+          hqSign.position.set(0, 10.2, 6.8); hq.add(hqSign);
+          [-14, 14].forEach((sx, si) => {
+            const sBase = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.9, 0.7, 8), matSteelBar);
+            sBase.position.set(sx, 13.7, 4.5); hq.add(sBase);
+            const sBulb = new THREE.Mesh(new THREE.SphereGeometry(0.75, 10, 10), si === 0 ? matSirenRed : matSirenAmber);
+            sBulb.position.set(sx, 14.5, 4.5); hq.add(sBulb);
+          });
+          scene.add(hq); addBoxCollider(px, pz - 20, 19.4, 6.9, py + 15);
+
+          // Row of 4 Iron-Barred Holding Kennels / Animal Cells along the West Courtyard Wall!
+          for (let k = 0; k < 4; k++) {
+            const kz = pz - 6 + k * 9.5;
+            const kx = px - 30;
+            const cellBack = new THREE.Mesh(new THREE.BoxGeometry(10.5, 4.6, 0.7), matPoundWall);
+            cellBack.position.set(kx, py + 2.5, kz - 4.4); cellBack.castShadow = true; scene.add(cellBack);
+            const cellRoof = new THREE.Mesh(new THREE.BoxGeometry(11.4, 0.45, 9.2), matSteelBar);
+            cellRoof.position.set(kx, py + 4.9, kz); cellRoof.castShadow = true; scene.add(cellRoof);
+            // Vertical iron jail bars facing east into the courtyard (leave Cell 1 front slightly open for respawn visual!)
+            for (let bz = -3.8; bz <= 3.8; bz += 1.05) {
+              if (k === 1 && Math.abs(bz) < 1.5) continue;
+              const jBar = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 4.6, 6), matSteelBar);
+              jBar.position.set(kx + 5.2, py + 2.5, kz + bz); scene.add(jBar);
+            }
+            const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.8, 0.35, 8), new THREE.MeshStandardMaterial({ color: '#38bdf8', roughness: 0.3 }));
+            bowl.position.set(kx + 2.2, py + 0.42, kz + 2.4); scene.add(bowl);
+          }
+          addBoxCollider(px - 31, pz + 8, 5.6, 20, py + 6);
+
+          // High-Security Steel Barred Perimeter Fence (5.4m tall) with 15m-Wide Guarded South Breakout Gate!
+          function addPoundFence(x0, z0, x1, z1) {
+            const dx = x1 - x0, dz = z1 - z0, len = Math.hypot(dx, dz) || 1;
+            const mx = (x0 + x1) / 2, mz = (z0 + z1) / 2;
+            const rot = Math.atan2(dx, dz);
+            const railTop = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.35, len), matSteelBar);
+            railTop.position.set(mx, py + 5.1, mz); railTop.rotation.y = rot; scene.add(railTop);
+            const railMid = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.28, len), matSteelBar);
+            railMid.position.set(mx, py + 2.7, mz); railMid.rotation.y = rot; scene.add(railMid);
+            const baseCurb = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.9, len), matPoundWall);
+            baseCurb.position.set(mx, py + 0.65, mz); baseCurb.rotation.y = rot; scene.add(baseCurb);
+            const bars = Math.max(2, Math.floor(len / 1.8));
+            for (let b = 0; b <= bars; b++) {
+              const f = b / bars;
+              const bx = x0 + dx * f, bz = z0 + dz * f;
+              const post = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.14, 5.2, 6), matSteelBar);
+              post.position.set(bx, py + 2.8, bz); scene.add(post);
+            }
+            const hw = Math.abs(dx) > Math.abs(dz) ? len / 2 + 0.4 : 0.7;
+            const hd = Math.abs(dz) >= Math.abs(dx) ? len / 2 + 0.4 : 0.7;
+            addBoxCollider(mx, mz, hw, hd, py + 5.6);
+          }
+          addPoundFence(px - 42, pz - 32, px + 42, pz - 32); // North security wall
+          addPoundFence(px - 42, pz - 32, px - 42, pz + 32); // West security wall
+          addPoundFence(px + 42, pz - 32, px + 42, pz + 32); // East security wall
+          addPoundFence(px - 42, pz + 32, px - 7.8, pz + 32); // South-West security wall
+          addPoundFence(px + 7.8, pz + 32, px + 42, pz + 32); // South-East security wall
+
+          // Guarded South Security Gate Pillars & Overhead Max-Security Sign
+          [-8.2, 8.2].forEach(gx => {
+            const gp = new THREE.Mesh(new THREE.BoxGeometry(1.8, 7.6, 1.8), matPoundWall);
+            gp.position.set(px + gx, py + 4.0, pz + 32); gp.castShadow = true; scene.add(gp);
+            const gl = new THREE.Mesh(new THREE.SphereGeometry(0.55, 8, 8), matSirenRed);
+            gl.position.set(px + gx, py + 8.1, pz + 32); scene.add(gl);
+          });
+          const gateSign = makeSignMesh('⛓️ POUND SECURITY GATE · DANGER 🚨', '#1e293b', '#ef4444', 18.0, 2.5);
+          gateSign.position.set(px, py + 7.0, pz + 32); scene.add(gateSign);
+
+          // 4 Corner High-Security Guard Watchtowers!
+          [[-41, -31], [41, -31], [-41, 31], [41, 31]].forEach(([tx, tz]) => {
+            const tw = new THREE.Group(); tw.position.set(px + tx, py + 0.2, pz + tz);
+            const shaft = new THREE.Mesh(new THREE.BoxGeometry(3.8, 9.2, 3.8), matPoundWall);
+            shaft.position.y = 4.6; shaft.castShadow = true; tw.add(shaft);
+            const cab = new THREE.Mesh(new THREE.BoxGeometry(5.4, 3.2, 5.4), matSteelBar);
+            cab.position.y = 10.6; cab.castShadow = true; tw.add(cab);
+            const spot = new THREE.Mesh(new THREE.SphereGeometry(0.65, 8, 8), matSirenAmber);
+            spot.position.y = 12.6; tw.add(spot);
+            scene.add(tw); addBoxCollider(px + tx, pz + tz, 2.5, 2.5, py + 13);
+          });
+
+          // 2 Parked Animal Control Pound Vans right outside the South Gate!
+          placeParkedCar(px - 22, pz + 39, Math.PI / 2, '#f97316', py, 'suv');
+          placeParkedCar(px + 22, pz + 39, -Math.PI / 2, '#f8fafc', py, 'bus');
+          const pLight = new THREE.PointLight('#ef4444', 1.4, 85, 1.3);
+          pLight.position.set(px, py + 16, pz + 4); scene.add(pLight); cityLights.push(pLight);
+        }
+
         // 6) Suburban Houses lining the sunny Western & Southern Metropolis Perimeter
         [[-202, -110, Math.PI / 2], [-202, -35, Math.PI / 2], [-202, 35, Math.PI / 2], [-202, 110, Math.PI / 2],
          [-130, 174, Math.PI], [-45, 174, Math.PI], [45, 174, Math.PI], [192, 174, Math.PI]]
@@ -1966,6 +2096,204 @@ window.HH.WORLD3D_GEO = (() => {
       const crystal = new THREE.Mesh(new THREE.OctahedronGeometry(2.6, 0), matEmGlow);
       crystal.position.y = 18.8; tg.add(crystal);
       scene.add(tg); addCollider(lm.x, lm.z, 14.5);
+    }
+
+    // 7a-2. 🌿🌴 JUNGLE CANOPY TREE BRANCHES & SWINGING VINES (For Monkeys, Apes, Lemurs, Koalas & Climbers!)
+    const jungleVines = [];
+    const jungleBranches = [];
+    {
+      const matCanopyBark = new THREE.MeshStandardMaterial({ map: tex.bark, color: '#5c3a21', roughness: 0.94 });
+      const matMossBranch = new THREE.MeshStandardMaterial({ map: tex.bark, color: '#4d5d2b', roughness: 0.9 });
+      const matCanopyLeaf = new THREE.MeshStandardMaterial({ color: '#15803d', roughness: 0.85 });
+      const matBrightLeaf = new THREE.MeshStandardMaterial({ color: '#22c55e', roughness: 0.82 });
+      const matVineRope = new THREE.MeshStandardMaterial({ color: '#16a34a', roughness: 0.78 });
+      const matVineLeaf = new THREE.MeshStandardMaterial({ color: '#4ade80', roughness: 0.75, side: THREE.DoubleSide });
+      const matVineKnot = new THREE.MeshStandardMaterial({ color: '#facc15', emissive: '#ca8a04', emissiveIntensity: 0.55, roughness: 0.45 });
+
+      const vLeafGeo = new THREE.ConeGeometry(0.42, 0.95, 4);
+      const vKnotGeo = new THREE.TorusGeometry(0.55, 0.14, 7, 14);
+      let vineIdSeq = 0;
+
+      function addCanopyKapok(tx, tz, trunkH = 22) {
+        const ty = getHeight(tx, tz);
+        const grp = new THREE.Group();
+        grp.position.set(tx, ty, tz);
+        // Buttressed Kapok trunk
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 2.05, trunkH, 8), matCanopyBark);
+        trunk.position.y = trunkH * 0.5; trunk.castShadow = true; grp.add(trunk);
+        for (let r = 0; r < 4; r++) {
+          const ra = (r / 4) * Math.PI * 2 + 0.4;
+          const root = new THREE.Mesh(new THREE.BoxGeometry(0.55, 4.4, 2.4), matCanopyBark);
+          root.position.set(Math.sin(ra) * 1.65, 1.8, Math.cos(ra) * 1.65);
+          root.rotation.y = ra; root.rotation.x = 0.28; grp.add(root);
+        }
+        // Lush high jungle crown
+        const cr1 = new THREE.Mesh(new THREE.DodecahedronGeometry(6.8, 1), matCanopyLeaf);
+        cr1.scale.set(1.35, 0.55, 1.35); cr1.position.y = trunkH + 1.4; grp.add(cr1);
+        const cr2 = new THREE.Mesh(new THREE.DodecahedronGeometry(4.8, 1), matBrightLeaf);
+        cr2.scale.set(1.25, 0.52, 1.25); cr2.position.set(2.4, trunkH + 3.2, -1.6); grp.add(cr2);
+        scene.add(grp);
+        addCollider(tx, tz, 1.65, ty + trunkH);
+        addClimbTree(tx, tz, ty, ty + trunkH - 0.5, 1.6, 'kapok');
+        return ty;
+      }
+
+      function addJungleVine(ax, ay, az, length) {
+        const vGrp = new THREE.Group();
+        vGrp.position.set(ax, ay, az);
+        const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, length, 6), matVineRope);
+        rope.position.y = -length * 0.5;
+        vGrp.add(rope);
+        // Alternating glossy vine leaves along the liana
+        const leafCount = Math.max(4, Math.floor(length / 1.9));
+        for (let li = 1; li < leafCount; li++) {
+          const ly = -(li / leafCount) * (length - 0.8);
+          const lf = new THREE.Mesh(vLeafGeo, matVineLeaf);
+          const side = li % 2 === 0 ? 1 : -1;
+          lf.position.set(side * 0.34, ly, ((li % 3) - 1) * 0.22);
+          lf.rotation.z = side * 1.15;
+          lf.rotation.y = li * 1.1;
+          vGrp.add(lf);
+        }
+        // Bright golden grab knot near bottom so players spot swinging vines instantly!
+        const gripLen = Math.max(3.2, length - 1.3);
+        const knot = new THREE.Mesh(vKnotGeo, matVineKnot);
+        knot.position.y = -gripLen;
+        vGrp.add(knot);
+        scene.add(vGrp);
+        const vine = {
+          id: 'jv_' + (vineIdSeq++),
+          anchorX: ax, anchorY: ay, anchorZ: az,
+          length, gripLen,
+          bottomY: ay - length,
+          grabY: ay - gripLen,
+          phase: (vineIdSeq * 1.37) % (Math.PI * 2),
+          group: vGrp,
+          activePlayerSwing: false
+        };
+        jungleVines.push(vine);
+        return vine;
+      }
+
+      function addCanopyBranch(x1, z1, x2, z2, branchY, vinesOnBranch = 1) {
+        const dx = x2 - x1, dz = z2 - z1;
+        const len = Math.hypot(dx, dz) || 1;
+        const mx = (x1 + x2) * 0.5, mz = (z1 + z2) * 0.5;
+        const bGrp = new THREE.Group();
+        bGrp.position.set(mx, branchY, mz);
+        bGrp.rotation.y = Math.atan2(dx, dz);
+
+        // Thick gnarled horizontal branch bough (walkable on top!)
+        const bough = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.82, len + 1.4, 7), matMossBranch);
+        bough.rotation.x = Math.PI / 2;
+        bough.castShadow = true;
+        bGrp.add(bough);
+        // Flat mossy top strip & leafy sprigs along the branch
+        const mossStrip = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.22, len * 0.92), matBrightLeaf);
+        mossStrip.position.y = 0.62;
+        bGrp.add(mossStrip);
+        for (let f = -1; f <= 1; f += 2) {
+          const sprig = new THREE.Mesh(new THREE.DodecahedronGeometry(1.55, 0), matCanopyLeaf);
+          sprig.scale.set(1.2, 0.65, 1.3);
+          sprig.position.set(f * 1.15, 0.45, f * len * 0.22);
+          bGrp.add(sprig);
+        }
+        scene.add(bGrp);
+        jungleBranches.push({ x1, z1, x2, z2, y: branchY + 0.72, r: 1.55, len });
+
+        // Hang 1–2 swinging jungle vines from this tree branch down to grab height!
+        for (let vi = 0; vi < vinesOnBranch; vi++) {
+          const frac = vinesOnBranch === 1 ? 0.5 : (vi === 0 ? 0.34 : 0.66);
+          const vx = x1 + dx * frac;
+          const vz = z1 + dz * frac;
+          const gy = getHeight(vx, vz);
+          const targetBottom = Math.max(WATER_Y + 2.2, gy + 2.8);
+          const vLen = Math.max(5.5, Math.min(15.5, branchY - targetBottom));
+          addJungleVine(vx, branchY, vz, vLen);
+        }
+      }
+
+      // 1) HERO JUNGLE VINE CANOPY TRAIL right at JUNGLE_CANOPY_POS (-1780, -1020) — 10 Giant Kapok Trees, 9 Walkable Tree Branches & 16 Swinging Vines!
+      const heroNodes = [
+        [JUNGLE_CANOPY_POS.x - 42, JUNGLE_CANOPY_POS.z + 16, 21, 13.5],
+        [JUNGLE_CANOPY_POS.x - 24, JUNGLE_CANOPY_POS.z + 6,  22, 14.2],
+        [JUNGLE_CANOPY_POS.x - 6,  JUNGLE_CANOPY_POS.z - 4,  23, 14.8],
+        [JUNGLE_CANOPY_POS.x + 12, JUNGLE_CANOPY_POS.z - 12, 22, 14.5],
+        [JUNGLE_CANOPY_POS.x + 30, JUNGLE_CANOPY_POS.z - 4,  23, 15.0],
+        [JUNGLE_CANOPY_POS.x + 48, JUNGLE_CANOPY_POS.z + 10, 22, 14.0],
+        [JUNGLE_CANOPY_POS.x + 36, JUNGLE_CANOPY_POS.z + 28, 22, 13.8],
+        [JUNGLE_CANOPY_POS.x + 16, JUNGLE_CANOPY_POS.z + 34, 21, 13.5],
+        [JUNGLE_CANOPY_POS.x - 6,  JUNGLE_CANOPY_POS.z + 26, 22, 14.0],
+        [JUNGLE_CANOPY_POS.x - 26, JUNGLE_CANOPY_POS.z + 28, 21, 13.4]
+      ];
+      const heroGroundY = heroNodes.map(([nx, nz, th]) => addCanopyKapok(nx, nz, th));
+      for (let hi = 0; hi < heroNodes.length; hi++) {
+        const a = heroNodes[hi], b = heroNodes[(hi + 1) % heroNodes.length];
+        const bY = Math.max(heroGroundY[hi], heroGroundY[(hi + 1) % heroNodes.length]) + Math.min(a[3], b[3]);
+        addCanopyBranch(a[0], a[1], b[0], b[1], bY, hi % 2 === 0 ? 2 : 1);
+      }
+      // Cross-canopy branch right through the middle of the hero trail + center vine!
+      {
+        const a = heroNodes[2], b = heroNodes[7];
+        const bY = Math.max(heroGroundY[2], heroGroundY[7]) + 14.2;
+        addCanopyBranch(a[0], a[1], b[0], b[1], bY, 2);
+      }
+      // Wooden Canopy Signpost at Trail Entrance
+      const canopySign = makeSignMesh('🌿 JUNGLE VINE CANOPY · SWING! 🐒', '#14532d', '#bbf7d0', 11.5, 2.5);
+      const sgy = getHeight(JUNGLE_CANOPY_POS.x - 20, JUNGLE_CANOPY_POS.z + 20);
+      canopySign.position.set(JUNGLE_CANOPY_POS.x - 20, sgy + 5.2, JUNGLE_CANOPY_POS.z + 20);
+      scene.add(canopySign);
+
+      // 2) 26 SCATTERED JUNGLE TREE-BRANCH & SWINGING-VINE CLUSTERS across the wider Jungle Biome!
+      let jRng = 7719;
+      const jRand = () => { jRng = (jRng * 16807) % 2147483647; return (jRng - 1) / 2147483646; };
+      let builtClusters = 0;
+      for (let attempt = 0; attempt < 260 && builtClusters < 26; attempt++) {
+        const cx = -2380 + jRand() * 1950;
+        const cz = -1820 + jRand() * 1450;
+        if (getBiome(cx, cz) !== 'jungle' || !isClearLand(cx, cz)) continue;
+        if (Math.hypot(cx - JUNGLE_CANOPY_POS.x, cz - JUNGLE_CANOPY_POS.z) < 88) continue;
+        const ang = jRand() * Math.PI * 2;
+        const span = 15 + jRand() * 8;
+        const x1 = cx - Math.cos(ang) * span * 0.5, z1 = cz - Math.sin(ang) * span * 0.5;
+        const x2 = cx + Math.cos(ang) * span * 0.5, z2 = cz + Math.sin(ang) * span * 0.5;
+        if (!isClearLand(x1, z1) || !isClearLand(x2, z2)) continue;
+        const y1 = addCanopyKapok(x1, z1, 19 + jRand() * 5);
+        const y2 = addCanopyKapok(x2, z2, 19 + jRand() * 5);
+        const bY = Math.max(y1, y2) + 12.2 + jRand() * 2.8;
+        addCanopyBranch(x1, z1, x2, z2, bY, 1);
+        builtClusters++;
+      }
+    }
+
+    function getNearestVine(x, y, z, maxDist = 9.5, excludeId = null) {
+      let best = null, bestD = maxDist;
+      for (let i = 0; i < jungleVines.length; i++) {
+        const v = jungleVines[i];
+        if (excludeId && v.id === excludeId) continue;
+        const hd = Math.hypot(x - v.anchorX, z - v.anchorZ);
+        if (hd > bestD) continue;
+        // Must be below anchor and within generous vertical reach of the hanging vine!
+        if (y > v.anchorY + 2.5 || y < v.bottomY - 5.5) continue;
+        bestD = hd; best = v;
+      }
+      return best;
+    }
+
+    function getBranchFloorAt(x, y, z) {
+      let bestY = null;
+      for (let i = 0; i < jungleBranches.length; i++) {
+        const b = jungleBranches[i];
+        if (Math.abs(y - b.y) > 2.6 && y < b.y - 1.2) continue;
+        const vx = b.x2 - b.x1, vz = b.z2 - b.z1;
+        const lenSq = vx * vx + vz * vz || 1;
+        const t = Math.max(0, Math.min(1, ((x - b.x1) * vx + (z - b.z1) * vz) / lenSq));
+        const px = b.x1 + vx * t, pz = b.z1 + vz * t;
+        if (Math.hypot(x - px, z - pz) <= b.r + 0.55) {
+          if (y >= b.y - 1.4 && (bestY === null || b.y > bestY)) bestY = b.y;
+        }
+      }
+      return bestY;
     }
 
     // 7b. Arctic Aurora Citadel + Aurora Ribbons
@@ -2483,6 +2811,7 @@ window.HH.WORLD3D_GEO = (() => {
       if (Math.abs(x) > HALF_W - 36 || Math.abs(z) > HALF_D - 36) return false;
       if (isWaterAt(x, z)) return false;
       if (Math.hypot(x - DEN_POS.x, z - DEN_POS.z) < 13) return false;
+      if (Math.abs(x - POUND_POS.x) < POUND_POS.rx + minPad + 8 && Math.abs(z - POUND_POS.z) < POUND_POS.rz + minPad + 8) return false;
       for (const c of CITIES) {
         if (Math.abs(x - c.x) < c.rx + minPad && Math.abs(z - c.z) < c.rz + minPad) return false;
       }
@@ -3303,14 +3632,15 @@ window.HH.WORLD3D_GEO = (() => {
       for (let i = 0; i < cityCars.length; i++) {
         const car = cityCars[i];
         const pts = car.pts;
-        const idx = Math.floor(car.seg) % pts.length;
-        const nextIdx = (idx + 1) % pts.length;
+        const n = pts.length;
+        const idx = ((Math.floor(car.seg) % n) + n) % n;
+        const nextIdx = (idx + 1) % n;
         const a = pts[idx], b = pts[nextIdx];
         const segLen = Math.hypot(b.x - a.x, b.z - a.z) || 1;
-        car.seg = (car.seg + (car.speed * dt) / segLen) % pts.length;
+        car.seg = (((car.seg + (car.speed * Math.max(0, dt)) / segLen) % n) + n) % n;
         const f = car.seg - Math.floor(car.seg);
-        const curA = pts[Math.floor(car.seg) % pts.length];
-        const curB = pts[(Math.floor(car.seg) + 1) % pts.length];
+        const curA = pts[Math.floor(car.seg) % n];
+        const curB = pts[(Math.floor(car.seg) + 1) % n];
         car.mesh.position.set(curA.x + (curB.x - curA.x) * f, car.baseY, curA.z + (curB.z - curA.z) * f);
         car.mesh.rotation.y = Math.atan2(curB.x - curA.x, curB.z - curA.z);
       }
@@ -3341,6 +3671,15 @@ window.HH.WORLD3D_GEO = (() => {
       }
 
       for (let i = 0; i < skyWaterfalls.length; i++) skyWaterfalls[i].rotation.y = t * 1.4;
+
+      // Gently sway idle Jungle Vines in the canopy breeze!
+      for (let i = 0; i < jungleVines.length; i++) {
+        const v = jungleVines[i];
+        if (v.activePlayerSwing) continue;
+        v.group.rotation.y = 0;
+        v.group.rotation.z = Math.sin(t * 1.45 + v.phase) * 0.085;
+        v.group.rotation.x = Math.cos(t * 1.15 + v.phase) * 0.055;
+      }
 
       if (aurora) {
         const p = aurora.geometry.attributes.position;
@@ -3416,14 +3755,14 @@ window.HH.WORLD3D_GEO = (() => {
     }
 
     return {
-      HALF_W, HALF_D, WATER_Y, CITIES, ZOO_POS, PETSTORE_POS, SHOPS_POS, LAKES, LANDMARKS, OCEAN_SITES, EXTINCT_ISLAND, SKY_ISLANDS, UPDRAFTS, DEN_POS,
-      terrain, water, clouds, aurora, berries, shopFoods, hidingBushes, climbTrees, getNearestClimbTree, cityCars, skyTrains, boxColliders, resolveCollisions,
+      HALF_W, HALF_D, WATER_Y, CITIES, ZOO_POS, PETSTORE_POS, SHOPS_POS, POUND_POS, JUNGLE_CANOPY_POS, LAKES, LANDMARKS, OCEAN_SITES, EXTINCT_ISLAND, SKY_ISLANDS, UPDRAFTS, DEN_POS,
+      terrain, water, clouds, aurora, berries, shopFoods, hidingBushes, climbTrees, getNearestClimbTree, jungleVines, jungleBranches, getNearestVine, getBranchFloorAt, cityCars, skyTrains, boxColliders, resolveCollisions,
       getHeight, getSkyFloorAt, isInSkyKingdom, isOnExtinctIsland, getBiome, riverX, riverHalfWidth, jungleTribZ, isInJungleBranch, isInRiver, isInLake, isInOcean, isWaterAt, updateEnvironment
     };
   }
 
   return {
-    HALF_W, HALF_D, WATER_Y, CITIES, ZOO_POS, PETSTORE_POS, SHOPS_POS, LAKES, LANDMARKS, OCEAN_SITES, EXTINCT_ISLAND, SKY_ISLANDS, UPDRAFTS, DEN_POS,
+    HALF_W, HALF_D, WATER_Y, CITIES, ZOO_POS, PETSTORE_POS, SHOPS_POS, POUND_POS, JUNGLE_CANOPY_POS, LAKES, LANDMARKS, OCEAN_SITES, EXTINCT_ISLAND, SKY_ISLANDS, UPDRAFTS, DEN_POS,
     getHeight, getSkyFloorAt, isInSkyKingdom, isOnExtinctIsland, getBiome, riverX, riverHalfWidth, jungleTribZ, isInJungleBranch, isInRiver, isInLake, isInOcean, isWaterAt, buildWorld
   };
 })();

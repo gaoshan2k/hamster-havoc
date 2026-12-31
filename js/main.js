@@ -375,18 +375,18 @@ window.HH = window.HH || {};
                 240 LIFELIKE ANIMALS · 3× GIANT 3D WORLD + 40 MINI-GAMES
               </span>
               <span class="hidden sm:inline-flex px-3 py-1 rounded-full bg-black/55 border border-white/15 text-cyan-300 text-[11px] font-black tracking-wider uppercase backdrop-blur-sm">
-                🦁 GOLDEN SAVANNA · 🦓 HERDS &amp; 🐺 PACKS · 🦕 EXTINCT ISLAND · ☁️ 276m SKY
+                🐾 PACKS · ⛓️ POUND · 🦅 BIRD SWOOP · 🌿 JUNGLE VINES · 🦁 SAVANNA
               </span>
             </div>
             <div class="text-center my-auto pb-5 sm:pb-10">
               <div class="hidden sm:inline-block px-3 py-0.5 rounded-md bg-[#22c55e] text-[#052e16] text-[11px] font-black tracking-widest uppercase mb-1.5 shadow">
-                🦁 NEW GOLDEN SAVANNA · 🦓 HERDS &amp; 🐺 WOLF PACKS · 240 LIFELIKE 3D ANIMALS
+                🐾 BUILD A PACK · ⛓️ PAWVILLE POUND · 🦅 BIRD SWOOP · 🌿 JUNGLE VINES
               </div>
               <h1 class="text-2xl sm:text-6xl font-black tracking-tight text-white drop-shadow-[0_4px_0_rgba(0,0,0,0.8)]">
                 HAMSTER <span class="text-[#facc15]">HAVOC 3D</span>
               </h1>
               <p class="hidden sm:block mt-1.5 text-sm font-bold text-slate-200 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] max-w-2xl mx-auto">
-                Roam 11 giant 3D biomes including the new Golden African Savanna with Pride Rock &amp; Acacia trees — watch Zebra Herds, Wolf Packs, Lion Prides, Giraffe Towers &amp; Elephant Herds travel together!
+                Build your own same-species Pack (Y), break out of the Pawville Pound guarded by super-strong Pound Guards, Swoop &amp; Grab ANY animal as Predator or Chill Birds (X), and swing across Jungle Tree Branches &amp; Vines!
               </p>
             </div>
             <div></div>
@@ -398,11 +398,11 @@ window.HH = window.HH || {};
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-2xl">🌍</span>
-              <span class="text-lg sm:text-xl font-black tracking-tight">3× GIANT 3D SURVIVAL · 🦁 GOLDEN SAVANNA + 🦓 LIVING HERDS &amp; 🐺 WOLF PACKS</span>
-              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#facc15] text-[#18181b]">★ 240 ANIMALS · 11 BIOMES · 8 BOSSES · 🦕 EXTINCT ISLAND</span>
+              <span class="text-lg sm:text-xl font-black tracking-tight">3× GIANT 3D SURVIVAL · 🐾 PACKS + ⛓️ POUND + 🦅 SWOOP + 🌿 JUNGLE VINES</span>
+              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#facc15] text-[#18181b]">★ 240 ANIMALS · 11 BIOMES · 8 BOSSES</span>
             </div>
             <p class="text-xs sm:text-sm text-white/95 font-semibold leading-snug max-w-3xl">
-              Explore the <strong>🦁 Golden Savanna</strong> (Watering Hole, Acacias &amp; <strong>Pride Rock</strong>) with <strong>32 living herds &amp; wolf packs</strong>! <strong>Prey animals</strong> are <strong>3× faster</strong> &amp; cannot attack — escape predators using <strong>🧗 Tree Climbing</strong>, <strong>🕳️ Burrowing</strong>, <strong>🌀 Rolling</strong>, <strong>🛷 Belly Sliding</strong> &amp; <strong>🌿 Bushes</strong>!
+              Form your own <strong>🐾 same-species Pack</strong> (<code>Y</code>)! Die by people &amp; wake up inside the <strong>⛓️ Pawville Animal Pound</strong> guarded by <strong>super-strong Pound Guards</strong>! <strong>🦅 Predator &amp; Chill Birds</strong> can <strong>Swoop (<code>X</code>)</strong> to choose &amp; grab ANY Prey, Chill, or Predator animal into the sky, and Monkeys &amp; Climbers can <strong>🌿 swing on Jungle Vines &amp; Tree Branches</strong>! Wild Prey never flee each other!
             </p>
           </div>
           <span class="shrink-0 h-10 px-5 rounded-xl bg-[#facc15] text-[#18181b] text-xs sm:text-sm font-black inline-flex items-center justify-center shadow">
