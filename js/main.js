@@ -402,7 +402,7 @@ window.HH = window.HH || {};
               <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#facc15] text-[#18181b]">★ 240 ANIMALS · 11 BIOMES · 8 BOSSES</span>
             </div>
             <p class="text-xs sm:text-sm text-white/95 font-semibold leading-snug max-w-3xl">
-              Form your own <strong>🐾 same-species Pack</strong> (<code>Y</code>)! Die by people &amp; wake up inside the <strong>⛓️ Pawville Animal Pound</strong> guarded by <strong>super-strong Pound Guards</strong>! <strong>🦅 Predator &amp; Chill Birds</strong> can <strong>Swoop (<code>X</code>)</strong> to choose &amp; grab ANY Prey, Chill, or Predator animal into the sky, and Monkeys &amp; Climbers can <strong>🌿 swing on Jungle Vines &amp; Tree Branches</strong>! Wild Prey never flee each other!
+              <strong>🐾 Social animals</strong> (Wolves, Zebras, Lions, Elephants, Monkeys, Dolphins, Penguins, Raptors &amp; more) can form <strong>Packs</strong> (<code>Y</code>), while solitary animals hunt solo! Every <strong>NPC animal</strong> now uses its own real abilities (<strong>🐾 Pounce</strong>, <strong>🕳️ Burrow</strong>, <strong>🌀 Roll</strong>, <strong>🛷 Belly Slide</strong>, <strong>🧗 Tree Climb</strong>, <strong>🌿 Vine Swing</strong>, <strong>💦 Water Jet</strong> &amp; <strong>🦅 Bird Swoop</strong>) — plus the <strong>⛓️ Pawville Pound</strong>!
             </p>
           </div>
           <span class="shrink-0 h-10 px-5 rounded-xl bg-[#facc15] text-[#18181b] text-xs sm:text-sm font-black inline-flex items-center justify-center shadow">

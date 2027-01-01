@@ -863,6 +863,26 @@ window.HH.ANIMALS = (() => {
       'wildhorse', 'iguana', 'kinkajou', 'binturong', 'kangaroo', 'boar', 'redpanda',
       'flamingo', 'swan', 'cockatoo', 'parrot', 'toucan', 'peacock', 'stork', 'crane'
     ]);
+    // Only social animals (packs, herds, prides, pods, troops, flocks, colonies, mobs, clans & schools) can form Packs!
+    const SOCIAL_IDS = new Set([
+      // Pack hunters & social carnivores
+      'dog', 'wolf', 'direwolf', 'coyote', 'jackal', 'dingo', 'wilddog', 'hyena', 'lion', 'whitelion', 'cheetah', 'velociraptor',
+      // Herds & social grazers
+      'zebra', 'elephant', 'giraffe', 'buffalo', 'waterbuffalo', 'bison', 'yak', 'muskox', 'stag', 'reindeer', 'gazelle',
+      'impala', 'springbok', 'wildhorse', 'camel', 'llama', 'alpaca', 'hippo', 'warthog', 'boar', 'kangaroo', 'fawn',
+      'mammoth', 'triceratops', 'brachiosaurus', 'diplodocus', 'parasaurolophus', 'megaloceros', 'stegosaurus',
+      // Primate troops
+      'monkey', 'chimpanzee', 'gorilla', 'baboon', 'mandrill', 'lemur', 'snowmonkey', 'gibbon',
+      // Social colonies, mobs & families
+      'meerkat', 'prairiedog', 'capybara', 'otter', 'seaotter', 'beaver', 'guineapig', 'chinchilla', 'gerbil',
+      'marmot', 'rabbit', 'dwarfrabbit', 'cottontail', 'mongoose', 'bat', 'sugarglider', 'lemming', 'fieldmouse', 'quokka',
+      // Social bird colonies & flocks
+      'penguin', 'kingpenguin', 'rockhopper', 'adelie', 'gentoo', 'puffin', 'flamingo', 'parrot', 'cockatoo',
+      'toucan', 'raven', 'pelican', 'swan', 'crane', 'stork', 'ostrich', 'peacock', 'dodo', 'bluejay', 'robin', 'pterodactyl',
+      // Ocean pods, rookeries & schools
+      'dolphin', 'orca', 'beluga', 'narwhal', 'seal', 'harpseal', 'elephantseal', 'weddellseal', 'furseal', 'sealion',
+      'walrus', 'manatee', 'dugong', 'clownfish', 'parrotfish', 'mantaray', 'barracuda', 'squid', 'jellyfish', 'hammerhead', 'plesiosaur'
+    ]);
 
     PLAYABLE.forEach(sp => {
       if (SLIDERS.has(sp.id)) sp.canSlide = true;
@@ -870,6 +890,7 @@ window.HH.ANIMALS = (() => {
       if (ROLLERS.has(sp.id)) sp.canRoll = true;
       if (CLIMBERS.has(sp.id)) sp.canClimb = true;
       if (EXTINCT.has(sp.id)) sp.isExtinct = true;
+      sp.isSocial = SOCIAL_IDS.has(sp.id);
       if (!sp.ecoRole) {
         if (PREY_IDS.has(sp.id)) sp.ecoRole = 'prey';
         else if (CHILL_IDS.has(sp.id)) sp.ecoRole = 'chill';
