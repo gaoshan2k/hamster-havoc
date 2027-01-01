@@ -402,7 +402,7 @@ window.HH = window.HH || {};
               <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#facc15] text-[#18181b]">★ 240 ANIMALS · 11 BIOMES · 8 BOSSES</span>
             </div>
             <p class="text-xs sm:text-sm text-white/95 font-semibold leading-snug max-w-3xl">
-              <strong>🐾 Social animals</strong> (Wolves, Zebras, Lions, Elephants, Monkeys, Dolphins, Penguins, Raptors &amp; more) can form <strong>Packs</strong> (<code>Y</code>), while solitary animals hunt solo! Every <strong>NPC animal</strong> now uses its own real abilities (<strong>🐾 Pounce</strong>, <strong>🕳️ Burrow</strong>, <strong>🌀 Roll</strong>, <strong>🛷 Belly Slide</strong>, <strong>🧗 Tree Climb</strong>, <strong>🌿 Vine Swing</strong>, <strong>💦 Water Jet</strong> &amp; <strong>🦅 Bird Swoop</strong>) — plus the <strong>⛓️ Pawville Pound</strong>!
+              <strong>⚡ Pressable 3× Speed Prey Button (F)</strong>, upgraded <strong>🎡 Pawville Fun Plaza</strong> (Spinning Ferris Wheel, Skate Park, Food Trucks, Playground, News Helicopter &amp; Blimp), <strong>🏪 Peaceful Pet Store Adoption &amp; Escape</strong> for Prey &amp; Chill animals, <strong>🎯 Tranq Darts &amp; 🕸️ Capture Nets</strong> for Predators/hostile Chill, and <strong>🐾 Natural Loose Packs</strong> (no rigid alignment)!
             </p>
           </div>
           <span class="shrink-0 h-10 px-5 rounded-xl bg-[#facc15] text-[#18181b] text-xs sm:text-sm font-black inline-flex items-center justify-center shadow">

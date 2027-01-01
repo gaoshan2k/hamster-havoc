@@ -20,6 +20,8 @@ window.HH.WORLD3D_GEO = (() => {
   const PETSTORE_POS = { x: 292, z: 66,   rx: 68, rz: 54 };
   const SHOPS_POS    = { x: 75,  z: 32 };
   const POUND_POS    = { x: 160, z: 204,  rx: 44, rz: 34, baseH: 2.2 };
+  const PETSTORE_PEN = { x: PETSTORE_POS.x, z: PETSTORE_POS.z - 4, hw: 6.8, hd: 4.8, baseH: 2.2 };
+  const CITY_PLAZA_POS = { x: 292, z: -34 };
 
   // 7 Deep Scenic 3D Lakes across the 3× continent (including the Golden Savanna Watering Hole!)
   const LAKES = [
@@ -541,6 +543,7 @@ window.HH.WORLD3D_GEO = (() => {
     const CELL = 55;
     const grid = new Map();
     const skyTrains = [];
+    const cityAnim = { ferrisRim: null, ferrisCars: [], merryGoRound: null, heli: null, heliRotor: null, blimp: null, fountainSpray: null };
     const boxColliders = [];
     const climbTrees = [];
     const treeGrid = new Map();
@@ -1325,6 +1328,23 @@ window.HH.WORLD3D_GEO = (() => {
         tier2.position.y = 3.8; fg.add(tier2);
         const topJet = new THREE.Mesh(new THREE.SphereGeometry(0.85, 10, 10), matGold);
         topJet.position.y = 5.4; fg.add(topJet);
+        // Cute Golden Hamster Monument ears on top of the Central Park Fountain!
+        [-0.55, 0.55].forEach(ex => {
+          const ear = new THREE.Mesh(new THREE.SphereGeometry(0.32, 8, 8), matGold);
+          ear.position.set(ex, 6.15, 0); fg.add(ear);
+        });
+        const sprayGrp = new THREE.Group();
+        const sprayMat = new THREE.MeshBasicMaterial({ color: '#bae6fd', transparent: true, opacity: 0.72 });
+        for (let spI = 0; spI < 8; spI++) {
+          const sa = (spI / 8) * Math.PI * 2;
+          const arc = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.16, 3.2, 6), sprayMat);
+          arc.position.set(Math.cos(sa) * 2.1, 2.9, Math.sin(sa) * 2.1);
+          arc.rotation.z = -Math.cos(sa) * 0.58;
+          arc.rotation.x = Math.sin(sa) * 0.58;
+          sprayGrp.add(arc);
+        }
+        fg.add(sprayGrp);
+        cityAnim.fountainSpray = sprayGrp;
         scene.add(fg); addCollider(c.x, c.z + 6, 6.5);
 
         // Iconic Pawville City Hall & Clock Tower overlooking Central Park!
@@ -1849,6 +1869,257 @@ window.HH.WORLD3D_GEO = (() => {
             bowl.position.set(px + hx + 2.8, y + 0.45, pz + hz + 2.2); scene.add(bowl);
           });
           [[-36, 36], [36, 36]].forEach(([bx, bz]) => buildParkBench(px + bx, pz + bz, Math.PI, y + 0.28));
+
+          // 💖 FEATURED PET STORE ADOPTION SHOWCASE PEN (Where Humans place Peaceful Prey & Chill Animals until Adopted!)
+          {
+            const penX = PETSTORE_PEN.x, penZ = PETSTORE_PEN.z, hw = PETSTORE_PEN.hw, hd = PETSTORE_PEN.hd;
+            const penFloor = new THREE.Mesh(
+              new THREE.BoxGeometry(hw * 2, 0.22, hd * 2),
+              new THREE.MeshStandardMaterial({ color: '#fef3c7', roughness: 0.78 })
+            );
+            penFloor.position.set(penX, y + 0.34, penZ); penFloor.receiveShadow = true; scene.add(penFloor);
+            // Cozy striped pet cushion bed, red chew ball & water dish inside the showcase pen!
+            const bed = new THREE.Mesh(
+              new THREE.CylinderGeometry(2.1, 2.3, 0.42, 14),
+              new THREE.MeshStandardMaterial({ color: '#ec4899', roughness: 0.85 })
+            );
+            bed.position.set(penX - 2.6, y + 0.62, penZ - 1.2); scene.add(bed);
+            const ball = new THREE.Mesh(new THREE.SphereGeometry(0.48, 10, 10), new THREE.MeshStandardMaterial({ color: '#ef4444', roughness: 0.35 }));
+            ball.position.set(penX + 2.5, y + 0.92, penZ + 1.4); scene.add(ball);
+            const dish = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.82, 0.36, 10), new THREE.MeshStandardMaterial({ color: '#38bdf8', roughness: 0.3 }));
+            dish.position.set(penX + 3.2, y + 0.60, penZ - 2.2); scene.add(dish);
+            // Tempered-Glass Adoption Showcase Walls (open walkway on south front for Adopter!)
+            buildZooGlassWall(penX - hw, penZ - hd, penX + hw, penZ - hd, y + 0.26);
+            buildZooGlassWall(penX - hw, penZ - hd, penX - hw, penZ + hd, y + 0.26);
+            buildZooGlassWall(penX + hw, penZ - hd, penX + hw, penZ + hd, y + 0.26);
+            buildZooGlassWall(penX - hw, penZ + hd, penX - 2.2, penZ + hd, y + 0.26);
+            buildZooGlassWall(penX + 2.2, penZ + hd, penX + hw, penZ + hd, y + 0.26);
+            const penArch = makeSignMesh('💖 ADOPT ME! SHOWCASE PEN 🐾', '#be185d', '#fde047', 12.6, 2.0);
+            penArch.position.set(penX, y + 4.4, penZ + hd); scene.add(penArch);
+            [-2.4, 2.4].forEach(gx => {
+              const p = new THREE.Mesh(new THREE.BoxGeometry(0.35, 4.4, 0.35), matGold);
+              p.position.set(penX + gx, y + 2.4, penZ + hd); scene.add(p);
+            });
+          }
+        }
+
+        // 5a-2) 🎡 PAWVILLE ENTERTAINMENT, FERRIS WHEEL, SKATE PARK, FOOD TRUCK MARKET & PLAYGROUND DISTRICT!
+        // Located in the vibrant open waterfront plaza right between Pawville Grand Zoo & Paw Palace Pet Store (x 226..356, z -74..12)!
+        {
+          const ex = CITY_PLAZA_POS.x, ez = CITY_PLAZA_POS.z;
+          const plazaFloor = new THREE.Mesh(new THREE.BoxGeometry(132, 0.18, 86), matMarble);
+          plazaFloor.position.set(ex, y + 0.22, ez); plazaFloor.receiveShadow = true; scene.add(plazaFloor);
+
+          // 🎡 1) GIANT ANIMATED 3D PAWVILLE FERRIS WHEEL (34m TALL · 12 SWINGING GONDOLAS!)
+          {
+            const fx = 264, fz = -40, hubY = y + 19.5, wheelR = 13.8;
+            const fwBase = new THREE.Mesh(new THREE.BoxGeometry(14, 1.2, 16), matStone);
+            fwBase.position.set(fx, y + 0.7, fz); fwBase.receiveShadow = true; scene.add(fwBase);
+            // A-frame twin steel support towers
+            const matFerrisSteel = new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.35, metalness: 0.65 });
+            const matNeonPink = new THREE.MeshStandardMaterial({ color: '#f43f5e', emissive: '#e11d48', emissiveIntensity: 0.65, roughness: 0.25 });
+            [-4.6, 4.6].forEach(sz => {
+              [-6.2, 6.2].forEach(sx => {
+                const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.65, 21.5, 8), matFerrisSteel);
+                leg.position.set(fx + sx * 0.5, y + 10.2, fz + sz);
+                leg.rotation.z = sx > 0 ? 0.29 : -0.29;
+                leg.castShadow = true; scene.add(leg);
+              });
+            });
+            const axle = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 10.2, 12), matGold);
+            axle.rotation.x = Math.PI / 2; axle.position.set(fx, hubY, fz); scene.add(axle);
+            const wheelGrp = new THREE.Group();
+            wheelGrp.position.set(fx, hubY, fz);
+            [-2.4, 2.4].forEach(rz => {
+              const rim = new THREE.Mesh(new THREE.TorusGeometry(wheelR, 0.42, 8, 36), matNeonPink);
+              rim.position.z = rz; wheelGrp.add(rim);
+              const innerRim = new THREE.Mesh(new THREE.TorusGeometry(wheelR * 0.56, 0.26, 6, 24), matGold);
+              innerRim.position.z = rz; wheelGrp.add(innerRim);
+            });
+            const gondolaCols = ['#ef4444', '#facc15', '#22c55e', '#38bdf8', '#a855f7', '#f97316'];
+            for (let g = 0; g < 12; g++) {
+              const ang = (g / 12) * Math.PI * 2;
+              const spoke = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, wheelR * 2, 6), matFerrisSteel);
+              spoke.rotation.z = ang; spoke.position.z = g % 2 === 0 ? 2.4 : -2.4;
+              wheelGrp.add(spoke);
+              const gx = Math.cos(ang) * wheelR, gy = Math.sin(ang) * wheelR;
+              const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 5.2, 6), matDarkMetal);
+              bar.rotation.x = Math.PI / 2; bar.position.set(gx, gy, 0); wheelGrp.add(bar);
+              const carPivot = new THREE.Group();
+              carPivot.position.set(gx, gy, 0);
+              const cabin = new THREE.Mesh(
+                new THREE.BoxGeometry(2.6, 2.2, 3.2),
+                new THREE.MeshStandardMaterial({ color: gondolaCols[g % gondolaCols.length], roughness: 0.42 })
+              );
+              cabin.position.y = -1.6; cabin.castShadow = true; carPivot.add(cabin);
+              const cabWin = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.9, 2.4), matWindow);
+              cabWin.position.y = -1.25; carPivot.add(cabWin);
+              wheelGrp.add(carPivot);
+              cityAnim.ferrisCars.push(carPivot);
+            }
+            scene.add(wheelGrp);
+            cityAnim.ferrisRim = wheelGrp;
+            const fwSign = makeSignMesh('🎡 PAWVILLE FERRIS WHEEL', '#1e1b4b', '#facc15', 14.5, 2.4);
+            fwSign.position.set(fx, y + 6.2, fz + 8.6); scene.add(fwSign);
+            addBoxCollider(fx, fz, 7.4, 7.4, y + 8);
+          }
+
+          // 🛹 2) PAWVILLE SKATE PARK & STUNT RAMPS (Northeast Plaza: x 326, z -50)
+          {
+            const sx = 326, sz = -50;
+            const skPad = new THREE.Mesh(new THREE.BoxGeometry(36, 0.24, 28), new THREE.MeshStandardMaterial({ color: '#64748b', roughness: 0.85 }));
+            skPad.position.set(sx, y + 0.34, sz); skPad.receiveShadow = true; scene.add(skPad);
+            const matRamp = new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.75 });
+            const matCyanRail = new THREE.MeshStandardMaterial({ color: '#06b6d4', emissive: '#0891b2', emissiveIntensity: 0.45, roughness: 0.25, metalness: 0.7 });
+            // Twin angled Quarter-Pipe Launch Ramps!
+            [-12.5, 12.5].forEach(rx => {
+              const ramp = new THREE.Mesh(new THREE.BoxGeometry(6.8, 3.8, 16), matRamp);
+              ramp.position.set(sx + rx, y + 1.6, sz);
+              ramp.rotation.z = rx < 0 ? -0.46 : 0.46;
+              ramp.castShadow = true; scene.add(ramp);
+              const coping = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 16.2, 8), matGold);
+              coping.rotation.x = Math.PI / 2;
+              coping.position.set(sx + rx + (rx < 0 ? -2.2 : 2.2), y + 3.6, sz); scene.add(coping);
+            });
+            // Center Pyramid Funbox + Neon Grind Rail!
+            const funbox = new THREE.Mesh(new THREE.ConeGeometry(4.6, 2.3, 4), matRamp);
+            funbox.rotation.y = Math.PI / 4; funbox.position.set(sx, y + 1.45, sz); scene.add(funbox);
+            const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 11.5, 8), matCyanRail);
+            rail.rotation.z = Math.PI / 2; rail.position.set(sx, y + 1.25, sz + 8.5); scene.add(rail);
+            [-5.2, 5.2].forEach(px => {
+              const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.1, 6), matDarkMetal);
+              leg.position.set(sx + px, y + 0.7, sz + 8.5); scene.add(leg);
+            });
+            const skSign = makeSignMesh('🛹 PAW SKATE PARK ⚡', '#0f172a', '#22d3ee', 14, 2.3);
+            skSign.position.set(sx, y + 4.8, sz - 13.5); scene.add(skSign);
+          }
+
+          // 🌮 3) STREET FOOD TRUCK & NIGHT MARKET PLAZA (Southwest Plaza: x 264, z -4) + 3 Collectible Street-Food Treats!
+          {
+            const mx = 264, mz = -4;
+            const trucks = [
+              { ox: -15, oz: -2, col: '#f59e0b', label: '🌮 TACO TRUCK' },
+              { ox:   0, oz: -2, col: '#ef4444', label: '🍜 RAMEN VAN' },
+              { ox:  15, oz: -2, col: '#ec4899', label: '🧇 WAFFLE BUS' }
+            ];
+            trucks.forEach(tr => {
+              const tx = mx + tr.ox, tz = mz + tr.oz;
+              const tg = new THREE.Group(); tg.position.set(tx, y + 0.3, tz);
+              const body = new THREE.Mesh(new THREE.BoxGeometry(8.2, 3.6, 4.2), new THREE.MeshStandardMaterial({ color: tr.col, roughness: 0.42 }));
+              body.position.y = 2.2; body.castShadow = true; tg.add(body);
+              const win = new THREE.Mesh(new THREE.BoxGeometry(4.4, 1.45, 0.25), matWindow);
+              win.position.set(-0.6, 2.5, 2.15); tg.add(win);
+              const awn = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.2, 1.6), matWhiteStripe);
+              awn.position.set(-0.6, 3.45, 2.8); awn.rotation.x = 0.28; tg.add(awn);
+              const sign = makeSignMesh(tr.label, '#0f172a', tr.col, 7.2, 1.45);
+              sign.position.set(0, 4.7, 0); tg.add(sign);
+              [-2.8, 2.8].forEach(wx => {
+                [-2.0, 2.0].forEach(wz => {
+                  const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.36, 10), matDarkMetal);
+                  wh.rotation.x = Math.PI / 2; wh.position.set(wx, 0.55, wz); tg.add(wh);
+                });
+              });
+              scene.add(tg);
+              addBoxCollider(tx, tz, 4.4, 2.4, y + 5.6);
+              // Glowing Collectible Street-Food Treat out front!
+              const fxPos = tx, fzPos = tz + 4.4;
+              const treatGrp = new THREE.Group(); treatGrp.position.set(fxPos, y + 0.85, fzPos);
+              const crate = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.85, 1.1), new THREE.MeshStandardMaterial({ color: tr.col, emissive: tr.col, emissiveIntensity: 0.45, roughness: 0.35 }));
+              treatGrp.add(crate);
+              const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.42, 0), matGold);
+              star.position.y = 0.85; treatGrp.add(star);
+              scene.add(treatGrp);
+              shopFoods.push({ x: fxPos, y: y + 0.85, z: fzPos, label: tr.label, mesh: treatGrp, cooldown: 0 });
+            });
+            // Warm glowing market festival string lights overhead!
+            const bulbMat = new THREE.MeshBasicMaterial({ color: '#fef08a' });
+            for (let li = -18; li <= 18; li += 4.5) {
+              const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.28, 6, 6), bulbMat);
+              bulb.position.set(mx + li, y + 6.4 - Math.abs(li) * 0.03, mz + 5.5);
+              scene.add(bulb);
+            }
+            [-20, 20].forEach(px => {
+              const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 6.8, 6), matDarkMetal);
+              pole.position.set(mx + px, y + 3.6, mz + 5.5); scene.add(pole);
+            });
+          }
+
+          // 🏀 4) CITY BASKETBALL COURT & PLAYGROUND WITH SPINNING MERRY-GO-ROUND (Southeast Plaza: x 326, z -6)
+          {
+            const bx = 326, bz = -8;
+            const court = new THREE.Mesh(new THREE.BoxGeometry(24, 0.16, 15), new THREE.MeshStandardMaterial({ color: '#0284c7', roughness: 0.8 }));
+            court.position.set(bx - 4, y + 0.32, bz); court.receiveShadow = true; scene.add(court);
+            const midLine = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.04, 14.6), matWhiteStripe);
+            midLine.position.set(bx - 4, y + 0.42, bz); scene.add(midLine);
+            const midRing = new THREE.Mesh(new THREE.RingGeometry(2.0, 2.3, 20), matWhiteStripe);
+            midRing.rotation.x = -Math.PI / 2; midRing.position.set(bx - 4, y + 0.43, bz); scene.add(midRing);
+            // Twin 3D Basketball Hoops!
+            [-11.2, 11.2].forEach(hx => {
+              const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 5.2, 8), matDarkMetal);
+              pole.position.set(bx - 4 + hx, y + 2.8, bz); scene.add(pole);
+              const board = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.8, 2.8), matWhiteStripe);
+              board.position.set(bx - 4 + hx + (hx < 0 ? 0.8 : -0.8), y + 4.9, bz); scene.add(board);
+              const rim = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.08, 6, 14), new THREE.MeshBasicMaterial({ color: '#f97316' }));
+              rim.rotation.x = Math.PI / 2;
+              rim.position.set(bx - 4 + hx + (hx < 0 ? 1.4 : -1.4), y + 4.4, bz); scene.add(rim);
+            });
+            // Colorful Kids Playground Slide + Spinning 3D Merry-Go-Round!
+            const pgX = bx + 16, pgZ = bz - 1;
+            const slideLadder = new THREE.Mesh(new THREE.BoxGeometry(1.8, 3.6, 1.8), new THREE.MeshStandardMaterial({ color: '#3b82f6', roughness: 0.6 }));
+            slideLadder.position.set(pgX, y + 2.0, pgZ - 4); scene.add(slideLadder);
+            const slideChute = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.28, 5.6), new THREE.MeshStandardMaterial({ color: '#facc15', roughness: 0.35 }));
+            slideChute.position.set(pgX, y + 2.1, pgZ - 0.8); slideChute.rotation.x = 0.62; scene.add(slideChute);
+
+            const mgr = new THREE.Group(); mgr.position.set(pgX, y + 0.55, pgZ + 6.5);
+            const disk = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 0.26, 16), new THREE.MeshStandardMaterial({ color: '#ef4444', roughness: 0.45 }));
+            mgr.add(disk);
+            const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 1.4, 8), matGold);
+            hub.position.y = 0.7; mgr.add(hub);
+            for (let k = 0; k < 4; k++) {
+              const ka = (k / 4) * Math.PI * 2;
+              const bar = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.1, 6, 12, Math.PI), matWhiteStripe);
+              bar.position.set(Math.cos(ka) * 2.1, 0.35, Math.sin(ka) * 2.1);
+              bar.rotation.y = ka; mgr.add(bar);
+            }
+            scene.add(mgr);
+            cityAnim.merryGoRound = mgr;
+          }
+
+          // 🚁 5) LIVE CIRCLING 3D SKY NEWS HELICOPTER + 🎈 GIANT FLOATING PAWVILLE BLIMP ABOVE DOWNTOWN!
+          {
+            const heli = new THREE.Group();
+            const hMat = new THREE.MeshStandardMaterial({ color: '#ef4444', roughness: 0.35, metalness: 0.45 });
+            const fuse = new THREE.Mesh(new THREE.SphereGeometry(2.2, 12, 10), hMat);
+            fuse.scale.set(1.0, 0.85, 1.65); heli.add(fuse);
+            const cockpit = new THREE.Mesh(new THREE.SphereGeometry(1.5, 10, 8), matWindow);
+            cockpit.position.set(0, 0.2, 1.6); heli.add(cockpit);
+            const tail = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.65, 5.2), hMat);
+            tail.position.set(0, 0.25, -4.4); heli.add(tail);
+            const rotor = new THREE.Group(); rotor.position.set(0, 2.2, 0);
+            const blade1 = new THREE.Mesh(new THREE.BoxGeometry(9.2, 0.12, 0.45), matDarkMetal);
+            const blade2 = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.12, 9.2), matDarkMetal);
+            rotor.add(blade1, blade2); heli.add(rotor);
+            heli.position.set(c.x, y + 66, c.z);
+            scene.add(heli);
+            cityAnim.heli = heli;
+            cityAnim.heliRotor = rotor;
+
+            const blimp = new THREE.Group();
+            const hull = new THREE.Mesh(
+              new THREE.SphereGeometry(6.8, 16, 12),
+              new THREE.MeshStandardMaterial({ color: '#0284c7', roughness: 0.35, metalness: 0.2 })
+            );
+            hull.scale.set(0.85, 0.82, 2.35); blimp.add(hull);
+            const gond = new THREE.Mesh(new THREE.BoxGeometry(2.8, 1.8, 6.2), matDarkMetal);
+            gond.position.set(0, -5.8, 0); blimp.add(gond);
+            const bSignL = makeSignMesh('🐹 PAWVILLE LIVE! 🎡', '#0f172a', '#facc15', 14.5, 3.0);
+            bSignL.position.set(5.9, 0, 0); bSignL.rotation.y = Math.PI / 2; blimp.add(bSignL);
+            const bSignR = makeSignMesh('🐹 PAWVILLE LIVE! 🎡', '#0f172a', '#facc15', 14.5, 3.0);
+            bSignR.position.set(-5.9, 0, 0); bSignR.rotation.y = -Math.PI / 2; blimp.add(bSignR);
+            blimp.position.set(c.x, y + 88, c.z);
+            scene.add(blimp);
+            cityAnim.blimp = blimp;
+          }
         }
 
         // 5b) ⛓️ PAWVILLE ANIMAL POUND (High-Security Detention Compound South of Pawville Mega Mall!)
@@ -3652,6 +3923,35 @@ window.HH.WORLD3D_GEO = (() => {
         if (tr.mesh.position.x > tr.maxX) { tr.mesh.position.x = tr.maxX; tr.dir = -1; }
         else if (tr.mesh.position.x < tr.minX) { tr.mesh.position.x = tr.minX; tr.dir = 1; }
       }
+      // Animate Pawville Ferris Wheel, Swinging Gondolas, Merry-Go-Round, News Helicopter, Blimp & Central Park Fountain!
+      if (cityAnim.ferrisRim) {
+        const wheelAngle = t * 0.28;
+        cityAnim.ferrisRim.rotation.z = wheelAngle;
+        for (let i = 0; i < cityAnim.ferrisCars.length; i++) {
+          cityAnim.ferrisCars[i].rotation.z = -wheelAngle + Math.sin(t * 1.4 + i) * 0.05;
+        }
+      }
+      if (cityAnim.merryGoRound) cityAnim.merryGoRound.rotation.y = t * 0.95;
+      if (cityAnim.fountainSpray) {
+        cityAnim.fountainSpray.rotation.y = t * 0.85;
+        const scY = 0.88 + Math.sin(t * 5.2) * 0.14;
+        cityAnim.fountainSpray.scale.set(1, scY, 1);
+      }
+      if (cityAnim.heli) {
+        const ha = t * 0.32;
+        const hx = CITIES[0].x + Math.cos(ha) * 145;
+        const hz = CITIES[0].z + Math.sin(ha) * 120;
+        cityAnim.heli.position.set(hx, 68 + Math.sin(t * 1.8) * 2.2, hz);
+        cityAnim.heli.rotation.y = -ha;
+        if (cityAnim.heliRotor) cityAnim.heliRotor.rotation.y = t * 18;
+      }
+      if (cityAnim.blimp) {
+        const ba = -t * 0.12 + 1.1;
+        const bx = CITIES[0].x + Math.cos(ba) * 185;
+        const bz = CITIES[0].z + Math.sin(ba) * 155;
+        cityAnim.blimp.position.set(bx, 90 + Math.sin(t * 0.9) * 2.8, bz);
+        cityAnim.blimp.rotation.y = -ba + Math.PI;
+      }
       if (atlantisCore) {
         atlantisCore.rotation.y = t * 1.1;
         atlantisCore.position.y = 12.2 + Math.sin(t * 2.2) * 0.9;
@@ -3755,14 +4055,14 @@ window.HH.WORLD3D_GEO = (() => {
     }
 
     return {
-      HALF_W, HALF_D, WATER_Y, CITIES, ZOO_POS, PETSTORE_POS, SHOPS_POS, POUND_POS, JUNGLE_CANOPY_POS, LAKES, LANDMARKS, OCEAN_SITES, EXTINCT_ISLAND, SKY_ISLANDS, UPDRAFTS, DEN_POS,
-      terrain, water, clouds, aurora, berries, shopFoods, hidingBushes, climbTrees, getNearestClimbTree, jungleVines, jungleBranches, getNearestVine, getBranchFloorAt, cityCars, skyTrains, boxColliders, resolveCollisions,
+      HALF_W, HALF_D, WATER_Y, CITIES, ZOO_POS, PETSTORE_POS, PETSTORE_PEN, CITY_PLAZA_POS, SHOPS_POS, POUND_POS, JUNGLE_CANOPY_POS, LAKES, LANDMARKS, OCEAN_SITES, EXTINCT_ISLAND, SKY_ISLANDS, UPDRAFTS, DEN_POS,
+      terrain, water, clouds, aurora, berries, shopFoods, hidingBushes, climbTrees, getNearestClimbTree, jungleVines, jungleBranches, getNearestVine, getBranchFloorAt, cityCars, skyTrains, cityAnim, boxColliders, resolveCollisions,
       getHeight, getSkyFloorAt, isInSkyKingdom, isOnExtinctIsland, getBiome, riverX, riverHalfWidth, jungleTribZ, isInJungleBranch, isInRiver, isInLake, isInOcean, isWaterAt, updateEnvironment
     };
   }
 
   return {
-    HALF_W, HALF_D, WATER_Y, CITIES, ZOO_POS, PETSTORE_POS, SHOPS_POS, POUND_POS, JUNGLE_CANOPY_POS, LAKES, LANDMARKS, OCEAN_SITES, EXTINCT_ISLAND, SKY_ISLANDS, UPDRAFTS, DEN_POS,
+    HALF_W, HALF_D, WATER_Y, CITIES, ZOO_POS, PETSTORE_POS, PETSTORE_PEN, CITY_PLAZA_POS, SHOPS_POS, POUND_POS, JUNGLE_CANOPY_POS, LAKES, LANDMARKS, OCEAN_SITES, EXTINCT_ISLAND, SKY_ISLANDS, UPDRAFTS, DEN_POS,
     getHeight, getSkyFloorAt, isInSkyKingdom, isOnExtinctIsland, getBiome, riverX, riverHalfWidth, jungleTribZ, isInJungleBranch, isInRiver, isInLake, isInOcean, isWaterAt, buildWorld
   };
 })();
