@@ -456,7 +456,7 @@ window.HH.WILDWORLD = (() => {
             <!-- 🦅 BIRD SWOOP TARGET LOCK SELECTOR OVERLAY (Choose ANY Prey, Chill, or Predator to Swoop & Grab!) -->
             <div id="ww-swoop-picker" class="hidden absolute top-14 left-1/2 -translate-x-1/2 z-25 w-[92%] max-w-[540px] rounded-2xl bg-slate-950/92 backdrop-blur-md border-2 border-amber-400 p-2.5 shadow-2xl space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <div class="text-[11px] sm:text-xs font-black text-amber-300">🦅 SWOOP TARGET LOCK — Choose Prey, Chill, or Predator to Grab!</div>
+                <div class="text-[11px] sm:text-xs font-black text-amber-300">🦅👆 SWOOP TARGET LOCK — TAP ANY ANIMAL ON SCREEN or pick below!</div>
                 <button id="btn-swoop-cancel" type="button" class="act-btn h-6 px-2.5 rounded-lg bg-slate-800 border border-white/20 text-[10px] font-black text-slate-200 whitespace-nowrap shrink-0 cursor-pointer">✕ Cancel</button>
               </div>
               <div id="ww-swoop-list" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
@@ -1536,19 +1536,45 @@ window.HH.WILDWORLD = (() => {
             });
           });
         }
+        // 🐶🐱 12 LIVELY CITY PARK DOGS, ALLEY CATS & SQUIRRELS strolling Pawville Central Park & Fun Plaza!
+        {
+          const cc = GEO.CITIES[0], cy = cc.baseH + 0.3;
+          const cityPetList = [
+            ['dog',      'Park Pup Max',     -16,  14, '#d97706', '#fef3c7', 0.94],
+            ['dog',      'Golden Bella',      18,  10, '#f59e0b', '#fef3c7', 0.96],
+            ['cat',      'Alley Cat Luna',   -32, -26, '#334155', '#e2e8f0', 0.90],
+            ['cat',      'Cafe Kitty Milo',   26,  42, '#f97316', '#ffedd5', 0.88],
+            ['squirrel', 'Park Acorn',        -8,  22, '#b45309', '#fef3c7', 0.84],
+            ['squirrel', 'Plaza Pip',         14, -22, '#92400e', '#fde68a', 0.84],
+            ['dog',      'Plaza Corgi',      118,  10, '#ea580c', '#ffffff', 0.90],
+            ['cat',      'Mall Tabby',       -12, 126, '#64748b', '#f8fafc', 0.90],
+            ['dog',      'Shop Pup Charlie', -68,  48, '#a16207', '#fef3c7', 0.92],
+            ['rabbit',   'Park Hopper',       22,  -6, '#f8fafc', '#ffffff', 0.86],
+            ['cat',      'Cinema Cat Shadow',-88, 128, '#1e293b', '#94a3b8', 0.88],
+            ['dog',      'Ferris Pup Sunny', 132, -18, '#eab308', '#fef9c3', 0.94]
+          ];
+          cityPetList.forEach(([shape, label, ox, oz, col, belly, sc]) => {
+            spawnWild('bunny', cc.x + ox, cc.z + oz, false, cy, {
+              shapeOverride: shape, nameOverride: label, tagPrefix: '🏙️ City · ',
+              roleOverride: 'prey', colOverride: col, bellyOverride: belly, scaleOverride: sc,
+              hpOverride: 55, dmgOverride: 0, alwaysShowBar: false,
+              enclosure: { cx: cc.x + ox, cz: cc.z + oz, hw: 24, hd: 24 }
+            });
+          });
+        }
       }
 
-      // --- 3D KILLABLE & MUCH STRONGER CITY HUMANS (Citizens, Armored Guards & 🎯 CITY TRANQUILIZER HUNTERS!) ---
+      // --- 3D KILLABLE & BUSTLING CITY HUMANS (Lively Citizens, Armored Guards & 🎯 CITY TRANQUILIZER HUNTERS!) ---
       const humans = [];
       const tranqDarts = [];
       const captureNets = [];
-      const shirtCols = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2'];
+      const shirtCols = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2', '#ec4899', '#eab308'];
       GEO.CITIES.forEach((c, ci) => {
-        const count = c.id === 'pawville' ? 28 : 8;
+        const count = c.id === 'pawville' ? 44 : 14;
         for (let i = 0; i < count; i++) {
           const role = c.id === 'pawville'
-            ? (i < 10 ? 'citizen' : i < 18 ? 'guard' : 'hunter')
-            : (i < 3 ? 'citizen' : i < 6 ? 'guard' : 'hunter');
+            ? (i < 26 ? 'citizen' : i < 34 ? 'guard' : 'hunter')
+            : (i < 9 ? 'citizen' : i < 12 ? 'guard' : 'hunter');
           const isGuard = role === 'guard';
           const isHunter = role === 'hunter';
           const hx = c.x + (Math.random() - 0.5) * (c.rx * 1.5);
@@ -2149,15 +2175,48 @@ window.HH.WILDWORLD = (() => {
           btn.addEventListener('click', e => {
             e.stopPropagation();
             const idx = Number(btn.getAttribute('data-swoop-idx'));
-            if (idx === player.swoopPickIdx) {
-              executeSwoopDive();
-            } else {
-              player.swoopPickIdx = idx;
-              A.click();
-              renderSwoopPicker();
-            }
+            player.swoopPickIdx = idx;
+            executeSwoopDive();
           });
         });
+      }
+
+      // Compute realistic fall damage directly from drop height (fly higher -> way bigger drop slam damage!)
+      function computeDropDamage(dropH) {
+        if (dropH < 3.5) return 0;
+        return Math.round(Math.pow(dropH, 1.18) * 3.1);
+      }
+
+      // Touch-Screen / Pointer Direct Tap-on-Animal Swoop Picker!
+      function pickSwoopTargetAtClientPos(clientX, clientY) {
+        if (!player.swoopPicking || !canSwoop) return null;
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return null;
+        const tapX = clientX - rect.left;
+        const tapY = clientY - rect.top;
+        const proj = new THREE.Vector3();
+        let bestW = null, bestPx = 88; // Generous 88px touch-screen tap target radius!
+        for (let i = 0; i < wilds.length; i++) {
+          const w = wilds[i];
+          if (!w.alive || w.grabbedByPlayer) continue;
+          const d = Math.hypot(w.x - player.x, w.z - player.z);
+          if (d > 155) continue;
+          proj.set(w.x, w.y + 1.0, w.z).project(camera);
+          if (proj.z < -1 || proj.z > 1) continue; // Behind camera
+          const sx = (proj.x * 0.5 + 0.5) * rect.width;
+          const sy = (-proj.y * 0.5 + 0.5) * rect.height;
+          const pxDist = Math.hypot(sx - tapX, sy - tapY);
+          if (pxDist < bestPx) {
+            bestPx = pxDist;
+            bestW = w;
+          }
+        }
+        if (bestW) {
+          executeSwoopDive(bestW);
+          return bestW;
+        }
+        showBanner('🦅👆 Tap right on any animal on screen (or tap a target card below) to Swoop!', 2.0);
+        return null;
       }
 
       function openSwoopPicker() {
@@ -2170,17 +2229,17 @@ window.HH.WILDWORLD = (() => {
           showBanner(`🦅 Swoop ready in ${player.swoopCd.toFixed(1)}s!`, 1.4);
           return false;
         }
-        // Gather ALL alive wild animals within 135m (Prey, Chill, AND Predator!)
+        // Gather ALL alive wild animals within 145m (Prey, Chill, AND Predator!)
         const cands = [];
         for (let i = 0; i < wilds.length; i++) {
           const w = wilds[i];
           if (!w.alive || w.grabbedByPlayer) continue;
           const d = Math.hypot(w.x - player.x, w.z - player.z);
-          if (d <= 135) cands.push({ w, d });
+          if (d <= 145) cands.push({ w, d });
         }
         cands.sort((a, b) => a.d - b.d);
         if (cands.length === 0) {
-          showBanner('🦅 No animals within 135m to swoop at! Fly closer to Prey, Chill, or Predator animals!', 2.4);
+          showBanner('🦅 No animals within 145m to swoop at! Fly closer to Prey, Chill, or Predator animals!', 2.4);
           return false;
         }
         // Ensure bird is airborne so you swoop down from the sky!
@@ -2196,7 +2255,7 @@ window.HH.WILDWORLD = (() => {
         if (elSwoopTouchLbl) elSwoopTouchLbl.textContent = 'GRAB!';
         renderSwoopPicker();
         A.click();
-        showBanner('🦅 SWOOP TARGET LOCK! Pick ANY Prey, Chill, or Predator animal, then press X or tap 🦅 DIVE & GRAB!', 3.2);
+        showBanner('🦅👆 TAP ANY ANIMAL ON SCREEN to Swoop & Grab it! (Or tap a card below!)', 3.6);
         return true;
       }
 
@@ -2216,20 +2275,30 @@ window.HH.WILDWORLD = (() => {
           target.grabbedByPlayer = false;
           if (target.alive) {
             const groundY = target.aquatic ? Math.min(GEO.WATER_Y - 1.5, target.homeY) : Math.max(GEO.WATER_Y + 0.1, GEO.getHeight(player.x, player.z));
-            const dropH = Math.max(0, player.y - groundY);
+            const startY = Math.max(groundY, player.y - 1.4);
+            const dropH = Math.max(0, startY - groundY);
             target.x = player.x;
             target.z = player.z;
-            target.y = groundY;
-            if (target.rig) target.rig.root.position.set(target.x, target.y, target.z);
-            if (doDropSlam && dropH > 3.5) {
-              const dropDmg = Math.round((22 + dropH * 2.1) * sp.stats.atk);
-              spawnRingVfx(target.x, groundY + 0.35, target.z, '#f97316', 1.0, 6.2, 0.48);
-              spawnBurstVfx(target.x, groundY + 0.9, target.z, '#facc15', 14);
-              A.boom();
-              hitWild(target, dropDmg, 2.2);
-              if (target.alive) {
-                showBanner(`🦅 SKY DROP! Dropped ${target.displayName} from ${Math.round(dropH)}m (-${dropDmg} HP)!`, 2.6);
-              }
+            target.y = startY;
+            ensureWildRig(target);
+            target.rig.root.position.set(target.x, target.y, target.z);
+            if (doDropSlam && dropH >= 1.2) {
+              // Real 3D falling gravity — animal plummets through the air and takes damage on impact based on flight height!
+              target.fallingDrop = {
+                vy: -2.0,
+                startY,
+                groundY,
+                dropH,
+                doDropSlam: true
+              };
+              A.whoosh();
+              const estDmg = computeDropDamage(dropH);
+              showBanner(estDmg > 0
+                ? `🦅 DROPPED ${target.displayName.toUpperCase()} from ${Math.round(dropH)}m! Falling for ~${estDmg} DMG!`
+                : `🕊️ Dropped ${target.displayName} from low altitude (${Math.round(dropH)}m) — fly higher for fall damage!`, 2.4);
+            } else {
+              target.y = groundY;
+              if (target.rig) target.rig.root.position.set(target.x, target.y, target.z);
             }
           }
         }
@@ -2362,15 +2431,27 @@ window.HH.WILDWORLD = (() => {
         if (e.pointerId === touchState.joyPtrId) return;
         touchState.camPtrId = e.pointerId;
         touchState.lastCamX = e.clientX; touchState.lastCamY = e.clientY;
+        touchState.tapStartX = e.clientX; touchState.tapStartY = e.clientY;
+        touchState.tapMoved = false;
       });
       const onPM = e => {
         if (e.pointerId !== touchState.camPtrId) return;
         const dx = e.clientX - touchState.lastCamX, dy = e.clientY - touchState.lastCamY;
         touchState.lastCamX = e.clientX; touchState.lastCamY = e.clientY;
+        if (Math.hypot(e.clientX - touchState.tapStartX, e.clientY - touchState.tapStartY) > 15) {
+          touchState.tapMoved = true;
+        }
         camYaw -= dx * 0.0075;
         camPitch = Math.max(-0.35, Math.min(1.08, camPitch + dy * 0.0055));
       };
-      const onPU = e => { if (e.pointerId === touchState.camPtrId) touchState.camPtrId = null; };
+      const onPU = e => {
+        if (e.pointerId !== touchState.camPtrId) return;
+        touchState.camPtrId = null;
+        // Touch-Screen Tap-on-Animal Swoop: tapping directly on an animal while Swoop-Picking dives right at it!
+        if (player.swoopPicking && !touchState.tapMoved) {
+          pickSwoopTargetAtClientPos(e.clientX, e.clientY);
+        }
+      };
       window.addEventListener('pointermove', onPM);
       window.addEventListener('pointerup', onPU);
       window.addEventListener('pointercancel', onPU);
@@ -2684,8 +2765,12 @@ window.HH.WILDWORLD = (() => {
         }
       }
 
-      function hitWild(w, dmg, knock) {
+      function hitWild(w, dmg, knock, opts = null) {
         if (!w.alive || w.burrowTimer > 0) return;
+        if (w.grabbedByPlayer && !(opts && opts.fromDropSlam)) {
+          showBanner('🦅 You cannot attack an animal while carrying it! Fly HIGH & tap 🦅 DROP (X) to deal fall damage!', 2.4);
+          return;
+        }
         if (!isPreyPlayer) packTarget = { kind: 'wild', ref: w };
         w.hp -= dmg; w.stun = Math.max(w.stun, 0.25);
         // Chill animals are peaceful until attacked — attacking one provokes them (and their whole herd!) to fight back!
@@ -2887,14 +2972,15 @@ window.HH.WILDWORLD = (() => {
 
         const fx = Math.sin(player.yaw), fz = Math.cos(player.yaw);
 
+        let hitNonCarried = false;
         if (mv.kind === 'melee') {
           A.sword();
           spawnRingVfx(player.x + fx * 2.4, player.y, player.z + fz * 2.4, mv.color, 0.8, 3.8, 0.25);
           wilds.forEach(w => {
-            if (w.alive && dist3D(w.x, w.y, w.z, player.x + fx * 2.2, player.y, player.z + fz * 2.2) < 5.4 + (w.isBoss ? 2.0 : 0)) hitWild(w, dmg, 1.8);
+            if (w.alive && !w.grabbedByPlayer && dist3D(w.x, w.y, w.z, player.x + fx * 2.2, player.y, player.z + fz * 2.2) < 5.4 + (w.isBoss ? 2.0 : 0)) { hitWild(w, dmg, 1.8); hitNonCarried = true; }
           });
           humans.forEach(h => {
-            if (h.alive && dist3D(h.x, h.y, h.z, player.x + fx * 2.2, player.y, player.z + fz * 2.2) < 4.8) hitHuman(h, dmg);
+            if (h.alive && dist3D(h.x, h.y, h.z, player.x + fx * 2.2, player.y, player.z + fz * 2.2) < 4.8) { hitHuman(h, dmg); hitNonCarried = true; }
           });
         } else if (mv.kind === 'lunge') {
           A.dash();
@@ -2903,40 +2989,43 @@ window.HH.WILDWORLD = (() => {
           if (!isBird && player.y >= GEO.WATER_Y) player.vy = Math.max(player.vy, 9.2);
           spawnBurstVfx(player.x, player.y, player.z, mv.color, 10);
           wilds.forEach(w => {
-            if (w.alive && dist3D(w.x, w.y, w.z, player.x + fx * 4.5, player.y, player.z + fz * 4.5) < 7.2) hitWild(w, dmg, 3.0);
+            if (w.alive && !w.grabbedByPlayer && dist3D(w.x, w.y, w.z, player.x + fx * 4.5, player.y, player.z + fz * 4.5) < 7.2) { hitWild(w, dmg, 3.0); hitNonCarried = true; }
           });
           humans.forEach(h => {
-            if (h.alive && dist3D(h.x, h.y, h.z, player.x + fx * 4.5, player.y, player.z + fz * 4.5) < 6.4) hitHuman(h, dmg);
+            if (h.alive && dist3D(h.x, h.y, h.z, player.x + fx * 4.5, player.y, player.z + fz * 4.5) < 6.4) { hitHuman(h, dmg); hitNonCarried = true; }
           });
         } else if (mv.kind === 'nova') {
           A.boom();
           const rad = (mv.rad || 225) / 14;
           spawnRingVfx(player.x, player.y, player.z, mv.color, 1.2, rad, 0.55);
           wilds.forEach(w => {
-            if (w.alive && dist3D(w.x, w.y, w.z, player.x, player.y, player.z) < rad) { w.stun = 1.6; hitWild(w, dmg, 4.2); }
+            if (w.alive && !w.grabbedByPlayer && dist3D(w.x, w.y, w.z, player.x, player.y, player.z) < rad) { w.stun = 1.6; hitWild(w, dmg, 4.2); hitNonCarried = true; }
           });
           humans.forEach(h => {
-            if (h.alive && dist3D(h.x, h.y, h.z, player.x, player.y, player.z) < rad * 0.85) hitHuman(h, dmg);
+            if (h.alive && dist3D(h.x, h.y, h.z, player.x, player.y, player.z) < rad * 0.85) { hitHuman(h, dmg); hitNonCarried = true; }
           });
         } else if (mv.kind === 'spin') {
           A.whoosh(); player.spinTimer = 1.1;
           spawnRingVfx(player.x, player.y + 0.5, player.z, mv.color, 1.0, 6.4, 0.9);
           wilds.forEach(w => {
-            if (w.alive && dist3D(w.x, w.y, w.z, player.x, player.y, player.z) < 7.0) hitWild(w, dmg, 2.5);
+            if (w.alive && !w.grabbedByPlayer && dist3D(w.x, w.y, w.z, player.x, player.y, player.z) < 7.0) { hitWild(w, dmg, 2.5); hitNonCarried = true; }
           });
           humans.forEach(h => {
-            if (h.alive && dist3D(h.x, h.y, h.z, player.x, player.y, player.z) < 6.5) hitHuman(h, dmg);
+            if (h.alive && dist3D(h.x, h.y, h.z, player.x, player.y, player.z) < 6.5) { hitHuman(h, dmg); hitNonCarried = true; }
           });
         } else if (mv.kind === 'surge') {
           A.star(); player.surgeTimer = 7.0; surgeAura.visible = true;
           spawnRingVfx(player.x, player.y, player.z, mv.color, 1.5, 18, 0.75);
           spawnBurstVfx(player.x, player.y + 1.2, player.z, '#facc15', 18);
           wilds.forEach(w => {
-            if (w.alive && dist3D(w.x, w.y, w.z, player.x, player.y, player.z) < 18) hitWild(w, dmg, 5.5);
+            if (w.alive && !w.grabbedByPlayer && dist3D(w.x, w.y, w.z, player.x, player.y, player.z) < 18) { hitWild(w, dmg, 5.5); hitNonCarried = true; }
           });
           humans.forEach(h => {
-            if (h.alive && dist3D(h.x, h.y, h.z, player.x, player.y, player.z) < 16) hitHuman(h, dmg);
+            if (h.alive && dist3D(h.x, h.y, h.z, player.x, player.y, player.z) < 16) { hitHuman(h, dmg); hitNonCarried = true; }
           });
+        }
+        if (player.swoopCarry?.target?.alive && !hitNonCarried) {
+          showBanner('🦅 You cannot attack an animal while carrying it! Fly HIGH & tap 🦅 DROP (X) to deal fall damage!', 2.4);
         }
         renderMoveButtons();
         return true;
@@ -3531,16 +3620,13 @@ window.HH.WILDWORLD = (() => {
                 spawnBurstVfx(tgt.x, tgt.y + 0.9, tgt.z, '#fb923c', 12);
                 A.boom();
                 if (!tgt.isBoss) {
-                  // Clamp talons onto Prey, Chill, OR Predator animal and carry it back up into the sky!
-                  const safeDmg = Math.min(grabDmg, Math.max(1, Math.floor(tgt.hp - 1)));
-                  if (tgt.hp > 1) hitWild(tgt, safeDmg, 0);
-                  if (tgt.alive) {
-                    tgt.grabbedByPlayer = true;
-                    tgt.hiddenInBush = false; tgt.bushHome = null;
-                    player.swoopCarry = { target: tgt, timer: 8.5 };
-                    if (elSwoopTouchLbl) elSwoopTouchLbl.textContent = 'DROP';
-                    showBanner(`🦅 TALON GRABBED ${tgt.displayName.toUpperCase()}! Soaring back into the sky — press X or tap 🦅 DROP to slam it down!`, 3.6);
-                  }
+                  // Clamp talons cleanly onto Prey, Chill, OR Predator animal (no attacking while carrying — fly HIGH & drop for fall damage!)
+                  tgt.grabbedByPlayer = true;
+                  tgt.fallingDrop = null;
+                  tgt.hiddenInBush = false; tgt.bushHome = null;
+                  player.swoopCarry = { target: tgt, timer: 16.0 };
+                  if (elSwoopTouchLbl) elSwoopTouchLbl.textContent = 'DROP';
+                  showBanner(`🦅 GRABBED ${tgt.displayName.toUpperCase()}! Fly HIGH & tap 🦅 DROP (X) — higher drop = MASSIVE fall damage!`, 3.8);
                 } else {
                   hitWild(tgt, grabDmg, 2.0);
                   showBanner(`🦅 AERIAL DIVE-BOMB ON ${tgt.displayName.toUpperCase()} (-${grabDmg} HP)! Pull up back into the sky!`, 3.0);
@@ -4340,9 +4426,9 @@ window.HH.WILDWORLD = (() => {
               }
               w.hiddenInBush = false; w.bushHome = null; w.provokedTimer = 0;
               w.burrowTimer = 0; w.rollTimer = 0; w.slideTimer = 0;
-              w.pounceState = null; w.climbState = null; w.vineState = null; w.swoopState = null;
+              w.pounceState = null; w.climbState = null; w.vineState = null; w.swoopState = null; w.fallingDrop = null;
               if (w.burrowMound) w.burrowMound.visible = false;
-              if (w.rig) { w.rig.root.visible = true; w.rig.root.scale.setScalar(w.baseScale); }
+              if (w.rig) { w.rig.root.visible = true; w.rig.root.scale.setScalar(w.baseScale); w.rig.root.rotation.x = 0; }
               if (w.bar) {
                 w.bar.sprite.visible = w.isBoss || !!w.enclosure;
                 w.bar.update(w.hp, w.maxHp, w.isBoss ? '#facc15' : w.isPredator ? '#ef4444' : w.isChill ? '#38bdf8' : '#22c55e');
@@ -4351,6 +4437,35 @@ window.HH.WILDWORLD = (() => {
             continue;
           }
           if (w.grabbedByPlayer) continue;
+          // 🦅 Real 3D falling gravity & height-scaled impact damage after bird drops carried animal!
+          if (w.fallingDrop) {
+            const fd = w.fallingDrop;
+            fd.vy -= 34.0 * dt;
+            w.y += fd.vy * dt;
+            ensureWildRig(w);
+            w.rig.root.visible = true;
+            w.rig.root.position.set(w.x, w.y, w.z);
+            w.rig.root.rotation.x += dt * 7.2;
+            if (Math.random() < dt * 20) spawnBurstVfx(w.x, w.y + 0.5, w.z, '#fef08a', 1);
+            if (w.y <= fd.groundY) {
+              w.y = fd.groundY;
+              w.rig.root.position.set(w.x, w.y, w.z);
+              w.rig.root.rotation.x = 0;
+              w.fallingDrop = null;
+              const dropDmg = fd.doDropSlam ? computeDropDamage(fd.dropH) : 0;
+              if (dropDmg > 0) {
+                spawnRingVfx(w.x, w.y + 0.35, w.z, '#fb923c', 0.9, Math.min(12, 4.5 + fd.dropH * 0.14), 0.52);
+                spawnBurstVfx(w.x, w.y + 0.8, w.z, '#facc15', Math.min(26, 10 + Math.round(fd.dropH * 0.35)));
+                A.boom();
+                hitWild(w, dropDmg, 2.5, { fromDropSlam: true });
+                showBanner(`💥 SKY DROP SLAM from ${Math.round(fd.dropH)}m on ${w.displayName.toUpperCase()}! (-${dropDmg} HP!)`, 3.2);
+              } else if (fd.doDropSlam) {
+                spawnRingVfx(w.x, w.y + 0.25, w.z, '#e2e8f0', 0.5, 2.4, 0.3);
+                showBanner(`🕊️ Dropped ${w.displayName} from ${Math.round(fd.dropH)}m — too low for fall damage! Fly higher next time!`, 2.6);
+              }
+            }
+            continue;
+          }
           const dx = player.x - w.x, dz = player.z - w.z;
           // Ultra-fast 2-axis early-out for distant lazy-streamed prey (skips ~3,000 far prey in <0.04ms/frame!)
           if (w.lazyRig && (dx > 185 || dx < -185 || dz > 185 || dz < -185)) {
@@ -5439,7 +5554,7 @@ window.HH.WILDWORLD = (() => {
           let hitSomething = false;
           for (let j = 0; j < wilds.length; j++) {
             const w = wilds[j];
-            if (!w.alive) continue;
+            if (!w.alive || w.grabbedByPlayer) continue;
             if (dist3D(ws.x, ws.y, ws.z, w.x, w.y + 1.0, w.z) < (w.isBoss ? 4.4 : 2.8)) {
               const isLandTarget = !w.aquatic;
               const hitDmg = isLandTarget ? Math.round(ws.dmg * 1.3) : ws.dmg;
@@ -5503,7 +5618,7 @@ window.HH.WILDWORLD = (() => {
           } else if (!rm && nw.fromPack) {
             for (let j = 0; j < wilds.length; j++) {
               const wk = wilds[j];
-              if (wk.alive && wk.burrowTimer <= 0 && dist3D(nw.x, nw.y, nw.z, wk.x, wk.y + 1.0, wk.z) < 2.8) {
+              if (wk.alive && !wk.grabbedByPlayer && wk.burrowTimer <= 0 && dist3D(nw.x, nw.y, nw.z, wk.x, wk.y + 1.0, wk.z) < 2.8) {
                 hitWild(wk, nw.dmg, 2.5);
                 spawnRingVfx(wk.x, wk.y + 0.3, wk.z, '#38bdf8', 0.7, 4.0, 0.35);
                 rm = true; break;
@@ -5639,9 +5754,12 @@ window.HH.WILDWORLD = (() => {
             elStatusWrap.className = 'min-h-[18px] py-0.5 px-2 rounded-full bg-purple-600/90 border border-fuchsia-300 flex items-center justify-center text-[9px] font-black text-white tracking-wide shadow whitespace-nowrap overflow-hidden';
             elStatusWrap.textContent = `💤 TRANQUILIZED — SLOWED (${player.tranqTimer.toFixed(1)}s)`;
           } else if (player.swoopCarry && player.swoopCarry.target) {
+            const carryGroundY = Math.max(GEO.WATER_Y, GEO.getHeight(player.x, player.z));
+            const carryH = Math.max(0, player.y - 1.4 - carryGroundY);
+            const estDmg = computeDropDamage(carryH);
             elStatusWrap.classList.remove('hidden');
             elStatusWrap.className = 'min-h-[18px] py-0.5 px-2 rounded-full bg-amber-400/95 border border-white flex items-center justify-center text-[9px] font-black text-slate-950 tracking-wide shadow whitespace-nowrap overflow-hidden';
-            elStatusWrap.textContent = `🦅 CARRYING ${player.swoopCarry.target.spec.name.toUpperCase()} · PRESS X TO DROP!`;
+            elStatusWrap.textContent = `🦅 CARRYING ${player.swoopCarry.target.spec.name.toUpperCase()} · ${Math.round(carryH)}m (~${estDmg} DMG) · DROP (X)`;
           } else if (player.swoopState) {
             elStatusWrap.classList.remove('hidden');
             elStatusWrap.className = 'min-h-[18px] py-0.5 px-2 rounded-full bg-orange-500/95 border border-amber-200 flex items-center justify-center text-[9px] font-black text-white tracking-wide shadow whitespace-nowrap overflow-hidden';
@@ -5725,7 +5843,7 @@ window.HH.WILDWORLD = (() => {
       }
 
       window.__HH_WW_LIVE = {
-        player, playerRig, world, sp, habitatSpawn, wilds, groups, humans, playerPack, npcWaterShots, tranqDarts, captureNets, petAdopter, keys,
+        player, playerRig, world, camera, sp, habitatSpawn, wilds, groups, humans, playerPack, npcWaterShots, tranqDarts, captureNets, petAdopter, keys,
         OWNER_HOUSE_POS: GEO.OWNER_HOUSE_POS, ADOPTION_CAGES: GEO.ADOPTION_CAGES,
         isPreyPlayer, isChillPlayer, isPredatorPlayer,
         getPreySpeedMult: () => (isPreyPlayer && player.preyTurbo) ? 3.0 : 1.0,
@@ -5735,6 +5853,7 @@ window.HH.WILDWORLD = (() => {
         canFormPack, canSwoop, canSwingVines, triggerMove,
         recruitPackMate, damagePackMate, damagePlayer, fireNpcWaterJet,
         openSwoopPicker, closeSwoopPicker, cycleSwoopTarget, executeSwoopDive, releaseSwoopCarry, onSwoopButtonPressed,
+        computeDropDamage, pickSwoopTargetAtClientPos,
         grabNearestVine, releaseVine, onVineButtonPressed,
         enterBurrow, exitBurrow, toggleBurrow,
         startClimbingNearestTree, dismountTree,

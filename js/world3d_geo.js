@@ -1116,67 +1116,213 @@ window.HH.WORLD3D_GEO = (() => {
       });
     }
 
-    // Modern Glass & Steel Downtown Skyscraper (22m–56m tall!) with mullions, canopy, HVAC & optional Helipad!
+    // 🚪 UNIVERSAL ENTERABLE GROUND-FLOOR SHELL HELPER (Used by EVERY Skyscraper, Shop, Hospital, Fire Dept, Police HQ, Cinema, Mall, Pet Store & City Hall!)
+    const matIndoorLight = new THREE.MeshBasicMaterial({ color: '#fef9c3' });
+    const matLobbyTile   = new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.35 });
+    const matShopTile    = new THREE.MeshStandardMaterial({ color: '#fef3c7', roughness: 0.65 });
+    const matCounter     = new THREE.MeshStandardMaterial({ color: '#78350f', roughness: 0.72 });
+    const matCinemaFloor = new THREE.MeshStandardMaterial({ color: '#991b1b', roughness: 0.88 });
+    const matScreenBlue  = new THREE.MeshBasicMaterial({ color: '#38bdf8' });
+    const matLeafPot     = new THREE.MeshStandardMaterial({ color: '#16a34a', roughness: 0.75 });
+    const matShelfGoods  = [
+      new THREE.MeshStandardMaterial({ color: '#ef4444', roughness: 0.5 }),
+      new THREE.MeshStandardMaterial({ color: '#facc15', roughness: 0.5 }),
+      new THREE.MeshStandardMaterial({ color: '#38bdf8', roughness: 0.5 }),
+      new THREE.MeshStandardMaterial({ color: '#a855f7', roughness: 0.5 })
+    ];
+
+    function buildEnterableGroundShell(grp, worldX, worldZ, baseY, w, d, floorH, wallMat, rotY = 0, doorW = 3.6, doorH = 3.5, interiorKind = 'lobby', maxColY = 40) {
+      const t = 0.52;
+      const clampedDoorW = Math.min(doorW, w * 0.56);
+      const clampedDoorH = Math.min(doorH, floorH - 0.45);
+      const sideW = Math.max(0.6, (w - clampedDoorW) * 0.5);
+
+      // Smooth Interior Floor & Ceiling + Overhead Glow Panel
+      const floorMat = interiorKind === 'cinema' ? matCinemaFloor : interiorKind === 'shop' || interiorKind === 'petstore' ? matShopTile : matLobbyTile;
+      const floorMesh = new THREE.Mesh(new THREE.BoxGeometry(w, 0.20, d), floorMat);
+      floorMesh.position.y = 0.10; floorMesh.receiveShadow = true; grp.add(floorMesh);
+      const ceilMesh = new THREE.Mesh(new THREE.BoxGeometry(w, 0.24, d), matHouseCeil);
+      ceilMesh.position.y = floorH - 0.12; grp.add(ceilMesh);
+      const lightPanel = new THREE.Mesh(new THREE.BoxGeometry(Math.min(w * 0.45, 5.5), 0.10, Math.min(d * 0.35, 3.2)), matIndoorLight);
+      lightPanel.position.y = floorH - 0.26; grp.add(lightPanel);
+
+      // 5 Hollow Ground-Floor Exterior Walls leaving a wide-open front doorway at local +d/2!
+      const backWall = new THREE.Mesh(new THREE.BoxGeometry(w, floorH, t), wallMat);
+      backWall.position.set(0, floorH / 2, -d / 2 + t / 2); backWall.castShadow = true; backWall.receiveShadow = true; grp.add(backWall);
+
+      const leftWall = new THREE.Mesh(new THREE.BoxGeometry(t, floorH, d), wallMat);
+      leftWall.position.set(-w / 2 + t / 2, floorH / 2, 0); leftWall.castShadow = true; leftWall.receiveShadow = true; grp.add(leftWall);
+
+      const rightWall = new THREE.Mesh(new THREE.BoxGeometry(t, floorH, d), wallMat);
+      rightWall.position.set(w / 2 - t / 2, floorH / 2, 0); rightWall.castShadow = true; rightWall.receiveShadow = true; grp.add(rightWall);
+
+      const frontL = new THREE.Mesh(new THREE.BoxGeometry(sideW, floorH, t), wallMat);
+      frontL.position.set(-w / 2 + sideW / 2, floorH / 2, d / 2 - t / 2); frontL.castShadow = true; frontL.receiveShadow = true; grp.add(frontL);
+
+      const frontR = new THREE.Mesh(new THREE.BoxGeometry(sideW, floorH, t), wallMat);
+      frontR.position.set(w / 2 - sideW / 2, floorH / 2, d / 2 - t / 2); frontR.castShadow = true; frontR.receiveShadow = true; grp.add(frontR);
+
+      const lintelH = Math.max(0.45, floorH - clampedDoorH);
+      const lintel = new THREE.Mesh(new THREE.BoxGeometry(clampedDoorW, lintelH, t), wallMat);
+      lintel.position.set(0, clampedDoorH + lintelH / 2, d / 2 - t / 2); grp.add(lintel);
+
+      // Open Entrance Double Glass/Wood Doors propped wide open + Welcome Mat!
+      const frameBar = new THREE.Mesh(new THREE.BoxGeometry(clampedDoorW + 0.35, 0.22, 0.62), matGold);
+      frameBar.position.set(0, clampedDoorH, d / 2 - t / 2); grp.add(frameBar);
+      [-1, 1].forEach(side => {
+        const leaf = new THREE.Mesh(new THREE.BoxGeometry(Math.min(1.4, clampedDoorW * 0.42), clampedDoorH - 0.1, 0.12), matWindow);
+        leaf.position.set(side * (clampedDoorW * 0.5 + 0.18), (clampedDoorH - 0.1) * 0.5 + 0.1, d / 2 + 0.55);
+        leaf.rotation.y = side * -0.95;
+        grp.add(leaf);
+      });
+      const entryMat = new THREE.Mesh(new THREE.BoxGeometry(clampedDoorW * 0.78, 0.05, 1.3), matRugColors[Math.abs(Math.floor(worldX + worldZ)) % matRugColors.length]);
+      entryMat.position.set(0, 0.22, d / 2 - 0.2); grp.add(entryMat);
+
+      // 🛋️ THEMED 3D INTERIOR FURNISHINGS (Clear center walk-in lane!)
+      if (interiorKind === 'shop') {
+        const desk = new THREE.Mesh(new THREE.BoxGeometry(Math.min(w * 0.48, 5.2), 1.05, 1.1), matCounter);
+        desk.position.set(0, 0.65, -d * 0.28); grp.add(desk);
+        const reg = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.45, 0.55), matDarkMetal);
+        reg.position.set(0.6, 1.4, -d * 0.28); grp.add(reg);
+        [-1, 1].forEach((side, si) => {
+          const shelf = new THREE.Mesh(new THREE.BoxGeometry(0.75, 2.3, Math.min(d * 0.52, 4.4)), matPlanks);
+          shelf.position.set(side * (w * 0.5 - 1.05), 1.35, -0.3); grp.add(shelf);
+          for (let gi = 0; gi < 3; gi++) {
+            const good = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.42, 0.65), matShelfGoods[(si * 2 + gi) % matShelfGoods.length]);
+            good.position.set(side * (w * 0.5 - 1.25), 0.9 + gi * 0.68, -0.9 + gi * 0.85); grp.add(good);
+          }
+        });
+      } else if (interiorKind === 'cinema') {
+        const screen = new THREE.Mesh(new THREE.BoxGeometry(w * 0.68, floorH * 0.62, 0.22), matScreenBlue);
+        screen.position.set(0, floorH * 0.52, -d * 0.5 + 0.85); grp.add(screen);
+        for (let r = 0; r < 2; r++) {
+          const row = new THREE.Mesh(new THREE.BoxGeometry(w * 0.55, 0.78, 0.85), new THREE.MeshStandardMaterial({ color: '#dc2626', roughness: 0.8 }));
+          row.position.set(0, 0.55, -0.6 + r * 2.2); grp.add(row);
+        }
+      } else if (interiorKind === 'mall') {
+        const ftnBasin = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.9, 0.65, 14), matMarble);
+        ftnBasin.position.set(0, 0.45, -0.8); grp.add(ftnBasin);
+        const ftnWater = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 0.22, 14), matScreenBlue);
+        ftnWater.position.set(0, 0.78, -0.8); grp.add(ftnWater);
+        [-w * 0.34, w * 0.34].forEach((kx, ki) => {
+          const kiosk = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.15, 2.2), matShelfGoods[ki % matShelfGoods.length]);
+          kiosk.position.set(kx, 0.72, -d * 0.24); grp.add(kiosk);
+        });
+      } else if (interiorKind === 'petstore') {
+        const tank = new THREE.Mesh(new THREE.BoxGeometry(w * 0.58, 2.8, 1.4), new THREE.MeshStandardMaterial({ color: '#0ea5e9', emissive: '#0284c7', emissiveIntensity: 0.55, roughness: 0.15 }));
+        tank.position.set(0, 2.0, -d * 0.5 + 1.4); grp.add(tank);
+        const desk = new THREE.Mesh(new THREE.BoxGeometry(6.5, 1.1, 1.4), matCounter);
+        desk.position.set(-w * 0.28, 0.68, 0.2); grp.add(desk);
+        const shelf = new THREE.Mesh(new THREE.BoxGeometry(6.5, 2.4, 1.2), matPlanks);
+        shelf.position.set(w * 0.28, 1.4, -0.6); grp.add(shelf);
+      } else if (interiorKind === 'hospital') {
+        const desk = new THREE.Mesh(new THREE.BoxGeometry(6.2, 1.1, 1.3), matMarble);
+        desk.position.set(0, 0.68, -d * 0.25); grp.add(desk);
+        [-w * 0.30, w * 0.30].forEach(bx => {
+          const bed = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.65, 3.4), matBedBlanket);
+          bed.position.set(bx, 0.55, -0.4); grp.add(bed);
+        });
+      } else if (interiorKind === 'fire') {
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, floorH - 0.3, 8), matGold);
+        pole.position.set(-w * 0.25, floorH * 0.5, -0.5); grp.add(pole);
+        const locker = new THREE.Mesh(new THREE.BoxGeometry(5.5, 2.5, 1.1), new THREE.MeshStandardMaterial({ color: '#eab308', roughness: 0.5 }));
+        locker.position.set(w * 0.18, 1.4, -d * 0.5 + 1.2); grp.add(locker);
+      } else {
+        // Classic Skyscraper / City Hall / Police / Pound Reception Lobby + Golden Elevator Doors + Potted Palms!
+        const desk = new THREE.Mesh(new THREE.BoxGeometry(Math.min(w * 0.44, 5.4), 1.05, 1.15), matCounter);
+        desk.position.set(0, 0.65, -d * 0.18); grp.add(desk);
+        const elev = new THREE.Mesh(new THREE.BoxGeometry(Math.min(w * 0.34, 3.6), Math.min(floorH - 0.8, 3.2), 0.22), matGold);
+        elev.position.set(0, Math.min(floorH - 0.8, 3.2) * 0.5 + 0.15, -d * 0.5 + 0.65); grp.add(elev);
+        [-w * 0.36, w * 0.36].forEach(px => {
+          const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.35, 0.75, 8), matBrick);
+          pot.position.set(px, 0.52, -d * 0.25); grp.add(pot);
+          const bush = new THREE.Mesh(new THREE.SphereGeometry(0.72, 8, 8), matLeafPot);
+          bush.position.set(px, 1.35, -d * 0.25); grp.add(bush);
+        });
+      }
+
+      // 5 Individual Thin Wall Colliders (leaving the wide-open front doorway completely walk-through!)
+      const cosR = Math.cos(rotY), sinR = Math.sin(rotY);
+      const rot90 = Math.abs(sinR) > 0.7;
+      const addWallCol = (lx, lz, hw, hd) => {
+        const wx = worldX + (lx * cosR + lz * sinR);
+        const wz = worldZ + (-lx * sinR + lz * cosR);
+        addBoxCollider(wx, wz, rot90 ? hd : hw, rot90 ? hw : hd, maxColY);
+      };
+      addWallCol(0, -d / 2 + t / 2, w / 2, t / 2 + 0.1);
+      addWallCol(-w / 2 + t / 2, 0, t / 2 + 0.1, d / 2);
+      addWallCol(w / 2 - t / 2, 0, t / 2 + 0.1, d / 2);
+      addWallCol(-w / 2 + sideW / 2, d / 2 - t / 2, sideW / 2, t / 2 + 0.1);
+      addWallCol(w / 2 - sideW / 2, d / 2 - t / 2, sideW / 2, t / 2 + 0.1);
+
+      // Register in enterableHouses so the 3D camera smoothly zooms indoors without wall clipping!
+      enterableHouses.push({
+        x: worldX, z: worldZ,
+        hx: (rot90 ? d : w) * 0.5 - t,
+        hz: (rot90 ? w : d) * 0.5 - t,
+        ceilY: baseY + floorH - 0.15
+      });
+    }
+
+    // Modern Glass & Steel Downtown Skyscraper (22m–56m tall!) with ENTERABLE Glass Lobby, Mullions, Canopy, HVAC & Optional Helipad!
     function buildSkyscraper(x, z, w, d, hTower, matIdx, baseY, hasSpire = true, roofSign = null, hasHelipad = false) {
       const grp = new THREE.Group(); grp.position.set(x, baseY, z);
-      // Granite street-level lobby base with stone pilasters
-      const lobby = new THREE.Mesh(new THREE.BoxGeometry(w + 1.0, 4.2, d + 1.0), matStone);
-      lobby.position.y = 2.1; lobby.castShadow = true; lobby.receiveShadow = true; grp.add(lobby);
-      // Glowing glass lobby entrance doors + overhanging steel entrance canopy
-      const entry = new THREE.Mesh(new THREE.BoxGeometry(w * 0.48, 3.0, d + 1.15), matWindow);
-      entry.position.y = 1.6; grp.add(entry);
+      const stepH = 3.2 + (matIdx % 2) * 1.8;
+      // Enterable Marble & Granite Ground-Floor Lobby!
+      buildEnterableGroundShell(grp, x, z, baseY, w + 0.8, d + 0.8, 4.4, matStone, 0, Math.min(4.4, w * 0.44), 3.6, 'lobby', baseY + hTower + stepH + 4.5);
+      // Overhanging steel entrance canopy over open glass lobby doors
       const canopy = new THREE.Mesh(new THREE.BoxGeometry(w * 0.58, 0.35, 2.6), matDarkMetal);
-      canopy.position.set(0, 3.35, d / 2 + 1.35); canopy.castShadow = true; grp.add(canopy);
-      // Main reflective glass skyscraper shaft
+      canopy.position.set(0, 3.85, d / 2 + 1.55); canopy.castShadow = true; grp.add(canopy);
+      // Main reflective glass skyscraper shaft starting cleanly above the enterable lobby!
       const shaftMat = matSkyscraperList[matIdx % matSkyscraperList.length];
       const shaft = new THREE.Mesh(new THREE.BoxGeometry(w, hTower, d), shaftMat);
-      shaft.position.y = 4.2 + hTower / 2; shaft.castShadow = true; shaft.receiveShadow = true; grp.add(shaft);
+      shaft.position.y = 4.4 + hTower / 2; shaft.castShadow = true; shaft.receiveShadow = true; grp.add(shaft);
       // Vertical steel corner mullions for crisp real-world skyscraper silhouette
       const mullionGeo = new THREE.BoxGeometry(0.55, hTower + 0.4, 0.55);
       [[-w / 2, -d / 2], [w / 2, -d / 2], [-w / 2, d / 2], [w / 2, d / 2]].forEach(([mx, mz]) => {
         const mul = new THREE.Mesh(mullionGeo, matDarkMetal);
-        mul.position.set(mx, 4.2 + hTower / 2, mz); grp.add(mul);
+        mul.position.set(mx, 4.4 + hTower / 2, mz); grp.add(mul);
       });
       // Mid-height architectural cornice band
       const midBand = new THREE.Mesh(new THREE.BoxGeometry(w + 0.65, 0.75, d + 0.65), matDarkMetal);
-      midBand.position.y = 4.2 + hTower * 0.55; grp.add(midBand);
+      midBand.position.y = 4.4 + hTower * 0.55; grp.add(midBand);
       // Upper stepped setback & rooftop mechanical penthouse + HVAC units
-      const stepH = 3.2 + (matIdx % 2) * 1.8;
       const topBox = new THREE.Mesh(new THREE.BoxGeometry(w * 0.70, stepH, d * 0.70), matDarkMetal);
-      topBox.position.y = 4.2 + hTower + stepH / 2; topBox.castShadow = true; grp.add(topBox);
+      topBox.position.y = 4.4 + hTower + stepH / 2; topBox.castShadow = true; grp.add(topBox);
       const hvac = new THREE.Mesh(new THREE.BoxGeometry(w * 0.24, 1.3, d * 0.24), matStone);
-      hvac.position.set(w * 0.24, 4.2 + hTower + 0.65, -d * 0.24); grp.add(hvac);
+      hvac.position.set(w * 0.24, 4.4 + hTower + 0.65, -d * 0.24); grp.add(hvac);
       if (hasHelipad) {
         const padRing = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.34, w * 0.34, 0.22, 18), matDarkMetal);
-        padRing.position.y = 4.2 + hTower + stepH + 0.12; grp.add(padRing);
+        padRing.position.y = 4.4 + hTower + stepH + 0.12; grp.add(padRing);
         const hBar1 = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.08, w * 0.36), matYellowLine);
-        hBar1.position.set(-w * 0.12, 4.2 + hTower + stepH + 0.26, 0); grp.add(hBar1);
+        hBar1.position.set(-w * 0.12, 4.4 + hTower + stepH + 0.26, 0); grp.add(hBar1);
         const hBar2 = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.08, w * 0.36), matYellowLine);
-        hBar2.position.set(w * 0.12, 4.2 + hTower + stepH + 0.26, 0); grp.add(hBar2);
+        hBar2.position.set(w * 0.12, 4.4 + hTower + stepH + 0.26, 0); grp.add(hBar2);
         const hMid = new THREE.Mesh(new THREE.BoxGeometry(w * 0.26, 0.08, 0.55), matYellowLine);
-        hMid.position.set(0, 4.2 + hTower + stepH + 0.26, 0); grp.add(hMid);
+        hMid.position.set(0, 4.4 + hTower + stepH + 0.26, 0); grp.add(hMid);
       } else if (hasSpire) {
         const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.32, 8.8, 6), matDarkMetal);
-        ant.position.y = 4.2 + hTower + stepH + 4.4; grp.add(ant);
+        ant.position.y = 4.4 + hTower + stepH + 4.4; grp.add(ant);
         const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.42, 8, 8), new THREE.MeshBasicMaterial({ color: '#ef4444' }));
-        beacon.position.y = 4.2 + hTower + stepH + 8.8; grp.add(beacon);
+        beacon.position.y = 4.4 + hTower + stepH + 8.8; grp.add(beacon);
       }
       if (roofSign) {
         const bSign = makeSignMesh(roofSign.text, roofSign.bg, roofSign.border, w * 0.88, 2.8);
-        bSign.position.set(0, 4.2 + hTower + 1.8, d * 0.36 + 0.25); grp.add(bSign);
+        bSign.position.set(0, 4.4 + hTower + 1.8, d * 0.36 + 0.25); grp.add(bSign);
       }
       scene.add(grp);
-      addBoxCollider(x, z, w * 0.5 + 0.65, d * 0.5 + 0.65, baseY + hTower + stepH + 4.5);
     }
 
-    // Realistic Multi-Story Brick & Stone Storefront Building with Showcase Window, Double Doors & Cornice!
+    // Realistic Multi-Story Brick & Stone Storefront Building with ENTERABLE Ground-Floor Shop, Stocked Shelves & Awning!
     function buildApartmentShop(x, z, w, d, hBlock, awningCol, rotY, baseY, hasPatio = false) {
       const grp = new THREE.Group(); grp.position.set(x, baseY, z); grp.rotation.y = rotY;
-      // Stone kickplate foundation
-      const kick = new THREE.Mesh(new THREE.BoxGeometry(w + 0.4, 0.75, d + 0.4), matStone);
-      kick.position.y = 0.38; kick.receiveShadow = true; grp.add(kick);
-      const body = new THREE.Mesh(new THREE.BoxGeometry(w, hBlock, d), matBrick);
-      body.position.y = hBlock / 2; body.castShadow = true; body.receiveShadow = true; grp.add(body);
+      const groundH = 4.1;
+      // Enterable ground-floor shop interior with open doorway, counter & shelves!
+      buildEnterableGroundShell(grp, x, z, baseY, w, d, groundH, matBrick, rotY, Math.min(3.4, w * 0.36), 3.35, 'shop', baseY + hBlock + 2.0);
+      // Upper apartment floors stacked cleanly above the enterable shop ceiling!
+      const upperH = Math.max(2.0, hBlock - groundH);
+      const upperBody = new THREE.Mesh(new THREE.BoxGeometry(w, upperH, d), matBrick);
+      upperBody.position.y = groundH + upperH / 2; upperBody.castShadow = true; upperBody.receiveShadow = true; grp.add(upperBody);
       // Decorative stone roof cornice & rooftop parapet + AC unit + classic wooden rooftop water tower on taller blocks!
       const ledge = new THREE.Mesh(new THREE.BoxGeometry(w + 0.75, 0.7, d + 0.75), matStone);
       ledge.position.y = hBlock + 0.3; ledge.castShadow = true; grp.add(ledge);
@@ -1192,24 +1338,20 @@ window.HH.WORLD3D_GEO = (() => {
         const wtCap = new THREE.Mesh(new THREE.ConeGeometry(1.5, 1.1, 10), matRoofSlate);
         wtCap.position.set(-w * 0.24, hBlock + 5.05, -d * 0.15); grp.add(wtCap);
       }
-      // Recessed warm lit storefront display windows + framed wooden double entrance door
-      const shopFrame = new THREE.Mesh(new THREE.BoxGeometry(w * 0.86, 2.9, 0.25), matDarkMetal);
-      shopFrame.position.set(0, 1.65, d / 2 + 0.04); grp.add(shopFrame);
-      const shopWinL = new THREE.Mesh(new THREE.BoxGeometry(w * 0.28, 2.35, 0.22), matWindow);
-      shopWinL.position.set(-w * 0.26, 1.7, d / 2 + 0.10); grp.add(shopWinL);
-      const shopWinR = new THREE.Mesh(new THREE.BoxGeometry(w * 0.28, 2.35, 0.22), matWindow);
-      shopWinR.position.set(w * 0.26, 1.7, d / 2 + 0.10); grp.add(shopWinR);
-      const shopDoor = new THREE.Mesh(new THREE.BoxGeometry(2.0, 2.5, 0.24), matDoor);
-      shopDoor.position.set(0, 1.5, d / 2 + 0.11); grp.add(shopDoor);
+      // Side storefront display windows flanking the open entrance!
+      const shopWinL = new THREE.Mesh(new THREE.BoxGeometry(w * 0.24, 2.25, 0.18), matWindow);
+      shopWinL.position.set(-w * 0.34, 2.1, d / 2 + 0.08); grp.add(shopWinL);
+      const shopWinR = new THREE.Mesh(new THREE.BoxGeometry(w * 0.24, 2.25, 0.18), matWindow);
+      shopWinR.position.set(w * 0.34, 2.1, d / 2 + 0.08); grp.add(shopWinR);
       // Striped shop awning with front valance skirt
       const awnMat = new THREE.MeshStandardMaterial({ color: awningCol, roughness: 0.65 });
       const awning = new THREE.Mesh(new THREE.BoxGeometry(w * 0.88, 0.28, 2.1), awnMat);
-      awning.position.set(0, 3.32, d / 2 + 0.95); awning.rotation.x = 0.26; awning.castShadow = true; grp.add(awning);
+      awning.position.set(0, 3.82, d / 2 + 0.95); awning.rotation.x = 0.26; awning.castShadow = true; grp.add(awning);
       const valance = new THREE.Mesh(new THREE.BoxGeometry(w * 0.88, 0.42, 0.14), matWhiteStripe);
-      valance.position.set(0, 2.96, d / 2 + 1.94); grp.add(valance);
+      valance.position.set(0, 3.46, d / 2 + 1.94); grp.add(valance);
       // Sidewalk Café Umbrella Tables out front for restaurants & cafés!
       if (hasPatio) {
-        [-w * 0.34, w * 0.34].forEach(px => {
+        [-w * 0.36, w * 0.36].forEach(px => {
           const tbl = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.12, 10), matMarble);
           tbl.position.set(px, 1.05, d / 2 + 2.8); grp.add(tbl);
           const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.12, 1.05, 6), matDarkMetal);
@@ -1221,11 +1363,11 @@ window.HH.WORLD3D_GEO = (() => {
         });
       }
       // Framed upper apartment windows with stone sills
-      const floors = Math.max(2, Math.floor((hBlock - 4.2) / 2.85));
+      const floors = Math.max(2, Math.floor((hBlock - 4.4) / 2.85));
       const winGeo = new THREE.BoxGeometry(1.45, 1.55, 0.18);
       const sillGeo = new THREE.BoxGeometry(1.75, 0.22, 0.32);
       for (let fl = 0; fl < floors; fl++) {
-        const wy = 5.4 + fl * 2.8;
+        const wy = 5.6 + fl * 2.8;
         if (wy > hBlock - 1.1) break;
         [-w * 0.30, 0, w * 0.30].forEach(wx => {
           const fw = new THREE.Mesh(winGeo, matWindow); fw.position.set(wx, wy, d / 2 + 0.06); grp.add(fw);
@@ -1234,8 +1376,6 @@ window.HH.WORLD3D_GEO = (() => {
         });
       }
       scene.add(grp);
-      const rot90 = Math.abs(Math.sin(rotY)) > 0.7;
-      addBoxCollider(x, z, (rot90 ? d : w) * 0.5 + 0.35, (rot90 ? w : d) * 0.5 + 0.35, baseY + hBlock + 2.0);
     }
 
     function buildTrafficLight(x, z, baseY, rotY = 0) {
@@ -1585,16 +1725,16 @@ window.HH.WORLD3D_GEO = (() => {
         cityAnim.fountainSpray = sprayGrp;
         scene.add(fg); addCollider(c.x, c.z + 6, 6.5);
 
-        // Iconic Pawville City Hall & Clock Tower overlooking Central Park!
+        // Iconic ENTERABLE Pawville City Hall & Clock Tower overlooking Central Park!
         {
           const ch = new THREE.Group(); ch.position.set(c.x, y + 0.24, c.z - 15.5);
-          const steps = new THREE.Mesh(new THREE.BoxGeometry(24, 1.2, 13), matMarble);
-          steps.position.y = 0.6; ch.add(steps);
-          const hallBody = new THREE.Mesh(new THREE.BoxGeometry(21, 9.5, 10.5), matMarble);
-          hallBody.position.y = 5.8; hallBody.castShadow = true; hallBody.receiveShadow = true; ch.add(hallBody);
+          buildEnterableGroundShell(ch, c.x, c.z - 15.5, y + 0.24, 21, 10.5, 4.8, matMarble, 0, 4.6, 3.8, 'lobby', y + 30);
+          const hallUpper = new THREE.Mesh(new THREE.BoxGeometry(21, 5.8, 10.5), matMarble);
+          hallUpper.position.y = 4.8 + 2.9; hallUpper.castShadow = true; hallUpper.receiveShadow = true; ch.add(hallUpper);
           for (let col = -3; col <= 3; col++) {
-            const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.62, 8.8, 10), matMarble);
-            pil.position.set(col * 2.8, 5.4, 5.4); pil.castShadow = true; ch.add(pil);
+            if (col === 0) continue; // Keep center doorway wide open!
+            const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.62, 9.6, 10), matMarble);
+            pil.position.set(col * 2.8, 5.0, 5.4); pil.castShadow = true; ch.add(pil);
           }
           const pediment = new THREE.Mesh(new THREE.ConeGeometry(14.5, 4.2, 4), matStone);
           pediment.rotation.y = Math.PI / 4; pediment.scale.set(1.1, 1, 0.55); pediment.position.y = 12.6; ch.add(pediment);
@@ -1606,10 +1746,10 @@ window.HH.WORLD3D_GEO = (() => {
           clockRoof.rotation.y = Math.PI / 4; clockRoof.position.y = 27.0; ch.add(clockRoof);
           const chSign = makeSignMesh('🏛️ PAWVILLE CITY HALL', '#1e293b', '#facc15', 14.5, 2.2);
           chSign.position.set(0, 11.1, 5.7); ch.add(chSign);
-          scene.add(ch); addBoxCollider(c.x, c.z - 15.5, 12.2, 6.8, y + 30);
+          scene.add(ch);
         }
 
-        // 1b) NEXT-LEVEL METROPOLIS CIVIC LANDMARKS: HOSPITAL, FIRE DEPT, POLICE HQ, GRAND CINEMA, MEGA MALL, SKYBRIDGE & ELEVATED SKYTRAIN!
+        // 1b) NEXT-LEVEL ENTERABLE METROPOLIS CIVIC LANDMARKS: HOSPITAL, FIRE DEPT, POLICE HQ, GRAND CINEMA, MEGA MALL, SKYBRIDGE & ELEVATED SKYTRAIN!
         {
           // Twin-Skyscraper High Glass Pedestrian Skybridge spanning above Main Downtown Plaza!
           const skyBridge = new THREE.Mesh(
@@ -1620,65 +1760,69 @@ window.HH.WORLD3D_GEO = (() => {
           const sbRoof = new THREE.Mesh(new THREE.BoxGeometry(28.4, 0.5, 4.6), matDarkMetal);
           sbRoof.position.set(c.x, y + 28.4, c.z - 72); scene.add(sbRoof);
 
-          // 🏥 PAWVILLE GENERAL HOSPITAL (West Midtown Plaza: ox = -90, oz = -14) + Parked White/Red Ambulance!
+          // 🏥 ENTERABLE PAWVILLE GENERAL HOSPITAL (West Midtown Plaza: ox = -90, oz = -14) + Parked Ambulance!
           const hosp = new THREE.Group(); hosp.position.set(c.x - 90, y + 0.22, c.z - 14);
-          const hWall = new THREE.Mesh(new THREE.BoxGeometry(22, 18.5, 15), matMarble);
-          hWall.position.y = 9.25; hWall.castShadow = true; hWall.receiveShadow = true; hosp.add(hWall);
-          const hWin = new THREE.Mesh(new THREE.BoxGeometry(19, 12.5, 15.2), matWindow);
-          hWin.position.y = 10.5; hosp.add(hWin);
+          buildEnterableGroundShell(hosp, c.x - 90, c.z - 14, y + 0.22, 22, 15, 4.8, matMarble, 0, 4.6, 3.8, 'hospital', y + 20);
+          const hWall = new THREE.Mesh(new THREE.BoxGeometry(22, 13.7, 15), matMarble);
+          hWall.position.y = 4.8 + 6.85; hWall.castShadow = true; hWall.receiveShadow = true; hosp.add(hWall);
+          const hWin = new THREE.Mesh(new THREE.BoxGeometry(19, 10.5, 15.2), matWindow);
+          hWin.position.y = 11.4; hosp.add(hWin);
           const crossMat = new THREE.MeshBasicMaterial({ color: '#ef4444' });
           const cV = new THREE.Mesh(new THREE.BoxGeometry(1.4, 4.6, 0.4), crossMat); cV.position.set(0, 14.5, 7.8); hosp.add(cV);
           const cH = new THREE.Mesh(new THREE.BoxGeometry(4.6, 1.4, 0.4), crossMat); cH.position.set(0, 14.5, 7.8); hosp.add(cH);
           const hSign = makeSignMesh('🏥 PAWVILLE HOSPITAL', '#ffffff', '#ef4444', 18, 2.4);
           hSign.position.set(0, 6.2, 7.8); hosp.add(hSign);
-          scene.add(hosp); addBoxCollider(c.x - 90, c.z - 14, 11.4, 7.9, y + 20);
-          placeParkedCar(c.x - 90, c.z - 0.5, Math.PI / 2, '#f8fafc', y, 'suv');
+          scene.add(hosp);
+          placeParkedCar(c.x - 96, c.z - 0.5, Math.PI / 2, '#f8fafc', y, 'suv');
 
-          // 🚒 PAWVILLE FIRE STATION (South-West Civic Block: ox = -152, oz = 14) + Parked Red Fire Truck!
+          // 🚒 ENTERABLE PAWVILLE FIRE STATION (South-West Civic Block: ox = -152, oz = 14) + Parked Red Fire Truck!
+          const matFireRed = new THREE.MeshStandardMaterial({ color: '#b91c1c', roughness: 0.72 });
           const fire = new THREE.Group(); fire.position.set(c.x - 152, y + 0.22, c.z + 14);
-          const fBody = new THREE.Mesh(new THREE.BoxGeometry(18, 11.5, 13), new THREE.MeshStandardMaterial({ color: '#b91c1c', roughness: 0.72 }));
-          fBody.position.y = 5.75; fBody.castShadow = true; fire.add(fBody);
-          [-4.2, 4.2].forEach(gx => {
-            const gd = new THREE.Mesh(new THREE.BoxGeometry(5.2, 4.8, 0.4), matDarkMetal);
-            gd.position.set(gx, 2.4, 6.6); fire.add(gd);
-          });
+          buildEnterableGroundShell(fire, c.x - 152, c.z + 14, y + 0.22, 18, 13, 5.0, matFireRed, 0, 5.2, 4.2, 'fire', y + 13);
+          const fBody = new THREE.Mesh(new THREE.BoxGeometry(18, 6.5, 13), matFireRed);
+          fBody.position.y = 5.0 + 3.25; fBody.castShadow = true; fire.add(fBody);
           const fSign = makeSignMesh('🚒 PAWVILLE FIRE DEPT', '#7f1d1d', '#facc15', 16, 2.3);
           fSign.position.set(0, 8.8, 6.7); fire.add(fSign);
-          scene.add(fire); addBoxCollider(c.x - 152, c.z + 14, 9.4, 6.9, y + 13);
-          placeParkedCar(c.x - 147, c.z + 27.5, Math.PI / 2, '#dc2626', y, 'bus');
+          scene.add(fire);
+          placeParkedCar(c.x - 144, c.z + 27.5, Math.PI / 2, '#dc2626', y, 'bus');
 
-          // 🚔 PAWVILLE POLICE HQ (North-West Civic Block: ox = -152, oz = -14) + Parked Police Cruiser!
+          // 🚔 ENTERABLE PAWVILLE POLICE HQ (North-West Civic Block: ox = -152, oz = -14) + Parked Police Cruiser!
+          const matPolBlue = new THREE.MeshStandardMaterial({ color: '#1e3a8a', roughness: 0.65 });
           const pol = new THREE.Group(); pol.position.set(c.x - 152, y + 0.22, c.z - 14);
-          const pBody = new THREE.Mesh(new THREE.BoxGeometry(18, 14.5, 13), new THREE.MeshStandardMaterial({ color: '#1e3a8a', roughness: 0.65 }));
-          pBody.position.y = 7.25; pBody.castShadow = true; pol.add(pBody);
+          buildEnterableGroundShell(pol, c.x - 152, c.z - 14, y + 0.22, 18, 13, 4.8, matPolBlue, 0, 4.4, 3.8, 'lobby', y + 16);
+          const pBody = new THREE.Mesh(new THREE.BoxGeometry(18, 9.7, 13), matPolBlue);
+          pBody.position.y = 4.8 + 4.85; pBody.castShadow = true; pol.add(pBody);
           const pTrim = new THREE.Mesh(new THREE.BoxGeometry(18.6, 1.2, 13.6), matMarble);
           pTrim.position.y = 14.8; pol.add(pTrim);
           const pSign = makeSignMesh('🚔 POLICE HQ', '#0f172a', '#38bdf8', 14.5, 2.4);
           pSign.position.set(0, 10.2, 6.7); pol.add(pSign);
-          scene.add(pol); addBoxCollider(c.x - 152, c.z - 14, 9.4, 6.9, y + 16);
-          placeParkedCar(c.x - 152, c.z - 1.5, Math.PI / 2, '#1e293b', y, 'police');
+          scene.add(pol);
+          placeParkedCar(c.x - 158, c.z - 1.5, Math.PI / 2, '#1e293b', y, 'police');
 
-          // 🎬 PAW CINEMA & 🛍️ PAWVILLE MEGA MALL (Dedicated South Boulevard Landmarks: ox = -88 & 0, oz = 146!)
-          const cine = new THREE.Group(); cine.position.set(c.x - 88, y + 0.22, c.z + 146);
-          const cBody = new THREE.Mesh(new THREE.BoxGeometry(21, 14.0, 15), new THREE.MeshStandardMaterial({ color: '#4c1d95', roughness: 0.62 }));
-          cBody.position.y = 7.0; cBody.castShadow = true; cine.add(cBody);
+          // 🎬 ENTERABLE PAW CINEMA & 🛍️ ENTERABLE PAWVILLE MEGA MALL (South Boulevard: facing North via rotY = Math.PI!)
+          const matCinePurp = new THREE.MeshStandardMaterial({ color: '#4c1d95', roughness: 0.62 });
+          const cine = new THREE.Group(); cine.position.set(c.x - 88, y + 0.22, c.z + 146); cine.rotation.y = Math.PI;
+          buildEnterableGroundShell(cine, c.x - 88, c.z + 146, y + 0.22, 21, 15, 5.2, matCinePurp, Math.PI, 5.2, 4.0, 'cinema', y + 15);
+          const cBody = new THREE.Mesh(new THREE.BoxGeometry(21, 8.8, 15), matCinePurp);
+          cBody.position.y = 5.2 + 4.4; cBody.castShadow = true; cine.add(cBody);
           const marq = makeSignMesh('🎬 PAW CINEMA · NOW PLAYING', '#1e1b4b', '#facc15', 20, 3.0);
-          marq.position.set(0, 8.8, -7.8); marq.rotation.y = Math.PI; cine.add(marq);
+          marq.position.set(0, 8.8, 7.8); cine.add(marq);
           const redCarp = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.14, 6.5), new THREE.MeshStandardMaterial({ color: '#dc2626', roughness: 0.85 }));
-          redCarp.position.set(0, 0.12, -10.0); cine.add(redCarp);
-          scene.add(cine); addBoxCollider(c.x - 88, c.z + 146, 10.9, 7.9, y + 15);
+          redCarp.position.set(0, 0.12, 10.0); cine.add(redCarp);
+          scene.add(cine);
 
-          const mall = new THREE.Group(); mall.position.set(c.x, y + 0.22, c.z + 146);
-          const mBody = new THREE.Mesh(new THREE.BoxGeometry(40, 13.5, 17), matMarble);
-          mBody.position.y = 6.75; mBody.castShadow = true; mall.add(mBody);
+          const mall = new THREE.Group(); mall.position.set(c.x, y + 0.22, c.z + 146); mall.rotation.y = Math.PI;
+          buildEnterableGroundShell(mall, c.x, c.z + 146, y + 0.22, 40, 17, 5.4, matMarble, Math.PI, 7.2, 4.4, 'mall', y + 24);
+          const mBody = new THREE.Mesh(new THREE.BoxGeometry(40, 8.1, 17), matMarble);
+          mBody.position.y = 5.4 + 4.05; mBody.castShadow = true; mall.add(mBody);
           const mDome = new THREE.Mesh(
             new THREE.SphereGeometry(11.5, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.5),
             new THREE.MeshStandardMaterial({ color: '#7dd3fc', roughness: 0.15, metalness: 0.45, transparent: true, opacity: 0.82 })
           );
           mDome.position.y = 13.5; mall.add(mDome);
           const mSign = makeSignMesh('🛍️ PAWVILLE MEGA MALL', '#0284c7', '#facc15', 28, 3.2);
-          mSign.position.set(0, 9.6, -8.8); mSign.rotation.y = Math.PI; mall.add(mSign);
-          scene.add(mall); addBoxCollider(c.x, c.z + 146, 20.4, 8.9, y + 24);
+          mSign.position.set(0, 9.6, 8.8); mall.add(mSign);
+          scene.add(mall);
 
           // 🚝 ELEVATED METRO SKYTRAIN LINE + LIVE MOVING 4-CAR 3D EXPRESS TRAIN (Overhead at dz = -110, Y = 11.2m!)
           const railY = y + 10.8;
@@ -2032,23 +2176,19 @@ window.HH.WORLD3D_GEO = (() => {
           const petPlaza = new THREE.Mesh(new THREE.BoxGeometry(106, 0.16, 102), matBrick);
           petPlaza.position.set(px, y + 0.22, pz + 4); petPlaza.receiveShadow = true; scene.add(petPlaza);
 
-          // Boutique Flagship Pet Store Supercenter with Glowing Aquarium & Pet Supply Display Windows!
+          // ENTERABLE Boutique Flagship Pet Store Supercenter with Walk-In Indoor Glowing Aquarium & Pet Supply Shelves!
+          const matPetOrange = new THREE.MeshStandardMaterial({ color: '#f97316', roughness: 0.68 });
           const petBldg = new THREE.Group(); petBldg.position.set(px, y + 0.24, pz - 28);
-          const wall = new THREE.Mesh(new THREE.BoxGeometry(40, 12.2, 19), new THREE.MeshStandardMaterial({ color: '#f97316', roughness: 0.68 }));
-          wall.position.y = 6.1; wall.castShadow = true; wall.receiveShadow = true; petBldg.add(wall);
+          buildEnterableGroundShell(petBldg, px, pz - 28, y + 0.24, 40, 19, 5.2, matPetOrange, 0, 6.2, 4.4, 'petstore', y + 20);
+          const wall = new THREE.Mesh(new THREE.BoxGeometry(40, 7.0, 19), matPetOrange);
+          wall.position.y = 5.2 + 3.5; wall.castShadow = true; wall.receiveShadow = true; petBldg.add(wall);
           const trim = new THREE.Mesh(new THREE.BoxGeometry(41.2, 1.1, 20.2), matMarble);
           trim.position.y = 12.4; petBldg.add(trim);
-          // Huge Storefront Display Windows + Visible Interior Aquarium Tank & Colorful Pet Shelves!
-          const glassL = new THREE.Mesh(new THREE.BoxGeometry(12.5, 5.2, 0.45), matWindow);
-          glassL.position.set(-11.2, 3.2, 9.55); petBldg.add(glassL);
-          const aquaGlow = new THREE.Mesh(new THREE.BoxGeometry(11.6, 4.4, 0.2), new THREE.MeshBasicMaterial({ color: '#38bdf8' }));
-          aquaGlow.position.set(-11.2, 3.2, 9.35); petBldg.add(aquaGlow);
-          const glassR = new THREE.Mesh(new THREE.BoxGeometry(12.5, 5.2, 0.45), matWindow);
-          glassR.position.set(11.2, 3.2, 9.55); petBldg.add(glassR);
-          const shelfGlow = new THREE.Mesh(new THREE.BoxGeometry(11.6, 4.4, 0.2), new THREE.MeshBasicMaterial({ color: '#fde68a' }));
-          shelfGlow.position.set(11.2, 3.2, 9.35); petBldg.add(shelfGlow);
-          const petDoors = new THREE.Mesh(new THREE.BoxGeometry(5.6, 4.4, 0.5), matDoor);
-          petDoors.position.set(0, 2.4, 9.55); petBldg.add(petDoors);
+          // Huge Storefront Display Windows flanking the wide-open entrance!
+          const glassL = new THREE.Mesh(new THREE.BoxGeometry(12.5, 4.2, 0.28), matWindow);
+          glassL.position.set(-12.2, 2.7, 9.55); petBldg.add(glassL);
+          const glassR = new THREE.Mesh(new THREE.BoxGeometry(12.5, 4.2, 0.28), matWindow);
+          glassR.position.set(12.2, 2.7, 9.55); petBldg.add(glassR);
           const awn = new THREE.Mesh(new THREE.BoxGeometry(38, 0.55, 4.6), new THREE.MeshStandardMaterial({ color: '#0ea5e9', roughness: 0.55 }));
           awn.position.set(0, 6.6, 11.4); awn.rotation.x = 0.22; awn.castShadow = true; petBldg.add(awn);
           const petSign = makeSignMesh('🐾 PAW PALACE PET STORE 🦴', '#0284c7', '#facc15', 25, 4.0);
@@ -2060,7 +2200,7 @@ window.HH.WORLD3D_GEO = (() => {
             const kn = new THREE.Mesh(new THREE.SphereGeometry(1.65, 8, 8), matGold);
             kn.position.set(bx, by, 0); petBldg.add(kn);
           });
-          scene.add(petBldg); addBoxCollider(px, pz - 28, 20.6, 10.2, y + 20);
+          scene.add(petBldg);
 
           // Outdoor Fenced Pet Adoption & Agility Play Park!
           const yardLawn = new THREE.Mesh(new THREE.BoxGeometry(92, 0.16, 56), matParkGrass);
@@ -2406,31 +2546,32 @@ window.HH.WORLD3D_GEO = (() => {
           const pDrive = new THREE.Mesh(new THREE.BoxGeometry(16, 0.18, 28), matAsphalt);
           pDrive.position.set(px, py + 0.14, pz - 44); pDrive.receiveShadow = true; scene.add(pDrive);
 
-          // Main Concrete Pound HQ Building (North side of compound)
+          // Main ENTERABLE Concrete Pound HQ Building (North side of compound)
           const hq = new THREE.Group(); hq.position.set(px, py + 0.22, pz - 20);
-          const hqBody = new THREE.Mesh(new THREE.BoxGeometry(38, 12.5, 13), matPoundWall);
-          hqBody.position.y = 6.25; hqBody.castShadow = true; hqBody.receiveShadow = true; hq.add(hqBody);
+          buildEnterableGroundShell(hq, px, pz - 20, py + 0.22, 38, 13, 4.6, matPoundWall, 0, 4.8, 3.8, 'lobby', py + 15);
+          const hqBody = new THREE.Mesh(new THREE.BoxGeometry(38, 7.9, 13), matPoundWall);
+          hqBody.position.y = 4.6 + 3.95; hqBody.castShadow = true; hqBody.receiveShadow = true; hq.add(hqBody);
           const hqTrim = new THREE.Mesh(new THREE.BoxGeometry(39, 1.2, 14), matSteelBar);
           hqTrim.position.y = 12.9; hq.add(hqTrim);
-          // Barred Detention Windows across HQ facade
+          // Barred Detention Windows across upper HQ facade
           [-12, -4, 4, 12].forEach(wx => {
-            const win = new THREE.Mesh(new THREE.BoxGeometry(4.2, 3.2, 0.35), matWindow);
-            win.position.set(wx, 5.2, 6.55); hq.add(win);
+            const win = new THREE.Mesh(new THREE.BoxGeometry(4.2, 3.0, 0.35), matWindow);
+            win.position.set(wx, 6.6, 6.55); hq.add(win);
             for (let b = -1.4; b <= 1.45; b += 0.7) {
-              const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 3.4, 6), matSteelBar);
-              bar.position.set(wx + b, 5.2, 6.78); hq.add(bar);
+              const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 3.2, 6), matSteelBar);
+              bar.position.set(wx + b, 6.6, 6.78); hq.add(bar);
             }
           });
           // Bold Pound HQ Sign + Twin Glowing Roof Sirens
           const hqSign = makeSignMesh('⛓️ PAWVILLE ANIMAL POUND 🚨', '#7f1d1d', '#facc15', 26, 3.0);
-          hqSign.position.set(0, 10.2, 6.8); hq.add(hqSign);
+          hqSign.position.set(0, 10.6, 6.8); hq.add(hqSign);
           [-14, 14].forEach((sx, si) => {
             const sBase = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.9, 0.7, 8), matSteelBar);
             sBase.position.set(sx, 13.7, 4.5); hq.add(sBase);
             const sBulb = new THREE.Mesh(new THREE.SphereGeometry(0.75, 10, 10), si === 0 ? matSirenRed : matSirenAmber);
             sBulb.position.set(sx, 14.5, 4.5); hq.add(sBulb);
           });
-          scene.add(hq); addBoxCollider(px, pz - 20, 19.4, 6.9, py + 15);
+          scene.add(hq);
 
           // Row of 4 Iron-Barred Holding Kennels / Animal Cells along the West Courtyard Wall!
           for (let k = 0; k < 4; k++) {
@@ -2541,17 +2682,76 @@ window.HH.WORLD3D_GEO = (() => {
           { x: c.x + 42, z: c.z + 113 }, { x: c.x - 127, z: c.z + 113 }
         ];
         [
-          ['#facc15', 'taxi'], ['#0284c7', 'bus'], ['#1e293b', 'police'], ['#ef4444', 'sedan']
-        ].forEach(([col, kind], i) => buildCityCar(col, y, parkLoop, i * 0.98, 12.2 + i * 0.5, kind));
+          ['#facc15', 'taxi'], ['#0284c7', 'bus'], ['#1e293b', 'police'], ['#ef4444', 'sedan'], ['#f472b6', 'bus']
+        ].forEach(([col, kind], i) => buildCityCar(col, y, parkLoop, i * 0.78, 12.2 + i * 0.45, kind));
         [
-          ['#0ea5e9', 'bus'], ['#facc15', 'taxi'], ['#4d5d32', 'suv'], ['#f97316', 'sedan'], ['#1e293b', 'police']
-        ].forEach(([col, kind], i) => buildCityCar(col, y, downtownMainLoop, i * 0.78, 13.5 + i * 0.4, kind));
+          ['#0ea5e9', 'bus'], ['#facc15', 'taxi'], ['#4d5d32', 'suv'], ['#f97316', 'sedan'], ['#1e293b', 'police'], ['#10b981', 'bus'], ['#eab308', 'taxi']
+        ].forEach(([col, kind], i) => buildCityCar(col, y, downtownMainLoop, i * 0.56, 13.5 + i * 0.35, kind));
         [
-          ['#a855f7', 'sedan'], ['#facc15', 'taxi'], ['#22c55e', 'suv']
-        ].forEach(([col, kind], i) => buildCityCar(col, y, westDistrictLoop, i * 1.25, 11.8 + i * 0.6, kind));
+          ['#a855f7', 'sedan'], ['#facc15', 'taxi'], ['#22c55e', 'suv'], ['#06b6d4', 'bus']
+        ].forEach(([col, kind], i) => buildCityCar(col, y, westDistrictLoop, i * 0.95, 11.8 + i * 0.5, kind));
         [
-          ['#ef4444', 'sedan'], ['#4d5d32', 'suv']
-        ].forEach(([col, kind], i) => buildCityCar(col, y, southShopLoop, i * 1.9, 12.8 + i * 0.5, kind));
+          ['#ef4444', 'sedan'], ['#4d5d32', 'suv'], ['#f472b6', 'taxi'], ['#38bdf8', 'sedan']
+        ].forEach(([col, kind], i) => buildCityCar(col, y, southShopLoop, i * 0.98, 12.8 + i * 0.45, kind));
+
+        // 9) 🎉 LIVELY CITY UPGRADES: Festival Pennant Banners, Central Park Live Music Stage & 24 Circling City Birds!
+        {
+          const flagCols = ['#ef4444', '#facc15', '#22c55e', '#38bdf8', '#ec4899', '#a855f7'];
+          const flagMats = flagCols.map(fc => new THREE.MeshBasicMaterial({ color: fc, side: THREE.DoubleSide }));
+          // Colorful festival garlands strung high across Downtown & Shopping Avenues
+          [[-86, 36, 44, 36], [-86, -36, 44, -36], [-125, 74, 42, 74]].forEach(([x1, z1, x2, z2]) => {
+            const steps = 16;
+            for (let fi = 0; fi <= steps; fi++) {
+              const frac = fi / steps;
+              const fx = c.x + x1 + (x2 - x1) * frac;
+              const fz = c.z + z1 + (z2 - z1) * frac;
+              const sag = Math.sin(frac * Math.PI) * 1.6;
+              const flag = new THREE.Mesh(new THREE.ConeGeometry(0.55, 1.1, 3), flagMats[fi % flagMats.length]);
+              flag.rotation.x = Math.PI;
+              flag.position.set(fx, y + 11.2 - sag, fz);
+              scene.add(flag);
+            }
+          });
+          // Central Park Live Street-Music Stage!
+          const stX = c.x - 24, stZ = c.z + 18;
+          const stage = new THREE.Group(); stage.position.set(stX, y + 0.24, stZ);
+          const deck = new THREE.Mesh(new THREE.BoxGeometry(9.2, 0.9, 5.8), matPlanks);
+          deck.position.y = 0.45; stage.add(deck);
+          const backWall = new THREE.Mesh(new THREE.BoxGeometry(8.8, 3.8, 0.35), new THREE.MeshStandardMaterial({ color: '#1e1b4b', roughness: 0.5 }));
+          backWall.position.set(0, 2.8, -2.6); stage.add(backWall);
+          [-3.8, 3.8].forEach(sx => {
+            const spk = new THREE.Mesh(new THREE.BoxGeometry(1.1, 2.2, 1.0), matDarkMetal);
+            spk.position.set(sx, 2.0, -1.8); stage.add(spk);
+          });
+          const stSign = makeSignMesh('🎸 LIVE PARK MUSIC 🎵', '#312e81', '#f472b6', 8.4, 1.6);
+          stSign.position.set(0, 5.0, -2.4); stage.add(stSign);
+          scene.add(stage);
+
+          // 24 Animated Circling City Pigeons & Seagulls soaring over Pawville, Frostport & Oasis!
+          cityAnim.cityBirds = [];
+          const matBirdBody = new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.65 });
+          const matBirdWing = new THREE.MeshStandardMaterial({ color: '#94a3b8', roughness: 0.6 });
+          for (let bi = 0; bi < 24; bi++) {
+            const hostCity = bi < 16 ? CITIES[0] : bi < 20 ? CITIES[1] : CITIES[2];
+            const bg = new THREE.Group();
+            const body = new THREE.Mesh(new THREE.SphereGeometry(0.32, 6, 6), matBirdBody);
+            body.scale.set(0.85, 0.75, 1.45); bg.add(body);
+            const wL = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.06, 0.36), matBirdWing);
+            wL.position.set(-0.48, 0.05, 0); bg.add(wL);
+            const wR = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.06, 0.36), matBirdWing);
+            wR.position.set(0.48, 0.05, 0); bg.add(wR);
+            scene.add(bg);
+            cityAnim.cityBirds.push({
+              grp: bg, wL, wR,
+              cx: hostCity.x + ((bi % 5) - 2) * 26,
+              cz: hostCity.z + ((bi % 4) - 1.5) * 22,
+              rad: 18 + (bi % 6) * 14,
+              alt: (hostCity.baseH || 2.2) + 14 + (bi % 5) * 5.5,
+              spd: (0.28 + (bi % 4) * 0.09) * (bi % 2 === 0 ? 1 : -1),
+              phase: bi * 0.95
+            });
+          }
+        }
       } else {
         // --- UPGRADED FROSTPORT CITY & OASIS CITY WITH REAL SHOPS, BENCHES & LOCAL TRAFFIC! ---
         const padMat = c.biome === 'desert' ? matSandstone : matSidewalk;
@@ -4363,6 +4563,17 @@ window.HH.WORLD3D_GEO = (() => {
         const bz = CITIES[0].z + Math.sin(ba) * 155;
         cityAnim.blimp.position.set(bx, 90 + Math.sin(t * 0.9) * 2.8, bz);
         cityAnim.blimp.rotation.y = -ba + Math.PI;
+      }
+      if (cityAnim.cityBirds) {
+        for (let bi = 0; bi < cityAnim.cityBirds.length; bi++) {
+          const cb = cityAnim.cityBirds[bi];
+          const a = t * cb.spd + cb.phase;
+          cb.grp.position.set(cb.cx + Math.cos(a) * cb.rad, cb.alt + Math.sin(t * 2.2 + cb.phase) * 1.4, cb.cz + Math.sin(a) * cb.rad);
+          cb.grp.rotation.y = -a + (cb.spd > 0 ? 0 : Math.PI);
+          const flap = Math.sin(t * 11 + cb.phase) * 0.55;
+          cb.wL.rotation.z = flap;
+          cb.wR.rotation.z = -flap;
+        }
       }
       if (atlantisCore) {
         atlantisCore.rotation.y = t * 1.1;
