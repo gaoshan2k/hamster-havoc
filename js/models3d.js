@@ -128,17 +128,158 @@ window.HH.MODELS3D = (() => {
     let tailPivot = null;
     let headPivot = new THREE.Group();
 
+    const isFlyingSquirrel = speciesId === 'flyingsquirrel' || speciesId === 'sugarglider';
     const isBird = ['eagle', 'owl', 'toucan', 'falcon', 'phoenix', 'hawk', 'parrot', 'dragon',
       'raven', 'flamingo', 'peacock', 'pelican', 'albatross', 'condor', 'bat', 'griffin', 'hummingbird', 'swan',
-      'puffin', 'flyingsquirrel', 'sugarglider', 'baldeagle', 'harpyeagle', 'osprey', 'bluejay', 'cardinal', 'cockatoo',
+      'puffin', 'baldeagle', 'harpyeagle', 'osprey', 'bluejay', 'cardinal', 'cockatoo',
       'kingfisher', 'stork', 'heron', 'crane', 'hornbill', 'pterodactyl', 'quetzalcoatlus', 'frostdragon', 'thunderroc', 'robin'].includes(speciesId);
-    if (isBird) {
+    if (isFlyingSquirrel) {
+      // --- LIFELIKE 3D FLYING SQUIRREL & SUGAR GLIDER (Furry Rodent Body, 4 Paws, Stretched Gliding Patagia & Big Flat Fluffy Squirrel Tail — NOT a Bird!) ---
+      const isSugar = speciesId === 'sugarglider';
+      const matPatagium = makeMat(bodyCol, { map: tc.fur, roughness: 0.78 });
+      const matTrim = makeMat(bellyCol, { roughness: 0.85 });
+      const matPinkNose = makeMat('#f472b6', { roughness: 0.45 });
+      const matWhisker = makeMat('#18181b', { roughness: 0.5 });
+
+      // Plump horizontal squirrel torso & soft pale underside
+      const torso = new THREE.Mesh(g.sphere, matBody);
+      torso.scale.set(0.46, 0.34, 0.82);
+      torso.position.set(0, 0.56, 0);
+      torso.castShadow = true;
+      bodyPivot.add(torso);
+
+      const belly = new THREE.Mesh(g.sphere, matBelly);
+      belly.scale.set(0.38, 0.24, 0.68);
+      belly.position.set(0, 0.44, 0.04);
+      bodyPivot.add(belly);
+
+      // Characteristic dark dorsal stripe on Sugar Glider / subtle ridge on Flying Squirrel
+      const stripe = new THREE.Mesh(g.box, matEar);
+      stripe.scale.set(isSugar ? 0.14 : 0.10, 0.05, 1.12);
+      stripe.position.set(0, 0.88, -0.02);
+      bodyPivot.add(stripe);
+
+      // Cute rounded furry squirrel head (chubby cheeks, rounded ears, pink button nose, whiskers, huge dark nocturnal eyes!)
+      headPivot.position.set(0, 0.72, 0.74);
+      const head = new THREE.Mesh(g.sphere, matBody);
+      head.scale.set(0.36, 0.32, 0.38);
+      head.castShadow = true;
+      headPivot.add(head);
+
+      // Cute soft cheeks & short furry rodent muzzle (ZERO bird beak!)
+      [-0.20, 0.20].forEach(cx => {
+        const cheek = new THREE.Mesh(g.sphere, matBelly);
+        cheek.scale.set(0.18, 0.15, 0.16);
+        cheek.position.set(cx, -0.06, 0.18);
+        headPivot.add(cheek);
+      });
+      const muzzle = new THREE.Mesh(g.sphere, matBelly);
+      muzzle.scale.set(0.15, 0.12, 0.16);
+      muzzle.position.set(0, -0.05, 0.32);
+      headPivot.add(muzzle);
+      const nose = new THREE.Mesh(g.sphere, matPinkNose);
+      nose.scale.set(0.065, 0.05, 0.055);
+      nose.position.set(0, -0.02, 0.44);
+      headPivot.add(nose);
+
+      // Whiskers on left & right cheeks
+      [-1, 1].forEach(side => {
+        [-0.03, 0.02].forEach(wy => {
+          const wh = new THREE.Mesh(g.cyl, matWhisker);
+          wh.scale.set(0.012, 0.30, 0.012);
+          wh.rotation.z = side * (Math.PI / 2 - wy * 3);
+          wh.position.set(side * 0.26, -0.04 + wy, 0.32);
+          headPivot.add(wh);
+        });
+      });
+
+      // Rounded furry squirrel ears (outer fur + pale inner ear)
+      [-0.22, 0.22].forEach(ex => {
+        const ear = new THREE.Mesh(g.sphere, matBody);
+        ear.scale.set(0.13, 0.18, 0.07);
+        ear.position.set(ex, 0.29, -0.04);
+        ear.rotation.z = ex > 0 ? -0.24 : 0.24;
+        headPivot.add(ear);
+        const innerEar = new THREE.Mesh(g.sphere, matPinkNose);
+        innerEar.scale.set(0.075, 0.11, 0.04);
+        innerEar.position.set(ex, 0.28, 0.01);
+        innerEar.rotation.z = ex > 0 ? -0.24 : 0.24;
+        headPivot.add(innerEar);
+      });
+
+      addEyes(headPivot, 0.18, 0.06, 0.26, 0.088, angry);
+      bodyPivot.add(headPivot);
+
+      // 4 Articulated Furry Squirrel Legs & Paws (scamper on ground, spread out to hold the gliding membrane in the air!)
+      const legCoords = [
+        [-0.32, 0.42,  0.46, 0],
+        [ 0.32, 0.42,  0.46, Math.PI],
+        [-0.34, 0.44, -0.46, Math.PI],
+        [ 0.34, 0.44, -0.46, 0]
+      ];
+      legCoords.forEach(([lx, ly, lz, ph]) => {
+        const lPiv = new THREE.Group();
+        lPiv.position.set(lx, ly, lz);
+        const limb = new THREE.Mesh(g.cyl, matBody);
+        limb.scale.set(0.11, 0.34, 0.11);
+        limb.position.y = -0.17;
+        limb.castShadow = true;
+        lPiv.add(limb);
+        const paw = new THREE.Mesh(g.sphere, matBelly);
+        paw.scale.set(0.12, 0.07, 0.15);
+        paw.position.set(0, -0.35, 0.05);
+        lPiv.add(paw);
+        bodyPivot.add(lPiv);
+        legs.push({ pivot: lPiv, phase: ph });
+      });
+
+      // Stretched Furry Gliding Patagia (Wing-Flaps spanning between front & hind legs — NOT feathered bird wings!)
+      [-1, 1].forEach(side => {
+        const pPiv = new THREE.Group();
+        pPiv.position.set(side * 0.36, 0.56, 0.0);
+        // Main furry membrane stretching from wrist to ankle along the flank
+        const flap = new THREE.Mesh(g.box, matPatagium);
+        flap.scale.set(0.86, 0.045, 1.08);
+        flap.position.set(side * 0.42, 0, -0.02);
+        flap.castShadow = true;
+        pPiv.add(flap);
+        // Soft pale outer fur border along the gliding membrane edge
+        const edge = new THREE.Mesh(g.box, matTrim);
+        edge.scale.set(0.10, 0.05, 1.02);
+        edge.position.set(side * 0.85, -0.005, -0.02);
+        pPiv.add(edge);
+        bodyPivot.add(pPiv);
+        wings.push({ pivot: pPiv, side, isGliderMembrane: true });
+      });
+
+      // Iconic Big Flat Fluffy Feathered-Fur Flying Squirrel Tail (curving gracefully behind as an aerodynamic rudder!)
+      tailPivot = new THREE.Group();
+      tailPivot.position.set(0, 0.60, -0.74);
+      const tBase = new THREE.Mesh(g.sphere, matBody);
+      tBase.scale.set(0.32, 0.13, 0.55);
+      tBase.position.set(0, 0.08, -0.38);
+      tBase.rotation.x = 0.22;
+      tBase.castShadow = true;
+      tailPivot.add(tBase);
+      const tMid = new THREE.Mesh(g.sphere, matBody);
+      tMid.scale.set(0.38, 0.12, 0.62);
+      tMid.position.set(0, 0.24, -0.86);
+      tMid.rotation.x = 0.34;
+      tMid.castShadow = true;
+      tailPivot.add(tMid);
+      const tTip = new THREE.Mesh(g.sphere, matBelly);
+      tTip.scale.set(0.28, 0.10, 0.36);
+      tTip.position.set(0, 0.38, -1.24);
+      tTip.rotation.x = 0.26;
+      tailPivot.add(tTip);
+      bodyPivot.add(tailPivot);
+    } else if (isBird) {
       // --- ARTICULATED 3D FLYING BIRDS, GRIFFIN, BAT, PTERODACTYL, QUETZALCOATLUS & DRAGONS ---
       const isPhoenix = speciesId === 'phoenix';
       const isPtero = speciesId === 'pterodactyl' || speciesId === 'quetzalcoatlus';
       const isDragon = speciesId === 'dragon' || speciesId === 'frostdragon' || isPtero;
       const isGriffin = speciesId === 'griffin' || speciesId === 'thunderroc';
-      const isBat = speciesId === 'bat' || speciesId === 'flyingsquirrel' || speciesId === 'sugarglider';
+      const isBat = speciesId === 'bat';
       const isPeacock = speciesId === 'peacock';
       const isLongNeckBird = ['flamingo', 'swan', 'stork', 'heron', 'crane', 'quetzalcoatlus'].includes(speciesId);
       const isOwl = speciesId === 'owl';
@@ -1547,14 +1688,37 @@ window.HH.MODELS3D = (() => {
     }
     if (rig.wings && rig.wings.length) {
       const airborne = zHeight > 0.35;
-      const flapFreq = climbing ? 15.5 : airborne ? (moving ? 9.5 : 11.5) : moving ? 8.5 : 4.2;
-      const flapAmp = climbing ? 0.78 : airborne ? (moving ? 0.34 : 0.56) : moving ? 0.42 : 0.14;
-      const fl = Math.sin(t * flapFreq) * flapAmp;
-      rig.wings.forEach(w => { w.pivot.rotation.z = w.side * fl; });
-      rig.bodyPivot.position.y = airborne ? Math.sin(t * 4.5) * 0.16 : 0.12 + Math.sin(t * 4) * 0.06;
-      // Smooth 3D Flight Pitch & Turn Bank!
-      rig.bodyPivot.rotation.x += (flyPitch - rig.bodyPivot.rotation.x) * Math.min(1, dt * 10);
-      rig.bodyPivot.rotation.z += (flyBank - rig.bodyPivot.rotation.z) * Math.min(1, dt * 10);
+      const isGlider = !!rig.wings[0].isGliderMembrane;
+      if (isGlider) {
+        // Flying Squirrel & Sugar Glider: fold patagia neatly on land, spread flat to glide smoothly in air!
+        const targetFold = airborne ? 0.04 + Math.sin(t * 5.2) * 0.06 : -0.95;
+        const targetScaleX = airborne ? 1.12 : 0.36;
+        rig.wings.forEach(w => {
+          w.pivot.rotation.z += (w.side * targetFold - w.pivot.rotation.z) * Math.min(1, dt * 10);
+          w.pivot.scale.x += (targetScaleX - w.pivot.scale.x) * Math.min(1, dt * 10);
+        });
+        if (airborne && rig.legs) {
+          rig.legs.forEach((l, li) => {
+            const side = li % 2 === 0 ? -1 : 1;
+            l.pivot.rotation.z = side * 0.55;
+            l.pivot.rotation.x = li < 2 ? -0.35 : 0.35;
+          });
+        } else if (rig.legs) {
+          rig.legs.forEach(l => { l.pivot.rotation.z *= 0.8; });
+        }
+        rig.bodyPivot.position.y = airborne ? 0.08 + Math.sin(t * 3.8) * 0.08 : (moving ? Math.abs(Math.sin(rig.runCycle)) * 0.14 : 0);
+        rig.bodyPivot.rotation.x += ((airborne ? flyPitch : 0) - rig.bodyPivot.rotation.x) * Math.min(1, dt * 10);
+        rig.bodyPivot.rotation.z += ((airborne ? flyBank : 0) - rig.bodyPivot.rotation.z) * Math.min(1, dt * 10);
+      } else {
+        const flapFreq = climbing ? 15.5 : airborne ? (moving ? 9.5 : 11.5) : moving ? 8.5 : 4.2;
+        const flapAmp = climbing ? 0.78 : airborne ? (moving ? 0.34 : 0.56) : moving ? 0.42 : 0.14;
+        const fl = Math.sin(t * flapFreq) * flapAmp;
+        rig.wings.forEach(w => { w.pivot.rotation.z = w.side * fl; });
+        rig.bodyPivot.position.y = airborne ? Math.sin(t * 4.5) * 0.16 : 0.12 + Math.sin(t * 4) * 0.06;
+        // Smooth 3D Flight Pitch & Turn Bank!
+        rig.bodyPivot.rotation.x += (flyPitch - rig.bodyPivot.rotation.x) * Math.min(1, dt * 10);
+        rig.bodyPivot.rotation.z += (flyBank - rig.bodyPivot.rotation.z) * Math.min(1, dt * 10);
+      }
     } else {
       // Natural running gallop bounce + smooth pitch reset
       rig.bodyPivot.position.y = moving && zHeight < 0.1 ? Math.abs(Math.sin(rig.runCycle)) * 0.16 : 0;

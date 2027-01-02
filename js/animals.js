@@ -884,6 +884,38 @@ window.HH.ANIMALS = (() => {
       'walrus', 'manatee', 'dugong', 'clownfish', 'parrotfish', 'mantaray', 'barracuda', 'squid', 'jellyfish', 'hammerhead', 'plesiosaur'
     ]);
 
+    // Natural Habitat Biomes for ALL 240 playable animals (so each animal spawns right in its real natural home!)
+    const HABITAT_SETS = {
+      savanna: new Set([
+        'lion', 'whitelion', 'liger', 'zebra', 'giraffe', 'elephant', 'rhino', 'cheetah', 'hyena', 'hippo',
+        'ostrich', 'warthog', 'impala', 'springbok', 'dikdik', 'gazelle', 'serval', 'wilddog', 'baboon',
+        'mongoose', 'honeybadger', 'jackal', 'caracal', 'buffalo', 'wildhorse'
+      ]),
+      jungle: new Set([
+        'jaguar', 'tiger', 'panther', 'gorilla', 'monkey', 'chimpanzee', 'orangutan', 'gibbon', 'mandrill',
+        'lemur', 'toucan', 'parrot', 'cockatoo', 'hornbill', 'harpyeagle', 'hummingbird', 'sloth', 'chameleon',
+        'ocelot', 'margay', 'cloudleopard', 'fossa', 'kinkajou', 'binturong', 'tarsier', 'bushbaby', 'treefrog',
+        'iguana', 'gecko', 'tapir', 'okapi', 'sunbear', 'spectacledbear', 'anteater', 'tamandua', 'capybara',
+        'cassowary', 'koala', 'sugarglider', 'treeporcupine', 'gianttortoise', 'komodo'
+      ]),
+      arctic: new Set([
+        'bear', 'snowleopard', 'penguin', 'kingpenguin', 'rockhopper', 'adelie', 'gentoo', 'seal', 'harpseal',
+        'leopardseal', 'elephantseal', 'weddellseal', 'furseal', 'sealion', 'seaotter', 'walrus', 'puffin',
+        'arcticfox', 'arctichare', 'reindeer', 'muskox', 'yak', 'moose', 'wolverine', 'lemming', 'pika',
+        'whitetiger', 'frostdragon', 'snowmonkey', 'albatross'
+      ]),
+      desert: new Set([
+        'camel', 'meerkat', 'fennec', 'coyote', 'kangaroo', 'dingo', 'armadillo', 'jackrabbit', 'jerboa',
+        'gerbil', 'prairiedog', 'pangolin', 'echidna', 'quokka', 'wombat', 'tasdevil', 'condor', 'llama', 'alpaca'
+      ]),
+      bamboo: new Set(['panda', 'redpanda', 'crane', 'peacock', 'waterbuffalo']),
+      swamp: new Set(['croc', 'alligator', 'frog', 'platypus', 'beaver', 'heron', 'stork', 'pelican', 'flamingo', 'kingfisher', 'axolotl', 'kingcrab', 'otter']),
+      sakura: new Set(['fox', 'manedwolf', 'stag', 'fawn', 'bluejay', 'cardinal', 'swan', 'robin']),
+      volcano: new Set(['dragon', 'phoenix', 'boar']),
+      crystal: new Set(['griffin', 'thunderroc', 'bat', 'owl', 'raven', 'lynx', 'cougar', 'bobcat']),
+      sky: new Set(['eagle', 'baldeagle', 'falcon', 'hawk', 'osprey'])
+    };
+
     PLAYABLE.forEach(sp => {
       if (SLIDERS.has(sp.id)) sp.canSlide = true;
       if (BURROWERS.has(sp.id)) sp.canBurrow = true;
@@ -895,6 +927,17 @@ window.HH.ANIMALS = (() => {
         if (PREY_IDS.has(sp.id)) sp.ecoRole = 'prey';
         else if (CHILL_IDS.has(sp.id)) sp.ecoRole = 'chill';
         else sp.ecoRole = 'predator';
+      }
+      if (sp.isOceanOnly) {
+        sp.habitat = 'ocean';
+      } else if (sp.isExtinct) {
+        sp.habitat = 'extinct';
+      } else {
+        let found = 'meadow';
+        for (const [hab, set] of Object.entries(HABITAT_SETS)) {
+          if (set.has(sp.id)) { found = hab; break; }
+        }
+        sp.habitat = found;
       }
     });
   })();

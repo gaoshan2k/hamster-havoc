@@ -22,6 +22,72 @@ window.HH.WORLD3D_GEO = (() => {
   const POUND_POS    = { x: 160, z: 204,  rx: 44, rz: 34, baseH: 2.2 };
   const PETSTORE_PEN = { x: PETSTORE_POS.x, z: PETSTORE_POS.z - 4, hw: 6.8, hd: 4.8, baseH: 2.2 };
   const CITY_PLAZA_POS = { x: 292, z: -34 };
+  // 🏡 Adopter's Enterable Owner House in Pawville's Cozy South-East Neighborhood (Open Doorway for Adoption Escape!)
+  const OWNER_HOUSE_POS = { x: 205, z: 134, baseH: 2.2, doorZ: 134 - 5.2, exitZ: 134 - 8.2 };
+  // 🏥🐾 5 Adjacent Animal Adoption Center Cages inside Paw Palace Pet Store (Cage 2 = Player Showcase Pen, Cages 0,1,3,4 = Other Live Shelter Animals!)
+  const ADOPTION_CAGES = [
+    { idx: 0, cx: PETSTORE_POS.x - 21.0, cz: PETSTORE_POS.z - 4, hw: 4.6, hd: 4.6, animal: { shape: 'dog',     name: 'Buddy Puppy',     col: '#c27a3a', belly: '#fef3c7', sc: 0.94 } },
+    { idx: 1, cx: PETSTORE_POS.x - 11.4, cz: PETSTORE_POS.z - 4, hw: 4.6, hd: 4.6, animal: { shape: 'cat',     name: 'Whiskers Cat',    col: '#f97316', belly: '#ffedd5', sc: 0.90 } },
+    { idx: 2, cx: PETSTORE_POS.x,        cz: PETSTORE_POS.z - 4, hw: 6.6, hd: 4.6, isPlayerPen: true },
+    { idx: 3, cx: PETSTORE_POS.x + 11.4, cz: PETSTORE_POS.z - 4, hw: 4.6, hd: 4.6, animal: { shape: 'rabbit',  name: 'Cotton Bunny',    col: '#f8fafc', belly: '#ffffff', sc: 0.88 } },
+    { idx: 4, cx: PETSTORE_POS.x + 21.0, cz: PETSTORE_POS.z - 4, hw: 4.6, hd: 4.6, animal: { shape: 'hamster', name: 'Nibbles Hamster', col: '#f59e0b', belly: '#fef3c7', sc: 0.86 } }
+  ];
+
+  // 🏔️ 7 TOWERING 3D GEOLOGICAL MOUNTAINS across the 3× Continent!
+  const MOUNTAINS = [
+    { id: 'mt_frost',   name: 'Mount Frostpeak',      biome: 'arctic',  x: 1320,  z: -1680, r: 210, h: 66 },
+    { id: 'mt_emerald', name: 'Emerald Jungle Peak',  biome: 'jungle',  x: -1480, z: -1380, r: 195, h: 56 },
+    { id: 'mt_kilima',  name: 'Savanna Kilima Peak',  biome: 'savanna', x: 1860,  z: -480,  r: 185, h: 52 },
+    { id: 'mt_redrock', name: 'Redrock Mesa Peak',    biome: 'desert',  x: -360,  z: 1420,  r: 180, h: 48 },
+    { id: 'mt_sakura',  name: 'Sakura Blossom Mount', biome: 'sakura',  x: -2680, z: -220,  r: 190, h: 54 },
+    { id: 'mt_volcano', name: 'Obsidian Fire Peak',   biome: 'volcano', x: 2820,  z: 220,   r: 220, h: 68 },
+    { id: 'mt_crystal', name: 'Amethyst Spire Mount', biome: 'crystal', x: -2420, z: -2150, r: 205, h: 62 }
+  ];
+
+  // 🕳️ 6 CARVED GEOLOGICAL DITCHES, RAVINES & GORGES!
+  const DITCHES = [
+    { id: 'meadow_ditch',  name: 'Meadow Trail Ditch',  x1: 520,   z1: -220,  x2: 670,   z2: -140,  w: 16, depth: 8.5 },
+    { id: 'savanna_gorge', name: 'Savanna Red Gorge',   x1: 1120,  z1: 120,   x2: 1360,  z2: 240,   w: 22, depth: 11.5 },
+    { id: 'desert_trench', name: 'Sunburst Canyon',     x1: -220,  z1: 960,   x2: 140,   z2: 1080,  w: 24, depth: 12.5 },
+    { id: 'jungle_ravine', name: 'Mossy Jungle Ravine', x1: -1280, z1: -660,  x2: -980,  z2: -740,  w: 20, depth: 10.0 },
+    { id: 'arctic_crev',   name: 'Glacial Ice Crevasse',x1: 1520,  z1: -1120, x2: 1780,  z2: -960,  w: 18, depth: 11.0 },
+    { id: 'crystal_fault', name: 'Crystal Fault Trench',x1: -2240, z1: -1460, x2: -2020, z2: -1260, w: 20, depth: 12.0 }
+  ];
+
+  // 💦 5 SCENIC ANIMATED 3D CASCADING WATERFALLS!
+  const WATERFALLS = [
+    { id: 'wf_jungle',  name: 'Jungle Emerald Falls',   x: -1020, z: -870,  rotY: 0.4,  h: 22, w: 9.5, col: '#22d3ee' },
+    { id: 'wf_savanna', name: 'Savanna Oasis Falls',    x: 1555,  z: -160,  rotY: -1.4, h: 18, w: 8.5, col: '#38bdf8' },
+    { id: 'wf_meadow',  name: 'Pawville Ridge Falls',   x: 560,   z: 145,   rotY: -2.2, h: 16, w: 7.5, col: '#60a5fa' },
+    { id: 'wf_sakura',  name: 'Sakura Blossom Cascade', x: -2480, z: -120,  rotY: 1.2,  h: 20, w: 8.0, col: '#7dd3fc' },
+    { id: 'wf_crystal', name: 'Prism Crystal Falls',    x: -2460, z: -1820, rotY: 0.8,  h: 24, w: 9.0, col: '#a5f3fc' }
+  ];
+
+  // 🛣️ PAVED 3D INTERCITY HIGHWAYS CONNECTING ALL 3 CITIES (Pawville ↔ Frostport ↔ Oasis)!
+  const INTERCITY_ROADS = [
+    {
+      id: 'hwy_north', name: 'Pawville–Frostport Highway',
+      pts: [
+        { x: 160,  z: -225 }, { x: 420,  z: -360 }, { x: 760,  z: -560 },
+        { x: 1140, z: -820 }, { x: 1520, z: -1120 }, { x: 1860, z: -1385 }
+      ]
+    },
+    {
+      id: 'hwy_south', name: 'Pawville–Oasis Desert Highway',
+      pts: [
+        { x: 255, z: 145 }, { x: 295, z: 360 }, { x: 350, z: 640 },
+        { x: 440, z: 920 }, { x: 545, z: 1138 }
+      ]
+    },
+    {
+      id: 'hwy_east', name: 'Frostport–Savanna–Oasis Scenic Highway',
+      pts: [
+        { x: 1940, z: -1365 }, { x: 1820, z: -980 }, { x: 1660, z: -560 },
+        { x: 1380, z: -20 },   { x: 1080, z: 540 },  { x: 840,  z: 960 },
+        { x: 678,  z: 1185 }
+      ]
+    }
+  ];
 
   // 7 Deep Scenic 3D Lakes across the 3× continent (including the Golden Savanna Watering Hole!)
   const LAKES = [
@@ -43,11 +109,11 @@ window.HH.WORLD3D_GEO = (() => {
   ];
   const JUNGLE_CANOPY_POS = { x: -1100, z: -980 };
 
-  // Underwater Ocean & Dive Lagoon Landmarks
+  // Deeper Underwater Ocean & Dive Lagoon Landmarks (Ocean floor now plunges to -42m..-54m!)
   const OCEAN_SITES = {
-    lagoon:    { x: -290, z: -40,  y: -12 }, // Deep dive lagoon right west of Pawville Metropolis!
-    shipwreck: { x: 340,  z: 1900, y: -15 },
-    atlantis:  { x: -210, z: 2040, y: -18 }
+    lagoon:    { x: -290, z: -40,  y: -15 }, // Deep dive lagoon right west of Pawville Metropolis!
+    shipwreck: { x: 340,  z: 1900, y: -32 },
+    atlantis:  { x: -210, z: 2040, y: -38 }
   };
 
   // REMOTE LOST EXTINCT ISLAND — Far south in the middle of the deep ocean (~1,055m off the mainland coast!)
@@ -136,6 +202,23 @@ window.HH.WORLD3D_GEO = (() => {
 
   function isWaterAt(x, z) {
     return isInOcean(x, z) || isInRiver(x, z) || isInLake(x, z);
+  }
+
+  function distToSeg2D(px, pz, ax, az, bx, bz) {
+    const dx = bx - ax, dz = bz - az;
+    const l2 = dx * dx + dz * dz || 1;
+    const t = Math.max(0, Math.min(1, ((px - ax) * dx + (pz - az) * dz) / l2));
+    return Math.hypot(px - (ax + dx * t), pz - (az + dz * t));
+  }
+
+  function isOnIntercityRoad(x, z, pad = 9.5) {
+    for (let r = 0; r < INTERCITY_ROADS.length; r++) {
+      const pts = INTERCITY_ROADS[r].pts;
+      for (let i = 0; i < pts.length - 1; i++) {
+        if (distToSeg2D(x, z, pts[i].x, pts[i].z, pts[i + 1].x, pts[i + 1].z) < pad) return true;
+      }
+    }
+    return false;
   }
 
   function smoothstep(e0, e1, v) {
@@ -238,6 +321,27 @@ window.HH.WORLD3D_GEO = (() => {
           + hSakura * bw.sakura + hVolcano * bw.volcano + hSwamp * bw.swamp
           + hMushroom * bw.mushroom + hBamboo * bw.bamboo + hSavanna * bw.savanna + hCrystal * bw.crystal;
 
+    // 🏔️ Sculpt 7 Towering Named 3D Geological Mountain Peaks & Ridges!
+    for (let i = 0; i < MOUNTAINS.length; i++) {
+      const m = MOUNTAINS[i];
+      const md = Math.hypot(x - m.x, z - m.z);
+      if (md < m.r) {
+        const peakT = 1 - smoothstep(0, m.r, md);
+        const ridgeMod = 0.85 + 0.25 * Math.sin(Math.atan2(z - m.z, x - m.x) * 4 + i * 1.7) * (1 - peakT * 0.45);
+        h += Math.pow(peakT, 1.35) * m.h * ridgeMod;
+      }
+    }
+
+    // 🕳️ Carve 6 Deep Geological Ditches, Ravines & Canyons!
+    for (let i = 0; i < DITCHES.length; i++) {
+      const dtch = DITCHES[i];
+      const dd = distToSeg2D(x, z, dtch.x1, dtch.z1, dtch.x2, dtch.z2);
+      if (dd < dtch.w * 2.1) {
+        const carve = 1 - smoothstep(dtch.w * 0.45, dtch.w * 2.1, dd);
+        h -= carve * dtch.depth;
+      }
+    }
+
     // Outer perimeter mountains (except Southern Open Coral Ocean coast!)
     const edgeX = Math.max(0, Math.abs(x) - (HALF_W - 180)) / 180;
     const edgeNorth = Math.max(0, -z - (HALF_D - 160)) / 160;
@@ -292,7 +396,7 @@ window.HH.WORLD3D_GEO = (() => {
     const rW = riverHalfWidth(z);
     if (rDist < rW + 26) {
       const t = 1 - smoothstep(rW * 0.55, rW + 26, rDist);
-      const bedY = -13.8 + Math.sin(z * 0.015) * 2.2 + Math.cos(x * 0.04) * 1.1;
+      const bedY = -16.2 + Math.sin(z * 0.015) * 2.2 + Math.cos(x * 0.04) * 1.1;
       h = h * (1 - t) + bedY * t;
     }
 
@@ -302,12 +406,12 @@ window.HH.WORLD3D_GEO = (() => {
       if (tbDist < 42) {
         const endFade = smoothstep(-3950, -3720, x);
         const t = (1 - smoothstep(14, 42, tbDist)) * endFade;
-        const bedY = -11.5 + Math.sin(x * 0.016) * 1.6;
+        const bedY = -12.5 + Math.sin(x * 0.016) * 1.6;
         h = h * (1 - t) + bedY * t;
       }
     }
 
-    // Carve 6 Deep Scenic Lakes!
+    // Carve 7 Deep Scenic Lakes!
     for (let i = 0; i < LAKES.length; i++) {
       const lk = LAKES[i];
       const ld = Math.hypot(x - lk.x, z - lk.z);
@@ -318,12 +422,13 @@ window.HH.WORLD3D_GEO = (() => {
       }
     }
 
-    // Carve MASSIVE DEEP CORAL OCEAN along the Southern Coast (down to -21m depth!)
+    // 🌊 Carve MUCH DEEPER CORAL OCEAN & ABYSSAL TRENCHES along the Southern Coast (plunging down to -38m..-54m!)
     const coast = oceanCoastZ(x);
-    if (z > coast - 52) {
-      const oT = smoothstep(coast - 52, coast + 125, z);
-      const seaFloor = -17.8 + Math.sin(x * 0.008) * Math.cos(z * 0.008) * 3.6 + Math.sin(x * 0.025) * 1.2;
-      h = h * (1 - oT) + seaFloor * oT;
+    if (z > coast - 55) {
+      const shelfT = smoothstep(coast - 55, coast + 190, z);
+      const abyssT = smoothstep(coast + 260, coast + 780, z);
+      const seaFloor = -35.5 - abyssT * 14.5 + Math.sin(x * 0.008) * Math.cos(z * 0.008) * 4.8 + Math.sin(x * 0.025) * 1.6;
+      h = h * (1 - shelfT) + seaFloor * shelfT;
     }
 
     // Sculpt REMOTE LOST EXTINCT ISLAND rising dramatically out of the middle of the deep ocean!
@@ -538,6 +643,7 @@ window.HH.WORLD3D_GEO = (() => {
     const hidingBushes = [];
     const updraftRings = [];
     const skyWaterfalls = [];
+    const waterfallAnims = [];
 
     // Fast O(1) Spatial Hash Grid for Solid Circle + Exact Box Colliders across 9360×6920m!
     const CELL = 55;
@@ -843,39 +949,165 @@ window.HH.WORLD3D_GEO = (() => {
     ];
 
     // 5. BUILD 3 BIG REALISTIC 3D CITIES (Multi-Block Pawville Metropolis + Expanded Frostport & Oasis!)
-    function buildHouse(x, z, style, rotY, scale = 1, baseY = null) {
+    // 🏡 ENTERABLE 3D HOUSES: Open front doorway, thin per-wall colliders, and cozy furnished interiors!
+    const matHouseFloor = new THREE.MeshStandardMaterial({ color: '#c89b6e', roughness: 0.82 });
+    const matHouseCeil  = new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.9 });
+    const matSofaColors = [
+      new THREE.MeshStandardMaterial({ color: '#2563eb', roughness: 0.85 }),
+      new THREE.MeshStandardMaterial({ color: '#16a34a', roughness: 0.85 }),
+      new THREE.MeshStandardMaterial({ color: '#dc2626', roughness: 0.85 }),
+      new THREE.MeshStandardMaterial({ color: '#7c3aed', roughness: 0.85 })
+    ];
+    const matRugColors = [
+      new THREE.MeshStandardMaterial({ color: '#f59e0b', roughness: 0.92 }),
+      new THREE.MeshStandardMaterial({ color: '#ec4899', roughness: 0.92 }),
+      new THREE.MeshStandardMaterial({ color: '#06b6d4', roughness: 0.92 }),
+      new THREE.MeshStandardMaterial({ color: '#84cc16', roughness: 0.92 })
+    ];
+    const matBedBlanket = new THREE.MeshStandardMaterial({ color: '#38bdf8', roughness: 0.88 });
+    const matPillow     = new THREE.MeshStandardMaterial({ color: '#fef9c3', roughness: 0.9 });
+
+    const enterableHouses = [];
+    function buildHouse(x, z, style, rotY, scale = 1, baseY = null, opts = null) {
       const h = baseY !== null ? baseY : getHeight(x, z);
+      const isOwnerHouse = !!(opts && opts.isOwnerHouse);
       const grp = new THREE.Group(); grp.position.set(x, h, z); grp.rotation.y = rotY; grp.scale.setScalar(scale);
-      const w = style === 'adobe' ? 6.2 : 6.8, d = style === 'adobe' ? 5.6 : 5.8;
-      const wallH = style === 'cabin' ? 4.2 : style === 'adobe' ? 4.2 : 4.8;
+      const w = style === 'adobe' ? 7.6 : 8.2, d = style === 'adobe' ? 6.8 : 7.2;
+      const wallH = style === 'cabin' ? 4.4 : style === 'adobe' ? 4.4 : 5.0;
+      const t = 0.44; // Wall thickness
+      const doorW = 3.1, doorH = 3.45;
       const wallMat = style === 'cabin' ? matPlanks : style === 'adobe' ? matAdobe : matBrick;
 
-      const base = new THREE.Mesh(new THREE.BoxGeometry(w + 0.5, 0.7, d + 0.5), matStone);
-      base.position.y = 0.25; base.receiveShadow = true; base.castShadow = true; grp.add(base);
-      const walls = new THREE.Mesh(new THREE.BoxGeometry(w, wallH, d), wallMat);
-      walls.position.y = 0.5 + wallH / 2; walls.castShadow = true; walls.receiveShadow = true; grp.add(walls);
+      // Low step-in stone foundation + warm hardwood interior floor (flat so animals walk right in!)
+      const floor = new THREE.Mesh(new THREE.BoxGeometry(w + 0.45, 0.24, d + 0.45), matHouseFloor);
+      floor.position.y = 0.12; floor.receiveShadow = true; grp.add(floor);
+      const porch = new THREE.Mesh(new THREE.BoxGeometry(doorW + 1.4, 0.16, 1.5), matStone);
+      porch.position.set(0, 0.08, d / 2 + 0.75); porch.receiveShadow = true; grp.add(porch);
+      const matWelcome = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.05, 0.95), matRugColors[isOwnerHouse ? 1 : 0]);
+      matWelcome.position.set(0, 0.18, d / 2 + 0.55); grp.add(matWelcome);
 
+      // 5 Hollow Exterior Walls leaving a wide-open front doorway at local +d/2!
+      const backWall = new THREE.Mesh(new THREE.BoxGeometry(w, wallH, t), wallMat);
+      backWall.position.set(0, 0.22 + wallH / 2, -d / 2 + t / 2); backWall.castShadow = true; backWall.receiveShadow = true; grp.add(backWall);
+
+      const leftWall = new THREE.Mesh(new THREE.BoxGeometry(t, wallH, d), wallMat);
+      leftWall.position.set(-w / 2 + t / 2, 0.22 + wallH / 2, 0); leftWall.castShadow = true; leftWall.receiveShadow = true; grp.add(leftWall);
+
+      const rightWall = new THREE.Mesh(new THREE.BoxGeometry(t, wallH, d), wallMat);
+      rightWall.position.set(w / 2 - t / 2, 0.22 + wallH / 2, 0); rightWall.castShadow = true; rightWall.receiveShadow = true; grp.add(rightWall);
+
+      const sideW = (w - doorW) / 2;
+      const frontL = new THREE.Mesh(new THREE.BoxGeometry(sideW, wallH, t), wallMat);
+      frontL.position.set(-w / 2 + sideW / 2, 0.22 + wallH / 2, d / 2 - t / 2); frontL.castShadow = true; frontL.receiveShadow = true; grp.add(frontL);
+
+      const frontR = new THREE.Mesh(new THREE.BoxGeometry(sideW, wallH, t), wallMat);
+      frontR.position.set(w / 2 - sideW / 2, 0.22 + wallH / 2, d / 2 - t / 2); frontR.castShadow = true; frontR.receiveShadow = true; grp.add(frontR);
+
+      const lintelH = Math.max(0.6, wallH - doorH);
+      const lintel = new THREE.Mesh(new THREE.BoxGeometry(doorW, lintelH, t), wallMat);
+      lintel.position.set(0, 0.22 + doorH + lintelH / 2, d / 2 - t / 2); lintel.castShadow = true; grp.add(lintel);
+
+      // Doorframe trim + wooden door swung wide open so players see it's enterable!
+      const frameTop = new THREE.Mesh(new THREE.BoxGeometry(doorW + 0.3, 0.2, 0.56), matDoor);
+      frameTop.position.set(0, 0.22 + doorH, d / 2 - t / 2); grp.add(frameTop);
+      const openDoor = new THREE.Mesh(new THREE.BoxGeometry(1.45, doorH - 0.12, 0.14), matDoor);
+      openDoor.position.set(doorW / 2 + 0.15, 0.22 + (doorH - 0.12) / 2, d / 2 + 0.58);
+      openDoor.rotation.y = -Math.PI * 0.34; grp.add(openDoor);
+
+      // Ceiling & Roof
+      const ceil = new THREE.Mesh(new THREE.BoxGeometry(w, 0.22, d), matHouseCeil);
+      ceil.position.y = 0.22 + wallH; grp.add(ceil);
       if (style === 'adobe') {
-        const par = new THREE.Mesh(new THREE.BoxGeometry(w + 0.3, 0.55, d + 0.3), matAdobe);
-        par.position.y = 0.5 + wallH + 0.2; par.castShadow = true; grp.add(par);
+        const par = new THREE.Mesh(new THREE.BoxGeometry(w + 0.35, 0.65, d + 0.35), matAdobe);
+        par.position.y = 0.22 + wallH + 0.35; par.castShadow = true; grp.add(par);
       } else {
-        const roofH = style === 'cabin' ? 3.4 : 2.7;
-        const roofMat = style === 'cabin' ? matRoofSnow : (rng() < 0.55 ? matRoofRed : matRoofSlate);
+        const roofH = style === 'cabin' ? 3.5 : 2.9;
+        const roofMat = isOwnerHouse ? matRoofRed : (style === 'cabin' ? matRoofSnow : (rng() < 0.55 ? matRoofRed : matRoofSlate));
         const roof = new THREE.Mesh(new THREE.ConeGeometry(Math.max(w, d) * 0.78, roofH, 4), roofMat);
-        roof.rotation.y = Math.PI / 4; roof.position.y = 0.5 + wallH + roofH / 2 - 0.1; roof.castShadow = true; grp.add(roof);
-        const chim = new THREE.Mesh(new THREE.BoxGeometry(0.95, 2.2, 0.95), matStone);
-        chim.position.set(w * 0.28, 0.5 + wallH + roofH * 0.45, -d * 0.18); grp.add(chim);
+        roof.rotation.y = Math.PI / 4; roof.position.y = 0.22 + wallH + roofH / 2 - 0.05; roof.castShadow = true; grp.add(roof);
+        const chim = new THREE.Mesh(new THREE.BoxGeometry(0.95, 2.3, 0.95), matStone);
+        chim.position.set(w * 0.28, 0.22 + wallH + roofH * 0.45, -d * 0.18); grp.add(chim);
       }
-      const door = new THREE.Mesh(new THREE.BoxGeometry(1.2, 2.25, 0.16), matDoor);
-      door.position.set(0, 1.6, d / 2 + 0.04); grp.add(door);
-      const winGeo = new THREE.BoxGeometry(1.15, 1.15, 0.16);
-      [[-w * 0.28, 2.9, d / 2 + 0.04, 0], [w * 0.28, 2.9, d / 2 + 0.04, 0], [w / 2 + 0.04, 2.9, 0, Math.PI / 2], [-w / 2 - 0.04, 2.9, 0, Math.PI / 2]]
+
+      // Exterior glowing windows
+      const winGeo = new THREE.BoxGeometry(1.25, 1.25, 0.16);
+      [[-w * 0.34, 2.75, d / 2 + 0.04, 0], [w * 0.34, 2.75, d / 2 + 0.04, 0],
+       [w / 2 + 0.04, 2.75, 0, Math.PI / 2], [-w / 2 - 0.04, 2.75, 0, Math.PI / 2]]
         .forEach(([wx, wy, wz, ry]) => {
           const win = new THREE.Mesh(winGeo, matWindow); win.position.set(wx, wy, wz); win.rotation.y = ry; grp.add(win);
         });
+
+      // 🛋️ COZY FURNISHED INTERIOR (Rug, 3D Sofa, Coffee Table, Cozy Bed, Warm Floor Lamp!)
+      const hSeed = Math.abs(Math.floor(x * 7 + z * 13));
+      const rug = new THREE.Mesh(new THREE.BoxGeometry(w * 0.46, 0.05, d * 0.42), matRugColors[hSeed % matRugColors.length]);
+      rug.position.set(0, 0.27, 0.2); grp.add(rug);
+
+      // Plush 3D Sofa along left interior wall
+      const sofaMat = matSofaColors[hSeed % matSofaColors.length];
+      const sofaBase = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.65, 2.9), sofaMat);
+      sofaBase.position.set(-w * 0.32, 0.56, -0.35); grp.add(sofaBase);
+      const sofaBack = new THREE.Mesh(new THREE.BoxGeometry(0.35, 1.15, 2.9), sofaMat);
+      sofaBack.position.set(-w * 0.39, 0.96, -0.35); grp.add(sofaBack);
+
+      // Wooden Coffee Table + Snack Bowl
+      const tblTop = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.14, 1.85), matPlanks);
+      tblTop.position.set(-w * 0.07, 0.84, -0.35); grp.add(tblTop);
+      [[-0.48, -0.75], [0.48, -0.75], [-0.48, 0.75], [0.48, 0.75]].forEach(([lx, lz]) => {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.56, 0.12), matDoor);
+        leg.position.set(-w * 0.07 + lx, 0.52, -0.35 + lz); grp.add(leg);
+      });
+
+      // Cozy Bed in Back-Right Corner
+      const bedFrame = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.52, 2.4), matDoor);
+      bedFrame.position.set(w * 0.27, 0.50, -d * 0.22); grp.add(bedFrame);
+      const blanket = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.26, 1.75), matBedBlanket);
+      blanket.position.set(w * 0.27, 0.85, -d * 0.17); grp.add(blanket);
+      const pillow = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.24, 0.55), matPillow);
+      pillow.position.set(w * 0.27, 0.88, -d * 0.34); grp.add(pillow);
+
+      // Warm Glowing Interior Lamp
+      const lampPole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.14, 2.2, 6), matDarkMetal);
+      lampPole.position.set(-w * 0.34, 1.32, -d * 0.33); grp.add(lampPole);
+      const lampShade = new THREE.Mesh(new THREE.ConeGeometry(0.45, 0.52, 8), matLampBulb);
+      lampShade.position.set(-w * 0.34, 2.48, -d * 0.33); grp.add(lampShade);
+
+      // 🏡 Extra Adopter's House Furnishings (Pet Cushion, Water Bowl, Rooftop Sign & Porch Glow!)
+      if (isOwnerHouse) {
+        const petBed = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.18, 0.28, 14), new THREE.MeshStandardMaterial({ color: '#ec4899', roughness: 0.85 }));
+        petBed.position.set(w * 0.18, 0.38, d * 0.16); grp.add(petBed);
+        const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.44, 0.22, 10), new THREE.MeshStandardMaterial({ color: '#38bdf8', roughness: 0.3 }));
+        bowl.position.set(w * 0.34, 0.34, d * 0.24); grp.add(bowl);
+        const ownSign = makeSignMesh("🏡 ADOPTER'S HOUSE · OPEN DOOR 🐾", '#be185d', '#fde047', 7.4, 1.35);
+        ownSign.position.set(0, 0.22 + wallH + 0.55, d / 2 + 0.35); grp.add(ownSign);
+        const porchGlow = new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 8), matLampBulb);
+        porchGlow.position.set(0, 0.22 + doorH + 0.45, d / 2 + 0.45); grp.add(porchGlow);
+      }
+
       scene.add(grp);
-      const rot90 = Math.abs(Math.sin(rotY)) > 0.7;
-      addBoxCollider(x, z, ((rot90 ? d : w) * 0.5 + 0.35) * scale, ((rot90 ? w : d) * 0.5 + 0.35) * scale, h + wallH + 3.5);
+
+      // Individual thin wall colliders (leaving the wide-open front doorway completely walk-through!)
+      const cosR = Math.cos(rotY), sinR = Math.sin(rotY);
+      const rot90 = Math.abs(sinR) > 0.7;
+      const addLocalWallCollider = (lx, lz, hw, hd) => {
+        const wx = x + (lx * cosR + lz * sinR) * scale;
+        const wz = z + (-lx * sinR + lz * cosR) * scale;
+        const whx = (rot90 ? hd : hw) * scale;
+        const whz = (rot90 ? hw : hd) * scale;
+        addBoxCollider(wx, wz, whx, whz, h + wallH + 3.2);
+      };
+      addLocalWallCollider(0, -d / 2 + t / 2, w / 2, t / 2 + 0.1);
+      addLocalWallCollider(-w / 2 + t / 2, 0, t / 2 + 0.1, d / 2);
+      addLocalWallCollider(w / 2 - t / 2, 0, t / 2 + 0.1, d / 2);
+      addLocalWallCollider(-w / 2 + sideW / 2, d / 2 - t / 2, sideW / 2, t / 2 + 0.1);
+      addLocalWallCollider(w / 2 - sideW / 2, d / 2 - t / 2, sideW / 2, t / 2 + 0.1);
+
+      // Register interior bounds so the 3D camera zooms neatly inside when you enter any house!
+      enterableHouses.push({
+        x, z,
+        hx: ((rot90 ? d : w) * 0.5 - t) * scale,
+        hz: ((rot90 ? w : d) * 0.5 - t) * scale,
+        ceilY: h + (wallH - 0.1) * scale
+      });
     }
 
     // Modern Glass & Steel Downtown Skyscraper (22m–56m tall!) with mullions, canopy, HVAC & optional Helipad!
@@ -1870,35 +2102,66 @@ window.HH.WORLD3D_GEO = (() => {
           });
           [[-36, 36], [36, 36]].forEach(([bx, bz]) => buildParkBench(px + bx, pz + bz, Math.PI, y + 0.28));
 
-          // 💖 FEATURED PET STORE ADOPTION SHOWCASE PEN (Where Humans place Peaceful Prey & Chill Animals until Adopted!)
+          // 🏥🐾 5-CAGE ANIMAL ADOPTION CENTER (Cage 2 = Player Pen, Cages 0, 1, 3, 4 = Other Live Shelter Animals!)
           {
-            const penX = PETSTORE_PEN.x, penZ = PETSTORE_PEN.z, hw = PETSTORE_PEN.hw, hd = PETSTORE_PEN.hd;
-            const penFloor = new THREE.Mesh(
-              new THREE.BoxGeometry(hw * 2, 0.22, hd * 2),
-              new THREE.MeshStandardMaterial({ color: '#fef3c7', roughness: 0.78 })
-            );
-            penFloor.position.set(penX, y + 0.34, penZ); penFloor.receiveShadow = true; scene.add(penFloor);
-            // Cozy striped pet cushion bed, red chew ball & water dish inside the showcase pen!
-            const bed = new THREE.Mesh(
-              new THREE.CylinderGeometry(2.1, 2.3, 0.42, 14),
-              new THREE.MeshStandardMaterial({ color: '#ec4899', roughness: 0.85 })
-            );
-            bed.position.set(penX - 2.6, y + 0.62, penZ - 1.2); scene.add(bed);
-            const ball = new THREE.Mesh(new THREE.SphereGeometry(0.48, 10, 10), new THREE.MeshStandardMaterial({ color: '#ef4444', roughness: 0.35 }));
-            ball.position.set(penX + 2.5, y + 0.92, penZ + 1.4); scene.add(ball);
-            const dish = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.82, 0.36, 10), new THREE.MeshStandardMaterial({ color: '#38bdf8', roughness: 0.3 }));
-            dish.position.set(penX + 3.2, y + 0.60, penZ - 2.2); scene.add(dish);
-            // Tempered-Glass Adoption Showcase Walls (open walkway on south front for Adopter!)
-            buildZooGlassWall(penX - hw, penZ - hd, penX + hw, penZ - hd, y + 0.26);
-            buildZooGlassWall(penX - hw, penZ - hd, penX - hw, penZ + hd, y + 0.26);
-            buildZooGlassWall(penX + hw, penZ - hd, penX + hw, penZ + hd, y + 0.26);
-            buildZooGlassWall(penX - hw, penZ + hd, penX - 2.2, penZ + hd, y + 0.26);
-            buildZooGlassWall(penX + 2.2, penZ + hd, penX + hw, penZ + hd, y + 0.26);
-            const penArch = makeSignMesh('💖 ADOPT ME! SHOWCASE PEN 🐾', '#be185d', '#fde047', 12.6, 2.0);
-            penArch.position.set(penX, y + 4.4, penZ + hd); scene.add(penArch);
-            [-2.4, 2.4].forEach(gx => {
-              const p = new THREE.Mesh(new THREE.BoxGeometry(0.35, 4.4, 0.35), matGold);
-              p.position.set(penX + gx, y + 2.4, penZ + hd); scene.add(p);
+            const ctrX = PETSTORE_POS.x, ctrZ = PETSTORE_POS.z - 4;
+            const matCageBar   = new THREE.MeshStandardMaterial({ color: '#94a3b8', roughness: 0.32, metalness: 0.78 });
+            const matCageRoof  = new THREE.MeshStandardMaterial({ color: '#0f766e', roughness: 0.52 });
+            const matCageFloor = new THREE.MeshStandardMaterial({ color: '#fef3c7', roughness: 0.78 });
+            const bedCols      = ['#38bdf8', '#f97316', '#ec4899', '#a855f7', '#22c55e'];
+            const cageTitles   = ['🐶 BUDDY PUPPY', '🐱 WHISKERS CAT', '💖 ADOPT ME! (YOU)', '🐰 COTTON BUNNY', '🐹 NIBBLES'];
+
+            // Covered Shelter Pavilion Roof & Rear Wall spanning all 5 cages!
+            const pavFloor = new THREE.Mesh(new THREE.BoxGeometry(53.2, 0.24, 10.6), matCageFloor);
+            pavFloor.position.set(ctrX, y + 0.34, ctrZ); pavFloor.receiveShadow = true; scene.add(pavFloor);
+            const pavRoof = new THREE.Mesh(new THREE.BoxGeometry(54.4, 0.45, 11.8), matCageRoof);
+            pavRoof.position.set(ctrX, y + 5.25, ctrZ); pavRoof.castShadow = true; scene.add(pavRoof);
+            const pavSign = makeSignMesh('🏥🐾 ANIMAL ADOPTION CENTER · WAIT TO BE ADOPTED! 🐾', '#0f172a', '#fde047', 26, 2.5);
+            pavSign.position.set(ctrX, y + 6.95, ctrZ + 5.7); scene.add(pavSign);
+
+            // Build all 5 Individual Adjacent Shelter Cages!
+            ADOPTION_CAGES.forEach((cg, idx) => {
+              const cx = cg.cx, cz = cg.cz, hw = cg.hw, hd = cg.hd;
+              // Back & Side Glass+Steel Partition Walls
+              buildZooGlassWall(cx - hw, cz - hd, cx + hw, cz - hd, y + 0.26);
+              buildZooGlassWall(cx - hw, cz - hd, cx - hw, cz + hd, y + 0.26);
+              buildZooGlassWall(cx + hw, cz - hd, cx + hw, cz + hd, y + 0.26);
+              // Front Steel Cage Bars (tall shelter bars so animals are visibly caged until adopted!)
+              const barCount = Math.max(5, Math.floor((hw * 2) / 1.15));
+              for (let bi = 0; bi <= barCount; bi++) {
+                const bx = cx - hw + (bi / barCount) * (hw * 2);
+                const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 4.7, 6), matCageBar);
+                bar.position.set(bx, y + 2.7, cz + hd); scene.add(bar);
+              }
+              const topRail = new THREE.Mesh(new THREE.BoxGeometry(hw * 2 + 0.2, 0.22, 0.22), matCageBar);
+              topRail.position.set(cx, y + 4.95, cz + hd); scene.add(topRail);
+              const midRail = new THREE.Mesh(new THREE.BoxGeometry(hw * 2 + 0.2, 0.16, 0.18), matCageBar);
+              midRail.position.set(cx, y + 2.55, cz + hd); scene.add(midRail);
+              // Corner Steel Support Columns up to the pavilion roof
+              [[-hw, -hd], [hw, -hd], [-hw, hd], [hw, hd]].forEach(([pxOff, pzOff]) => {
+                const col = new THREE.Mesh(new THREE.BoxGeometry(0.32, 5.0, 0.32), cg.isPlayerPen ? matGold : matDarkMetal);
+                col.position.set(cx + pxOff, y + 2.8, cz + pzOff); scene.add(col);
+              });
+
+              // Cozy Pet Cushion Bed, Toy Ball & Water Dish inside every cage!
+              const bed = new THREE.Mesh(
+                new THREE.CylinderGeometry(cg.isPlayerPen ? 1.9 : 1.35, cg.isPlayerPen ? 2.1 : 1.5, 0.36, 12),
+                new THREE.MeshStandardMaterial({ color: bedCols[idx % bedCols.length], roughness: 0.85 })
+              );
+              bed.position.set(cx - hw * 0.36, y + 0.62, cz - hd * 0.26); scene.add(bed);
+              const dish = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.55, 0.68, 0.32, 10),
+                new THREE.MeshStandardMaterial({ color: '#38bdf8', roughness: 0.3 })
+              );
+              dish.position.set(cx + hw * 0.42, y + 0.58, cz - hd * 0.32); scene.add(dish);
+              if (cg.isPlayerPen) {
+                const ball = new THREE.Mesh(new THREE.SphereGeometry(0.45, 10, 10), new THREE.MeshStandardMaterial({ color: '#ef4444', roughness: 0.35 }));
+                ball.position.set(cx + 2.2, y + 0.90, cz + 1.4); scene.add(ball);
+              }
+
+              // Individual Cage Nameplate Sign
+              const cSign = makeSignMesh(cageTitles[idx] || '🐾 SHELTER CAGE', cg.isPlayerPen ? '#be185d' : '#1e293b', cg.isPlayerPen ? '#fde047' : '#e2e8f0', cg.isPlayerPen ? 9.4 : 7.6, 1.35);
+              cSign.position.set(cx, y + 4.35, cz + hd + 0.28); scene.add(cSign);
             });
           }
         }
@@ -2239,10 +2502,13 @@ window.HH.WORLD3D_GEO = (() => {
           pLight.position.set(px, py + 16, pz + 4); scene.add(pLight); cityLights.push(pLight);
         }
 
-        // 6) Suburban Houses lining the sunny Western & Southern Metropolis Perimeter
+        // 6) Enterable Suburban Houses lining Pawville's Western, Northern & Southern Neighborhoods (including Adopter's House!)
         [[-202, -110, Math.PI / 2], [-202, -35, Math.PI / 2], [-202, 35, Math.PI / 2], [-202, 110, Math.PI / 2],
-         [-130, 174, Math.PI], [-45, 174, Math.PI], [45, 174, Math.PI], [192, 174, Math.PI]]
-          .forEach(([ox, oz, rot]) => buildHouse(c.x + ox, c.z + oz, 'brick', rot, 1.15, y + 0.18));
+         [-130, -152, 0], [-65, -152, 0], [-5, -152, 0],
+         [-130, 174, Math.PI], [-45, 174, Math.PI], [45, 174, Math.PI, true], [192, 174, Math.PI]]
+          .forEach(([ox, oz, rot, isOwner]) => {
+            buildHouse(c.x + ox, c.z + oz, 'brick', rot, isOwner ? 1.42 : 1.18, y + 0.18, isOwner ? { isOwnerHouse: true } : null);
+          });
 
         // 7) Warm Metropolis Evening Point Lights
         [[-130, -35], [0, 0], [45, -105], [45, 66], [-45, 72], [45, -72], [132, -105], [132, 66]].forEach(([lx, lz]) => {
@@ -2715,6 +2981,221 @@ window.HH.WORLD3D_GEO = (() => {
       scene.add(pr); addCollider(lm.x, lm.z, 21);
     }
 
+    // 7g. 💦 5 SCENIC ANIMATED 3D GEOLOGICAL WATERFALLS, NATURAL STONE ARCHES & MOUNTAIN CRAGS!
+    {
+      const matMossRock = new THREE.MeshStandardMaterial({ map: tex.stone, color: '#5c6b57', roughness: 0.92 });
+      const matFoam = new THREE.MeshBasicMaterial({ color: '#e0f2fe', transparent: true, opacity: 0.78 });
+      const matArchStone = new THREE.MeshStandardMaterial({ map: tex.stone, color: '#9a7b56', roughness: 0.9 });
+
+      WATERFALLS.forEach((wf, wfi) => {
+        const wy = getHeight(wf.x, wf.z);
+        const grp = new THREE.Group();
+        grp.position.set(wf.x, wy, wf.z);
+        grp.rotation.y = wf.rotY;
+
+        // Tiered rocky cliff bluff behind waterfall
+        const cliffMain = new THREE.Mesh(new THREE.DodecahedronGeometry(wf.w * 1.15, 0), matMossRock);
+        cliffMain.scale.set(1.45, wf.h / (wf.w * 1.3), 1.05);
+        cliffMain.position.set(0, wf.h * 0.48, -wf.w * 0.75);
+        cliffMain.castShadow = true; cliffMain.receiveShadow = true;
+        grp.add(cliffMain);
+        [-1, 1].forEach(side => {
+          const shoulder = new THREE.Mesh(new THREE.DodecahedronGeometry(wf.w * 0.68, 0), matStone);
+          shoulder.scale.set(0.95, wf.h / (wf.w * 1.55), 0.95);
+          shoulder.position.set(side * (wf.w * 0.82), wf.h * 0.36, -wf.w * 0.32);
+          shoulder.castShadow = true; grp.add(shoulder);
+        });
+
+        // Shimmering Animated Falling Water Curtain!
+        const fallMat = new THREE.MeshStandardMaterial({
+          color: wf.col, emissive: '#0284c7', emissiveIntensity: 0.45,
+          transparent: true, opacity: 0.86, roughness: 0.12, side: THREE.DoubleSide
+        });
+        const curtain = new THREE.Mesh(new THREE.BoxGeometry(wf.w * 0.82, wf.h, 0.75), fallMat);
+        curtain.position.set(0, wf.h * 0.5, 0.35);
+        grp.add(curtain);
+
+        // Sparkling white splash pool & animated mist foam ring at base!
+        const pool = new THREE.Mesh(
+          new THREE.CylinderGeometry(wf.w * 1.05, wf.w * 1.12, 0.35, 18),
+          new THREE.MeshStandardMaterial({ color: '#0ea5e9', emissive: '#0284c7', emissiveIntensity: 0.25, roughness: 0.12, transparent: true, opacity: 0.88 })
+        );
+        pool.position.set(0, 0.24, wf.w * 0.62);
+        grp.add(pool);
+
+        const foamRing = new THREE.Mesh(new THREE.TorusGeometry(wf.w * 0.48, 0.45, 7, 18), matFoam);
+        foamRing.rotation.x = Math.PI / 2;
+        foamRing.position.set(0, 0.55, wf.w * 0.32);
+        grp.add(foamRing);
+
+        // Mossy boulders & waterfall landmark plaque
+        for (let b = 0; b < 5; b++) {
+          const ba = -1.2 + b * 0.6;
+          const bld = new THREE.Mesh(new THREE.DodecahedronGeometry(1.4 + (b % 2) * 0.6, 0), matMossRock);
+          bld.position.set(Math.sin(ba) * (wf.w * 1.1), 0.9, wf.w * 0.6 + Math.cos(ba) * (wf.w * 0.85));
+          grp.add(bld);
+        }
+        scene.add(grp);
+        addCollider(wf.x - Math.sin(wf.rotY) * wf.w * 0.7, wf.z - Math.cos(wf.rotY) * wf.w * 0.7, wf.w * 0.9, wy + wf.h);
+        waterfallAnims.push({ curtain, foamRing, phase: wfi * 1.3 });
+      });
+
+      // 🪨 5 Dramatic Natural Geological Rock Arches overlooking Mountains & Ditches!
+      [
+        { x: 595, z: -180, rotY: 0.4,  span: 18, h: 12 }, // Over Meadow Trail Ditch!
+        { x: 1240, z: 180, rotY: -0.5, span: 22, h: 14 }, // Over Savanna Red Gorge!
+        { x: -40, z: 1020, rotY: 0.25, span: 24, h: 15 }, // Over Desert Sunburst Canyon!
+        { x: -1130, z: -700, rotY: -0.3, span: 20, h: 13 }, // Over Mossy Jungle Ravine!
+        { x: -2130, z: -1360, rotY: 0.7, span: 20, h: 14 }  // Over Crystal Fault Trench!
+      ].forEach(ar => {
+        const ay = getHeight(ar.x, ar.z);
+        const ag = new THREE.Group(); ag.position.set(ar.x, ay, ar.z); ag.rotation.y = ar.rotY;
+        [-ar.span * 0.46, ar.span * 0.46].forEach(px => {
+          const pier = new THREE.Mesh(new THREE.DodecahedronGeometry(3.6, 0), matArchStone);
+          pier.scale.set(1.0, ar.h / 5.2, 1.15);
+          pier.position.set(px, ar.h * 0.42, 0); pier.castShadow = true; ag.add(pier);
+        });
+        const bridgeSpan = new THREE.Mesh(new THREE.BoxGeometry(ar.span * 1.05, 3.2, 4.4), matArchStone);
+        bridgeSpan.position.set(0, ar.h * 0.88, 0); bridgeSpan.castShadow = true; ag.add(bridgeSpan);
+        scene.add(ag);
+      });
+    }
+
+    // 7h. 🌿🌴 MORE NATURAL RAINFOREST FLOOR: 480 INSTANCED TROPICAL BROADLEAF FERNS & 55 MOSSY FALLEN JUNGLE LOGS!
+    {
+      const jFloorRng = makeRng(20270102);
+      const fernMax = 480;
+      const fernGeo = new THREE.ConeGeometry(1.95, 1.25, 5);
+      const fernMat = new THREE.MeshStandardMaterial({ color: '#15803d', roughness: 0.82 });
+      const fernMesh = new THREE.InstancedMesh(fernGeo, fernMat, fernMax);
+      const fDummy = new THREE.Object3D();
+      const fCol = new THREE.Color();
+      let fIdx = 0;
+      for (let i = 0; i < 2400 && fIdx < fernMax; i++) {
+        const fx = -2380 + jFloorRng() * 2150;
+        const fz = -1820 + jFloorRng() * 2150;
+        if (getBiome(fx, fz) !== 'jungle' || isWaterAt(fx, fz) || isOnIntercityRoad(fx, fz, 12)) continue;
+        const fy = getHeight(fx, fz);
+        if (fy < WATER_Y + 0.6) continue;
+        const sc = 0.72 + jFloorRng() * 1.15;
+        fDummy.position.set(fx, fy + 0.35 * sc, fz);
+        fDummy.rotation.set(0.18 * (jFloorRng() - 0.5), jFloorRng() * Math.PI * 2, 0.18 * (jFloorRng() - 0.5));
+        fDummy.scale.set(sc * 1.35, sc * 0.52, sc * 1.35);
+        fDummy.updateMatrix();
+        fernMesh.setMatrixAt(fIdx, fDummy.matrix);
+        fCol.set(jFloorRng() < 0.5 ? '#15803d' : jFloorRng() < 0.8 ? '#22c55e' : '#166534');
+        fernMesh.setColorAt(fIdx, fCol);
+        fIdx++;
+      }
+      fernMesh.count = fIdx;
+      fernMesh.instanceMatrix.needsUpdate = true;
+      if (fernMesh.instanceColor) fernMesh.instanceColor.needsUpdate = true;
+      scene.add(fernMesh);
+
+      // 55 Mossy Fallen Jungle Logs with Glowing Forest Shelf Mushrooms!
+      const matMossLog = new THREE.MeshStandardMaterial({ map: tex.bark, color: '#4d5d2b', roughness: 0.94 });
+      const matShelfShroom = new THREE.MeshStandardMaterial({ color: '#fde68a', emissive: '#ca8a04', emissiveIntensity: 0.25, roughness: 0.6 });
+      let logsBuilt = 0;
+      for (let i = 0; i < 420 && logsBuilt < 55; i++) {
+        const lx = -2250 + jFloorRng() * 1950;
+        const lz = -1680 + jFloorRng() * 1950;
+        if (getBiome(lx, lz) !== 'jungle' || isWaterAt(lx, lz) || isOnIntercityRoad(lx, lz, 12)) continue;
+        const ly = getHeight(lx, lz);
+        if (ly < WATER_Y + 0.8) continue;
+        const len = 5.2 + jFloorRng() * 5.8;
+        const rLog = 0.52 + jFloorRng() * 0.34;
+        const lg = new THREE.Group();
+        lg.position.set(lx, ly + rLog * 0.72, lz);
+        lg.rotation.y = jFloorRng() * Math.PI * 2;
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(rLog * 0.85, rLog, len, 7), matMossLog);
+        trunk.rotation.z = Math.PI / 2; trunk.castShadow = true; lg.add(trunk);
+        for (let m = -1; m <= 1; m += 2) {
+          const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.22, 0.16, 7), matShelfShroom);
+          sh.position.set(m * len * 0.22, rLog * 0.55, rLog * 0.65); lg.add(sh);
+        }
+        scene.add(lg);
+        logsBuilt++;
+      }
+    }
+
+    // 7i. 🛣️ PAVED 3D INTERCITY HIGHWAY NETWORK CONNECTING PAWVILLE ↔ FROSTPORT ↔ OASIS CITY (WITH 3D BRIDGES & SIGNS!)
+    {
+      const matRoadDeck = new THREE.MeshStandardMaterial({ map: tex.asphalt, color: '#334155', roughness: 0.92 });
+      const matGuardRail = new THREE.MeshStandardMaterial({ color: '#cbd5e1', roughness: 0.45, metalness: 0.55 });
+      const matBridgePier = new THREE.MeshStandardMaterial({ map: tex.stone, color: '#64748b', roughness: 0.88 });
+      const roadWidth = 10.5;
+      const stepLen = 22;
+
+      INTERCITY_ROADS.forEach((road, rIdx) => {
+        const pts = road.pts;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const a = pts[i], b = pts[i + 1];
+          const dx = b.x - a.x, dz = b.z - a.z;
+          const segDist = Math.hypot(dx, dz) || 1;
+          const steps = Math.max(2, Math.ceil(segDist / stepLen));
+          const yaw = Math.atan2(dx, dz);
+
+          for (let s = 0; s < steps; s++) {
+            const t0 = s / steps, t1 = (s + 1) / steps;
+            const x0 = a.x + dx * t0, z0 = a.z + dz * t0;
+            const x1 = a.x + dx * t1, z1 = a.z + dz * t1;
+            const mx = (x0 + x1) * 0.5, mz = (z0 + z1) * 0.5;
+            const rawY0 = getHeight(x0, z0), rawY1 = getHeight(x1, z1);
+            const overWater = rawY0 < WATER_Y + 0.5 || rawY1 < WATER_Y + 0.5 || isWaterAt(mx, mz);
+            const y0 = overWater ? Math.max(WATER_Y + 2.4, rawY0 + 0.24) : rawY0 + 0.24;
+            const y1 = overWater ? Math.max(WATER_Y + 2.4, rawY1 + 0.24) : rawY1 + 0.24;
+            const my = (y0 + y1) * 0.5;
+            const horizLen = Math.hypot(x1 - x0, z1 - z0);
+            const fullLen = Math.hypot(horizLen, y1 - y0) + 0.85;
+            const pitch = -Math.atan2(y1 - y0, horizLen);
+
+            const slabGrp = new THREE.Group();
+            slabGrp.position.set(mx, my, mz);
+            slabGrp.rotation.y = yaw;
+            slabGrp.rotation.x = pitch;
+
+            const deck = new THREE.Mesh(new THREE.BoxGeometry(roadWidth, overWater ? 0.65 : 0.26, fullLen), matRoadDeck);
+            deck.receiveShadow = true;
+            slabGrp.add(deck);
+            // Yellow dashed highway centerline
+            const dash = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.05, fullLen * 0.52), matYellowLine);
+            dash.position.y = overWater ? 0.36 : 0.16;
+            slabGrp.add(dash);
+            // White shoulder edge stripes
+            [-roadWidth * 0.45, roadWidth * 0.45].forEach(ex => {
+              const line = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.05, fullLen), matWhiteStripe);
+              line.position.set(ex, overWater ? 0.36 : 0.16, 0);
+              slabGrp.add(line);
+            });
+            // Raised Bridge Guardrails & Support Piers over Water / Ravines!
+            if (overWater) {
+              [-roadWidth * 0.49, roadWidth * 0.49].forEach(rx => {
+                const rail = new THREE.Mesh(new THREE.BoxGeometry(0.28, 1.05, fullLen), matGuardRail);
+                rail.position.set(rx, 0.82, 0);
+                slabGrp.add(rail);
+              });
+              const pier = new THREE.Mesh(new THREE.BoxGeometry(1.6, 12, 1.6), matBridgePier);
+              pier.position.set(0, -6.2, 0);
+              slabGrp.add(pier);
+            }
+            scene.add(slabGrp);
+          }
+
+          // Highway Signpost at segment midpoint
+          if (i === Math.floor((pts.length - 1) / 2)) {
+            const sx = (a.x + b.x) * 0.5 + Math.cos(yaw) * 7.8;
+            const sz = (a.z + b.z) * 0.5 - Math.sin(yaw) * 7.8;
+            const sy = Math.max(WATER_Y + 0.5, getHeight(sx, sz));
+            const label = rIdx === 0 ? '🛣️ PAWVILLE ↔ FROSTPORT' : rIdx === 1 ? '🛣️ PAWVILLE ↔ OASIS' : '🛣️ FROSTPORT ↔ OASIS';
+            const post = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 5.2, 6), matDarkMetal);
+            post.position.set(sx, sy + 2.6, sz); scene.add(post);
+            const sign = makeSignMesh(label, '#14532d', '#f8fafc', 9.2, 1.9);
+            sign.position.set(sx, sy + 5.2, sz); sign.rotation.y = yaw + Math.PI / 2; scene.add(sign);
+          }
+        }
+      });
+    }
+
     // =========================================================================
     // 8. UNDERWATER OCEAN LANDMARKS: SUNKEN PIRATE SHIPWRECK & ATLANTIS RUINS!
     // =========================================================================
@@ -3081,6 +3562,7 @@ window.HH.WORLD3D_GEO = (() => {
     function isClearLand(x, z, minPad = 5) {
       if (Math.abs(x) > HALF_W - 36 || Math.abs(z) > HALF_D - 36) return false;
       if (isWaterAt(x, z)) return false;
+      if (isOnIntercityRoad(x, z, 11.5)) return false;
       if (Math.hypot(x - DEN_POS.x, z - DEN_POS.z) < 13) return false;
       if (Math.abs(x - POUND_POS.x) < POUND_POS.rx + minPad + 8 && Math.abs(z - POUND_POS.z) < POUND_POS.rz + minPad + 8) return false;
       for (const c of CITIES) {
@@ -3971,6 +4453,12 @@ window.HH.WORLD3D_GEO = (() => {
       }
 
       for (let i = 0; i < skyWaterfalls.length; i++) skyWaterfalls[i].rotation.y = t * 1.4;
+      for (let i = 0; i < waterfallAnims.length; i++) {
+        const wf = waterfallAnims[i];
+        const pulse = 1.0 + Math.sin(t * 5.4 + wf.phase) * 0.14;
+        wf.foamRing.scale.set(pulse, pulse, 1);
+        wf.curtain.material.emissiveIntensity = 0.36 + Math.sin(t * 7.2 + wf.phase) * 0.14;
+      }
 
       // Gently sway idle Jungle Vines in the canopy breeze!
       for (let i = 0; i < jungleVines.length; i++) {
@@ -3989,7 +4477,7 @@ window.HH.WORLD3D_GEO = (() => {
 
       if (isUnderwater) {
         fog.color.lerp(fogUnderwater, Math.min(1, dt * 8));
-        fog.density += (0.0048 - fog.density) * Math.min(1, dt * 8);
+        fog.density += (0.0042 - fog.density) * Math.min(1, dt * 8);
         sunLight.color.set('#7dd3fc');
         sunLight.intensity = 1.25;
         hemiLight.color.set('#38bdf8');
@@ -4055,14 +4543,16 @@ window.HH.WORLD3D_GEO = (() => {
     }
 
     return {
-      HALF_W, HALF_D, WATER_Y, CITIES, ZOO_POS, PETSTORE_POS, PETSTORE_PEN, CITY_PLAZA_POS, SHOPS_POS, POUND_POS, JUNGLE_CANOPY_POS, LAKES, LANDMARKS, OCEAN_SITES, EXTINCT_ISLAND, SKY_ISLANDS, UPDRAFTS, DEN_POS,
-      terrain, water, clouds, aurora, berries, shopFoods, hidingBushes, climbTrees, getNearestClimbTree, jungleVines, jungleBranches, getNearestVine, getBranchFloorAt, cityCars, skyTrains, cityAnim, boxColliders, resolveCollisions,
-      getHeight, getSkyFloorAt, isInSkyKingdom, isOnExtinctIsland, getBiome, riverX, riverHalfWidth, jungleTribZ, isInJungleBranch, isInRiver, isInLake, isInOcean, isWaterAt, updateEnvironment
+      HALF_W, HALF_D, WATER_Y, CITIES, ZOO_POS, PETSTORE_POS, PETSTORE_PEN, CITY_PLAZA_POS, OWNER_HOUSE_POS, ADOPTION_CAGES, SHOPS_POS, POUND_POS, JUNGLE_CANOPY_POS,
+      MOUNTAINS, DITCHES, WATERFALLS, INTERCITY_ROADS, LAKES, LANDMARKS, OCEAN_SITES, EXTINCT_ISLAND, SKY_ISLANDS, UPDRAFTS, DEN_POS,
+      terrain, water, clouds, aurora, berries, shopFoods, hidingBushes, climbTrees, getNearestClimbTree, jungleVines, jungleBranches, getNearestVine, getBranchFloorAt, cityCars, skyTrains, cityAnim, waterfallAnims, enterableHouses, boxColliders, resolveCollisions,
+      getHeight, getSkyFloorAt, isInSkyKingdom, isOnExtinctIsland, getBiome, riverX, riverHalfWidth, jungleTribZ, isInJungleBranch, isInRiver, isInLake, isInOcean, isWaterAt, isOnIntercityRoad, updateEnvironment
     };
   }
 
   return {
-    HALF_W, HALF_D, WATER_Y, CITIES, ZOO_POS, PETSTORE_POS, PETSTORE_PEN, CITY_PLAZA_POS, SHOPS_POS, POUND_POS, JUNGLE_CANOPY_POS, LAKES, LANDMARKS, OCEAN_SITES, EXTINCT_ISLAND, SKY_ISLANDS, UPDRAFTS, DEN_POS,
-    getHeight, getSkyFloorAt, isInSkyKingdom, isOnExtinctIsland, getBiome, riverX, riverHalfWidth, jungleTribZ, isInJungleBranch, isInRiver, isInLake, isInOcean, isWaterAt, buildWorld
+    HALF_W, HALF_D, WATER_Y, CITIES, ZOO_POS, PETSTORE_POS, PETSTORE_PEN, CITY_PLAZA_POS, OWNER_HOUSE_POS, ADOPTION_CAGES, SHOPS_POS, POUND_POS, JUNGLE_CANOPY_POS,
+    MOUNTAINS, DITCHES, WATERFALLS, INTERCITY_ROADS, LAKES, LANDMARKS, OCEAN_SITES, EXTINCT_ISLAND, SKY_ISLANDS, UPDRAFTS, DEN_POS,
+    getHeight, getSkyFloorAt, isInSkyKingdom, isOnExtinctIsland, getBiome, riverX, riverHalfWidth, jungleTribZ, isInJungleBranch, isInRiver, isInLake, isInOcean, isWaterAt, isOnIntercityRoad, buildWorld
   };
 })();
