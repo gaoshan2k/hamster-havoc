@@ -453,10 +453,24 @@ window.HH.WILDWORLD = (() => {
               </div>
             </div>
 
-            <!-- 🦅 BIRD SWOOP TARGET LOCK SELECTOR OVERLAY (Choose ANY Prey, Chill, or Predator to Swoop & Grab!) -->
+            <!-- 🧪 SECRET BIO-LAB CONTAINMENT CELL & EXPERIMENT CHAMBER OVERLAY -->
+            <div id="ww-lab-ui" class="hidden absolute bottom-24 left-1/2 -translate-x-1/2 z-30 w-[86%] max-w-[400px] rounded-2xl bg-slate-950/94 backdrop-blur-md border-2 border-emerald-400 p-2.5 shadow-2xl text-center space-y-1.5">
+              <div id="lab-title" class="text-xs sm:text-sm font-black text-emerald-300">🧪 LOCKED IN SECRET BIO-LAB CELL #3!</div>
+              <div class="relative h-4 rounded-full bg-slate-800 overflow-hidden border border-emerald-400/40">
+                <div id="lab-bar" class="h-full bg-gradient-to-r from-emerald-400 via-lime-300 to-cyan-400 transition-all duration-150" style="width:0%"></div>
+                <span id="lab-bar-txt" class="absolute inset-0 flex items-center justify-center text-[10px] font-black text-white drop-shadow">EXPERIMENT PREPARING...</span>
+              </div>
+              <div id="lab-sub" class="text-[10px] sm:text-[11px] font-bold text-slate-200">Evil Scientists are preparing a random GOOD (☢️ Nuclear Powers!) or BAD (🦵 1-Leg Hop!) experiment!</div>
+              <div class="flex items-center justify-center gap-2 flex-wrap">
+                <button id="btn-lab-exp" type="button" class="act-btn h-8 px-3.5 rounded-xl bg-gradient-to-r from-emerald-400 to-lime-300 text-slate-950 text-xs font-black shadow-lg cursor-pointer">☢️ START EXPERIMENT! (E)</button>
+                <button id="btn-lab-break" type="button" class="act-btn h-8 px-3.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-black shadow-lg cursor-pointer">🔓 BEND BARS (0/6)</button>
+              </div>
+            </div>
+
+            <!-- 🦅 BIRD SWOOP TARGET LOCK SELECTOR OVERLAY (Choose ANY Animal OR Human to Swoop & Grab!) -->
             <div id="ww-swoop-picker" class="hidden absolute top-14 left-1/2 -translate-x-1/2 z-25 w-[92%] max-w-[540px] rounded-2xl bg-slate-950/92 backdrop-blur-md border-2 border-amber-400 p-2.5 shadow-2xl space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <div class="text-[11px] sm:text-xs font-black text-amber-300">🦅👆 SWOOP TARGET LOCK — TAP ANY ANIMAL ON SCREEN or pick below!</div>
+                <div class="text-[11px] sm:text-xs font-black text-amber-300">🦅👆 SWOOP TARGET LOCK — TAP ANY ANIMAL OR HUMAN ON SCREEN!</div>
                 <button id="btn-swoop-cancel" type="button" class="act-btn h-6 px-2.5 rounded-lg bg-slate-800 border border-white/20 text-[10px] font-black text-slate-200 whitespace-nowrap shrink-0 cursor-pointer">✕ Cancel</button>
               </div>
               <div id="ww-swoop-list" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
@@ -606,6 +620,8 @@ window.HH.WILDWORLD = (() => {
               ${canFormPack ? `<button id="btn-ww-pack" type="button" title="Build a pack with your own social animal species (Y)!" class="act-btn h-8 px-2.5 rounded-lg bg-amber-400/25 border border-amber-300/70 text-amber-200 text-[11px] font-black cursor-pointer">🐾 Pack (Y)</button>` : ''}
               ${canSwoop ? `<button id="btn-ww-swoop" type="button" title="Pick ANY Prey, Chill, or Predator animal to Swoop & Grab (X)!" class="act-btn h-8 px-2.5 rounded-lg bg-orange-500/25 border border-amber-400/70 text-amber-200 text-[11px] font-black cursor-pointer">🦅 Swoop (X)</button>` : ''}
               <button id="btn-ww-jungle" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-green-600/25 border border-emerald-400/60 text-emerald-200 text-[11px] font-black cursor-pointer">🌴 Jungle Vines</button>
+              <button id="btn-ww-forest" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-emerald-700/35 border border-emerald-400/70 text-emerald-100 text-[11px] font-black cursor-pointer">🌲 Mega-Forest</button>
+              <button id="btn-ww-lab" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-lime-500/25 border border-lime-400/70 text-lime-200 text-[11px] font-black cursor-pointer">🧪 Secret Lab</button>
               <button id="btn-ww-savanna" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-yellow-500/25 border border-yellow-400/60 text-yellow-200 text-[11px] font-black cursor-pointer">🦁 Savanna</button>
               <button id="btn-ww-city" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-200 text-[11px] font-black cursor-pointer">🏙️ 10× City</button>
               <button id="btn-ww-plaza" type="button" class="act-btn h-8 px-2.5 rounded-lg bg-pink-500/25 border border-pink-400/65 text-pink-200 text-[11px] font-black cursor-pointer">🎡 Fun Plaza</button>
@@ -932,15 +948,42 @@ window.HH.WILDWORLD = (() => {
         swingingVine: null,    // { vine, angle, angVel, swingDir, gripLen }
         vineLaunch: null,      // { vx, vz, timer, lastVineId }
         vineCd: 0,
+        labState: null,        // null | 'in_cell' | 'experimenting'
+        labTimer: 0,
+        labBreakTaps: 0,
+        labImmunity: 0,
+        labCaptures: 0,
+        mutation: null,        // null | { id, kind: 'good'|'bad', name, icon, color, desc, speedMult, atkMult, dmgTakenMult, scaleMult, jumpMult, oneLeg, nuclear, dizzy }
+        baseMaxHp: playerMaxHpInit,
         cds: { m1: 0, m2: 0, m3: 0, m4: 0, m5: 0 }
       };
+
+      // Glowing 3D Mutation Aura Sphere attached to player (lights up neon green for ☢️ Nuclear Powers, cyan for Hyper-Speed, purple for Plasma/Dizzy!)
+      const mutationAuraMat = new THREE.MeshBasicMaterial({ color: '#22c55e', transparent: true, opacity: 0.34, wireframe: true });
+      const mutationAura = new THREE.Mesh(new THREE.IcosahedronGeometry(1.75, 1), mutationAuraMat);
+      mutationAura.position.y = 1.05;
+      mutationAura.visible = false;
+      playerRig.root.add(mutationAura);
 
       let camYaw = player.yaw;
       let camPitch = spawnInWater ? 0.18 : 0.28;
       let camDist = 15.0;
       let camTarget = new THREE.Vector3(player.x, player.y + 1.8, player.z);
       let dayPhase = 0;
+      let dayCycleT = 0;
+      const dayPhaseDurs = [68, 18, 68]; // Automatic Day (68s) -> Sunset (18s) -> Night (68s) -> Day!
       const timeLabels = ['☀️ Day', '🌇 Sunset', '🌙 Night'];
+      function setDayPhase(nextPhase, announce = true) {
+        dayPhase = ((nextPhase % 3) + 3) % 3;
+        dayCycleT = 0;
+        const tBtn = document.getElementById('btn-ww-time');
+        if (tBtn) tBtn.textContent = timeLabels[dayPhase];
+        if (announce && dayPhase === 2) {
+          showBanner('🌙 NIGHTFALL! Evil Scientists are rolling out of the Deep Forest Secret Lab in their 10-Animal Capture Van!', 4.8);
+        } else if (announce && dayPhase === 0) {
+          showBanner('☀️ SUNRISE! Daytime returns — Evil Scientists are heading back to the Secret Bio-Lab!', 3.2);
+        }
+      }
 
       let bannerTimer = 4.8;
       function showBanner(msg, dur = 3.2) {
@@ -1642,6 +1685,478 @@ window.HH.WILDWORLD = (() => {
         });
       }
 
+      // --- 🧪 8 EVIL SCIENTISTS INSIDE & AROUND THE SECRET BIO-LAB (Deep Inside Shadowpine Mega-Forest!) ---
+      {
+        const lab = GEO.SECRET_LAB_POS;
+        const sciPosts = [
+          { ox: -16, oz:  12, chief: true,  label: '🧪 DR. VEX (CHIEF SCIENTIST)', hp: 340 },
+          { ox:  14, oz:  10, chief: false, label: '🧪 Evil Scientist',           hp: 220 },
+          { ox:  -6, oz:  -4, chief: false, label: '🧪 Evil Scientist',           hp: 220 },
+          { ox:  22, oz: -10, chief: false, label: '🧪 Evil Scientist',           hp: 220 },
+          { ox: -28, oz:  32, chief: false, label: '🧪 Evil Scientist',           hp: 220 },
+          { ox:  28, oz:  32, chief: false, label: '🧪 Evil Scientist',           hp: 220 },
+          { ox:   0, oz:  58, chief: false, label: '🧪 Lab Field Scientist',      hp: 230 },
+          { ox: -38, oz:  56, chief: false, label: '🧪 Lab Field Scientist',      hp: 230 }
+        ];
+        sciPosts.forEach((scP, idx) => {
+          const hx = lab.x + scP.ox, hz = lab.z + scP.oz;
+          const hy = GEO.getHeight(hx, hz);
+          const rig = M3.createHumanRig('hunter', '#f8fafc');
+          // Glowing green lab goggles + hazard backpack on every Evil Scientist!
+          const goggles = new THREE.Mesh(
+            new THREE.BoxGeometry(0.46, 0.16, 0.22),
+            new THREE.MeshBasicMaterial({ color: '#4ade80' })
+          );
+          goggles.position.set(0, 0.14, 0.28);
+          if (rig.headPivot) rig.headPivot.add(goggles);
+          const bioTank = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.16, 0.16, 0.65, 8),
+            new THREE.MeshStandardMaterial({ color: '#22c55e', emissive: '#16a34a', emissiveIntensity: 0.9 })
+          );
+          bioTank.position.set(0, 0.25, -0.32);
+          if (rig.bodyPivot) rig.bodyPivot.add(bioTank);
+          if (scP.chief) rig.root.scale.setScalar(1.18);
+          rig.root.position.set(hx, hy, hz);
+          scene.add(rig.root);
+          const bar = M3.createHealthBarSprite(scP.label, scP.chief);
+          bar.sprite.position.set(0, scP.chief ? 3.45 : 3.05, 0);
+          bar.sprite.visible = true;
+          bar.update(1, 1, '#22c55e');
+          rig.root.add(bar.sprite);
+          const maxHp = Math.round(scP.hp * (isWildDiff ? 1.0 : 0.85));
+          humans.push({
+            city: { id: 'secret_lab', x: lab.x, z: lab.z, rx: lab.rx + 48, rz: lab.rz + 48 },
+            role: 'scientist', isGuard: false, isHunter: false, isScientist: true, isChiefScientist: scP.chief,
+            baseScale: scP.chief ? 1.18 : 1.0,
+            label: scP.label, rig, bar,
+            x: hx, y: hy, z: hz, homeX: hx, homeZ: hz, yaw: idx % 2 === 0 ? 0 : Math.PI,
+            tx: hx, tz: hz, waitT: 1 + idx * 0.35,
+            angryTimer: 0, hitCd: 0, shootCd: 1.0 + idx * 0.25, netCd: 99,
+            atkAnim: 0, stun: 0, scooping: false,
+            hiddenInBush: false, bushHome: null, ambushCd: 999,
+            alive: true, respawnT: 0,
+            hp: maxHp, maxHp
+          });
+        });
+
+        // 4 Live Captured Test-Subject Animals waiting inside the Secret Bio-Lab Containment Cells (#1, #2, #4, #5)!
+        const labCellAnimals = [];
+        GEO.LAB_CELLS.forEach(cell => {
+          if (cell.isPlayerCell || !cell.animal) return;
+          const a = cell.animal;
+          const arig = M3.createAnimalRig({ id: 'lab_' + a.shape, shape: a.shape, col: a.col, belly: a.belly, accent: '#22c55e', scale: a.sc });
+          arig.root.position.set(cell.cx, lab.baseH + 0.48, cell.cz);
+          arig.root.rotation.y = 0;
+          scene.add(arig.root);
+          const abar = M3.createHealthBarSprite(`🧪 ${a.name}`, false);
+          abar.sprite.position.set(0, 2.35, 0); abar.sprite.visible = true; abar.update(1, 1, '#4ade80');
+          arig.root.add(abar.sprite);
+          labCellAnimals.push({ rig: arig, cell, phase: cell.idx * 1.4 });
+        });
+        window.__HH_LAB_CELL_ANIMALS = labCellAnimals;
+      }
+
+      // Mark every human uniformly so Birds can swoop, grab, carry & drop ANY Human!
+      humans.forEach(h => {
+        h._isHuman = true;
+        h.displayName = h.label;
+        h.grabbedByPlayer = false;
+        h.fallingDrop = null;
+      });
+
+      // --- 🚐 EVIL SCIENTIST 10-ANIMAL NIGHT CAPTURE VAN (Comes out at NIGHT to shoot tranq darts & haul up to 10 animals to the Lab!) ---
+      const scientistVan = (() => {
+        const grp = new THREE.Group();
+        const matBody = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.42, metalness: 0.5 });
+        const matCage = new THREE.MeshStandardMaterial({ color: '#64748b', roughness: 0.45, metalness: 0.7 });
+        const matGlowG = new THREE.MeshBasicMaterial({ color: '#4ade80' });
+        const matGlowP = new THREE.MeshBasicMaterial({ color: '#c084fc' });
+        const matHead = new THREE.MeshBasicMaterial({ color: '#fef08a' });
+        const matTire = new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.92 });
+
+        // Armored front cab + rear 10-animal steel cage bed
+        const cab = new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.5, 3.6), matBody);
+        cab.position.set(0, 1.85, 3.2); cab.castShadow = true; grp.add(cab);
+        const windshield = new THREE.Mesh(new THREE.BoxGeometry(2.9, 1.05, 0.16), new THREE.MeshBasicMaterial({ color: '#22d3ee' }));
+        windshield.position.set(0, 2.35, 5.02); grp.add(windshield);
+        const cageFloor = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.42, 6.2), matBody);
+        cageFloor.position.set(0, 0.85, -1.6); grp.add(cageFloor);
+        const cageRoof = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.24, 6.2), matCage);
+        cageRoof.position.set(0, 3.55, -1.6); grp.add(cageRoof);
+        // Steel bars framing the 10-animal rear cage!
+        for (let bi = -2; bi <= 2; bi++) {
+          [-1.72, 1.72].forEach(sx => {
+            const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 2.6, 6), matCage);
+            bar.position.set(sx, 2.2, -1.6 + bi * 1.35); grp.add(bar);
+          });
+        }
+        // Biohazard green neon stripe + headlights + spinning roof siren
+        const stripe = new THREE.Mesh(new THREE.BoxGeometry(3.52, 0.28, 3.7), matGlowG);
+        stripe.position.set(0, 1.45, 3.2); grp.add(stripe);
+        [-1.1, 1.1].forEach(hx => {
+          const hl = new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 8), matHead);
+          hl.position.set(hx, 1.45, 5.05); grp.add(hl);
+        });
+        const sirenG = new THREE.Mesh(new THREE.SphereGeometry(0.32, 8, 8), matGlowG);
+        sirenG.position.set(-0.55, 3.32, 3.2); grp.add(sirenG);
+        const sirenP = new THREE.Mesh(new THREE.SphereGeometry(0.32, 8, 8), matGlowP);
+        sirenP.position.set(0.55, 3.32, 3.2); grp.add(sirenP);
+        // 6 heavy off-road wheels
+        const wheels = [];
+        [[-1.75, 3.6], [1.75, 3.6], [-1.75, -0.4], [1.75, -0.4], [-1.75, -3.4], [1.75, -3.4]].forEach(([wx, wz]) => {
+          const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.68, 0.52, 12), matTire);
+          wh.rotation.z = Math.PI / 2; wh.position.set(wx, 0.68, wz); grp.add(wh);
+          wheels.push(wh);
+        });
+        const vanBar = M3.createHealthBarSprite('🚐 BIO-CAPTURE VAN (0/10)', false);
+        vanBar.sprite.position.set(0, 4.9, 0); vanBar.sprite.visible = true; vanBar.update(0, 10, '#4ade80');
+        grp.add(vanBar.sprite);
+
+        // 10 Visible Cage Slot Placeholders inside rear cage rack (light up with mini animal figures as animals are captured!)
+        const slotMeshes = [];
+        for (let si = 0; si < 10; si++) {
+          const row = Math.floor(si / 2), col = si % 2;
+          const slot = new THREE.Mesh(
+            new THREE.BoxGeometry(0.85, 0.78, 0.92),
+            new THREE.MeshStandardMaterial({ color: '#f59e0b', roughness: 0.75 })
+          );
+          slot.position.set(col === 0 ? -0.78 : 0.78, 1.48, 0.7 - row * 1.15);
+          slot.visible = false;
+          grp.add(slot);
+          slotMeshes.push(slot);
+        }
+
+        const lab = GEO.SECRET_LAB_POS;
+        const parkX = lab.x - 36, parkZ = lab.z + 28, parkY = lab.baseH + 0.25;
+        grp.position.set(parkX, parkY, parkZ);
+        scene.add(grp);
+        return {
+          grp, wheels, sirenG, sirenP, vanBar, slotMeshes,
+          x: parkX, y: parkY, z: parkZ, yaw: 0,
+          parkX, parkZ,
+          tx: parkX, tz: parkZ,
+          maxAnimals: 10,
+          capturedAnimals: [],
+          shootCd: 1.5,
+          activeAtNight: false
+        };
+      })();
+
+      // --- ☢️ GOOD & BAD SECRET LAB EXPERIMENTS ENGINE (incl. Nuclear Powers & 1-Leg Hop!) ---
+      const LAB_MUTATIONS = {
+        nuclear:    { id: 'nuclear',    kind: 'good', name: 'NUCLEAR POWERS',     icon: '☢️', color: '#22c55e', desc: '+55% ATK, +45 Max HP & Nuclear Shockwaves on every attack!', speedMult: 1.15, atkMult: 1.55, dmgTakenMult: 0.85, scaleMult: 1.08, jumpMult: 1.15, bonusHp: 45, nuclear: true },
+        hyperspeed: { id: 'hyperspeed', kind: 'good', name: 'HYPER-SPEED SERUM',  icon: '⚡', color: '#22d3ee', desc: '1.65× Super Speed & rapid cooldowns!',                        speedMult: 1.65, atkMult: 1.15, dmgTakenMult: 0.95, scaleMult: 1.0,  jumpMult: 1.25, bonusHp: 15 },
+        titan:      { id: 'titan',      kind: 'good', name: 'TITAN GIANT SERUM',  icon: '🦾', color: '#f59e0b', desc: '1.45× Giant Size, +80 Max HP & +35% ATK!',                   speedMult: 1.05, atkMult: 1.35, dmgTakenMult: 0.78, scaleMult: 1.45, jumpMult: 1.10, bonusHp: 80 },
+        plasma:     { id: 'plasma',     kind: 'good', name: 'PLASMA ANTI-GRAV',   icon: '🛡️', color: '#a855f7', desc: '45% Damage Shield & Super-High Moon Jumps!',                 speedMult: 1.12, atkMult: 1.10, dmgTakenMult: 0.55, scaleMult: 1.0,  jumpMult: 1.75, bonusHp: 25 },
+        one_leg:    { id: 'one_leg',    kind: 'bad',  name: '1-LEG MUTATION',     icon: '🦵', color: '#ef4444', desc: 'OH NO! You only have 1 goofy hopping leg! (0.58× speed)',    speedMult: 0.58, atkMult: 0.85, dmgTakenMult: 1.10, scaleMult: 1.0,  jumpMult: 0.95, bonusHp: 0, oneLeg: true },
+        tiny:       { id: 'tiny',       kind: 'bad',  name: 'MICRO SHRINK RAY',   icon: '🫧', color: '#fb7185', desc: 'Shrunk to 0.55× tiny size & -30% ATK!',                      speedMult: 0.92, atkMult: 0.70, dmgTakenMult: 1.15, scaleMult: 0.55, jumpMult: 0.85, bonusHp: 0 },
+        dizzy:      { id: 'dizzy',      kind: 'bad',  name: 'DIZZY JELLY-BRAIN',  icon: '😵', color: '#e879f9', desc: 'Wobbly dizzy steering & glowing purple brain fog!',          speedMult: 0.82, atkMult: 0.85, dmgTakenMult: 1.05, scaleMult: 1.0,  jumpMult: 0.90, bonusHp: 0, dizzy: true },
+        lead:       { id: 'lead',       kind: 'bad',  name: 'HEAVY LEAD COAT',    icon: '🪨', color: '#94a3b8', desc: 'Super heavy sluggish coat (0.65× speed & tiny jumps)!',      speedMult: 0.65, atkMult: 1.0,  dmgTakenMult: 0.90, scaleMult: 1.05, jumpMult: 0.55, bonusHp: 0 }
+      };
+      let bonusOneLegMesh = null;
+      const elLabUi = document.getElementById('ww-lab-ui');
+      const elLabTitle = document.getElementById('lab-title');
+      const elLabBar = document.getElementById('lab-bar');
+      const elLabBarTxt = document.getElementById('lab-bar-txt');
+      const elLabSub = document.getElementById('lab-sub');
+      const btnLabExp = document.getElementById('btn-lab-exp');
+      const btnLabBreak = document.getElementById('btn-lab-break');
+
+      function clearLabMutation(silent = false) {
+        if (!player.mutation) return false;
+        player.mutation = null;
+        mutationAura.visible = false;
+        playerRig.root.scale.setScalar(baseRigScale);
+        if (playerRig.legs) {
+          playerRig.legs.forEach(lg => { lg.visible = true; lg.scale.set(1, 1, 1); });
+        }
+        if (bonusOneLegMesh) {
+          bonusOneLegMesh.parent?.remove(bonusOneLegMesh);
+          bonusOneLegMesh = null;
+        }
+        player.maxHp = player.baseMaxHp + (player.lvl - 1) * (isPreyPlayer ? 11 : 15);
+        player.hp = Math.min(player.maxHp, player.hp);
+        if (!silent) {
+          A.heal();
+          spawnRingVfx(player.x, player.y + 0.5, player.z, '#22d3ee', 0.8, 5.0, 0.45);
+          showBanner('🚿 ANTIDOTE SHOWER! All Lab mutations cured — back to normal!', 3.0);
+        }
+        return true;
+      }
+
+      function applyLabExperiment(forceId = null) {
+        clearLabMutation(true);
+        const ids = Object.keys(LAB_MUTATIONS);
+        const chosenId = (forceId && LAB_MUTATIONS[forceId]) ? forceId : ids[Math.floor(Math.random() * ids.length)];
+        const mut = LAB_MUTATIONS[chosenId];
+        player.mutation = mut;
+        player.labState = null;
+        player.labTimer = 0;
+        player.labImmunity = 14.0;
+        elLabUi?.classList.add('hidden');
+        if (world.labAnim?.playerCellBar) world.labAnim.playerCellBar.visible = false;
+
+        // Place player right outside the Mutagen Chamber ready to escape the Lab!
+        const ch = GEO.LAB_CHAMBER_POS;
+        player.x = ch.x; player.z = ch.z + 8.5;
+        player.y = GEO.SECRET_LAB_POS.baseH + 0.5 + (isBird ? 0.8 : 0);
+        player.vy = 0; player.tranqTimer = 0; player.tranqSleep = 0;
+
+        // Apply visual & stat effects!
+        playerRig.root.scale.setScalar(baseRigScale * mut.scaleMult);
+        mutationAuraMat.color.set(mut.color);
+        mutationAura.visible = true;
+        if (mut.oneLeg) {
+          if (playerRig.legs && playerRig.legs.length >= 2) {
+            playerRig.legs.forEach((lg, li) => {
+              lg.visible = (li === 0);
+              if (li === 0) lg.scale.set(1.55, 1.32, 1.55);
+            });
+          } else {
+            // For snakes/fish without legs, attach one goofy hopping green leg!
+            bonusOneLegMesh = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.18, 0.24, 1.15, 8),
+              new THREE.MeshStandardMaterial({ color: '#4ade80', roughness: 0.6 })
+            );
+            bonusOneLegMesh.position.set(0, -0.42, 0);
+            playerRig.bodyPivot?.add(bonusOneLegMesh);
+          }
+        }
+        player.maxHp = player.baseMaxHp + (player.lvl - 1) * (isPreyPlayer ? 11 : 15) + (mut.bonusHp || 0);
+        player.hp = Math.min(player.maxHp, player.hp + (mut.bonusHp || 20));
+
+        spawnRingVfx(player.x, player.y + 0.6, player.z, mut.color, 1.0, 9.5, 0.72);
+        spawnBurstVfx(player.x, player.y + 1.2, player.z, mut.color, 24);
+        mut.kind === 'good' ? A.star() : A.bonk();
+        showBanner(mut.kind === 'good'
+          ? `🧪 GOOD EXPERIMENT! ${mut.icon} ${mut.name}: ${mut.desc} Escape the Lab!`
+          : `🧪 BAD EXPERIMENT! ${mut.icon} ${mut.name}: ${mut.desc} Step in the 🚿 Antidote Shower to cure!`, 5.4);
+        return mut;
+      }
+
+      function sendPlayerToLabCell(captorLabel = '🧪 Evil Scientist') {
+        if (player.labState || player.labImmunity > 0) return false;
+        if (player.swoopPicking) closeSwoopPicker();
+        if (player.swoopCarry) releaseSwoopCarry(false);
+        player.swoopState = null;
+        if (player.swingingVine) releaseVine(false);
+        if (player.burrowed) exitBurrow(false);
+        clearPetStoreState();
+        player.climbingTree = null; player.perchedTree = null;
+        player.netTimer = 0; playerNetMesh.visible = false;
+        player.tranqTimer = 0; player.tranqSleep = 0;
+
+        const cell = GEO.LAB_CELLS[2];
+        player.labState = 'in_cell';
+        player.labTimer = 7.0;
+        player.labBreakTaps = 0;
+        player.labCaptures++;
+        player.x = cell.cx; player.z = cell.cz;
+        player.y = GEO.SECRET_LAB_POS.baseH + 0.45;
+        player.zHeight = 0; player.vy = 0; player.yaw = 0;
+        camYaw = Math.PI; camPitch = 0.22; camDist = 7.5;
+        camTarget.set(player.x, player.y + 1.5, player.z);
+        if (world.labAnim?.playerCellBar) world.labAnim.playerCellBar.visible = true;
+        elLabUi?.classList.remove('hidden');
+        if (elLabTitle) elLabTitle.textContent = '🧪 LOCKED IN SECRET BIO-LAB CELL #3!';
+        if (btnLabBreak) btnLabBreak.textContent = '🔓 BEND BARS (0/6)';
+        A.bonk();
+        showBanner(`🧪 TRANQUILIZED & CAPTURED BY ${captorLabel}! Locked inside the Secret Bio-Lab Containment Cell until the experiment begins!`, 4.8);
+        return true;
+      }
+
+      function startLabExperimentSequence(forceId = null) {
+        if (player.labState === 'experimenting') return false;
+        player.labState = 'experimenting';
+        player.labTimer = 2.2;
+        player._forcedLabMut = forceId;
+        const ch = GEO.LAB_CHAMBER_POS;
+        player.x = ch.x; player.z = ch.z;
+        player.y = GEO.SECRET_LAB_POS.baseH + 0.9;
+        player.vy = 0;
+        camYaw = Math.PI; camPitch = 0.24; camDist = 11.5;
+        camTarget.set(ch.x, player.y + 1.6, ch.z);
+        elLabUi?.classList.remove('hidden');
+        if (elLabTitle) elLabTitle.textContent = '☢️ RUNNING MUTAGEN EXPERIMENT CHAMBER...';
+        if (elLabBarTxt) elLabBarTxt.textContent = 'ZAPPING DNA WITH BIO-RAYS...';
+        A.whoosh();
+        spawnRingVfx(ch.x, player.y + 0.5, ch.z, '#22c55e', 1.2, 7.5, 0.7);
+        return true;
+      }
+
+      btnLabExp?.addEventListener('click', () => { A.click(); startLabExperimentSequence(); });
+      btnLabBreak?.addEventListener('click', () => {
+        if (player.labState !== 'in_cell') return;
+        A.bonk();
+        player.labBreakTaps++;
+        if (btnLabBreak) btnLabBreak.textContent = `🔓 BEND BARS (${player.labBreakTaps}/6)`;
+        spawnBurstVfx(player.x, player.y + 1.2, player.z + 2.8, '#facc15', 8);
+        if (player.labBreakTaps >= 6) {
+          player.labState = null;
+          player.labImmunity = 12.0;
+          elLabUi?.classList.add('hidden');
+          if (world.labAnim?.playerCellBar) world.labAnim.playerCellBar.visible = false;
+          player.z = GEO.LAB_CELLS[2].cz + 6.5;
+          A.star();
+          showBanner('🔓 BENT THE LASER BARS & ESCAPED YOUR LAB CELL! Run out the Bio-Lab doors!', 3.6);
+        }
+      });
+
+      // --- 🚁 POLICE HELICOPTERS & 🏍️ POLICE MOTORBIKES (+ GUARD SPOTS LAB -> FULL POLICE RAID!) ---
+      const policeHelis = [];
+      const policeBikes = [];
+      let policeLabRaidActive = false;
+
+      function createPoliceHeliRig() {
+        const grp = new THREE.Group();
+        const matNavy  = new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.35, metalness: 0.5 });
+        const matWhite = new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.35 });
+        const matGlass = new THREE.MeshStandardMaterial({ color: '#38bdf8', emissive: '#0284c7', emissiveIntensity: 0.35, roughness: 0.12 });
+        const matRed   = new THREE.MeshBasicMaterial({ color: '#ef4444' });
+        const matBlue  = new THREE.MeshBasicMaterial({ color: '#3b82f6' });
+        const matMetal = new THREE.MeshStandardMaterial({ color: '#64748b', metalness: 0.7, roughness: 0.3 });
+
+        const body = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.0, 6.2), matNavy);
+        body.castShadow = true; grp.add(body);
+        const stripe = new THREE.Mesh(new THREE.BoxGeometry(2.72, 0.42, 5.2), matWhite);
+        stripe.position.y = -0.15; grp.add(stripe);
+        const cockpit = new THREE.Mesh(new THREE.BoxGeometry(2.3, 1.15, 2.2), matGlass);
+        cockpit.position.set(0, 0.25, 2.55); grp.add(cockpit);
+        const tailBoom = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.72, 5.4), matNavy);
+        tailBoom.position.set(0, 0.2, -5.2); grp.add(tailBoom);
+        const tailFin = new THREE.Mesh(new THREE.BoxGeometry(0.25, 1.85, 1.15), matWhite);
+        tailFin.position.set(0, 0.9, -7.6); grp.add(tailFin);
+        // Landing skids
+        [-1.25, 1.25].forEach(sx => {
+          const skid = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.22, 5.4), matMetal);
+          skid.position.set(sx, -1.55, 0.2); grp.add(skid);
+        });
+        // Spinning Main Rotor + Tail Rotor
+        const rotor = new THREE.Group(); rotor.position.set(0, 1.45, 0.2);
+        const b1 = new THREE.Mesh(new THREE.BoxGeometry(10.8, 0.12, 0.36), matMetal);
+        const b2 = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.12, 10.8), matMetal);
+        rotor.add(b1, b2); grp.add(rotor);
+        const tailRotor = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.1, 0.24), matMetal);
+        tailRotor.position.set(0.35, 0.9, -7.6); grp.add(tailRotor);
+        // Flashing Red & Blue Police Strobes + Downward Searchlight Cone!
+        const strobeR = new THREE.Mesh(new THREE.SphereGeometry(0.34, 8, 8), matRed);
+        strobeR.position.set(-1.1, -0.95, 2.4); grp.add(strobeR);
+        const strobeB = new THREE.Mesh(new THREE.SphereGeometry(0.34, 8, 8), matBlue);
+        strobeB.position.set(1.1, -0.95, 2.4); grp.add(strobeB);
+        const beam = new THREE.Mesh(
+          new THREE.ConeGeometry(7.5, 28, 12, 1, true),
+          new THREE.MeshBasicMaterial({ color: '#bae6fd', transparent: true, opacity: 0.14, side: THREE.DoubleSide, depthWrite: false })
+        );
+        beam.position.set(0, -14.8, 1.8); grp.add(beam);
+        const hBar = M3.createHealthBarSprite('🚁 POLICE CHOPPER', false);
+        hBar.sprite.position.set(0, 3.2, 0); hBar.sprite.visible = true; hBar.update(1, 1, '#3b82f6');
+        grp.add(hBar.sprite);
+        return { grp, rotor, tailRotor, strobeR, strobeB };
+      }
+
+      function createPoliceBikeRig() {
+        const grp = new THREE.Group();
+        const matBlack = new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.35, metalness: 0.5 });
+        const matWhite = new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.35 });
+        const matTire  = new THREE.MeshStandardMaterial({ color: '#111827', roughness: 0.92 });
+        const matRed   = new THREE.MeshBasicMaterial({ color: '#ef4444' });
+        const matBlue  = new THREE.MeshBasicMaterial({ color: '#3b82f6' });
+        const matGlass = new THREE.MeshBasicMaterial({ color: '#7dd3fc', transparent: true, opacity: 0.72 });
+
+        const chassis = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.72, 2.35), matBlack);
+        chassis.position.set(0, 0.85, 0); chassis.castShadow = true; grp.add(chassis);
+        const fairing = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.78, 0.95), matWhite);
+        fairing.position.set(0, 1.15, 0.82); grp.add(fairing);
+        const shield = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.65, 0.12), matGlass);
+        shield.position.set(0, 1.72, 1.05); shield.rotation.x = -0.35; grp.add(shield);
+        const handle = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.12, 0.12), matWhite);
+        handle.position.set(0, 1.48, 0.88); grp.add(handle);
+        const wF = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.28, 12), matTire);
+        wF.rotation.z = Math.PI / 2; wF.position.set(0, 0.46, 1.05); grp.add(wF);
+        const wB = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.48, 0.32, 12), matTire);
+        wB.rotation.z = Math.PI / 2; wB.position.set(0, 0.48, -0.98); grp.add(wB);
+        const strobeR = new THREE.Mesh(new THREE.SphereGeometry(0.18, 6, 6), matRed);
+        strobeR.position.set(-0.32, 1.56, -1.05); grp.add(strobeR);
+        const strobeB = new THREE.Mesh(new THREE.SphereGeometry(0.18, 6, 6), matBlue);
+        strobeB.position.set(0.32, 1.56, -1.05); grp.add(strobeB);
+        // Uniformed Police Officer Rider sitting on bike!
+        const riderTorso = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.92, 0.48), new THREE.MeshStandardMaterial({ color: '#1d4ed8', roughness: 0.6 }));
+        riderTorso.position.set(0, 1.75, -0.12); grp.add(riderTorso);
+        const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.30, 10, 8), matWhite);
+        helmet.position.set(0, 2.42, -0.04); grp.add(helmet);
+        const visor = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.14, 0.18), matBlack);
+        visor.position.set(0, 2.42, 0.22); grp.add(visor);
+        const bBar = M3.createHealthBarSprite('🏍️ POLICE BIKE', false);
+        bBar.sprite.position.set(0, 3.2, 0); bBar.sprite.visible = true; bBar.update(1, 1, '#3b82f6');
+        grp.add(bBar.sprite);
+        return { grp, wheels: [wF, wB], strobeR, strobeB };
+      }
+
+      // Spawn 1 Pawville City Patrol Police Helicopter + 2 Pawville Patrol Police Motorbikes!
+      {
+        const pc = GEO.CITIES[0];
+        const hRig = createPoliceHeliRig();
+        scene.add(hRig.grp);
+        policeHelis.push({
+          ...hRig, mode: 'city_patrol',
+          cx: pc.x, cz: pc.z, rad: 125, alt: 46, angle: 0.5, spd: 0.42,
+          x: pc.x + 125, y: 46, z: pc.z
+        });
+        [0, 2].forEach((sIdx, bi) => {
+          const bRig = createPoliceBikeRig();
+          scene.add(bRig.grp);
+          const pts = [
+            { x: pc.x - 118, z: pc.z - 98 }, { x: pc.x + 44, z: pc.z - 98 },
+            { x: pc.x + 44, z: pc.z + 98 },  { x: pc.x - 118, z: pc.z + 98 }
+          ];
+          const p0 = pts[sIdx];
+          policeBikes.push({
+            ...bRig, mode: 'city_patrol', pts, seg: sIdx,
+            x: p0.x, y: pc.baseH + 0.25, z: p0.z, yaw: 0, speed: 24 + bi * 3
+          });
+        });
+      }
+
+      function triggerPoliceLabRaid(guardWhoSaw = null) {
+        if (policeLabRaidActive) return false;
+        policeLabRaidActive = true;
+        const lab = GEO.SECRET_LAB_POS;
+        A.boom();
+        showBanner(`🚨 ${guardWhoSaw ? guardWhoSaw.label : 'CITY GUARD'} SPOTTED THE SECRET BIO-LAB! CALLING IN POLICE HELICOPTERS & MOTORBIKES! 🚁🏍️`, 5.8);
+
+        // Dispatch 2 Police Raid Helicopters orbiting the Secret Bio-Lab!
+        [0, Math.PI].forEach((ang, idx) => {
+          const hRig = createPoliceHeliRig();
+          scene.add(hRig.grp);
+          const startX = lab.x - 160 + idx * 320, startZ = lab.z + 180;
+          hRig.grp.position.set(startX, lab.baseH + 34, startZ);
+          policeHelis.push({
+            ...hRig, mode: 'lab_raid',
+            cx: lab.x, cz: lab.z, rad: 48 + idx * 14, alt: lab.baseH + 28 + idx * 6,
+            angle: ang, spd: 0.65,
+            x: startX, y: lab.baseH + 34, z: startZ, shootCd: 1.5 + idx
+          });
+        });
+
+        // Dispatch 3 Police Raid Motorbikes racing to surround the Secret Bio-Lab!
+        [-24, 0, 24].forEach((ox, idx) => {
+          const bRig = createPoliceBikeRig();
+          scene.add(bRig.grp);
+          const bx = lab.x + ox, bz = lab.z + 96 + idx * 12;
+          const by = GEO.getHeight(bx, bz);
+          bRig.grp.position.set(bx, by, bz);
+          const raidLoop = [
+            { x: lab.x - 42, z: lab.z + 58 }, { x: lab.x + 42, z: lab.z + 58 },
+            { x: lab.x + 48, z: lab.z + 24 }, { x: lab.x - 48, z: lab.z + 24 }
+          ];
+          policeBikes.push({
+            ...bRig, mode: 'lab_raid', pts: raidLoop, seg: idx % 4,
+            x: bx, y: by, z: bz, yaw: Math.PI, speed: 27 + idx * 2, shootCd: 2.0 + idx * 0.5
+          });
+        });
+        return true;
+      }
+
       // --- 💖 HUMAN DISPOSITION + PET STORE ADOPTION & ESCAPE SYSTEM + PRESSABLE 3× PREY SPEED + NET STRUGGLE ---
       function isPlayerHostileToHumans() {
         return isPredatorPlayer || (isChillPlayer && player.attackedHuman);
@@ -2159,14 +2674,16 @@ window.HH.WILDWORLD = (() => {
         elSwoopList.innerHTML = player.swoopCandidates.map((w, idx) => {
           const active = idx === player.swoopPickIdx;
           const dist = Math.round(Math.hypot(w.x - player.x, w.z - player.z));
-          const roleTag = w.isPredator
+          const roleTag = w._isHuman
+            ? (w.isScientist ? '<span class="text-emerald-300">🧪 SCIENTIST</span>' : w.isGuard ? '<span class="text-blue-300">🛡️ GUARD</span>' : '<span class="text-amber-300">🧑 HUMAN</span>')
+            : w.isPredator
             ? '<span class="text-rose-300">🩸 PRED</span>'
             : w.isChill
             ? '<span class="text-sky-300">😌 CHILL</span>'
             : '<span class="text-emerald-300">🌿 PREY</span>';
           return `
             <button type="button" data-swoop-idx="${idx}" class="act-btn shrink-0 px-2.5 py-1.5 rounded-xl border text-left transition cursor-pointer ${active ? 'bg-amber-400/25 border-amber-300 shadow-lg ring-2 ring-amber-300/60' : 'bg-slate-900/90 border-white/15 hover:border-amber-300/50'}">
-              <div class="text-[11px] font-black text-white whitespace-nowrap">${w.displayName}</div>
+              <div class="text-[11px] font-black text-white whitespace-nowrap">${w.displayName || w.label}</div>
               <div class="text-[9px] font-mono font-bold flex items-center gap-1.5">${roleTag}<span class="text-amber-200">${dist}m</span><span class="text-slate-300">❤️${Math.ceil(w.hp)}</span></div>
             </button>
           `;
@@ -2187,7 +2704,7 @@ window.HH.WILDWORLD = (() => {
         return Math.round(Math.pow(dropH, 1.18) * 3.1);
       }
 
-      // Touch-Screen / Pointer Direct Tap-on-Animal Swoop Picker!
+      // Touch-Screen / Pointer Direct Tap-on-Animal OR Human Swoop Picker!
       function pickSwoopTargetAtClientPos(clientX, clientY) {
         if (!player.swoopPicking || !canSwoop) return null;
         const rect = canvas.getBoundingClientRect();
@@ -2196,26 +2713,30 @@ window.HH.WILDWORLD = (() => {
         const tapY = clientY - rect.top;
         const proj = new THREE.Vector3();
         let bestW = null, bestPx = 88; // Generous 88px touch-screen tap target radius!
-        for (let i = 0; i < wilds.length; i++) {
-          const w = wilds[i];
-          if (!w.alive || w.grabbedByPlayer) continue;
-          const d = Math.hypot(w.x - player.x, w.z - player.z);
-          if (d > 155) continue;
-          proj.set(w.x, w.y + 1.0, w.z).project(camera);
-          if (proj.z < -1 || proj.z > 1) continue; // Behind camera
-          const sx = (proj.x * 0.5 + 0.5) * rect.width;
-          const sy = (-proj.y * 0.5 + 0.5) * rect.height;
-          const pxDist = Math.hypot(sx - tapX, sy - tapY);
-          if (pxDist < bestPx) {
-            bestPx = pxDist;
-            bestW = w;
+        const checkPool = (arr, yOff) => {
+          for (let i = 0; i < arr.length; i++) {
+            const w = arr[i];
+            if (!w.alive || w.grabbedByPlayer) continue;
+            const d = Math.hypot(w.x - player.x, w.z - player.z);
+            if (d > 155) continue;
+            proj.set(w.x, w.y + yOff, w.z).project(camera);
+            if (proj.z < -1 || proj.z > 1) continue; // Behind camera
+            const sx = (proj.x * 0.5 + 0.5) * rect.width;
+            const sy = (-proj.y * 0.5 + 0.5) * rect.height;
+            const pxDist = Math.hypot(sx - tapX, sy - tapY);
+            if (pxDist < bestPx) {
+              bestPx = pxDist;
+              bestW = w;
+            }
           }
-        }
+        };
+        checkPool(wilds, 1.0);
+        checkPool(humans, 1.4);
         if (bestW) {
           executeSwoopDive(bestW);
           return bestW;
         }
-        showBanner('🦅👆 Tap right on any animal on screen (or tap a target card below) to Swoop!', 2.0);
+        showBanner('🦅👆 Tap right on any animal or human on screen (or tap a target card below) to Swoop!', 2.0);
         return null;
       }
 
@@ -2229,7 +2750,7 @@ window.HH.WILDWORLD = (() => {
           showBanner(`🦅 Swoop ready in ${player.swoopCd.toFixed(1)}s!`, 1.4);
           return false;
         }
-        // Gather ALL alive wild animals within 145m (Prey, Chill, AND Predator!)
+        // Gather ALL alive wild animals AND humans within 145m!
         const cands = [];
         for (let i = 0; i < wilds.length; i++) {
           const w = wilds[i];
@@ -2237,9 +2758,15 @@ window.HH.WILDWORLD = (() => {
           const d = Math.hypot(w.x - player.x, w.z - player.z);
           if (d <= 145) cands.push({ w, d });
         }
+        for (let i = 0; i < humans.length; i++) {
+          const h = humans[i];
+          if (!h.alive || h.grabbedByPlayer) continue;
+          const d = Math.hypot(h.x - player.x, h.z - player.z);
+          if (d <= 145) cands.push({ w: h, d });
+        }
         cands.sort((a, b) => a.d - b.d);
         if (cands.length === 0) {
-          showBanner('🦅 No animals within 145m to swoop at! Fly closer to Prey, Chill, or Predator animals!', 2.4);
+          showBanner('🦅 No animals or humans within 145m to swoop at! Fly closer!', 2.4);
           return false;
         }
         // Ensure bird is airborne so you swoop down from the sky!
@@ -2255,7 +2782,7 @@ window.HH.WILDWORLD = (() => {
         if (elSwoopTouchLbl) elSwoopTouchLbl.textContent = 'GRAB!';
         renderSwoopPicker();
         A.click();
-        showBanner('🦅👆 TAP ANY ANIMAL ON SCREEN to Swoop & Grab it! (Or tap a card below!)', 3.6);
+        showBanner('🦅👆 TAP ANY ANIMAL OR HUMAN ON SCREEN to Swoop & Grab! (Or tap a card below!)', 3.6);
         return true;
       }
 
@@ -2274,14 +2801,16 @@ window.HH.WILDWORLD = (() => {
         if (target) {
           target.grabbedByPlayer = false;
           if (target.alive) {
-            const groundY = target.aquatic ? Math.min(GEO.WATER_Y - 1.5, target.homeY) : Math.max(GEO.WATER_Y + 0.1, GEO.getHeight(player.x, player.z));
+            const groundY = (!target._isHuman && target.aquatic)
+              ? Math.min(GEO.WATER_Y - 1.5, target.homeY)
+              : Math.max(GEO.WATER_Y + 0.1, GEO.getHeight(player.x, player.z));
             const startY = Math.max(groundY, player.y - 1.4);
             const dropH = Math.max(0, startY - groundY);
             target.x = player.x;
             target.z = player.z;
             target.y = startY;
-            ensureWildRig(target);
-            target.rig.root.position.set(target.x, target.y, target.z);
+            if (!target._isHuman) ensureWildRig(target);
+            if (target.rig) target.rig.root.position.set(target.x, target.y, target.z);
             if (doDropSlam && dropH >= 1.2) {
               // Real 3D falling gravity — animal plummets through the air and takes damage on impact based on flight height!
               target.fallingDrop = {
@@ -2569,10 +3098,12 @@ window.HH.WILDWORLD = (() => {
       function doJump() {
         if (player.climbingTree || player.perchedTree) { dismountTree(true); return; }
         if (player.burrowed) { exitBurrow(true); return; }
+        const jMult = player.mutation?.jumpMult || 1.0;
         if (isBird) {
-          player.vy = 18.5; A.whoosh();
+          player.vy = 18.5 * jMult; A.whoosh();
         } else if (player.zHeight <= 0.15 && !player.pounceFlight) {
-          player.vy = ['cat', 'redpanda', 'stag', 'kangaroo', 'rabbit', 'dwarfrabbit', 'arctichare', 'jackrabbit', 'cheetah', 'snowleopard', 'squirrel', 'koala'].includes(sp.id) ? 14.2 : 11.6;
+          const baseJ = ['cat', 'redpanda', 'stag', 'kangaroo', 'rabbit', 'dwarfrabbit', 'arctichare', 'jackrabbit', 'cheetah', 'snowleopard', 'squirrel', 'koala'].includes(sp.id) ? 14.2 : 11.6;
+          player.vy = baseJ * jMult;
           A.hop();
         }
       }
@@ -2692,7 +3223,7 @@ window.HH.WILDWORLD = (() => {
 
       function damagePlayer(dmg, attackerName, skipInvuln = false, byHuman = false) {
         if (!skipInvuln && (player.invuln > 0 || player.spinTimer > 0 || player.burrowed)) return;
-        const dmgMult = player.surgeTimer > 0 ? 0.55 : 1.0;
+        const dmgMult = (player.surgeTimer > 0 ? 0.55 : 1.0) * (player.mutation?.dmgTakenMult || 1.0);
         const taken = Math.max(3, Math.round(dmg * dmgMult));
         player.hp = Math.max(0, player.hp - taken);
         if (!skipInvuln) player.invuln = 0.65;
@@ -2834,10 +3365,14 @@ window.HH.WILDWORLD = (() => {
         }
       }
 
-      function hitHuman(h, dmg) {
+      function hitHuman(h, dmg, opts = null) {
         if (!h.alive) return;
+        if (h.grabbedByPlayer && !(opts && opts.fromDropSlam)) {
+          showBanner('🦅 You cannot attack a human while carrying them! Fly HIGH & tap 🦅 DROP (X) for fall damage!', 2.4);
+          return;
+        }
         const newlyHostileChill = isChillPlayer && !player.attackedHuman;
-        player.attackedHuman = true;
+        if (!h.isScientist) player.attackedHuman = true;
         if (player.petStoreState) clearPetStoreState();
         if (!isPreyPlayer) packTarget = { kind: 'human', ref: h };
         h.scooping = false;
@@ -2845,18 +3380,21 @@ window.HH.WILDWORLD = (() => {
         h.hiddenInBush = false; h.bushHome = null;
         h.hp -= dmg;
         h.bar.sprite.visible = true;
-        h.bar.update(Math.max(0, h.hp), h.maxHp, h.isWarden ? '#facc15' : h.isPoundGuard ? '#dc2626' : h.isHunter ? '#a855f7' : '#f97316');
+        h.bar.update(Math.max(0, h.hp), h.maxHp, h.isScientist ? '#22c55e' : h.isWarden ? '#facc15' : h.isPoundGuard ? '#dc2626' : h.isHunter ? '#a855f7' : '#f97316');
         spawnBurstVfx(h.x, h.y + 1, h.z, '#fb923c', 7);
         A.pop(2);
 
         if (h.hp <= 0) {
-          h.alive = false; h.rig.root.visible = false; h.respawnT = h.isPoundGuard ? 55 : 45;
+          h.alive = false; h.grabbedByPlayer = false; h.fallingDrop = null; h.rig.root.visible = false; h.respawnT = h.isPoundGuard ? 55 : 45;
+          if (player.swoopCarry?.target === h) { player.swoopCarry = null; if (elSwoopTouchLbl) elSwoopTouchLbl.textContent = 'SWOOP'; }
           player.kos++; A.boom();
           spawnBurstVfx(h.x, h.y + 1.2, h.z, '#ef4444', 18);
-          spawnMeat(h.x, GEO.getHeight(h.x, h.z), h.z, h.isPoundGuard ? 70 : h.isHunter ? 55 : h.isGuard ? 45 : 35);
-          gainXp(h.isWarden ? 240 : h.isPoundGuard ? 160 : h.isHunter ? 95 : h.isGuard ? 75 : 45);
+          spawnMeat(h.x, GEO.getHeight(h.x, h.z), h.z, h.isPoundGuard ? 70 : h.isScientist ? 60 : h.isHunter ? 55 : h.isGuard ? 45 : 35);
+          gainXp(h.isWarden ? 240 : h.isPoundGuard ? 160 : h.isScientist ? 130 : h.isHunter ? 95 : h.isGuard ? 75 : 45);
           showBanner(h.isPoundGuard
             ? `🏆 DEFEATED ${h.label}! Huge +${h.isWarden ? 240 : 160} XP & 🍖 +70 HP Meat!`
+            : h.isScientist
+            ? `🧪 DEFEATED ${h.label}! (+130 XP & 🍖 +60 HP Meat!)`
             : newlyHostileChill
             ? `🚨 YOU ATTACKED A HUMAN! People are now HOSTILE — they will shoot 🎯 Tranq Darts & throw 🕸️ Capture Nets!`
             : `💀 Defeated ${h.label}! Eat the 🍖 3D Meat for huge Health + XP!`, 3.6);
@@ -2864,37 +3402,47 @@ window.HH.WILDWORLD = (() => {
           humans.forEach(other => {
             if (!other.alive) return;
             const sameZone = other.city === h.city || (h.isPoundGuard && other.isPoundGuard);
-            if (sameZone && (other.isGuard || other.isHunter || other.isPoundGuard) && Math.hypot(other.x - h.x, other.z - h.z) < 95) {
+            if (sameZone && (other.isGuard || other.isHunter || other.isPoundGuard || other.isScientist) && Math.hypot(other.x - h.x, other.z - h.z) < 95) {
               other.scooping = false;
               other.angryTimer = 18; other.bar.sprite.visible = true;
-              other.bar.update(other.hp, other.maxHp, other.isWarden ? '#facc15' : other.isPoundGuard ? '#dc2626' : other.isHunter ? '#a855f7' : '#ef4444');
+              other.bar.update(other.hp, other.maxHp, other.isScientist ? '#22c55e' : other.isWarden ? '#facc15' : other.isPoundGuard ? '#dc2626' : other.isHunter ? '#a855f7' : '#ef4444');
             }
           });
-          showBanner(newlyHostileChill
-            ? `🚨 YOU ATTACKED A HUMAN! Humans are now HOSTILE — firing 🎯 Tranq Darts & throwing 🕸️ Capture Nets!`
-            : h.isPoundGuard
-            ? `🚨 ${h.label} (-${dmg} HP)! ALL HEAVY POUND GUARDS ARE CONVERGING!`
-            : `🚨 ${h.label} (-${dmg} HP)! Nearby Guards & Hunters alerted with 🎯 Darts & 🕸️ Nets!`, 3.2);
+          if (!(opts && opts.fromDropSlam)) {
+            showBanner(newlyHostileChill && !h.isScientist
+              ? `🚨 YOU ATTACKED A HUMAN! Humans are now HOSTILE — firing 🎯 Tranq Darts & throwing 🕸️ Capture Nets!`
+              : h.isPoundGuard
+              ? `🚨 ${h.label} (-${dmg} HP)! ALL HEAVY POUND GUARDS ARE CONVERGING!`
+              : h.isScientist
+              ? `🧪 ${h.label} (-${dmg} HP)! Watch out for Scientist Bio-Tranq Darts!`
+              : `🚨 ${h.label} (-${dmg} HP)! Nearby Guards & Hunters alerted with 🎯 Darts & 🕸️ Nets!`, 3.2);
+          }
         }
       }
 
-      // 3D Glowing Tranquilizer & Pound Capture Dart Projectiles!
+      // 3D Glowing Tranquilizer, Pound Capture & 🧪 Evil Scientist Bio-Tranq Dart Projectiles!
       const tDartGeo = new THREE.CylinderGeometry(0.11, 0.14, 1.45, 7);
       tDartGeo.rotateX(Math.PI / 2);
       const tDartMat = new THREE.MeshBasicMaterial({ color: '#c084fc' });
       const tPoundDartMat = new THREE.MeshBasicMaterial({ color: '#ef4444' });
+      const tSciDartMat = new THREE.MeshBasicMaterial({ color: '#22c55e' });
       const tTipGeo = new THREE.SphereGeometry(0.18, 6, 6);
       const tTipMat = new THREE.MeshBasicMaterial({ color: '#22d3ee' });
       const tPoundTipMat = new THREE.MeshBasicMaterial({ color: '#facc15' });
+      const tSciTipMat = new THREE.MeshBasicMaterial({ color: '#a3e635' });
 
-      function fireTranqDart(h) {
+      function fireTranqDart(h, customTarget = null) {
         const fromPound = !!h.isPoundGuard;
-        const dx = player.x - h.x, dy = (player.y + 1.0) - (h.y + 1.65), dz = player.z - h.z;
+        const fromScientist = !!(h.isScientist || h.isScientistVan);
+        const tx = customTarget ? customTarget.x : player.x;
+        const ty = customTarget ? (customTarget.y + 1.0) : (player.y + 1.0);
+        const tz = customTarget ? customTarget.z : player.z;
+        const dx = tx - h.x, dy = ty - (h.y + 1.65), dz = tz - h.z;
         const d = Math.hypot(dx, dy, dz) || 1;
-        const spd = fromPound ? 58 : 52;
+        const spd = fromPound ? 58 : fromScientist ? 56 : 52;
         const grp = new THREE.Group();
-        const body = new THREE.Mesh(tDartGeo, fromPound ? tPoundDartMat : tDartMat);
-        const tip = new THREE.Mesh(tTipGeo, fromPound ? tPoundTipMat : tTipMat);
+        const body = new THREE.Mesh(tDartGeo, fromScientist ? tSciDartMat : fromPound ? tPoundDartMat : tDartMat);
+        const tip = new THREE.Mesh(tTipGeo, fromScientist ? tSciTipMat : fromPound ? tPoundTipMat : tTipMat);
         tip.position.z = 0.72;
         grp.add(body, tip);
         const sx = h.x + (dx / d) * 1.4, sy = h.y + 1.65, sz = h.z + (dz / d) * 1.4;
@@ -2904,15 +3452,20 @@ window.HH.WILDWORLD = (() => {
         tranqDarts.push({
           mesh: grp, x: sx, y: sy, z: sz,
           vx: (dx / d) * spd, vy: (dy / d) * spd, vz: (dz / d) * spd,
-          life: 1.5, trailT: 0,
-          fromPound,
-          dmg: fromPound ? (h.poundDartDmg || 36) : (isWildDiff ? 22 : 15)
+          life: 1.7, trailT: 0,
+          fromPound, fromScientist,
+          ownerLabel: h.label || '🧪 Evil Scientist',
+          dmg: fromPound ? (h.poundDartDmg || 36) : fromScientist ? 18 : (isWildDiff ? 22 : 15)
         });
         A.whoosh();
-        spawnBurstVfx(sx, sy, sz, fromPound ? '#ef4444' : '#c084fc', 5);
-        showBanner(fromPound
-          ? `⛓️ ${h.label} FIRED A HEAVY CAPTURE DART!`
-          : '🎯 CITY HUNTER FIRED A TRANQUILIZER DART! Hide in a 🌿 Bush!', 2.2);
+        spawnBurstVfx(sx, sy, sz, fromScientist ? '#4ade80' : fromPound ? '#ef4444' : '#c084fc', 5);
+        if (!customTarget) {
+          showBanner(fromScientist
+            ? `🧪 ${h.label || 'EVIL SCIENTIST'} SHOT A BIO-TRANQ DART! Get hit and they take you to the Secret Lab!`
+            : fromPound
+            ? `⛓️ ${h.label} FIRED A HEAVY CAPTURE DART!`
+            : '🎯 CITY HUNTER FIRED A TRANQUILIZER DART! Hide in a 🌿 Bush!', 2.4);
+        }
       }
 
       // 🕸️ 3D THROWN CAPTURE NET PROJECTILES (For Hostile Predators & Chill Animals That Attacked a Human!)
@@ -2962,8 +3515,9 @@ window.HH.WILDWORLD = (() => {
         if (player.cds[mvId] > 0 || player.energy < mv.cost || player.tranqSleep > 0) return false;
         if (player.burrowed) exitBurrow(true);
 
-        const cdMult = sp.id === 'fox' ? 0.75 : 1.0;
-        const atkMult = sp.stats.atk * playerAtkScale * (player.surgeTimer > 0 ? 1.45 : 1.0);
+        const mut = player.mutation;
+        const cdMult = (sp.id === 'fox' ? 0.75 : 1.0) * (mut?.id === 'hyperspeed' ? 0.68 : 1.0);
+        const atkMult = sp.stats.atk * playerAtkScale * (player.surgeTimer > 0 ? 1.45 : 1.0) * (mut?.atkMult || 1.0);
         const dmg = Math.round(mv.dmg * atkMult);
         player.cds[mvId] = mv.cd * cdMult;
         player.energy = Math.max(0, player.energy - mv.cost);
@@ -2980,7 +3534,7 @@ window.HH.WILDWORLD = (() => {
             if (w.alive && !w.grabbedByPlayer && dist3D(w.x, w.y, w.z, player.x + fx * 2.2, player.y, player.z + fz * 2.2) < 5.4 + (w.isBoss ? 2.0 : 0)) { hitWild(w, dmg, 1.8); hitNonCarried = true; }
           });
           humans.forEach(h => {
-            if (h.alive && dist3D(h.x, h.y, h.z, player.x + fx * 2.2, player.y, player.z + fz * 2.2) < 4.8) { hitHuman(h, dmg); hitNonCarried = true; }
+            if (h.alive && !h.grabbedByPlayer && dist3D(h.x, h.y, h.z, player.x + fx * 2.2, player.y, player.z + fz * 2.2) < 4.8) { hitHuman(h, dmg); hitNonCarried = true; }
           });
         } else if (mv.kind === 'lunge') {
           A.dash();
@@ -2992,7 +3546,7 @@ window.HH.WILDWORLD = (() => {
             if (w.alive && !w.grabbedByPlayer && dist3D(w.x, w.y, w.z, player.x + fx * 4.5, player.y, player.z + fz * 4.5) < 7.2) { hitWild(w, dmg, 3.0); hitNonCarried = true; }
           });
           humans.forEach(h => {
-            if (h.alive && dist3D(h.x, h.y, h.z, player.x + fx * 4.5, player.y, player.z + fz * 4.5) < 6.4) { hitHuman(h, dmg); hitNonCarried = true; }
+            if (h.alive && !h.grabbedByPlayer && dist3D(h.x, h.y, h.z, player.x + fx * 4.5, player.y, player.z + fz * 4.5) < 6.4) { hitHuman(h, dmg); hitNonCarried = true; }
           });
         } else if (mv.kind === 'nova') {
           A.boom();
@@ -3002,7 +3556,7 @@ window.HH.WILDWORLD = (() => {
             if (w.alive && !w.grabbedByPlayer && dist3D(w.x, w.y, w.z, player.x, player.y, player.z) < rad) { w.stun = 1.6; hitWild(w, dmg, 4.2); hitNonCarried = true; }
           });
           humans.forEach(h => {
-            if (h.alive && dist3D(h.x, h.y, h.z, player.x, player.y, player.z) < rad * 0.85) { hitHuman(h, dmg); hitNonCarried = true; }
+            if (h.alive && !h.grabbedByPlayer && dist3D(h.x, h.y, h.z, player.x, player.y, player.z) < rad * 0.85) { hitHuman(h, dmg); hitNonCarried = true; }
           });
         } else if (mv.kind === 'spin') {
           A.whoosh(); player.spinTimer = 1.1;
@@ -3011,7 +3565,7 @@ window.HH.WILDWORLD = (() => {
             if (w.alive && !w.grabbedByPlayer && dist3D(w.x, w.y, w.z, player.x, player.y, player.z) < 7.0) { hitWild(w, dmg, 2.5); hitNonCarried = true; }
           });
           humans.forEach(h => {
-            if (h.alive && dist3D(h.x, h.y, h.z, player.x, player.y, player.z) < 6.5) { hitHuman(h, dmg); hitNonCarried = true; }
+            if (h.alive && !h.grabbedByPlayer && dist3D(h.x, h.y, h.z, player.x, player.y, player.z) < 6.5) { hitHuman(h, dmg); hitNonCarried = true; }
           });
         } else if (mv.kind === 'surge') {
           A.star(); player.surgeTimer = 7.0; surgeAura.visible = true;
@@ -3021,11 +3575,23 @@ window.HH.WILDWORLD = (() => {
             if (w.alive && !w.grabbedByPlayer && dist3D(w.x, w.y, w.z, player.x, player.y, player.z) < 18) { hitWild(w, dmg, 5.5); hitNonCarried = true; }
           });
           humans.forEach(h => {
-            if (h.alive && dist3D(h.x, h.y, h.z, player.x, player.y, player.z) < 16) { hitHuman(h, dmg); hitNonCarried = true; }
+            if (h.alive && !h.grabbedByPlayer && dist3D(h.x, h.y, h.z, player.x, player.y, player.z) < 16) { hitHuman(h, dmg); hitNonCarried = true; }
+          });
+        }
+        // ☢️ NUCLEAR POWERS EXPERIMENT BONUS: Every attack unleashes a neon-green Nuclear Shockwave!
+        if (mut?.nuclear) {
+          const nucDmg = Math.round(dmg * 0.55);
+          spawnRingVfx(player.x, player.y + 0.4, player.z, '#22c55e', 1.2, 13.5, 0.55);
+          spawnBurstVfx(player.x, player.y + 1.0, player.z, '#a3e635', 14);
+          wilds.forEach(w => {
+            if (w.alive && !w.grabbedByPlayer && dist3D(w.x, w.y, w.z, player.x, player.y, player.z) < 13.5) { hitWild(w, nucDmg, 3.2); hitNonCarried = true; }
+          });
+          humans.forEach(h => {
+            if (h.alive && !h.grabbedByPlayer && dist3D(h.x, h.y, h.z, player.x, player.y, player.z) < 12.5) { hitHuman(h, nucDmg); hitNonCarried = true; }
           });
         }
         if (player.swoopCarry?.target?.alive && !hitNonCarried) {
-          showBanner('🦅 You cannot attack an animal while carrying it! Fly HIGH & tap 🦅 DROP (X) to deal fall damage!', 2.4);
+          showBanner('🦅 You cannot attack while carrying! Fly HIGH & tap 🦅 DROP (X) to deal fall damage!', 2.4);
         }
         renderMoveButtons();
         return true;
@@ -3103,6 +3669,7 @@ window.HH.WILDWORLD = (() => {
               else if (b === 'mushroom') ctx.fillStyle = '#7e5bef';
               else if (b === 'bamboo') ctx.fillStyle = '#22c55e';
               else if (b === 'crystal') ctx.fillStyle = '#6366f1';
+              else if (b === 'deepforest') ctx.fillStyle = elev > 14 ? '#064e3b' : '#14532d';
               else ctx.fillStyle = '#4d8b35';
             }
             ctx.fillRect(px, py, step, step);
@@ -3154,6 +3721,22 @@ window.HH.WILDWORLD = (() => {
           }
         });
 
+        // 🧪 Secret Evil Scientist Bio-Lab deep inside Shadowpine Mega-Forest (very far from Pawville!)
+        if (GEO.SECRET_LAB_POS) {
+          const lb = GEO.SECRET_LAB_POS;
+          const lbx = toX(lb.x), lby = toY(lb.z);
+          const lrw = Math.max(full ? 11 : 3.5, (lb.rx * 2 / (GEO.HALF_W * 2)) * w);
+          const lrh = Math.max(full ? 9 : 3.0, (lb.rz * 2 / (GEO.HALF_D * 2)) * h);
+          ctx.fillStyle = '#15803d';
+          ctx.fillRect(lbx - lrw / 2, lby - lrh / 2, lrw, lrh);
+          ctx.strokeStyle = '#4ade80'; ctx.lineWidth = full ? 1.8 : 1.0;
+          ctx.strokeRect(lbx - lrw / 2, lby - lrh / 2, lrw, lrh);
+          if (full) {
+            ctx.fillStyle = '#86efac'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('🧪 SECRET BIO-LAB', lbx, lby - lrh / 2 - 4);
+          }
+        }
+
         // ⛓️ Pawville Animal Pound marker south of Pawville Metropolis
         if (GEO.POUND_POS) {
           const pd = GEO.POUND_POS;
@@ -3180,7 +3763,8 @@ window.HH.WILDWORLD = (() => {
           ctx.fillStyle = '#a5f3fc'; ctx.fillText('💎 CRYSTAL CANYON', w * 0.16, h * 0.16);
           ctx.fillStyle = '#bbf7d0'; ctx.fillText('🌴 JUNGLE · VINES', w * 0.34, h * 0.24);
           ctx.fillStyle = '#f5d0fe'; ctx.fillText('🍄 MUSHROOM', w * 0.52, h * 0.13);
-          ctx.fillStyle = '#1e293b'; ctx.fillText('❄️ ARCTIC', w * 0.80, h * 0.20);
+          ctx.fillStyle = '#1e293b'; ctx.fillText('❄️ ARCTIC', w * 0.72, h * 0.20);
+          ctx.fillStyle = '#86efac'; ctx.fillText('🌲 MEGA-FOREST', w * 0.90, h * 0.27);
           ctx.fillStyle = '#831843'; ctx.fillText('🌸 SAKURA', w * 0.13, h * 0.50);
           ctx.fillStyle = '#451a03'; ctx.fillText('🦁 GOLDEN SAVANNA', toX(1520), toY(180));
           ctx.fillStyle = '#fed7aa'; ctx.fillText('🌋 VOLCANO', w * 0.87, h * 0.51);
@@ -3271,6 +3855,9 @@ window.HH.WILDWORLD = (() => {
           if (e.code === 'ArrowRight' || e.code === 'KeyD' || e.code === 'Tab') { cycleSwoopTarget(1); return; }
           if (e.code === 'KeyX' || e.code === 'Enter' || e.code === 'Space') { executeSwoopDive(); return; }
         }
+        if (player.labState === 'in_cell' && (e.code === 'KeyE' || e.code === 'Enter')) {
+          startLabExperimentSequence(); return;
+        }
         if (player.petStoreState === 'caged' && (e.code === 'KeyE' || e.code === 'Space' || e.code === 'Enter')) {
           actCuteInPetStore(); return;
         }
@@ -3336,13 +3923,18 @@ window.HH.WILDWORLD = (() => {
       document.getElementById('btn-cam-l')?.addEventListener('click', () => { camYaw += 0.55; });
       document.getElementById('btn-cam-r')?.addEventListener('click', () => { camYaw -= 0.55; });
       document.getElementById('btn-ww-time')?.addEventListener('click', () => {
-        A.click(); dayPhase = (dayPhase + 1) % 3;
-        document.getElementById('btn-ww-time').textContent = timeLabels[dayPhase];
+        A.click();
+        setDayPhase((dayPhase + 1) % 3, true);
       });
       let hudTick = 0.2;
       function warpPlayerTo(tx, tz, ty, yaw, msg) {
         A.warp();
         clearPetStoreState();
+        if (player.labState) {
+          player.labState = null; player.labTimer = 0;
+          elLabUi?.classList.add('hidden');
+          if (world.labAnim?.playerCellBar) world.labAnim.playerCellBar.visible = false;
+        }
         if (player.swoopPicking) closeSwoopPicker();
         if (player.swoopCarry) releaseSwoopCarry(false);
         player.swoopState = null;
@@ -3362,6 +3954,17 @@ window.HH.WILDWORLD = (() => {
         hudTick = 0.2;
         showBanner(msg, 4.4);
       }
+      document.getElementById('btn-ww-forest')?.addEventListener('click', () => {
+        const fx = 3340, fz = -1820;
+        const fy = Math.max(GEO.WATER_Y + 0.5, GEO.getHeight(fx, fz)) + (isBird ? 8.0 : 0.25);
+        warpPlayerTo(fx, fz, fy, Math.PI * 0.22, '🌲 SHADOWPINE MEGA-FOREST! Over 1,250 towering trees (20× larger than Pawville)! Head deeper NE to find the hidden 🧪 Secret Bio-Lab!');
+      });
+      document.getElementById('btn-ww-lab')?.addEventListener('click', () => {
+        const lb = GEO.SECRET_LAB_POS;
+        const lx = lb.x, lz = lb.z + 68;
+        const ly = Math.max(GEO.WATER_Y + 0.5, GEO.getHeight(lx, lz)) + (isBird ? 6.0 : 0.35);
+        warpPlayerTo(lx, lz, ly, Math.PI, '🧪 SECRET EVIL SCIENTIST BIO-LAB! Deep inside Shadowpine Mega-Forest (4,193m from Pawville)! Beware Bio-Tranq Darts, Containment Cells & Good/Bad Experiments!');
+      });
       document.getElementById('btn-ww-jungle')?.addEventListener('click', () => {
         const jc = GEO.JUNGLE_CANOPY_POS;
         const jx = jc.x - 16, jz = jc.z + 12;
@@ -3466,6 +4069,7 @@ window.HH.WILDWORLD = (() => {
         meadow: '🌿 MEADOW', savanna: '🦁 GOLDEN SAVANNA', jungle: '🌴 JUNGLE', arctic: '❄️ ARCTIC', desert: '🏜️ DESERT',
         sakura: '🌸 SAKURA', volcano: '🌋 VOLCANO', swamp: '🌿 SWAMP',
         mushroom: '🍄 MUSHROOM', bamboo: '🎋 BAMBOO', crystal: '💎 CRYSTAL CANYON',
+        deepforest: '🌲 SHADOWPINE MEGA-FOREST',
         ocean: '🌊 CORAL OCEAN', underwater: '🤿 UNDERWATER', extinct: '🦕 LOST EXTINCT ISLAND', sky: '☁️ SKY KINGDOM'
       };
 
@@ -3482,6 +4086,12 @@ window.HH.WILDWORLD = (() => {
         const dt = Math.max(0.001, Math.min(0.05, (now - lastTs) / 1000));
         lastTs = now;
         const t = now / 1000;
+
+        // ☀️🌇🌙 AUTOMATIC DAY & NIGHT CYCLE (Evil Scientists come out in their 10-Animal Van at Night!)
+        dayCycleT += dt;
+        if (dayCycleT >= dayPhaseDurs[dayPhase]) {
+          setDayPhase((dayPhase + 1) % 3, true);
+        }
 
         if (keys['KeyZ'] && !canSlide && !canRoll) camYaw += 2.0 * dt;
         if (keys['KeyC'] && !canBurrow) camYaw -= 2.0 * dt;
@@ -3501,6 +4111,57 @@ window.HH.WILDWORLD = (() => {
         if (player.tranqSleep > 0) player.tranqSleep -= dt;
         if (player.netImmune > 0) player.netImmune = Math.max(0, player.netImmune - dt);
         if (player.petEscapeGrace > 0) player.petEscapeGrace = Math.max(0, player.petEscapeGrace - dt);
+        if (player.labImmunity > 0) player.labImmunity = Math.max(0, player.labImmunity - dt);
+
+        // 🧪 Animate Lab Mutation Aura + 🚿 Antidote Shower Cure inside Secret Bio-Lab!
+        if (player.mutation) {
+          mutationAura.visible = true;
+          mutationAura.rotation.y = t * 2.2;
+          mutationAura.rotation.x = t * 1.4;
+          const aPulse = 1.0 + Math.sin(t * 5.2) * 0.08;
+          mutationAura.scale.setScalar(aPulse);
+          if (GEO.LAB_ANTIDOTE_POS && !player.labState && Math.hypot(player.x - GEO.LAB_ANTIDOTE_POS.x, player.z - GEO.LAB_ANTIDOTE_POS.z) < GEO.LAB_ANTIDOTE_POS.r) {
+            clearLabMutation(false);
+          }
+        } else {
+          mutationAura.visible = false;
+        }
+
+        // 🧪 Animate Captured Test Animals inside the other Secret Bio-Lab Containment Cells
+        if (window.__HH_LAB_CELL_ANIMALS) {
+          for (let li = 0; li < window.__HH_LAB_CELL_ANIMALS.length; li++) {
+            const la = window.__HH_LAB_CELL_ANIMALS[li];
+            if (Math.abs(player.x - la.cell.cx) < 120 && Math.abs(player.z - la.cell.cz) < 120) {
+              la.rig.root.rotation.y = Math.sin(t * 0.9 + la.phase) * 0.7;
+              M3.animateRig(la.rig, dt, 1.2, 0, 0, t + la.phase);
+            }
+          }
+        }
+
+        // 🧪 Secret Bio-Lab Containment Cell & Mutagen Experiment Chamber State Machine!
+        if (player.labState === 'in_cell') {
+          const cell = GEO.LAB_CELLS[2];
+          player.labTimer = Math.max(0, player.labTimer - dt);
+          player.x = Math.max(cell.cx - 3.6, Math.min(cell.cx + 3.6, player.x));
+          player.z = Math.max(cell.cz - 3.6, Math.min(cell.cz + 3.6, player.z));
+          player.y = GEO.SECRET_LAB_POS.baseH + 0.45;
+          player.vy = 0;
+          const pct = Math.min(100, Math.round(((7.0 - player.labTimer) / 7.0) * 100));
+          if (elLabBar) elLabBar.style.width = pct + '%';
+          if (elLabBarTxt) elLabBarTxt.textContent = `Experiment starting in ${player.labTimer.toFixed(1)}s...`;
+          if (player.labTimer <= 0) startLabExperimentSequence();
+        } else if (player.labState === 'experimenting') {
+          const ch = GEO.LAB_CHAMBER_POS;
+          player.labTimer = Math.max(0, player.labTimer - dt);
+          player.x = ch.x; player.z = ch.z;
+          player.y = GEO.SECRET_LAB_POS.baseH + 0.9 + Math.sin(t * 14) * 0.28;
+          player.yaw += dt * 4.5;
+          if (Math.random() < dt * 16) spawnBurstVfx(ch.x, player.y + 0.8, ch.z, '#22c55e', 2);
+          const pct = Math.min(100, Math.round(((2.2 - player.labTimer) / 2.2) * 100));
+          if (elLabBar) elLabBar.style.width = pct + '%';
+          if (player.labTimer <= 0) applyLabExperiment(player._forcedLabMut || null);
+        }
+
         if (player.netTimer > 0) {
           player.netTimer = Math.max(0, player.netTimer - dt);
           playerNetMesh.visible = true;
@@ -3531,13 +4192,17 @@ window.HH.WILDWORLD = (() => {
         }
 
         // Combined Keyboard + Touch Analog Joystick Movement
-        let inFwd = player.tranqSleep > 0 ? 0 : touchState.joyY;
-        let inRight = player.tranqSleep > 0 ? 0 : touchState.joyX;
-        if (player.tranqSleep <= 0) {
+        const lockedInLab = (player.labState === 'in_cell' || player.labState === 'experimenting');
+        let inFwd = (player.tranqSleep > 0 || lockedInLab) ? 0 : touchState.joyY;
+        let inRight = (player.tranqSleep > 0 || lockedInLab) ? 0 : touchState.joyX;
+        if (player.tranqSleep <= 0 && !lockedInLab) {
           if (keys['KeyW'] || keys['ArrowUp']) inFwd += 1;
           if (keys['KeyS'] || keys['ArrowDown']) inFwd -= 1;
           if (keys['KeyD'] || keys['ArrowRight']) inRight += 1;
           if (keys['KeyA'] || keys['ArrowLeft']) inRight -= 1;
+        }
+        if (player.mutation?.dizzy && (Math.abs(inFwd) > 0.1 || Math.abs(inRight) > 0.1)) {
+          inRight += Math.sin(t * 5.5) * 0.45;
         }
 
         const inputMag = Math.min(1, Math.hypot(inFwd, inRight));
@@ -3559,8 +4224,14 @@ window.HH.WILDWORLD = (() => {
         const slideBoost = player.sliding ? (groundBiome === 'arctic' ? 2.20 : 1.85) : 1.0;
         const rollBoost = player.rolling ? 1.90 : 1.0;
         const burrowBoost = player.burrowed ? 1.15 : 1.0;
-        const baseMoveSpd = 21.5 * sp.stats.speed * preySpeedMult * airBoost * swimMult * tranqMult * netMult * slideBoost * rollBoost * burrowBoost * (player.surgeTimer > 0 ? 1.28 : 1.0);
+        const mutSpdMult = player.mutation?.speedMult || 1.0;
+        const baseMoveSpd = 21.5 * sp.stats.speed * preySpeedMult * airBoost * swimMult * tranqMult * netMult * slideBoost * rollBoost * burrowBoost * mutSpdMult * (player.surgeTimer > 0 ? 1.28 : 1.0);
         player.lastMoveSpd = baseMoveSpd;
+
+        // 🦵 Goofy hopping bounce when cursed with the 1-Leg Bad Experiment!
+        if (player.mutation?.oneLeg && inputMag > 0.15 && !isBird && !inWaterZone && player.zHeight <= 0.1 && !player.pounceFlight && !lockedInLab) {
+          player.vy = 5.4;
+        }
 
         // Bright speed-dust trail behind Prey when 3× Speed Boost button is active!
         if (isPreyPlayer && player.preyTurbo && inputMag > 0.1 && !player.burrowed) {
@@ -3574,7 +4245,7 @@ window.HH.WILDWORLD = (() => {
         let yawRate = 0;
         let animPitch = 0, climbing = false;
 
-        // 🦅 Update Swoop Target Lock 3D Reticle while player is choosing a Prey, Chill, or Predator target!
+        // 🦅 Update Swoop Target Lock 3D Reticle while player is choosing a Prey, Chill, Predator, OR Human target!
         if (player.swoopPicking) {
           const sel = player.swoopCandidates[player.swoopPickIdx];
           if (!sel || !sel.alive) {
@@ -3592,7 +4263,7 @@ window.HH.WILDWORLD = (() => {
         }
 
         if (player.swoopState) {
-          // --- 🦅 HIGH-SPEED BIRD SWOOP DIVE → TALON GRAB → ASCEND BACK INTO AIR! ---
+          // --- 🦅 HIGH-SPEED BIRD SWOOP DIVE → TALON GRAB (ANIMAL OR HUMAN!) → ASCEND BACK INTO AIR! ---
           const ss = player.swoopState;
           ss.t += dt;
           const p = Math.min(1, ss.t / ss.dur);
@@ -3615,11 +4286,25 @@ window.HH.WILDWORLD = (() => {
             if (p >= 1) {
               const tgt = ss.target;
               if (tgt && tgt.alive) {
-                const grabDmg = Math.round((tgt.isBoss ? 52 : 22) * sp.stats.atk * (player.surgeTimer > 0 ? 1.45 : 1.0));
+                const grabDmg = Math.round((tgt.isBoss ? 52 : 22) * sp.stats.atk * (player.mutation?.atkMult || 1.0) * (player.surgeTimer > 0 ? 1.45 : 1.0));
                 spawnRingVfx(tgt.x, tgt.y + 0.4, tgt.z, '#facc15', 0.9, 5.2, 0.42);
                 spawnBurstVfx(tgt.x, tgt.y + 0.9, tgt.z, '#fb923c', 12);
                 A.boom();
-                if (!tgt.isBoss) {
+                const tgtName = (tgt.displayName || tgt.label || tgt.spec?.name || 'TARGET').toUpperCase();
+                if (tgt._isHuman) {
+                  // 🦅 BIRDS CAN SWOOP AT HUMANS! Deal swoop-strike damage, then grab & lift into the sky!
+                  hitHuman(tgt, grabDmg);
+                  if (tgt.alive) {
+                    tgt.grabbedByPlayer = true;
+                    tgt.fallingDrop = null;
+                    tgt.hiddenInBush = false; tgt.bushHome = null;
+                    player.swoopCarry = { target: tgt, timer: 16.0 };
+                    if (elSwoopTouchLbl) elSwoopTouchLbl.textContent = 'DROP';
+                    showBanner(`🦅 SWOOP STRIKE (-${grabDmg} HP) & GRABBED ${tgtName}! Fly HIGH & tap 🦅 DROP (X) for fall damage!`, 3.8);
+                  } else {
+                    showBanner(`🦅 SWOOP KO on ${tgtName} (-${grabDmg} HP)! Collect the 🍖 Meat!`, 3.0);
+                  }
+                } else if (!tgt.isBoss) {
                   // Deal swoop-strike impact damage on connect, then clamp talons & carry (no attacking while carrying — drop high for fall damage!)
                   hitWild(tgt, grabDmg, 0);
                   if (tgt.alive) {
@@ -3628,13 +4313,13 @@ window.HH.WILDWORLD = (() => {
                     tgt.hiddenInBush = false; tgt.bushHome = null;
                     player.swoopCarry = { target: tgt, timer: 16.0 };
                     if (elSwoopTouchLbl) elSwoopTouchLbl.textContent = 'DROP';
-                    showBanner(`🦅 SWOOP STRIKE (-${grabDmg} HP) & GRABBED ${tgt.displayName.toUpperCase()}! Fly HIGH & tap 🦅 DROP (X) for fall damage!`, 3.8);
+                    showBanner(`🦅 SWOOP STRIKE (-${grabDmg} HP) & GRABBED ${tgtName}! Fly HIGH & tap 🦅 DROP (X) for fall damage!`, 3.8);
                   } else {
-                    showBanner(`🦅 SWOOP KO on ${tgt.displayName.toUpperCase()} (-${grabDmg} HP)! Collect the 🍖 Meat!`, 3.0);
+                    showBanner(`🦅 SWOOP KO on ${tgtName} (-${grabDmg} HP)! Collect the 🍖 Meat!`, 3.0);
                   }
                 } else {
                   hitWild(tgt, grabDmg, 2.0);
-                  showBanner(`🦅 AERIAL DIVE-BOMB ON ${tgt.displayName.toUpperCase()} (-${grabDmg} HP)! Pull up back into the sky!`, 3.0);
+                  showBanner(`🦅 AERIAL DIVE-BOMB ON ${tgtName} (-${grabDmg} HP)! Pull up back into the sky!`, 3.0);
                 }
               }
               // Immediately pull up & climb back high into the air!
@@ -4116,7 +4801,7 @@ window.HH.WILDWORLD = (() => {
           }
         }
 
-        // --- 🦅 KEEP TALON-GRABBED ANIMAL DANGLING UNDER BIRD WHILE SOARING! ---
+        // --- 🦅 KEEP TALON-GRABBED ANIMAL OR HUMAN DANGLING UNDER BIRD WHILE SOARING! ---
         if (player.swoopCarry) {
           const sc = player.swoopCarry;
           sc.timer -= dt;
@@ -4125,10 +4810,10 @@ window.HH.WILDWORLD = (() => {
             if (elSwoopTouchLbl) elSwoopTouchLbl.textContent = 'SWOOP';
           } else {
             sc.target.x = player.x;
-            sc.target.y = player.y - 1.6;
+            sc.target.y = player.y - (sc.target._isHuman ? 2.1 : 1.6);
             sc.target.z = player.z;
             sc.target.yaw = player.yaw;
-            ensureWildRig(sc.target);
+            if (!sc.target._isHuman) ensureWildRig(sc.target);
             sc.target.rig.root.position.set(sc.target.x, sc.target.y, sc.target.z);
             sc.target.rig.root.rotation.y = sc.target.yaw;
             M3.animateRig(sc.target.rig, dt, 18, 4, 0, t);
@@ -5293,9 +5978,10 @@ window.HH.WILDWORLD = (() => {
           M3.animateRig(pm.rig, dt, spdNow, (isBird || isAquatic) ? 4 : 0, pm.atkAnim, t, 0, 0, false, pmPose);
         }
 
-        // --- CITY HUMANS, GUARDS, 🎯 TRANQUILIZER HUNTERS & ⛓️ POUND GUARDS! ---
-        // Peaceful Prey & Peaceful Chill: NEVER attacked! Humans scoop them gently into Paw Palace Pet Store until adopted!
+        // --- CITY HUMANS, GUARDS, 🎯 TRANQUILIZER HUNTERS, ⛓️ POUND GUARDS & 🧪 EVIL SCIENTISTS! ---
+        // Peaceful Prey & Peaceful Chill: NEVER attacked by city humans! Humans scoop them gently into Paw Palace Pet Store until adopted!
         // Predators & Chill Animals That Attacked a Human: Attacked with 🎯 Tranquilizer Darts, 🕸️ Capture Nets & Melee!
+        // Evil Scientists at the Secret Bio-Lab: Shoot green Bio-Tranq Darts at ANY animal to lock them in Containment Cell #3 for Experiments!
         const playerHostile = isPlayerHostileToHumans();
         for (let i = 0; i < humans.length; i++) {
           const h = humans[i];
@@ -5304,9 +5990,11 @@ window.HH.WILDWORLD = (() => {
             if (h.respawnT <= 0) {
               h.alive = true; h.hp = h.maxHp; h.x = h.homeX; h.z = h.homeZ; h.y = GEO.getHeight(h.x, h.z);
               h.angryTimer = 0; h.scooping = false; h.hiddenInBush = false; h.bushHome = null;
+              h.grabbedByPlayer = false; h.fallingDrop = null;
               h.rig.root.visible = true; h.rig.root.scale.setScalar(h.baseScale || 1);
-              h.bar.sprite.visible = (h.isHunter && playerHostile) || h.isPoundGuard;
-              h.bar.update(h.hp, h.maxHp, h.isWarden ? '#facc15' : h.isPoundGuard ? '#dc2626' : h.isHunter ? '#a855f7' : '#ef4444');
+              h.rig.root.rotation.set(0, h.yaw, 0);
+              h.bar.sprite.visible = h.isScientist || (h.isHunter && playerHostile) || h.isPoundGuard;
+              h.bar.update(h.hp, h.maxHp, h.isScientist ? '#22c55e' : h.isWarden ? '#facc15' : h.isPoundGuard ? '#dc2626' : h.isHunter ? '#a855f7' : '#ef4444');
             }
             continue;
           }
@@ -5315,17 +6003,94 @@ window.HH.WILDWORLD = (() => {
           if (h.netCd > 0) h.netCd -= dt;
           if (h.atkAnim > 0) h.atkAnim -= dt;
           if (h.ambushCd > 0) h.ambushCd -= dt;
+          if (h.grabbedByPlayer) continue;
+
+          // 🦅 HUMAN DROPPED FROM BIRD TALONS: 3D Gravity Fall & Height-Based Impact Slam!
+          if (h.fallingDrop) {
+            const fd = h.fallingDrop;
+            fd.vy -= 30.0 * dt;
+            h.x += (fd.vx || 0) * dt;
+            h.z += (fd.vz || 0) * dt;
+            h.y += fd.vy * dt;
+            h.x = Math.max(-GEO.HALF_W + 24, Math.min(GEO.HALF_W - 24, h.x));
+            h.z = Math.max(-GEO.HALF_D + 24, Math.min(GEO.HALF_D - 24, h.z));
+            const landY = Math.max(GEO.WATER_Y - 0.5, GEO.getHeight(h.x, h.z));
+            h.rig.root.position.set(h.x, h.y, h.z);
+            h.rig.root.rotation.x += dt * 7.0;
+            h.rig.root.rotation.z += dt * 4.5;
+            if (h.y <= landY) {
+              h.y = landY;
+              h.fallingDrop = null;
+              h.rig.root.rotation.set(0, h.yaw, 0);
+              const dropH = Math.max(0, fd.startY - landY);
+              const dropDmg = computeDropDamage(dropH);
+              const inWater = GEO.getHeight(h.x, h.z) < GEO.WATER_Y - 0.35;
+              spawnRingVfx(h.x, h.y + 0.3, h.z, inWater ? '#38bdf8' : '#ef4444', 0.9, 5.8 + Math.min(4, dropH * 0.08), 0.48);
+              spawnBurstVfx(h.x, h.y + 0.9, h.z, inWater ? '#bae6fd' : '#fb923c', 16);
+              A.boom();
+              hitHuman(h, dropDmg, { fromDropSlam: true });
+              if (h.alive) {
+                h.stun = Math.max(h.stun || 0, 1.4);
+                showBanner(`💥 SKY DROP SLAM! ${h.label} fell ${Math.round(dropH)}m for -${dropDmg} HP!`, 3.4);
+              }
+            }
+            continue;
+          }
+
+          // 🚨 IF A GUARD SEES THE SECRET BIO-LAB → IMMEDIATELY CALLS POLICE HELICOPTERS & MOTORBIKES!
+          if ((h.isGuard || h.isPoundGuard) && !policeLabRaidActive && GEO.SECRET_LAB_POS && Math.hypot(h.x - GEO.SECRET_LAB_POS.x, h.z - GEO.SECRET_LAB_POS.z) < 220) {
+            triggerPoliceLabRaid(h);
+          }
+
           if (h.stun > 0) { h.stun -= dt; continue; }
           if (h.angryTimer > 0) {
             h.angryTimer -= dt;
-            if (h.angryTimer <= 0 && !h.isHunter && !h.isPoundGuard) h.bar.sprite.visible = false;
+            if (h.angryTimer <= 0 && !h.isHunter && !h.isPoundGuard && !h.isScientist) h.bar.sprite.visible = false;
           }
 
           const dx = player.x - h.x, dz = player.z - h.z, dist = Math.hypot(dx, dz);
-          if (dist > 240) continue;
-          const lowEnough = Math.abs(player.y - h.y) < 12;
-          const inTown = Math.abs(player.x - h.city.x) < h.city.rx + 18 && Math.abs(player.z - h.city.z) < h.city.rz + 18 && lowEnough;
+          if (dist > 260) continue;
+          const lowEnough = Math.abs(player.y - h.y) < 16;
+          const inTown = Math.abs(player.x - h.city.x) < h.city.rx + 26 && Math.abs(player.z - h.city.z) < h.city.rz + 26 && lowEnough;
           const canSeePlayer = !player.hiddenInBush && !player.burrowed && !player.perchedTree;
+
+          // 🧪 EVIL SCIENTISTS AT THE SECRET BIO-LAB: Always shoot green Bio-Tranq Darts at ANY spotted animal!
+          if (h.isScientist) {
+            let spdNow = 0;
+            if (canSeePlayer && !player.labState && player.labImmunity <= 0 && dist < 68 && lowEnough) {
+              h.yaw = Math.atan2(dx, dz);
+              h.bar.sprite.visible = true;
+              h.bar.update(h.hp, h.maxHp, '#22c55e');
+              if (dist > 18) {
+                const sSpd = 9.2;
+                h.x += (dx / dist) * sSpd * dt; h.z += (dz / dist) * sSpd * dt; spdNow = sSpd;
+              }
+              if (h.shootCd <= 0 && dist < 62) {
+                h.shootCd = h.isChiefScientist ? 2.4 : 3.2;
+                h.atkAnim = 0.4;
+                fireTranqDart(h);
+              }
+            } else {
+              const tdx = h.tx - h.x, tdz = h.tz - h.z, td = Math.hypot(tdx, tdz);
+              if (td < 2.0) {
+                h.waitT -= dt;
+                if (h.waitT <= 0) {
+                  h.waitT = 1.4 + Math.random() * 2.4;
+                  h.tx = h.homeX + (Math.random() - 0.5) * 28;
+                  h.tz = h.homeZ + (Math.random() - 0.5) * 24;
+                }
+              } else {
+                const pSpd = 4.6;
+                h.x += (tdx / td) * pSpd * dt; h.z += (tdz / td) * pSpd * dt; h.yaw = Math.atan2(tdx, tdz); spdNow = pSpd;
+              }
+            }
+            world.resolveCollisions(h, 0.7);
+            h.y = GEO.getHeight(h.x, h.z);
+            h.rig.root.position.set(h.x, h.y, h.z);
+            h.rig.root.rotation.y = h.yaw;
+            M3.animateRig(h.rig, dt, spdNow, 0, h.atkAnim, t);
+            continue;
+          }
 
           if (!playerHostile) {
             // 💖 PEACEFUL PREY OR UNPROVOKED CHILL PLAYER: Humans NEVER attack! If spotted, they scoop you into the Pet Store!
@@ -5499,7 +6264,155 @@ window.HH.WILDWORLD = (() => {
           M3.animateRig(h.rig, dt, spdNow, 0, h.atkAnim, t);
         }
 
-        // --- UPDATE 3D TRANQUILIZER & POUND CAPTURE DART PROJECTILES! ---
+        // --- 🚐 NIGHTTIME EVIL SCIENTIST 10-ANIMAL CAPTURE VAN AI ---
+        {
+          const van = scientistVan;
+          van.activeAtNight = (dayPhase === 2);
+          if (van.shootCd > 0) van.shootCd -= dt;
+          const flash = Math.floor(t * 7) % 2 === 0;
+          van.sirenG.visible = van.activeAtNight ? flash : true;
+          van.sirenP.visible = van.activeAtNight ? !flash : false;
+
+          let vanSpd = 0;
+          if (van.activeAtNight) {
+            const dPl = Math.hypot(player.x - van.x, player.z - van.z);
+            const playerInForest = GEO.getBiome(player.x, player.z) === 'deepforest' || dPl < 220;
+            const canHuntPlayer = playerInForest && !player.labState && player.labImmunity <= 0 && !player.hiddenInBush && !player.burrowed && Math.abs(player.y - van.y) < 16;
+
+            // If full (10/10), haul captured animals back to Secret Lab & unload!
+            if (van.capturedAnimals.length >= van.maxAnimals) {
+              van.tx = van.parkX; van.tz = van.parkZ;
+              if (Math.hypot(van.x - van.parkX, van.z - van.parkZ) < 12) {
+                van.capturedAnimals.length = 0;
+                van.slotMeshes.forEach(sm => { sm.visible = false; });
+                van.vanBar.update(0, van.maxAnimals, '#4ade80');
+              }
+            } else if (canHuntPlayer) {
+              van.tx = player.x; van.tz = player.z;
+              if (dPl < 62 && van.shootCd <= 0) {
+                van.shootCd = 2.6;
+                fireTranqDart({ x: van.x, y: van.y + 1.2, z: van.z, isScientistVan: true, label: '🚐 Night Scientist Capture Van' });
+              }
+              if (dPl < 6.8 && !player.labState && player.labImmunity <= 0) {
+                sendPlayerToLabCell('🚐 Night Scientist Capture Van');
+              }
+            } else {
+              // Patrol Shadowpine Mega-Forest & shoot wild animals down to fill its 10-animal cage!
+              let nearWild = null, bestWD = 85;
+              for (let wi = 0; wi < wilds.length; wi++) {
+                const w = wilds[wi];
+                if (!w.alive || w.isBoss || w.flying || w.aquatic || w.grabbedByPlayer) continue;
+                const wd = Math.hypot(w.x - van.x, w.z - van.z);
+                if (wd < bestWD) { bestWD = wd; nearWild = w; }
+              }
+              if (nearWild) {
+                van.tx = nearWild.x; van.tz = nearWild.z;
+                if (bestWD < 54 && van.shootCd <= 0) {
+                  van.shootCd = 2.2;
+                  fireTranqDart({ x: van.x, y: van.y + 1.2, z: van.z, isScientistVan: true, label: '🚐 Night Scientist Capture Van' }, nearWild);
+                }
+                if (bestWD < 6.5 && van.capturedAnimals.length < van.maxAnimals) {
+                  const idx = van.capturedAnimals.length;
+                  van.capturedAnimals.push({ name: nearWild.displayName, id: nearWild.spec?.id });
+                  if (van.slotMeshes[idx]) {
+                    van.slotMeshes[idx].material.color.set(nearWild.spec?.col || '#f59e0b');
+                    van.slotMeshes[idx].visible = true;
+                  }
+                  van.vanBar.update(van.capturedAnimals.length, van.maxAnimals, '#4ade80');
+                  nearWild.alive = false; nearWild.respawnT = 65;
+                  if (nearWild.rig) nearWild.rig.root.visible = false;
+                  spawnBurstVfx(nearWild.x, nearWild.y + 1.0, nearWild.z, '#4ade80', 10);
+                }
+              } else if (Math.hypot(van.tx - van.x, van.tz - van.z) < 12) {
+                const df = GEO.DEEP_FOREST_POS;
+                van.tx = Math.max(3040, Math.min(GEO.HALF_W - 140, df.x + (Math.random() - 0.5) * 900));
+                van.tz = Math.max(-GEO.HALF_D + 140, Math.min(-1150, df.z + (Math.random() - 0.5) * 850));
+              }
+            }
+            const vdx = van.tx - van.x, vdz = van.tz - van.z, vd = Math.hypot(vdx, vdz);
+            if (vd > 4.5) {
+              vanSpd = 24;
+              const nx = van.x + (vdx / vd) * vanSpd * dt;
+              const nz = van.z + (vdz / vd) * vanSpd * dt;
+              if (!GEO.isWaterAt(nx, nz)) {
+                van.x = nx; van.z = nz;
+                van.yaw = Math.atan2(vdx, vdz);
+              } else {
+                van.tx = van.parkX; van.tz = van.parkZ;
+              }
+            }
+          } else {
+            // Daytime: return & park outside Secret Bio-Lab tarmac
+            const vdx = van.parkX - van.x, vdz = van.parkZ - van.z, vd = Math.hypot(vdx, vdz);
+            if (vd > 3.0) {
+              vanSpd = 20;
+              van.x += (vdx / vd) * vanSpd * dt;
+              van.z += (vdz / vd) * vanSpd * dt;
+              van.yaw = Math.atan2(vdx, vdz);
+            }
+          }
+          van.y = Math.max(GEO.WATER_Y + 0.3, GEO.getHeight(van.x, van.z)) + 0.15;
+          van.grp.position.set(van.x, van.y, van.z);
+          van.grp.rotation.y = van.yaw;
+          if (vanSpd > 0.5) {
+            van.wheels.forEach(wh => { wh.rotation.x += dt * vanSpd * 0.9; });
+          }
+        }
+
+        // --- 🚁 POLICE HELICOPTERS & 🏍️ POLICE MOTORBIKES (City Patrol + Secret Bio-Lab Raid!) ---
+        {
+          const strobeFlip = Math.floor(t * 9) % 2 === 0;
+          for (let hi = 0; hi < policeHelis.length; hi++) {
+            const ph = policeHelis[hi];
+            ph.angle += ph.spd * dt;
+            const targetX = ph.cx + Math.cos(ph.angle) * ph.rad;
+            const targetZ = ph.cz + Math.sin(ph.angle) * ph.rad;
+            const targetY = ph.alt + Math.sin(t * 2.1 + hi) * 1.4;
+            ph.x += (targetX - ph.x) * Math.min(1, dt * 2.5);
+            ph.z += (targetZ - ph.z) * Math.min(1, dt * 2.5);
+            ph.y += (targetY - ph.y) * Math.min(1, dt * 2.5);
+            ph.grp.position.set(ph.x, ph.y, ph.z);
+            ph.grp.rotation.y = Math.atan2(targetX - ph.x, targetZ - ph.z) || (-ph.angle);
+            ph.rotor.rotation.y += dt * 26;
+            ph.tailRotor.rotation.x += dt * 32;
+            ph.strobeR.visible = strobeFlip;
+            ph.strobeB.visible = !strobeFlip;
+            if (ph.mode === 'lab_raid') {
+              ph.shootCd = (ph.shootCd || 0) - dt;
+              if (ph.shootCd <= 0) {
+                ph.shootCd = 3.2;
+                const sci = humans.find(hm => hm.alive && hm.isScientist && Math.hypot(hm.x - ph.cx, hm.z - ph.cz) < 110);
+                if (sci) {
+                  sci.hp -= 18;
+                  spawnRingVfx(sci.x, sci.y + 0.4, sci.z, '#3b82f6', 0.8, 4.2, 0.38);
+                  spawnBurstVfx(sci.x, sci.y + 1.0, sci.z, '#60a5fa', 8);
+                  sci.bar.update(Math.max(0, sci.hp), sci.maxHp, '#22c55e');
+                  if (sci.hp <= 0) { sci.alive = false; sci.rig.root.visible = false; sci.respawnT = 45; }
+                }
+              }
+            }
+          }
+          for (let bi = 0; bi < policeBikes.length; bi++) {
+            const pb = policeBikes[bi];
+            const tgt = pb.pts[pb.seg];
+            const bdx = tgt.x - pb.x, bdz = tgt.z - pb.z, bd = Math.hypot(bdx, bdz);
+            if (bd < 4.0) {
+              pb.seg = (pb.seg + 1) % pb.pts.length;
+            } else {
+              pb.x += (bdx / bd) * pb.speed * dt;
+              pb.z += (bdz / bd) * pb.speed * dt;
+              pb.yaw = Math.atan2(bdx, bdz);
+            }
+            pb.y = Math.max(GEO.WATER_Y + 0.2, GEO.getHeight(pb.x, pb.z)) + 0.1;
+            pb.grp.position.set(pb.x, pb.y, pb.z);
+            pb.grp.rotation.y = pb.yaw;
+            pb.wheels.forEach(wh => { wh.rotation.x += dt * pb.speed * 1.4; });
+            pb.strobeR.visible = strobeFlip;
+            pb.strobeB.visible = !strobeFlip;
+          }
+        }
+
+        // --- UPDATE 3D TRANQUILIZER, POUND CAPTURE & 🧪 EVIL SCIENTIST BIO-TRANQ DART PROJECTILES! ---
         for (let i = tranqDarts.length - 1; i >= 0; i--) {
           const td = tranqDarts[i];
           td.life -= dt; td.trailT += dt;
@@ -5507,20 +6420,45 @@ window.HH.WILDWORLD = (() => {
           td.mesh.position.set(td.x, td.y, td.z);
           if (td.trailT >= 0.05) {
             td.trailT = 0;
-            spawnBurstVfx(td.x, td.y - 0.4, td.z, td.fromPound ? '#ef4444' : '#c084fc', 1);
+            spawnBurstVfx(td.x, td.y - 0.4, td.z, td.fromScientist ? '#4ade80' : td.fromPound ? '#ef4444' : '#c084fc', 1);
           }
           let remove = td.life <= 0 || td.y <= GEO.getHeight(td.x, td.z) + 0.1;
-          if (!remove && !player.burrowed && dist3D(td.x, td.y, td.z, player.x, player.y + 1.0, player.z) < 2.3) {
+          if (!remove && !player.burrowed && dist3D(td.x, td.y, td.z, player.x, player.y + 1.0, player.z) < 2.4) {
             remove = true;
-            const wasTranq = player.tranqTimer > 0;
-            player.tranqTimer = 5.5;
-            if (wasTranq) player.tranqSleep = 1.8;
-            spawnRingVfx(player.x, player.y + 0.4, player.z, td.fromPound ? '#ef4444' : '#a855f7', 0.6, 4.5, 0.45);
-            spawnBurstVfx(player.x, player.y + 1.0, player.z, td.fromPound ? '#facc15' : '#22d3ee', 12);
-            const prevCap = player.poundCaptures;
-            damagePlayer(td.dmg, td.fromPound ? '⛓️ Pound Capture Dart' : '🎯 Tranquilizer Dart', true, true);
-            if (player.poundCaptures === prevCap) {
-              showBanner(wasTranq ? '😴 KNOCKED DROWSY BY CAPTURE DARTS! Hide in a 🌿 Bush!' : '💤 HIT BY CAPTURE DART! Speed halved — duck into a 🌿 Bush!', 3.2);
+            if (td.fromScientist && !player.labState && player.labImmunity <= 0) {
+              spawnRingVfx(player.x, player.y + 0.4, player.z, '#22c55e', 0.8, 5.2, 0.5);
+              spawnBurstVfx(player.x, player.y + 1.0, player.z, '#86efac', 14);
+              sendPlayerToLabCell(td.ownerLabel || '🧪 Evil Scientist');
+            } else {
+              const wasTranq = player.tranqTimer > 0;
+              player.tranqTimer = 5.5;
+              if (wasTranq) player.tranqSleep = 1.8;
+              spawnRingVfx(player.x, player.y + 0.4, player.z, td.fromPound ? '#ef4444' : '#a855f7', 0.6, 4.5, 0.45);
+              spawnBurstVfx(player.x, player.y + 1.0, player.z, td.fromPound ? '#facc15' : '#22d3ee', 12);
+              const prevCap = player.poundCaptures;
+              damagePlayer(td.dmg, td.fromPound ? '⛓️ Pound Capture Dart' : '🎯 Tranquilizer Dart', true, true);
+              if (player.poundCaptures === prevCap) {
+                showBanner(wasTranq ? '😴 KNOCKED DROWSY BY CAPTURE DARTS! Hide in a 🌿 Bush!' : '💤 HIT BY CAPTURE DART! Speed halved — duck into a 🌿 Bush!', 3.2);
+              }
+            }
+          } else if (!remove && td.fromScientist && scientistVan.capturedAnimals.length < scientistVan.maxAnimals) {
+            // 🚐 Night Scientist Bio-Tranq Darts also knock out wild animals & load them into the 10-Animal Capture Van!
+            for (let wi = 0; wi < wilds.length; wi++) {
+              const w = wilds[wi];
+              if (w.alive && !w.isBoss && !w.grabbedByPlayer && dist3D(td.x, td.y, td.z, w.x, w.y + 1.0, w.z) < 2.6) {
+                remove = true;
+                const idx = scientistVan.capturedAnimals.length;
+                scientistVan.capturedAnimals.push({ name: w.displayName, id: w.spec?.id });
+                if (scientistVan.slotMeshes[idx]) {
+                  scientistVan.slotMeshes[idx].material.color.set(w.spec?.col || '#f59e0b');
+                  scientistVan.slotMeshes[idx].visible = true;
+                }
+                scientistVan.vanBar.update(scientistVan.capturedAnimals.length, scientistVan.maxAnimals, '#4ade80');
+                w.alive = false; w.respawnT = 65;
+                if (w.rig) w.rig.root.visible = false;
+                spawnRingVfx(w.x, w.y + 0.4, w.z, '#22c55e', 0.6, 4.0, 0.42);
+                break;
+              }
             }
           } else if (!remove && playerPack.length > 0 && !(canBurrow && player.burrowed)) {
             for (let pi = 0; pi < playerPack.length; pi++) {
@@ -5781,8 +6719,16 @@ window.HH.WILDWORLD = (() => {
           elEnBar.style.width = Math.max(0, Math.min(100, (player.energy / player.maxEnergy) * 100)) + '%';
           elEnTxt.textContent = `⚡ EN ${Math.floor(player.energy)}`;
 
-          // Capture Net / Pet Store / 3× Boost / Swoop / Vine Swing / Stealth Bush / Tree Climb / Burrow / Slide / Roll / Tranquilized Status Badge
-          if (player.netTimer > 0) {
+          // Capture Net / Lab Cell / Pet Store / 3× Boost / Swoop / Vine Swing / Mutation / Stealth Bush / Tree Climb / Burrow / Slide / Roll / Tranquilized Status Badge
+          if (player.labState === 'in_cell') {
+            elStatusWrap.classList.remove('hidden');
+            elStatusWrap.className = 'min-h-[18px] py-0.5 px-2 rounded-full bg-emerald-600/95 border border-lime-200 flex items-center justify-center text-[9px] font-black text-white tracking-wide shadow whitespace-nowrap overflow-hidden';
+            elStatusWrap.textContent = `🧪 LAB CONTAINMENT CELL #3 · EXPERIMENT IN ${player.labTimer.toFixed(1)}s`;
+          } else if (player.labState === 'experimenting') {
+            elStatusWrap.classList.remove('hidden');
+            elStatusWrap.className = 'min-h-[18px] py-0.5 px-2 rounded-full bg-lime-400/95 border border-white flex items-center justify-center text-[9px] font-black text-slate-950 tracking-wide shadow whitespace-nowrap overflow-hidden';
+            elStatusWrap.textContent = '☢️ MUTAGEN CHAMBER ACTIVE — CHANGING DNA!';
+          } else if (player.netTimer > 0) {
             elStatusWrap.classList.remove('hidden');
             elStatusWrap.className = 'min-h-[18px] py-0.5 px-2 rounded-full bg-amber-500/95 border border-yellow-200 flex items-center justify-center text-[9px] font-black text-slate-950 tracking-wide shadow whitespace-nowrap overflow-hidden';
             elStatusWrap.textContent = `🕸️ CAUGHT IN NET (${player.netTimer.toFixed(1)}s) · MASH SPACE/JUMP!`;
@@ -5806,9 +6752,10 @@ window.HH.WILDWORLD = (() => {
             const carryGroundY = Math.max(GEO.WATER_Y, GEO.getHeight(player.x, player.z));
             const carryH = Math.max(0, player.y - 1.4 - carryGroundY);
             const estDmg = computeDropDamage(carryH);
+            const cName = (player.swoopCarry.target.spec?.name || player.swoopCarry.target.label || player.swoopCarry.target.displayName || 'TARGET').toUpperCase();
             elStatusWrap.classList.remove('hidden');
             elStatusWrap.className = 'min-h-[18px] py-0.5 px-2 rounded-full bg-amber-400/95 border border-white flex items-center justify-center text-[9px] font-black text-slate-950 tracking-wide shadow whitespace-nowrap overflow-hidden';
-            elStatusWrap.textContent = `🦅 CARRYING ${player.swoopCarry.target.spec.name.toUpperCase()} · ${Math.round(carryH)}m (~${estDmg} DMG) · DROP (X)`;
+            elStatusWrap.textContent = `🦅 CARRYING ${cName} · ${Math.round(carryH)}m (~${estDmg} DMG) · DROP (X)`;
           } else if (player.swoopState) {
             elStatusWrap.classList.remove('hidden');
             elStatusWrap.className = 'min-h-[18px] py-0.5 px-2 rounded-full bg-orange-500/95 border border-amber-200 flex items-center justify-center text-[9px] font-black text-white tracking-wide shadow whitespace-nowrap overflow-hidden';
@@ -5845,6 +6792,13 @@ window.HH.WILDWORLD = (() => {
             elStatusWrap.classList.remove('hidden');
             elStatusWrap.className = 'min-h-[18px] py-0.5 px-2 rounded-full bg-emerald-600/95 border border-emerald-300 flex items-center justify-center text-[9px] font-black text-white tracking-wide shadow whitespace-nowrap overflow-hidden';
             elStatusWrap.textContent = '🌿 HIDDEN IN BUSH (INVISIBLE!)';
+          } else if (player.mutation) {
+            const m = player.mutation;
+            elStatusWrap.classList.remove('hidden');
+            elStatusWrap.className = m.kind === 'good'
+              ? 'min-h-[18px] py-0.5 px-2 rounded-full bg-emerald-400/95 border border-white flex items-center justify-center text-[9px] font-black text-slate-950 tracking-wide shadow whitespace-nowrap overflow-hidden'
+              : 'min-h-[18px] py-0.5 px-2 rounded-full bg-rose-600/95 border border-rose-200 flex items-center justify-center text-[9px] font-black text-white tracking-wide shadow whitespace-nowrap overflow-hidden';
+            elStatusWrap.textContent = `${m.icon} ${m.name} (${m.kind === 'good' ? 'GOOD LAB POWER' : 'BAD · 🚿 Cure at Lab'})`;
           } else {
             elStatusWrap.classList.add('hidden');
           }
@@ -5893,10 +6847,15 @@ window.HH.WILDWORLD = (() => {
 
       window.__HH_WW_LIVE = {
         player, playerRig, world, camera, sp, habitatSpawn, wilds, groups, humans, playerPack, npcWaterShots, tranqDarts, captureNets, petAdopter, keys,
+        scientistVan, policeHelis, policeBikes, LAB_MUTATIONS,
         OWNER_HOUSE_POS: GEO.OWNER_HOUSE_POS, ADOPTION_CAGES: GEO.ADOPTION_CAGES,
+        SECRET_LAB_POS: GEO.SECRET_LAB_POS, DEEP_FOREST_POS: GEO.DEEP_FOREST_POS,
         isPreyPlayer, isChillPlayer, isPredatorPlayer,
         getPreySpeedMult: () => (isPreyPlayer && player.preyTurbo) ? 3.0 : 1.0,
         togglePreyTurbo, isPlayerHostileToHumans,
+        setDayPhase, getDayPhase: () => dayPhase,
+        sendPlayerToLabCell, startLabExperimentSequence, applyLabExperiment, clearLabMutation,
+        triggerPoliceLabRaid, getPoliceLabRaidActive: () => policeLabRaidActive,
         sendPlayerToPetStore, actCuteInPetStore, adoptPlayerFromPetStore, escapeFromAdopter,
         throwCaptureNet, fireTranqDart, struggleOutOfNet,
         canFormPack, canSwoop, canSwingVines, triggerMove,

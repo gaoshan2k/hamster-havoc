@@ -33,6 +33,19 @@ window.HH.WORLD3D_GEO = (() => {
     { idx: 4, cx: PETSTORE_POS.x + 21.0, cz: PETSTORE_POS.z - 4, hw: 4.6, hd: 4.6, animal: { shape: 'hamster', name: 'Nibbles Hamster', col: '#f59e0b', belly: '#fef3c7', sc: 0.86 } }
   ];
 
+  // 🌲 GIANT SHADOWPINE MEGA-FOREST (Far Northeast, 10×+ Bigger Than the City!) & 🧪 MASSIVE SECRET EVIL SCIENTIST BIO-LAB (>4,190m from Pawville!)
+  const DEEP_FOREST_POS = { x: 3740, z: -2220, rx: 860, rz: 1050 };
+  const SECRET_LAB_POS  = { x: 3740, z: -2220, rx: 64, rz: 54, baseH: 5.2 };
+  const LAB_CELLS = [
+    { idx: 0, cx: SECRET_LAB_POS.x - 24, cz: SECRET_LAB_POS.z - 14, hw: 3.4, hd: 3.4, animal: { shape: 'wolf',   name: 'Test Wolf #1',  col: '#64748b', belly: '#e2e8f0', sc: 0.92 } },
+    { idx: 1, cx: SECRET_LAB_POS.x - 16, cz: SECRET_LAB_POS.z - 14, hw: 3.4, hd: 3.4, animal: { shape: 'fox',    name: 'Test Fox #2',   col: '#ea580c', belly: '#fef3c7', sc: 0.90 } },
+    { idx: 2, cx: SECRET_LAB_POS.x - 8,  cz: SECRET_LAB_POS.z - 14, hw: 3.8, hd: 3.6, isPlayerCell: true },
+    { idx: 3, cx: SECRET_LAB_POS.x + 0,  cz: SECRET_LAB_POS.z - 14, hw: 3.4, hd: 3.4, animal: { shape: 'deer',   name: 'Test Deer #4',  col: '#a16207', belly: '#fef3c7', sc: 0.88 } },
+    { idx: 4, cx: SECRET_LAB_POS.x + 8,  cz: SECRET_LAB_POS.z - 14, hw: 3.4, hd: 3.4, animal: { shape: 'rabbit', name: 'Test Bunny #5', col: '#f8fafc', belly: '#ffffff', sc: 0.86 } }
+  ];
+  const LAB_CHAMBER_POS  = { x: SECRET_LAB_POS.x + 20, z: SECRET_LAB_POS.z - 6, r: 6.2, baseH: SECRET_LAB_POS.baseH };
+  const LAB_ANTIDOTE_POS = { x: SECRET_LAB_POS.x + 20, z: SECRET_LAB_POS.z + 12, r: 4.5, baseH: SECRET_LAB_POS.baseH };
+
   // 🏔️ 7 TOWERING 3D GEOLOGICAL MOUNTAINS across the 3× Continent!
   const MOUNTAINS = [
     { id: 'mt_frost',   name: 'Mount Frostpeak',      biome: 'arctic',  x: 1320,  z: -1680, r: 210, h: 66 },
@@ -243,6 +256,9 @@ window.HH.WORLD3D_GEO = (() => {
     const wWave = Math.sin(z * 0.0034) * 135;
     const zWave = Math.cos(x * 0.0034) * 115;
 
+    // 🌲 SHADOWPINE MEGA-FOREST (Massive 10×+ City-Sized Deep Woodland in Far Northeast — houses the Secret Bio-Lab!)
+    if (x > 2940 + wWave && z < -1040 + zWave) return 'deepforest';
+
     // 💎 CRYSTAL CANYON (Dramatic Far Northwest Geode Highlands!)
     if (x < -1820 + wWave && z < -880 + zWave) return 'crystal';
 
@@ -262,15 +278,16 @@ window.HH.WORLD3D_GEO = (() => {
     const md = Math.hypot((x - 160) * 0.88, (z + 40) * 1.02);
     const wMeadow = 1 - smoothstep(540, 720, md);
 
+    const wDeepForest = (1 - wMeadow) * smoothstep(2780, 3100, x) * (1 - smoothstep(-1200, -880, z));
     const wCrystal = (1 - wMeadow) * (1 - smoothstep(-1980, -1660, x)) * (1 - smoothstep(-1040, -720, z));
     const wMushroom = (1 - wMeadow) * (1 - wCrystal) * (1 - smoothstep(-1020, -720, z)) * smoothstep(-1120, -800, x) * (1 - smoothstep(900, 1200, x));
     const wBamboo = (1 - wMeadow) * smoothstep(680, 960, x) * (1 - smoothstep(2300, 2600, x)) * smoothstep(300, 540, z) * (1 - smoothstep(1460, 1680, z));
     const wSavanna = (1 - wMeadow) * (1 - wBamboo) * smoothstep(620, 880, x) * (1 - smoothstep(2080, 2340, x)) * smoothstep(-880, -640, z) * (1 - smoothstep(320, 540, z));
     const wSakura = (1 - wMeadow) * (1 - wCrystal) * (1 - smoothstep(-2260, -1940, x)) * smoothstep(-1020, -740, z) * (1 - smoothstep(780, 1060, z));
-    const wVolcano = (1 - wMeadow) * (1 - wSavanna) * smoothstep(2040, 2360, x) * smoothstep(-960, -680, z) * (1 - smoothstep(900, 1180, z));
+    const wVolcano = (1 - wMeadow) * (1 - wSavanna) * (1 - wDeepForest) * smoothstep(2040, 2360, x) * smoothstep(-960, -680, z) * (1 - smoothstep(900, 1180, z));
     const wSwamp = (1 - wMeadow) * (1 - smoothstep(-1940, -1620, x)) * smoothstep(780, 1060, z);
 
-    const specialSum = Math.min(1, wMeadow + wCrystal + wMushroom + wBamboo + wSavanna + wSakura + wVolcano + wSwamp);
+    const specialSum = Math.min(1, wMeadow + wDeepForest + wCrystal + wMushroom + wBamboo + wSavanna + wSakura + wVolcano + wSwamp);
     const rem = Math.max(0, 1 - specialSum);
 
     const desertLine = 700 + Math.sin(x * 0.0024) * 115;
@@ -283,9 +300,10 @@ window.HH.WORLD3D_GEO = (() => {
     const wJungle = remNorth * wJungleRaw;
     const wArctic = remNorth * (1 - wJungleRaw);
 
-    const total = wMeadow + wCrystal + wMushroom + wBamboo + wSavanna + wSakura + wVolcano + wSwamp + wDesert + wJungle + wArctic || 1;
+    const total = wMeadow + wDeepForest + wCrystal + wMushroom + wBamboo + wSavanna + wSakura + wVolcano + wSwamp + wDesert + wJungle + wArctic || 1;
     return {
       meadow: wMeadow / total,
+      deepforest: wDeepForest / total,
       crystal: wCrystal / total,
       mushroom: wMushroom / total,
       bamboo: wBamboo / total,
@@ -308,6 +326,7 @@ window.HH.WORLD3D_GEO = (() => {
     const n3 = Math.cos((x + z) * 0.028) * 1.1;
 
     const hMeadow = 2.4 + n1 * 0.32 + n2 * 0.38 + n3 * 0.25;
+    const hDeepForest = 4.6 + Math.sin(x * 0.0044 + 0.7) * Math.cos(z * 0.0042 - 0.4) * 5.2 + n2 * 0.65 + n3 * 0.35;
     const hJungle = 3.8 + Math.abs(Math.sin(x * 0.0038 + z * 0.0032)) * 11.5 + n2 * 1.1 + n3 * 0.8;
     const hArctic = 5.2 + Math.pow(Math.max(0, Math.sin(x * 0.0038 - 0.6) * Math.cos(z * 0.0040 + 0.5)), 1.4) * 28.0 + n1 * 0.75 + n2 * 0.9;
     const dune = Math.sin(x * 0.009 + z * 0.006 + Math.sin(z * 0.004) * 1.8) * 5.2;
@@ -325,7 +344,7 @@ window.HH.WORLD3D_GEO = (() => {
     const cFrac = smoothstep(0.12, 0.88, (canyonRaw % 4.2) / 4.2);
     const hCrystal = 4.6 + (cStep + cFrac) * 3.3 + n3 * 0.55;
 
-    let h = hMeadow * bw.meadow + hJungle * bw.jungle + hArctic * bw.arctic + hDesert * bw.desert
+    let h = hMeadow * bw.meadow + hDeepForest * bw.deepforest + hJungle * bw.jungle + hArctic * bw.arctic + hDesert * bw.desert
           + hSakura * bw.sakura + hVolcano * bw.volcano + hSwamp * bw.swamp
           + hMushroom * bw.mushroom + hBamboo * bw.bamboo + hSavanna * bw.savanna + hCrystal * bw.crystal;
 
@@ -379,6 +398,17 @@ window.HH.WORLD3D_GEO = (() => {
       if (d < 34) {
         const blend = 1 - smoothstep(0, 34, d);
         h = h * (1 - blend) + POUND_POS.baseH * blend;
+      }
+    }
+
+    // Flatten Massive Secret Bio-Lab compound pad deep inside Shadowpine Mega-Forest!
+    {
+      const dx = Math.max(0, Math.abs(x - SECRET_LAB_POS.x) - SECRET_LAB_POS.rx);
+      const dz = Math.max(0, Math.abs(z - SECRET_LAB_POS.z) - SECRET_LAB_POS.rz);
+      const d = Math.hypot(dx, dz);
+      if (d < 44) {
+        const blend = 1 - smoothstep(0, 44, d);
+        h = h * (1 - blend) + SECRET_LAB_POS.baseH * blend;
       }
     }
 
@@ -817,6 +847,8 @@ window.HH.WORLD3D_GEO = (() => {
     const colors = new Float32Array(pos.count * 3);
     const cMeadow = new THREE.Color('#4f8f38');
     const cMeadowHi = new THREE.Color('#6ba644');
+    const cDeepForest = new THREE.Color('#184b2c');
+    const cDeepForestMoss = new THREE.Color('#286a3a');
     const cJungle = new THREE.Color('#235c2f');
     const cArctic = new THREE.Color('#dce8f2');
     const cArcticRock = new THREE.Color('#7f94a8');
@@ -851,6 +883,7 @@ window.HH.WORLD3D_GEO = (() => {
       const bw = biomeWeights(x, z);
       const varN = Math.sin(x * 0.022) * Math.cos(z * 0.022) * 0.5 + 0.5;
       const mCol = cMeadow.clone().lerp(cMeadowHi, varN * 0.55);
+      const dfCol = cDeepForest.clone().lerp(cDeepForestMoss, varN * 0.55);
       const dCol = cDesert.clone().lerp(cDesertRed, smoothstep(5.5, 15, h) * 0.65);
       const aCol = cArctic.clone().lerp(cArcticRock, smoothstep(16, 30, h) * 0.4);
       const sCol = cSakura.clone().lerp(cSakuraPetal, varN * 0.45);
@@ -861,9 +894,9 @@ window.HH.WORLD3D_GEO = (() => {
       const crCol = cCrystal.clone().lerp(cCrystalGlow, smoothstep(5, 18, h) * 0.72 + varN * 0.2);
 
       tmp.setRGB(
-        mCol.r * bw.meadow + cJungle.r * bw.jungle + aCol.r * bw.arctic + dCol.r * bw.desert + sCol.r * bw.sakura + vCol.r * bw.volcano + cSwamp.r * bw.swamp + muCol.r * bw.mushroom + baCol.r * bw.bamboo + saCol.r * bw.savanna + crCol.r * bw.crystal,
-        mCol.g * bw.meadow + cJungle.g * bw.jungle + aCol.g * bw.arctic + dCol.g * bw.desert + sCol.g * bw.sakura + vCol.g * bw.volcano + cSwamp.g * bw.swamp + muCol.g * bw.mushroom + baCol.g * bw.bamboo + saCol.g * bw.savanna + crCol.g * bw.crystal,
-        mCol.b * bw.meadow + cJungle.b * bw.jungle + aCol.b * bw.arctic + dCol.b * bw.desert + sCol.b * bw.sakura + vCol.b * bw.volcano + cSwamp.b * bw.swamp + muCol.b * bw.mushroom + baCol.b * bw.bamboo + saCol.b * bw.savanna + crCol.b * bw.crystal
+        mCol.r * bw.meadow + dfCol.r * bw.deepforest + cJungle.r * bw.jungle + aCol.r * bw.arctic + dCol.r * bw.desert + sCol.r * bw.sakura + vCol.r * bw.volcano + cSwamp.r * bw.swamp + muCol.r * bw.mushroom + baCol.r * bw.bamboo + saCol.r * bw.savanna + crCol.r * bw.crystal,
+        mCol.g * bw.meadow + dfCol.g * bw.deepforest + cJungle.g * bw.jungle + aCol.g * bw.arctic + dCol.g * bw.desert + sCol.g * bw.sakura + vCol.g * bw.volcano + cSwamp.g * bw.swamp + muCol.g * bw.mushroom + baCol.g * bw.bamboo + saCol.g * bw.savanna + crCol.g * bw.crystal,
+        mCol.b * bw.meadow + dfCol.b * bw.deepforest + cJungle.b * bw.jungle + aCol.b * bw.arctic + dCol.b * bw.desert + sCol.b * bw.sakura + vCol.b * bw.volcano + cSwamp.b * bw.swamp + muCol.b * bw.mushroom + baCol.b * bw.bamboo + saCol.b * bw.savanna + crCol.b * bw.crystal
       );
 
       // Lush Prehistoric Emerald & Volcanic Basalt Coloring on Lost Extinct Island!
@@ -1030,19 +1063,26 @@ window.HH.WORLD3D_GEO = (() => {
       const h = baseY !== null ? baseY : getHeight(x, z);
       const isOwnerHouse = !!(opts && opts.isOwnerHouse);
       const grp = new THREE.Group(); grp.position.set(x, h, z); grp.rotation.y = rotY; grp.scale.setScalar(scale);
-      const w = style === 'adobe' ? 7.6 : 8.2, d = style === 'adobe' ? 6.8 : 7.2;
-      const wallH = style === 'cabin' ? 4.4 : style === 'adobe' ? 4.4 : 5.0;
-      const t = 0.44; // Wall thickness
-      const doorW = 3.1, doorH = 3.45;
+      // 🏡 MUCH BIGGER & BETTER ENTERABLE HOUSES (~1.9× larger interior footprint & taller ceiling!)
+      const w = style === 'adobe' ? 10.8 : 11.6, d = style === 'adobe' ? 9.4 : 10.2;
+      const wallH = style === 'cabin' ? 5.6 : style === 'adobe' ? 5.5 : 6.2;
+      const t = 0.48; // Wall thickness
+      const doorW = 3.6, doorH = 4.05;
       const wallMat = style === 'cabin' ? matPlanks : style === 'adobe' ? matAdobe : matBrick;
 
-      // Low step-in stone foundation + warm hardwood interior floor (flat so animals walk right in!)
-      const floor = new THREE.Mesh(new THREE.BoxGeometry(w + 0.45, 0.24, d + 0.45), matHouseFloor);
+      // Wide stone foundation + warm hardwood interior floor + covered pillared front porch!
+      const floor = new THREE.Mesh(new THREE.BoxGeometry(w + 0.55, 0.24, d + 0.55), matHouseFloor);
       floor.position.y = 0.12; floor.receiveShadow = true; grp.add(floor);
-      const porch = new THREE.Mesh(new THREE.BoxGeometry(doorW + 1.4, 0.16, 1.5), matStone);
-      porch.position.set(0, 0.08, d / 2 + 0.75); porch.receiveShadow = true; grp.add(porch);
-      const matWelcome = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.05, 0.95), matRugColors[isOwnerHouse ? 1 : 0]);
-      matWelcome.position.set(0, 0.18, d / 2 + 0.55); grp.add(matWelcome);
+      const porch = new THREE.Mesh(new THREE.BoxGeometry(w * 0.72, 0.20, 2.5), matStone);
+      porch.position.set(0, 0.10, d / 2 + 1.25); porch.receiveShadow = true; grp.add(porch);
+      const porchRoof = new THREE.Mesh(new THREE.BoxGeometry(w * 0.76, 0.28, 2.75), isOwnerHouse ? matRoofRed : matRoofSlate);
+      porchRoof.position.set(0, 0.24 + doorH + 0.45, d / 2 + 1.28); porchRoof.castShadow = true; grp.add(porchRoof);
+      [-w * 0.32, w * 0.32].forEach(px => {
+        const col = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, doorH + 0.35, 8), matHouseCeil);
+        col.position.set(px, 0.20 + (doorH + 0.35) / 2, d / 2 + 2.28); col.castShadow = true; grp.add(col);
+      });
+      const matWelcome = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.05, 1.15), matRugColors[isOwnerHouse ? 1 : 0]);
+      matWelcome.position.set(0, 0.22, d / 2 + 0.75); grp.add(matWelcome);
 
       // 5 Hollow Exterior Walls leaving a wide-open front doorway at local +d/2!
       const backWall = new THREE.Mesh(new THREE.BoxGeometry(w, wallH, t), wallMat);
@@ -1061,84 +1101,111 @@ window.HH.WORLD3D_GEO = (() => {
       const frontR = new THREE.Mesh(new THREE.BoxGeometry(sideW, wallH, t), wallMat);
       frontR.position.set(w / 2 - sideW / 2, 0.22 + wallH / 2, d / 2 - t / 2); frontR.castShadow = true; frontR.receiveShadow = true; grp.add(frontR);
 
-      const lintelH = Math.max(0.6, wallH - doorH);
+      const lintelH = Math.max(0.7, wallH - doorH);
       const lintel = new THREE.Mesh(new THREE.BoxGeometry(doorW, lintelH, t), wallMat);
       lintel.position.set(0, 0.22 + doorH + lintelH / 2, d / 2 - t / 2); lintel.castShadow = true; grp.add(lintel);
 
-      // Doorframe trim + wooden door swung wide open so players see it's enterable!
-      const frameTop = new THREE.Mesh(new THREE.BoxGeometry(doorW + 0.3, 0.2, 0.56), matDoor);
+      // Doorframe trim + double-panel door swung wide open!
+      const frameTop = new THREE.Mesh(new THREE.BoxGeometry(doorW + 0.35, 0.24, 0.62), matDoor);
       frameTop.position.set(0, 0.22 + doorH, d / 2 - t / 2); grp.add(frameTop);
-      const openDoor = new THREE.Mesh(new THREE.BoxGeometry(1.45, doorH - 0.12, 0.14), matDoor);
-      openDoor.position.set(doorW / 2 + 0.15, 0.22 + (doorH - 0.12) / 2, d / 2 + 0.58);
+      const openDoor = new THREE.Mesh(new THREE.BoxGeometry(1.65, doorH - 0.12, 0.16), matDoor);
+      openDoor.position.set(doorW / 2 + 0.2, 0.22 + (doorH - 0.12) / 2, d / 2 + 0.65);
       openDoor.rotation.y = -Math.PI * 0.34; grp.add(openDoor);
 
-      // Ceiling & Roof
-      const ceil = new THREE.Mesh(new THREE.BoxGeometry(w, 0.22, d), matHouseCeil);
+      // Ceiling, Warm Chandelier & Grand Pitched Roof + Brick Chimney
+      const ceil = new THREE.Mesh(new THREE.BoxGeometry(w, 0.24, d), matHouseCeil);
       ceil.position.y = 0.22 + wallH; grp.add(ceil);
+      const chand = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 0.85, 0.22, 10), matLampBulb);
+      chand.position.set(0, 0.22 + wallH - 0.36, 0); grp.add(chand);
       if (style === 'adobe') {
-        const par = new THREE.Mesh(new THREE.BoxGeometry(w + 0.35, 0.65, d + 0.35), matAdobe);
-        par.position.y = 0.22 + wallH + 0.35; par.castShadow = true; grp.add(par);
+        const par = new THREE.Mesh(new THREE.BoxGeometry(w + 0.45, 0.8, d + 0.45), matAdobe);
+        par.position.y = 0.22 + wallH + 0.42; par.castShadow = true; grp.add(par);
       } else {
-        const roofH = style === 'cabin' ? 3.5 : 2.9;
+        const roofH = style === 'cabin' ? 4.4 : 3.9;
         const roofMat = isOwnerHouse ? matRoofRed : (style === 'cabin' ? matRoofSnow : (rng() < 0.55 ? matRoofRed : matRoofSlate));
         const roof = new THREE.Mesh(new THREE.ConeGeometry(Math.max(w, d) * 0.78, roofH, 4), roofMat);
         roof.rotation.y = Math.PI / 4; roof.position.y = 0.22 + wallH + roofH / 2 - 0.05; roof.castShadow = true; grp.add(roof);
-        const chim = new THREE.Mesh(new THREE.BoxGeometry(0.95, 2.3, 0.95), matStone);
-        chim.position.set(w * 0.28, 0.22 + wallH + roofH * 0.45, -d * 0.18); grp.add(chim);
+        const chim = new THREE.Mesh(new THREE.BoxGeometry(1.2, 3.1, 1.2), matStone);
+        chim.position.set(w * 0.28, 0.22 + wallH + roofH * 0.48, -d * 0.18); grp.add(chim);
       }
 
-      // Exterior glowing windows
-      const winGeo = new THREE.BoxGeometry(1.25, 1.25, 0.16);
-      [[-w * 0.34, 2.75, d / 2 + 0.04, 0], [w * 0.34, 2.75, d / 2 + 0.04, 0],
-       [w / 2 + 0.04, 2.75, 0, Math.PI / 2], [-w / 2 - 0.04, 2.75, 0, Math.PI / 2]]
+      // Framed Exterior Glowing Windows + Flower Window Boxes!
+      const winGeo = new THREE.BoxGeometry(1.65, 1.65, 0.18);
+      const winBoxGeo = new THREE.BoxGeometry(1.85, 0.34, 0.42);
+      [[-w * 0.35, 3.15, d / 2 + 0.04, 0], [w * 0.35, 3.15, d / 2 + 0.04, 0],
+       [w / 2 + 0.04, 3.15, -1.6, Math.PI / 2], [w / 2 + 0.04, 3.15, 2.0, Math.PI / 2],
+       [-w / 2 - 0.04, 3.15, -1.6, Math.PI / 2], [-w / 2 - 0.04, 3.15, 2.0, Math.PI / 2]]
         .forEach(([wx, wy, wz, ry]) => {
           const win = new THREE.Mesh(winGeo, matWindow); win.position.set(wx, wy, wz); win.rotation.y = ry; grp.add(win);
+          if (ry === 0) {
+            const box = new THREE.Mesh(winBoxGeo, matDoor); box.position.set(wx, wy - 0.98, wz + 0.14); grp.add(box);
+            const bush = new THREE.Mesh(new THREE.BoxGeometry(1.65, 0.32, 0.36), matSofaColors[1]);
+            bush.position.set(wx, wy - 0.72, wz + 0.14); grp.add(bush);
+          }
         });
 
-      // 🛋️ COZY FURNISHED INTERIOR (Rug, 3D Sofa, Coffee Table, Cozy Bed, Warm Floor Lamp!)
+      // 🛋️ GRAND FURNISHED INTERIOR (L-Shaped Sofa, Flat-Screen TV + Stand, Coffee Table, Kitchen Counter, Dining Table, King Bed, Potted Plant & Floor Lamp!)
       const hSeed = Math.abs(Math.floor(x * 7 + z * 13));
-      const rug = new THREE.Mesh(new THREE.BoxGeometry(w * 0.46, 0.05, d * 0.42), matRugColors[hSeed % matRugColors.length]);
-      rug.position.set(0, 0.27, 0.2); grp.add(rug);
+      const rug = new THREE.Mesh(new THREE.BoxGeometry(w * 0.48, 0.05, d * 0.44), matRugColors[hSeed % matRugColors.length]);
+      rug.position.set(-0.4, 0.27, 0.6); grp.add(rug);
 
-      // Plush 3D Sofa along left interior wall
+      // Plush L-Shaped Living Room Sofa along Left Wall
       const sofaMat = matSofaColors[hSeed % matSofaColors.length];
-      const sofaBase = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.65, 2.9), sofaMat);
-      sofaBase.position.set(-w * 0.32, 0.56, -0.35); grp.add(sofaBase);
-      const sofaBack = new THREE.Mesh(new THREE.BoxGeometry(0.35, 1.15, 2.9), sofaMat);
-      sofaBack.position.set(-w * 0.39, 0.96, -0.35); grp.add(sofaBack);
+      const sofaBase = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.72, 3.9), sofaMat);
+      sofaBase.position.set(-w * 0.36, 0.60, 0.4); grp.add(sofaBase);
+      const sofaBack = new THREE.Mesh(new THREE.BoxGeometry(0.38, 1.32, 3.9), sofaMat);
+      sofaBack.position.set(-w * 0.42, 1.05, 0.4); grp.add(sofaBack);
+      const sofaChaise = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.72, 1.35), sofaMat);
+      sofaChaise.position.set(-w * 0.26, 0.60, 1.7); grp.add(sofaChaise);
 
-      // Wooden Coffee Table + Snack Bowl
-      const tblTop = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.14, 1.85), matPlanks);
-      tblTop.position.set(-w * 0.07, 0.84, -0.35); grp.add(tblTop);
-      [[-0.48, -0.75], [0.48, -0.75], [-0.48, 0.75], [0.48, 0.75]].forEach(([lx, lz]) => {
-        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.56, 0.12), matDoor);
-        leg.position.set(-w * 0.07 + lx, 0.52, -0.35 + lz); grp.add(leg);
+      // Wooden Coffee Table + Widescreen TV Entertainment Center!
+      const tblTop = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.16, 2.25), matPlanks);
+      tblTop.position.set(-w * 0.12, 0.90, 0.4); grp.add(tblTop);
+      [[-0.55, -0.9], [0.55, -0.9], [-0.55, 0.9], [0.55, 0.9]].forEach(([lx, lz]) => {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.62, 0.14), matDoor);
+        leg.position.set(-w * 0.12 + lx, 0.56, 0.4 + lz); grp.add(leg);
+      });
+      const tvStand = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.95, 2.9), matDoor);
+      tvStand.position.set(w * 0.38, 0.72, 1.1); grp.add(tvStand);
+      const tvScreen = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.45, 2.55), new THREE.MeshBasicMaterial({ color: '#38bdf8' }));
+      tvScreen.position.set(w * 0.36, 1.98, 1.1); grp.add(tvScreen);
+
+      // Kitchen Counter & Dining Table along Back-Left Wall
+      const kCounter = new THREE.Mesh(new THREE.BoxGeometry(3.8, 1.15, 1.1), matHouseCeil);
+      kCounter.position.set(-w * 0.26, 0.80, -d * 0.38); grp.add(kCounter);
+      const kTop = new THREE.Mesh(new THREE.BoxGeometry(3.9, 0.14, 1.22), matStone);
+      kTop.position.set(-w * 0.26, 1.42, -d * 0.38); grp.add(kTop);
+
+      // King-Size Cozy Bed in Back-Right Corner
+      const bedFrame = new THREE.Mesh(new THREE.BoxGeometry(2.85, 0.58, 3.1), matDoor);
+      bedFrame.position.set(w * 0.28, 0.52, -d * 0.27); grp.add(bedFrame);
+      const blanket = new THREE.Mesh(new THREE.BoxGeometry(2.72, 0.30, 2.25), matBedBlanket);
+      blanket.position.set(w * 0.28, 0.92, -d * 0.21); grp.add(blanket);
+      [-0.7, 0.7].forEach(px => {
+        const pillow = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.26, 0.62), matPillow);
+        pillow.position.set(w * 0.28 + px, 0.96, -d * 0.39); grp.add(pillow);
       });
 
-      // Cozy Bed in Back-Right Corner
-      const bedFrame = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.52, 2.4), matDoor);
-      bedFrame.position.set(w * 0.27, 0.50, -d * 0.22); grp.add(bedFrame);
-      const blanket = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.26, 1.75), matBedBlanket);
-      blanket.position.set(w * 0.27, 0.85, -d * 0.17); grp.add(blanket);
-      const pillow = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.24, 0.55), matPillow);
-      pillow.position.set(w * 0.27, 0.88, -d * 0.34); grp.add(pillow);
-
-      // Warm Glowing Interior Lamp
-      const lampPole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.14, 2.2, 6), matDarkMetal);
-      lampPole.position.set(-w * 0.34, 1.32, -d * 0.33); grp.add(lampPole);
-      const lampShade = new THREE.Mesh(new THREE.ConeGeometry(0.45, 0.52, 8), matLampBulb);
-      lampShade.position.set(-w * 0.34, 2.48, -d * 0.33); grp.add(lampShade);
+      // Potted Indoor Plant + Warm Glowing Floor Lamp
+      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.32, 0.62, 8), matAdobe);
+      pot.position.set(w * 0.38, 0.55, d * 0.34); grp.add(pot);
+      const plant = new THREE.Mesh(new THREE.DodecahedronGeometry(0.68, 0), matSofaColors[1]);
+      plant.position.set(w * 0.38, 1.22, d * 0.34); grp.add(plant);
+      const lampPole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.14, 2.6, 6), matDarkMetal);
+      lampPole.position.set(-w * 0.40, 1.52, -d * 0.18); grp.add(lampPole);
+      const lampShade = new THREE.Mesh(new THREE.ConeGeometry(0.52, 0.58, 8), matLampBulb);
+      lampShade.position.set(-w * 0.40, 2.88, -d * 0.18); grp.add(lampShade);
 
       // 🏡 Extra Adopter's House Furnishings (Pet Cushion, Water Bowl, Rooftop Sign & Porch Glow!)
       if (isOwnerHouse) {
-        const petBed = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.18, 0.28, 14), new THREE.MeshStandardMaterial({ color: '#ec4899', roughness: 0.85 }));
-        petBed.position.set(w * 0.18, 0.38, d * 0.16); grp.add(petBed);
-        const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.44, 0.22, 10), new THREE.MeshStandardMaterial({ color: '#38bdf8', roughness: 0.3 }));
-        bowl.position.set(w * 0.34, 0.34, d * 0.24); grp.add(bowl);
-        const ownSign = makeSignMesh("🏡 ADOPTER'S HOUSE · OPEN DOOR 🐾", '#be185d', '#fde047', 7.4, 1.35);
-        ownSign.position.set(0, 0.22 + wallH + 0.55, d / 2 + 0.35); grp.add(ownSign);
-        const porchGlow = new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 8), matLampBulb);
-        porchGlow.position.set(0, 0.22 + doorH + 0.45, d / 2 + 0.45); grp.add(porchGlow);
+        const petBed = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.38, 0.32, 14), new THREE.MeshStandardMaterial({ color: '#ec4899', roughness: 0.85 }));
+        petBed.position.set(w * 0.14, 0.40, d * 0.18); grp.add(petBed);
+        const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.50, 0.26, 10), new THREE.MeshStandardMaterial({ color: '#38bdf8', roughness: 0.3 }));
+        bowl.position.set(w * 0.30, 0.36, d * 0.24); grp.add(bowl);
+        const ownSign = makeSignMesh("🏡 ADOPTER'S HOUSE · OPEN DOOR 🐾", '#be185d', '#fde047', 8.6, 1.5);
+        ownSign.position.set(0, 0.22 + wallH + 0.65, d / 2 + 0.45); grp.add(ownSign);
+        const porchGlow = new THREE.Mesh(new THREE.SphereGeometry(0.34, 8, 8), matLampBulb);
+        porchGlow.position.set(0, 0.22 + doorH + 0.25, d / 2 + 1.15); grp.add(porchGlow);
       }
 
       scene.add(grp);
@@ -1151,7 +1218,7 @@ window.HH.WORLD3D_GEO = (() => {
         const wz = z + (-lx * sinR + lz * cosR) * scale;
         const whx = (rot90 ? hd : hw) * scale;
         const whz = (rot90 ? hw : hd) * scale;
-        addBoxCollider(wx, wz, whx, whz, h + wallH + 3.2);
+        addBoxCollider(wx, wz, whx, whz, h + wallH + 3.6);
       };
       addLocalWallCollider(0, -d / 2 + t / 2, w / 2, t / 2 + 0.1);
       addLocalWallCollider(-w / 2 + t / 2, 0, t / 2 + 0.1, d / 2);
@@ -3394,6 +3461,167 @@ window.HH.WORLD3D_GEO = (() => {
       }
     }
 
+    // 7i. 🧪 MASSIVE SECRET EVIL SCIENTIST BIO-LAB COMPOUND (Deep Inside Shadowpine Mega-Forest, >4,190m from Pawville!)
+    const labAnim = { radarDish: null, podRings: [], bioVats: [], playerCellBar: null, beaconLights: [] };
+    {
+      const lx = SECRET_LAB_POS.x, lz = SECRET_LAB_POS.z, ly = SECRET_LAB_POS.baseH;
+      const matLabWall   = new THREE.MeshStandardMaterial({ color: '#1e293b', map: tex.stone, roughness: 0.55, metalness: 0.35 });
+      const matLabSteel  = new THREE.MeshStandardMaterial({ color: '#475569', roughness: 0.35, metalness: 0.65 });
+      const matLabFloor  = new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.42, metalness: 0.25 });
+      const matBioGreen  = new THREE.MeshStandardMaterial({ color: '#22c55e', emissive: '#16a34a', emissiveIntensity: 1.15, transparent: true, opacity: 0.85, roughness: 0.15 });
+      const matBioCyan   = new THREE.MeshStandardMaterial({ color: '#22d3ee', emissive: '#06b6d4', emissiveIntensity: 0.95, transparent: true, opacity: 0.82, roughness: 0.15 });
+      const matLaserRed  = new THREE.MeshBasicMaterial({ color: '#ef4444', transparent: true, opacity: 0.78 });
+      const matHazardYel = new THREE.MeshStandardMaterial({ color: '#facc15', roughness: 0.45 });
+
+      // Wide reinforced concrete compound tarmac (124m × 104m!)
+      const tarmac = new THREE.Mesh(new THREE.BoxGeometry(124, 0.35, 104), matLabFloor);
+      tarmac.position.set(lx, ly + 0.12, lz); tarmac.receiveShadow = true; scene.add(tarmac);
+
+      // Perimeter security fence (open 22m-wide South Vehicle Entry Gate for the 10-Animal Capture Van!)
+      const fRx = 60, fRz = 50, fH = 6.2;
+      const makeFenceWall = (fx, fz, fw, fd) => {
+        const w = new THREE.Mesh(new THREE.BoxGeometry(fw, fH, fd), matLabSteel);
+        w.position.set(lx + fx, ly + fH / 2, lz + fz); w.castShadow = true; scene.add(w);
+        const glow = new THREE.Mesh(new THREE.BoxGeometry(fw + 0.08, 0.32, fd + 0.08), matBioGreen);
+        glow.position.set(lx + fx, ly + fH + 0.15, lz + fz); scene.add(glow);
+        addBoxCollider(lx + fx, lz + fz, fw / 2, fd / 2, ly + fH + 1.5);
+      };
+      makeFenceWall(0, -fRz, fRx * 2, 0.9);
+      makeFenceWall(-fRx, 0, 0.9, fRz * 2);
+      makeFenceWall(fRx, 0, 0.9, fRz * 2);
+      makeFenceWall(-35.5, fRz, 49, 0.9);
+      makeFenceWall(35.5, fRz, 49, 0.9);
+
+      // Glowing Top-Secret Entry Gate Arch
+      [-11.5, 11.5].forEach(gx => {
+        const post = new THREE.Mesh(new THREE.BoxGeometry(1.8, 9.6, 1.8), matLabWall);
+        post.position.set(lx + gx, ly + 4.8, lz + fRz); scene.add(post);
+        const bcn = new THREE.Mesh(new THREE.SphereGeometry(0.62, 8, 8), matBioGreen);
+        bcn.position.set(lx + gx, ly + 10.1, lz + fRz); scene.add(bcn);
+        labAnim.beaconLights.push(bcn);
+      });
+      const gateBeam = new THREE.Mesh(new THREE.BoxGeometry(25, 1.6, 1.8), matLabWall);
+      gateBeam.position.set(lx, ly + 9.2, lz + fRz); scene.add(gateBeam);
+      const gateSign = makeSignMesh('🧪 TOP SECRET BIO-LAB · NO TRESPASSING ☢️', '#052e16', '#4ade80', 22.0, 2.8);
+      gateSign.position.set(lx, ly + 9.2, lz + fRz + 1.05); scene.add(gateSign);
+
+      // 4 High-Tech Perimeter Watch Towers with Toxic Green Searchlight Beacons
+      [[-58, -48], [58, -48], [-58, 48], [58, 48]].forEach(([tx, tz]) => {
+        const tw = new THREE.Group(); tw.position.set(lx + tx, ly + 0.2, lz + tz);
+        const sh = new THREE.Mesh(new THREE.BoxGeometry(4.2, 12.5, 4.2), matLabWall);
+        sh.position.y = 6.25; sh.castShadow = true; tw.add(sh);
+        const cab = new THREE.Mesh(new THREE.BoxGeometry(6.2, 3.6, 6.2), matLabSteel);
+        cab.position.y = 14.0; tw.add(cab);
+        const lightTop = new THREE.Mesh(new THREE.SphereGeometry(0.85, 8, 8), matBioGreen);
+        lightTop.position.y = 16.5; tw.add(lightTop);
+        labAnim.beaconLights.push(lightTop);
+        scene.add(tw); addBoxCollider(lx + tx, lz + tz, 2.8, 2.8, ly + 17);
+      });
+
+      // GIANT ENTERABLE MAIN RESEARCH FACILITY (72m × 52m × 11m interior + Upper Bio-Reactor Superstructure!)
+      const labGrp = new THREE.Group();
+      labGrp.position.set(lx, ly + 0.2, lz - 4);
+      buildEnterableGroundShell(labGrp, lx, lz - 4, ly + 0.2, 72, 52, 10.6, matLabWall, 0, 12.0, 6.8, 'lobby', ly + 22);
+
+      // Upper 2nd Story Science Superstructure + Twin Glowing Bio-Reactor Domes + Spinning Radar Dish!
+      const upper = new THREE.Mesh(new THREE.BoxGeometry(64, 7.5, 44), matLabSteel);
+      upper.position.set(0, 14.5, 0); upper.castShadow = true; labGrp.add(upper);
+      const hazardBand = new THREE.Mesh(new THREE.BoxGeometry(72.6, 0.75, 52.6), matHazardYel);
+      hazardBand.position.set(0, 10.8, 0); labGrp.add(hazardBand);
+      const labFrontSign = makeSignMesh('☢️ DR. VEX SECRET MUTATION LABORATORY 🧪', '#020617', '#4ade80', 30.0, 3.6);
+      labFrontSign.position.set(0, 14.8, 22.3); labGrp.add(labFrontSign);
+
+      [-18, 18].forEach(dx => {
+        const domeBase = new THREE.Mesh(new THREE.CylinderGeometry(8.2, 9.2, 2.5, 16), matLabWall);
+        domeBase.position.set(dx, 19.5, -4); labGrp.add(domeBase);
+        const domeGlow = new THREE.Mesh(new THREE.SphereGeometry(7.8, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), matBioGreen);
+        domeGlow.position.set(dx, 20.6, -4); labGrp.add(domeGlow);
+        labAnim.bioVats.push(domeGlow);
+      });
+      // Spinning Rooftop Radar Dish
+      const radarGrp = new THREE.Group();
+      radarGrp.position.set(0, 19.0, -6);
+      const rMast = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.9, 5.5, 8), matLabSteel);
+      rMast.position.y = 2.75; radarGrp.add(rMast);
+      const rDish = new THREE.Mesh(new THREE.ConeGeometry(4.8, 2.2, 12, 1, true), matLabSteel);
+      rDish.rotation.x = Math.PI * 0.35; rDish.position.set(0, 6.2, 1.4); radarGrp.add(rDish);
+      const rTip = new THREE.Mesh(new THREE.SphereGeometry(0.55, 8, 8), matBioCyan);
+      rTip.position.set(0, 6.6, 2.6); radarGrp.add(rTip);
+      labGrp.add(radarGrp);
+      labAnim.radarDish = radarGrp;
+
+      // 6 Glowing Vertical Bio-Specimen Vats along the Indoor Main Corridor!
+      [-28, -20, -12, 4, 12, 28].forEach((vx, vi) => {
+        const vat = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 6.8, 12), vi % 2 === 0 ? matBioGreen : matBioCyan);
+        vat.position.set(vx, 3.6, 16); labGrp.add(vat);
+        const capB = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 0.5, 12), matLabSteel);
+        capB.position.set(vx, 0.3, 16); labGrp.add(capB);
+        const capT = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 0.5, 12), matLabSteel);
+        capT.position.set(vx, 7.1, 16); labGrp.add(capT);
+        labAnim.bioVats.push(vat);
+      });
+      scene.add(labGrp);
+
+      // 5 INDOOR LASER-BARRED ANIMAL CONTAINMENT CELLS (Cell 2 = Player Holding Cell!)
+      LAB_CELLS.forEach(cell => {
+        const cg = new THREE.Group();
+        cg.position.set(cell.cx, ly + 0.3, cell.cz);
+        const pad = new THREE.Mesh(new THREE.BoxGeometry(cell.hw * 2, 0.16, cell.hd * 2), cell.isPlayerCell ? matHazardYel : matLabSteel);
+        pad.position.y = 0.08; cg.add(pad);
+        // Back & side titanium walls
+        const bw = new THREE.Mesh(new THREE.BoxGeometry(cell.hw * 2, 4.6, 0.28), matLabSteel);
+        bw.position.set(0, 2.3, -cell.hd); cg.add(bw);
+        [-cell.hw, cell.hw].forEach(sx => {
+          const sw = new THREE.Mesh(new THREE.BoxGeometry(0.28, 4.6, cell.hd * 2), matLabSteel);
+          sw.position.set(sx, 2.3, 0); cg.add(sw);
+        });
+        // Glowing red laser containment bars across front!
+        const barGrp = new THREE.Group();
+        for (let b = -3; b <= 3; b++) {
+          const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 4.4, 6), matLaserRed);
+          bar.position.set(b * (cell.hw * 0.28), 2.2, cell.hd); barGrp.add(bar);
+        }
+        cg.add(barGrp);
+        if (cell.isPlayerCell) labAnim.playerCellBar = barGrp;
+        const cSign = makeSignMesh(cell.isPlayerCell ? '🔒 SUBJECT CELL #3' : `🔒 CELL #${cell.idx + 1}`, '#0f172a', cell.isPlayerCell ? '#facc15' : '#38bdf8', 5.4, 0.95);
+        cSign.position.set(0, 5.1, cell.hd); cg.add(cSign);
+        scene.add(cg);
+      });
+
+      // INDOOR MUTAGEN EXPERIMENT CHAMBER (East Wing — Massive Glowing Bio-Pod + Pulsing Rings!)
+      {
+        const ch = LAB_CHAMBER_POS;
+        const chG = new THREE.Group(); chG.position.set(ch.x, ly + 0.3, ch.z);
+        const dais = new THREE.Mesh(new THREE.CylinderGeometry(ch.r, ch.r + 0.6, 0.55, 20), matLabSteel);
+        dais.position.y = 0.28; chG.add(dais);
+        const coreCol = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, 8.8, 16, 1, true), matBioGreen);
+        coreCol.position.y = 4.6; chG.add(coreCol);
+        for (let ri = 0; ri < 3; ri++) {
+          const ring = new THREE.Mesh(new THREE.TorusGeometry(4.2, 0.26, 8, 24), ri === 1 ? matBioCyan : matBioGreen);
+          ring.rotation.x = Math.PI / 2;
+          ring.position.y = 1.8 + ri * 2.6;
+          chG.add(ring);
+          labAnim.podRings.push({ mesh: ring, baseY: 1.8 + ri * 2.6, phase: ri * 2.1 });
+        }
+        const chSign = makeSignMesh('☢️ EXPERIMENT CHAMBER 🧪', '#052e16', '#4ade80', 8.5, 1.35);
+        chSign.position.set(0, 9.2, 4.4); chG.add(chSign);
+        const labPt = new THREE.PointLight('#22c55e', 2.4, 90, 1.25);
+        labPt.position.set(0, 7.5, 0); chG.add(labPt);
+        scene.add(chG);
+      }
+
+      // INDOOR ANTIDOTE SHOWER PAD (Wash off Bad Mutations anytime!)
+      {
+        const ap = LAB_ANTIDOTE_POS;
+        const ag = new THREE.Group(); ag.position.set(ap.x, ly + 0.3, ap.z);
+        const pad = new THREE.Mesh(new THREE.CylinderGeometry(ap.r, ap.r + 0.3, 0.35, 18), matBioCyan);
+        pad.position.y = 0.18; ag.add(pad);
+        const aSign = makeSignMesh('🚿 ANTIDOTE SHOWER (CURE)', '#083344', '#67e8f9', 7.4, 1.2);
+        aSign.position.set(0, 5.2, 0); ag.add(aSign);
+        scene.add(ag);
+      }
+    }
+
     // (Intercity roads removed so biomes remain 100% natural wilderness!)
 
     // =========================================================================
@@ -3769,6 +3997,7 @@ window.HH.WORLD3D_GEO = (() => {
       if (isOnIntercityRoad(x, z, 11.5)) return false;
       if (Math.hypot(x - DEN_POS.x, z - DEN_POS.z) < 13) return false;
       if (Math.abs(x - POUND_POS.x) < POUND_POS.rx + minPad + 8 && Math.abs(z - POUND_POS.z) < POUND_POS.rz + minPad + 8) return false;
+      if (Math.abs(x - SECRET_LAB_POS.x) < SECRET_LAB_POS.rx + minPad + 8 && Math.abs(z - SECRET_LAB_POS.z) < SECRET_LAB_POS.rz + minPad + 8) return false;
       for (const c of CITIES) {
         if (Math.abs(x - c.x) < c.rx + minPad && Math.abs(z - c.z) < c.rz + minPad) return false;
       }
@@ -4121,13 +4350,62 @@ window.HH.WORLD3D_GEO = (() => {
       mIdx++;
     }
 
+    // 🌲 SHADOWPINE MEGA-FOREST: 1,250+ DENSE TOWERING 3D PINE & GIANT REDWOOD TREES (10×+ Bigger Than the City!)
+    const maxDfPine = 800;
+    const dfPineTrunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.42, 0.85, 11.5, 7), matBark, maxDfPine);
+    const dfPineLow    = new THREE.InstancedMesh(new THREE.ConeGeometry(4.6, 12.0, 7), new THREE.MeshStandardMaterial({ color: '#14532d', roughness: 0.88 }), maxDfPine);
+    const dfPineTop    = new THREE.InstancedMesh(new THREE.ConeGeometry(3.4, 9.6, 7), new THREE.MeshStandardMaterial({ color: '#166534', roughness: 0.86 }), maxDfPine);
+    dfPineTrunks.castShadow = true; dfPineLow.castShadow = true;
+    let dfpIdx = 0;
+
+    const maxDfOak = 450;
+    const dfOakTrunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.55, 1.05, 13.0, 7), matBark, maxDfOak);
+    const dfOakCrown  = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(5.2, 1), new THREE.MeshStandardMaterial({ color: '#15803d', roughness: 0.86 }), maxDfOak);
+    dfOakTrunks.castShadow = true; dfOakCrown.castShadow = true;
+    let dfoIdx = 0;
+
+    const dfRng = makeRng(20270103);
+    for (let i = 0; i < 4200 && (dfpIdx < maxDfPine || dfoIdx < maxDfOak); i++) {
+      const x = 2880 + dfRng() * 1720;
+      const z = -3380 + dfRng() * 2380;
+      if (!isClearLand(x, z, 4) || getBiome(x, z) !== 'deepforest') continue;
+      const y = getHeight(x, z);
+      if (dfpIdx < maxDfPine && (dfoIdx >= maxDfOak || dfRng() < 0.65)) {
+        const sc = 1.05 + dfRng() * 1.15;
+        const rot = dfRng() * 6.28;
+        dummy.position.set(x, y + 5.6 * sc, z); dummy.rotation.set(0, rot, 0); dummy.scale.set(sc, sc * 1.25, sc); dummy.updateMatrix();
+        dfPineTrunks.setMatrixAt(dfpIdx, dummy.matrix);
+        dummy.position.set(x, y + 12.2 * sc, z); dummy.scale.set(sc, sc * 1.22, sc); dummy.updateMatrix();
+        dfPineLow.setMatrixAt(dfpIdx, dummy.matrix);
+        dummy.position.set(x, y + 18.8 * sc, z); dummy.scale.set(sc, sc * 1.18, sc); dummy.updateMatrix();
+        dfPineTop.setMatrixAt(dfpIdx, dummy.matrix);
+        const topY = y + 23.5 * sc;
+        addCollider(x, z, 1.15 * sc, topY - 1.5);
+        addClimbTree(x, z, y, topY, 1.15 * sc, 'deepforest');
+        dfpIdx++;
+      } else if (dfoIdx < maxDfOak) {
+        const sc = 1.1 + dfRng() * 1.1;
+        const rot = dfRng() * 6.28;
+        dummy.position.set(x, y + 6.4 * sc, z); dummy.rotation.set(0, rot, 0); dummy.scale.set(sc, sc * 1.22, sc); dummy.updateMatrix();
+        dfOakTrunks.setMatrixAt(dfoIdx, dummy.matrix);
+        dummy.position.set(x, y + 15.2 * sc, z); dummy.scale.set(sc * 1.22, sc * 0.96, sc * 1.22); dummy.updateMatrix();
+        dfOakCrown.setMatrixAt(dfoIdx, dummy.matrix);
+        const topY = y + 19.6 * sc;
+        addCollider(x, z, 1.3 * sc, topY - 1.5);
+        addClimbTree(x, z, y, topY, 1.3 * sc, 'deepforest');
+        dfoIdx++;
+      }
+    }
+
     [
       [decTrunks, dIdx], [decCrown1, dIdx], [decCrown2, dIdx],
       [pineTrunks, pIdx], [pineBody, pIdx], [pineSnow, pIdx],
       [cacMain, cIdx], [cacArmL, cIdx], [cacArmR, cIdx],
       [bamMesh, bIdx], [mushStems, mIdx], [mushCaps, mIdx], [spireMesh, sIdx],
       [crystalMesh, crIdx], [boulderMesh, boIdx],
-      [acTrunks, acIdx], [acCanopy1, acIdx], [acCanopy2, acIdx], [termiteMesh, tmIdx]
+      [acTrunks, acIdx], [acCanopy1, acIdx], [acCanopy2, acIdx], [termiteMesh, tmIdx],
+      [dfPineTrunks, dfpIdx], [dfPineLow, dfpIdx], [dfPineTop, dfpIdx],
+      [dfOakTrunks, dfoIdx], [dfOakCrown, dfoIdx]
     ].forEach(([mesh, count]) => {
       mesh.count = count;
       mesh.instanceMatrix.needsUpdate = true;
@@ -4572,6 +4850,7 @@ window.HH.WORLD3D_GEO = (() => {
       mushroom: new THREE.Color('#9d86c9'),
       bamboo: new THREE.Color('#8cd1a4'),
       crystal: new THREE.Color('#8ab4f8'),
+      deepforest: new THREE.Color('#4a7c62'),
       ocean: new THREE.Color('#7cc4e8'),
       extinct: new THREE.Color('#9fd8b5'),
       sky: new THREE.Color('#bae6fd')
@@ -4649,6 +4928,13 @@ window.HH.WORLD3D_GEO = (() => {
           cb.wR.rotation.z = -flap;
         }
       }
+      // 🧪 Animate Secret Bio-Lab Radar Dish, Mutagen Chamber Plasma Rings & Night Beacons!
+      if (labAnim.radarDish) labAnim.radarDish.rotation.y = t * 1.35;
+      for (let ri = 0; ri < labAnim.podRings.length; ri++) {
+        const pr = labAnim.podRings[ri];
+        pr.mesh.position.y = pr.baseY + Math.sin(t * 3.4 + pr.phase) * 0.75;
+        pr.mesh.rotation.z = t * (ri % 2 === 0 ? 1.8 : -2.2);
+      }
       if (atlantisCore) {
         atlantisCore.rotation.y = t * 1.1;
         atlantisCore.position.y = 12.2 + Math.sin(t * 2.2) * 0.9;
@@ -4720,7 +5006,7 @@ window.HH.WORLD3D_GEO = (() => {
       if (skyKey !== lastSkyKey) {
         lastSkyKey = skyKey;
         const horiz = dayPhase === 0
-          ? (playerBiome === 'savanna' ? '#fde68a' : playerBiome === 'extinct' ? '#bbf7d0' : playerBiome === 'crystal' ? '#c4b5fd' : playerBiome === 'desert' ? '#f5dca8' : playerBiome === 'sakura' ? '#fce7f3' : playerBiome === 'mushroom' ? '#ddd6fe' : playerBiome === 'volcano' ? '#9a5b47' : '#d4ecff')
+          ? (playerBiome === 'deepforest' ? '#86efac' : playerBiome === 'savanna' ? '#fde68a' : playerBiome === 'extinct' ? '#bbf7d0' : playerBiome === 'crystal' ? '#c4b5fd' : playerBiome === 'desert' ? '#f5dca8' : playerBiome === 'sakura' ? '#fce7f3' : playerBiome === 'mushroom' ? '#ddd6fe' : playerBiome === 'volcano' ? '#9a5b47' : '#d4ecff')
           : skyColors[2];
         paintSkyGrad(skyColors[0], skyColors[1], horiz);
       }
@@ -4747,7 +5033,7 @@ window.HH.WORLD3D_GEO = (() => {
 
       const targetFog = dayPhase === 2 ? fogNight : dayPhase === 1 ? fogSunset : (fogDayColors[playerBiome] || fogDayColors.meadow);
       fog.color.lerp(targetFog, Math.min(1, dt * 3.0));
-      const targetDens = playerBiome === 'sky' ? 0.00072 : dayPhase === 2 ? 0.0034 : (playerBiome === 'swamp' || playerBiome === 'jungle' ? 0.0028 : 0.00165);
+      const targetDens = playerBiome === 'sky' ? 0.00072 : dayPhase === 2 ? 0.0034 : (playerBiome === 'swamp' || playerBiome === 'jungle' || playerBiome === 'deepforest' ? 0.0026 : 0.00165);
       fog.density += (targetDens - fog.density) * Math.min(1, dt * 4);
 
       matWindow.emissiveIntensity = 0.14 + nightFactor * 1.1;
@@ -4759,6 +5045,7 @@ window.HH.WORLD3D_GEO = (() => {
 
     return {
       HALF_W, HALF_D, WATER_Y, CITIES, ZOO_POS, PETSTORE_POS, PETSTORE_PEN, CITY_PLAZA_POS, OWNER_HOUSE_POS, ADOPTION_CAGES, SHOPS_POS, POUND_POS, JUNGLE_CANOPY_POS,
+      DEEP_FOREST_POS, SECRET_LAB_POS, LAB_CELLS, LAB_CHAMBER_POS, LAB_ANTIDOTE_POS, labAnim,
       MOUNTAINS, DITCHES, WATERFALLS, INTERCITY_ROADS, LAKES, LANDMARKS, OCEAN_SITES, EXTINCT_ISLAND, SKY_ISLANDS, UPDRAFTS, DEN_POS,
       terrain, water, clouds, aurora, berries, shopFoods, hidingBushes, climbTrees, getNearestClimbTree, jungleVines, jungleBranches, getNearestVine, getBranchFloorAt, cityCars, skyTrains, cityAnim, waterfallAnims, enterableHouses, boxColliders, resolveCollisions,
       getHeight, getSkyFloorAt, isInSkyKingdom, isOnExtinctIsland, getBiome, riverX, riverHalfWidth, jungleTribZ, isInJungleBranch, isInRiver, isInLake, isInOcean, isWaterAt, findDryLandNear, isOnIntercityRoad, updateEnvironment
@@ -4767,6 +5054,7 @@ window.HH.WORLD3D_GEO = (() => {
 
   return {
     HALF_W, HALF_D, WATER_Y, CITIES, ZOO_POS, PETSTORE_POS, PETSTORE_PEN, CITY_PLAZA_POS, OWNER_HOUSE_POS, ADOPTION_CAGES, SHOPS_POS, POUND_POS, JUNGLE_CANOPY_POS,
+    DEEP_FOREST_POS, SECRET_LAB_POS, LAB_CELLS, LAB_CHAMBER_POS, LAB_ANTIDOTE_POS,
     MOUNTAINS, DITCHES, WATERFALLS, INTERCITY_ROADS, LAKES, LANDMARKS, OCEAN_SITES, EXTINCT_ISLAND, SKY_ISLANDS, UPDRAFTS, DEN_POS,
     getHeight, getSkyFloorAt, isInSkyKingdom, isOnExtinctIsland, getBiome, riverX, riverHalfWidth, jungleTribZ, isInJungleBranch, isInRiver, isInLake, isInOcean, isWaterAt, findDryLandNear, isOnIntercityRoad, buildWorld
   };
