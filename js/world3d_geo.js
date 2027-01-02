@@ -63,31 +63,8 @@ window.HH.WORLD3D_GEO = (() => {
     { id: 'wf_crystal', name: 'Prism Crystal Falls',    x: -2460, z: -1820, rotY: 0.8,  h: 24, w: 9.0, col: '#a5f3fc' }
   ];
 
-  // 🛣️ PAVED 3D INTERCITY HIGHWAYS CONNECTING ALL 3 CITIES (Pawville ↔ Frostport ↔ Oasis)!
-  const INTERCITY_ROADS = [
-    {
-      id: 'hwy_north', name: 'Pawville–Frostport Highway',
-      pts: [
-        { x: 160,  z: -225 }, { x: 420,  z: -360 }, { x: 760,  z: -560 },
-        { x: 1140, z: -820 }, { x: 1520, z: -1120 }, { x: 1860, z: -1385 }
-      ]
-    },
-    {
-      id: 'hwy_south', name: 'Pawville–Oasis Desert Highway',
-      pts: [
-        { x: 255, z: 145 }, { x: 295, z: 360 }, { x: 350, z: 640 },
-        { x: 440, z: 920 }, { x: 545, z: 1138 }
-      ]
-    },
-    {
-      id: 'hwy_east', name: 'Frostport–Savanna–Oasis Scenic Highway',
-      pts: [
-        { x: 1940, z: -1365 }, { x: 1820, z: -980 }, { x: 1660, z: -560 },
-        { x: 1380, z: -20 },   { x: 1080, z: 540 },  { x: 840,  z: 960 },
-        { x: 678,  z: 1185 }
-      ]
-    }
-  ];
+  // Intercity roads removed per user request (wild natural terrain connects all regions)
+  const INTERCITY_ROADS = [];
 
   // 7 Deep Scenic 3D Lakes across the 3× continent (including the Golden Savanna Watering Hole!)
   const LAKES = [
@@ -3147,83 +3124,7 @@ window.HH.WORLD3D_GEO = (() => {
       }
     }
 
-    // 7i. 🛣️ PAVED 3D INTERCITY HIGHWAY NETWORK CONNECTING PAWVILLE ↔ FROSTPORT ↔ OASIS CITY (WITH 3D BRIDGES & SIGNS!)
-    {
-      const matRoadDeck = new THREE.MeshStandardMaterial({ map: tex.asphalt, color: '#334155', roughness: 0.92 });
-      const matGuardRail = new THREE.MeshStandardMaterial({ color: '#cbd5e1', roughness: 0.45, metalness: 0.55 });
-      const matBridgePier = new THREE.MeshStandardMaterial({ map: tex.stone, color: '#64748b', roughness: 0.88 });
-      const roadWidth = 10.5;
-      const stepLen = 22;
-
-      INTERCITY_ROADS.forEach((road, rIdx) => {
-        const pts = road.pts;
-        for (let i = 0; i < pts.length - 1; i++) {
-          const a = pts[i], b = pts[i + 1];
-          const dx = b.x - a.x, dz = b.z - a.z;
-          const segDist = Math.hypot(dx, dz) || 1;
-          const steps = Math.max(2, Math.ceil(segDist / stepLen));
-          const yaw = Math.atan2(dx, dz);
-
-          for (let s = 0; s < steps; s++) {
-            const t0 = s / steps, t1 = (s + 1) / steps;
-            const x0 = a.x + dx * t0, z0 = a.z + dz * t0;
-            const x1 = a.x + dx * t1, z1 = a.z + dz * t1;
-            const mx = (x0 + x1) * 0.5, mz = (z0 + z1) * 0.5;
-            const rawY0 = getHeight(x0, z0), rawY1 = getHeight(x1, z1);
-            const overWater = rawY0 < WATER_Y + 0.5 || rawY1 < WATER_Y + 0.5 || isWaterAt(mx, mz);
-            const y0 = overWater ? Math.max(WATER_Y + 2.4, rawY0 + 0.24) : rawY0 + 0.24;
-            const y1 = overWater ? Math.max(WATER_Y + 2.4, rawY1 + 0.24) : rawY1 + 0.24;
-            const my = (y0 + y1) * 0.5;
-            const horizLen = Math.hypot(x1 - x0, z1 - z0);
-            const fullLen = Math.hypot(horizLen, y1 - y0) + 0.85;
-            const pitch = -Math.atan2(y1 - y0, horizLen);
-
-            const slabGrp = new THREE.Group();
-            slabGrp.position.set(mx, my, mz);
-            slabGrp.rotation.y = yaw;
-            slabGrp.rotation.x = pitch;
-
-            const deck = new THREE.Mesh(new THREE.BoxGeometry(roadWidth, overWater ? 0.65 : 0.26, fullLen), matRoadDeck);
-            deck.receiveShadow = true;
-            slabGrp.add(deck);
-            // Yellow dashed highway centerline
-            const dash = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.05, fullLen * 0.52), matYellowLine);
-            dash.position.y = overWater ? 0.36 : 0.16;
-            slabGrp.add(dash);
-            // White shoulder edge stripes
-            [-roadWidth * 0.45, roadWidth * 0.45].forEach(ex => {
-              const line = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.05, fullLen), matWhiteStripe);
-              line.position.set(ex, overWater ? 0.36 : 0.16, 0);
-              slabGrp.add(line);
-            });
-            // Raised Bridge Guardrails & Support Piers over Water / Ravines!
-            if (overWater) {
-              [-roadWidth * 0.49, roadWidth * 0.49].forEach(rx => {
-                const rail = new THREE.Mesh(new THREE.BoxGeometry(0.28, 1.05, fullLen), matGuardRail);
-                rail.position.set(rx, 0.82, 0);
-                slabGrp.add(rail);
-              });
-              const pier = new THREE.Mesh(new THREE.BoxGeometry(1.6, 12, 1.6), matBridgePier);
-              pier.position.set(0, -6.2, 0);
-              slabGrp.add(pier);
-            }
-            scene.add(slabGrp);
-          }
-
-          // Highway Signpost at segment midpoint
-          if (i === Math.floor((pts.length - 1) / 2)) {
-            const sx = (a.x + b.x) * 0.5 + Math.cos(yaw) * 7.8;
-            const sz = (a.z + b.z) * 0.5 - Math.sin(yaw) * 7.8;
-            const sy = Math.max(WATER_Y + 0.5, getHeight(sx, sz));
-            const label = rIdx === 0 ? '🛣️ PAWVILLE ↔ FROSTPORT' : rIdx === 1 ? '🛣️ PAWVILLE ↔ OASIS' : '🛣️ FROSTPORT ↔ OASIS';
-            const post = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 5.2, 6), matDarkMetal);
-            post.position.set(sx, sy + 2.6, sz); scene.add(post);
-            const sign = makeSignMesh(label, '#14532d', '#f8fafc', 9.2, 1.9);
-            sign.position.set(sx, sy + 5.2, sz); sign.rotation.y = yaw + Math.PI / 2; scene.add(sign);
-          }
-        }
-      });
-    }
+    // (Intercity roads removed so biomes remain 100% natural wilderness!)
 
     // =========================================================================
     // 8. UNDERWATER OCEAN LANDMARKS: SUNKEN PIRATE SHIPWRECK & ATLANTIS RUINS!

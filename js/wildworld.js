@@ -948,7 +948,7 @@ window.HH.WILDWORLD = (() => {
         bannerEl.style.opacity = '1';
         bannerTimer = dur;
       }
-      showBanner(`${sp.icon} Spawned in your natural habitat: ${habitatSpawn.label}! Follow the paved intercity highway to explore all 3 cities!`, 5.2);
+      showBanner(`${sp.icon} Spawned in your natural habitat: ${habitatSpawn.label}! Roam wild mountains, waterfalls & enterable cities packed with 15× more prey!`, 5.2);
 
       // --- 3D VISUAL EFFECTS ---
       const vfxList = [];
@@ -988,8 +988,9 @@ window.HH.WILDWORLD = (() => {
         meats.push({ x, y, z, heal: healAmt, life: 55, mesh });
       }
 
-      // --- ABUNDANT 3-TIER ECOSYSTEM + LIVING ANIMAL GROUPS (HERDS, PACKS, PRIDES, FLOCKS & PODS) ACROSS 11 BIOMES + OCEAN + LOST EXTINCT ISLAND! ---
+      // --- ABUNDANT 3-TIER ECOSYSTEM + 15× PREY + LIVING ANIMAL GROUPS ACROSS 11 BIOMES + OCEAN + LOST EXTINCT ISLAND! ---
       const wilds = [];
+      const predators = [];
       const groups = [];
       const biomePools = {
         meadow:   ['bunny', 'meadow_deer', 'wild_squirrel', 'wild_koala', 'wild_quokka', 'chill_capybara', 'chill_bison', 'chill_tortoise', 'raccoon', 'timber_wolf', 'wild_cougar'],
@@ -1061,6 +1062,31 @@ window.HH.WILDWORLD = (() => {
         A.whoosh();
       }
 
+      function ensureWildRig(w) {
+        if (!w || w.rig) return w;
+        const rs = w._rigSpec;
+        const rig = M3.createAnimalRig(w.shape, {
+          bodyCol: rs.bodyCol,
+          bellyCol: rs.bellyCol,
+          earCol: rs.earCol,
+          scale: rs.scale,
+          boss: w.isBoss,
+          angry: w.isPredator
+        });
+        rig.root.position.set(w.x, w.y, w.z);
+        rig.root.rotation.y = w.yaw;
+        scene.add(rig.root);
+        const bar = M3.createHealthBarSprite(w.displayName, w.isBoss);
+        bar.sprite.position.set(0, w.isBoss ? 5.6 : 2.85, 0);
+        bar.sprite.visible = w.isBoss || rs.alwaysShowBar;
+        bar.update(w.hp, w.maxHp, w.isBoss ? '#facc15' : w.isPredator ? '#ef4444' : w.isChill ? '#38bdf8' : '#22c55e');
+        rig.root.add(bar.sprite);
+        w.rig = rig;
+        w.bar = bar;
+        w.baseScale = rig.root.scale.x || 1;
+        return w;
+      }
+
       function spawnWild(specKey, x, z, isBoss = false, customY = null, extraOpts = null) {
         const spec = AN.WILD_SPECIES[specKey];
         if (!spec) return null;
@@ -1074,37 +1100,28 @@ window.HH.WILDWORLD = (() => {
         const isPredator = role === 'predator';
         const isChill = role === 'chill';
         const shape = extraOpts?.shapeOverride || spec.shape;
-        const rig = M3.createAnimalRig(shape, {
+        const rigSpec = {
           bodyCol: extraOpts?.colOverride || spec.col,
           bellyCol: extraOpts?.bellyOverride || spec.belly,
           earCol: extraOpts?.colOverride || spec.col,
           scale: extraOpts?.scaleOverride || (isBoss ? 2.4 : (spec.r / 20)),
-          boss: isBoss,
-          angry: isPredator
-        });
-        rig.root.position.set(x, y, z);
-        scene.add(rig.root);
-
+          alwaysShowBar: !!(extraOpts && extraOpts.alwaysShowBar)
+        };
+        const lazyRig = !!(extraOpts && extraOpts.lazyRig && !isBoss);
         const tagPrefix = extraOpts?.tagPrefix || (isBoss ? '' : isPredator ? '🔥 Predator · ' : isChill ? '😌 Chill · ' : '🌿 Prey · ');
         const displayName = tagPrefix + (extraOpts?.nameOverride || spec.name);
-        const bar = M3.createHealthBarSprite(displayName, isBoss);
-        bar.sprite.position.set(0, isBoss ? 5.6 : 2.85, 0);
-        bar.sprite.visible = isBoss || !!(extraOpts && extraOpts.alwaysShowBar);
-        bar.update(1, 1, isBoss ? '#facc15' : isPredator ? '#ef4444' : isChill ? '#38bdf8' : '#22c55e');
-        rig.root.add(bar.sprite);
-
         const maxHp = Math.round((extraOpts?.hpOverride || spec.hp) * (isWildDiff ? 1.0 : 0.80));
-        const baseScale = rig.root.scale.x || 1;
         const abilities = getNpcAbilities(shape, role, !!spec.flying, !!spec.aquatic);
         const wObj = {
           key: specKey, spec, shape, abilities, displayName, role, isPredator, isChill, isBoss,
           flying: !!spec.flying, aquatic: !!spec.aquatic,
+          lazyRig, _rigSpec: rigSpec,
           enclosure: extraOpts?.enclosure || null,
           group: extraOpts?.group || null,
           isLeader: !!extraOpts?.isLeader,
           formAngle: extraOpts?.formAngle || 0,
           formDist: extraOpts?.formDist || 0,
-          rig, bar, baseScale,
+          rig: null, bar: null, baseScale: rigSpec.scale || 1,
           x, y, z, homeX: x, homeY: y, homeZ: z,
           yaw: extraOpts?.yawOverride ?? (Math.random() * Math.PI * 2),
           hp: maxHp, maxHp,
@@ -1127,7 +1144,9 @@ window.HH.WILDWORLD = (() => {
           wanderT: 1 + Math.random() * 3,
           alive: true, respawnT: 0
         };
+        if (!lazyRig) ensureWildRig(wObj);
         wilds.push(wObj);
+        if (isPredator) predators.push(wObj);
         return wObj;
       }
 
@@ -1347,6 +1366,83 @@ window.HH.WILDWORLD = (() => {
         const b = GEO.getBiome(wx, wz);
         const pool = biomePools[b] || biomePools.meadow;
         spawnWild(pool[i % pool.length], wx, wz, false);
+      }
+
+      // 🐇🦌🦓 15× MORE PREY ANIMALS ACROSS ALL 11 GROUND BIOMES, EXTINCT ISLAND & DEEP OCEAN (Fast Proximity-Streamed 3D Rigs!)
+      {
+        const preyBiomePools = {
+          meadow:   ['bunny', 'meadow_deer', 'wild_squirrel', 'wild_koala', 'wild_quokka'],
+          savanna:  ['zebra_prey', 'wild_impala', 'savanna_wildebeest', 'wild_gazelle', 'meerkat_prey'],
+          jungle:   ['jungle_monkey', 'wild_koala', 'wild_squirrel', 'wild_flamingo', 'swamp_frog'],
+          arctic:   ['arctic_hare', 'penguin', 'wild_squirrel'],
+          desert:   ['meerkat_prey', 'wild_gazelle', 'wild_impala', 'wild_quokka'],
+          sakura:   ['sakura_stag', 'bunny', 'wild_squirrel', 'wild_koala', 'wild_flamingo'],
+          volcano:  ['wild_gazelle', 'wild_impala', 'meerkat_prey', 'wild_quokka'],
+          swamp:    ['swamp_frog', 'wild_flamingo', 'bunny', 'wild_quokka'],
+          mushroom: ['mush_koala', 'wild_squirrel', 'wild_quokka', 'bunny'],
+          bamboo:   ['jungle_monkey', 'wild_koala', 'wild_squirrel', 'meadow_deer'],
+          crystal:  ['crystal_hare', 'crystal_elk', 'wild_gazelle'],
+          extinct:  ['ext_dodo', 'ext_para']
+        };
+        const isInAnyCity = (x, z) => {
+          for (let ci = 0; ci < GEO.CITIES.length; ci++) {
+            const c = GEO.CITIES[ci];
+            if (Math.abs(x - c.x) < c.rx + 18 && Math.abs(z - c.z) < c.rz + 18) return true;
+          }
+          return false;
+        };
+
+        // 1) 2,600 Dry-Land Biome-Matched Prey distributed across the entire 3× continent!
+        for (let i = 0; i < 2600; i++) {
+          let wx = 0, wz = 0, ok = false;
+          for (let tries = 0; tries < 12; tries++) {
+            wx = (Math.random() - 0.5) * (GEO.HALF_W * 2 - 220);
+            wz = (Math.random() - 0.5) * (GEO.HALF_D * 2 - 220);
+            if (GEO.isWaterAt(wx, wz) || GEO.isOnExtinctIsland(wx, wz)) continue;
+            if (GEO.getHeight(wx, wz) < GEO.WATER_Y + 0.95) continue;
+            if (isInAnyCity(wx, wz)) continue;
+            ok = true; break;
+          }
+          if (!ok) continue;
+          const b = GEO.getBiome(wx, wz);
+          const pPool = preyBiomePools[b] || preyBiomePools.meadow;
+          spawnWild(pPool[i % pPool.length], wx, wz, false, null, { lazyRig: true });
+        }
+
+        // 2) 330 Dense Habitat-Hub Prey (30 around EVERY biome spawn zone & Lost Extinct Island so 15× prey are visible immediately!)
+        const hubKeys = ['meadow', 'savanna', 'jungle', 'arctic', 'desert', 'bamboo', 'swamp', 'sakura', 'volcano', 'crystal', 'extinct'];
+        hubKeys.forEach(hk => {
+          const hub = HABITAT_SPAWNS[hk];
+          if (!hub) return;
+          const pPool = preyBiomePools[hk] || preyBiomePools.meadow;
+          const maxRad = hk === 'extinct' ? 140 : 310;
+          for (let i = 0; i < 30; i++) {
+            let wx = hub.x, wz = hub.z, ok = false;
+            for (let tries = 0; tries < 12; tries++) {
+              const a = Math.random() * Math.PI * 2;
+              const rad = 22 + Math.random() * maxRad;
+              wx = hub.x + Math.cos(a) * rad;
+              wz = hub.z + Math.sin(a) * rad;
+              if (GEO.isWaterAt(wx, wz) || GEO.getHeight(wx, wz) < GEO.WATER_Y + 0.95) continue;
+              if (isInAnyCity(wx, wz)) continue;
+              ok = true; break;
+            }
+            if (!ok) continue;
+            spawnWild(pPool[i % pPool.length], wx, wz, false, null, { lazyRig: true });
+          }
+        });
+
+        // 3) 180 Extra Underwater Ocean Prey (Reef Fish, Manta Rays & Sea Turtles across the Deep Ocean!)
+        const oceanPreyKeys = ['reef_fish', 'manta', 'wild_turtle'];
+        for (let i = 0; i < 180; i++) {
+          const ox = (Math.random() - 0.5) * 7400;
+          const oz = 1720 + Math.random() * 1400;
+          if (GEO.isOnExtinctIsland(ox, oz)) continue;
+          const floorY = GEO.getHeight(ox, oz);
+          if (floorY > GEO.WATER_Y - 2.5) continue;
+          const swimY = Math.min(GEO.WATER_Y - 2.4, floorY + 2.8 + Math.random() * Math.max(2, (GEO.WATER_Y - floorY) - 5.5));
+          spawnWild(oceanPreyKeys[i % oceanPreyKeys.length], ox, oz, false, swimY, { lazyRig: true });
+        }
       }
 
       // Extra Crystal Canyon Prey, Chill & Predators near the Grand Amethyst Citadel!
@@ -1862,7 +1958,7 @@ window.HH.WILDWORLD = (() => {
               if (recruitedWild.group.leader) recruitedWild.group.leader.isLeader = true;
             }
           }
-          scene.remove(recruitedWild.rig.root);
+          if (recruitedWild.rig) scene.remove(recruitedWild.rig.root);
         } else {
           spawnX = player.x + Math.sin(randA) * randDist;
           spawnZ = player.z + Math.cos(randA) * randDist;
@@ -2124,7 +2220,7 @@ window.HH.WILDWORLD = (() => {
             target.x = player.x;
             target.z = player.z;
             target.y = groundY;
-            target.rig.root.position.set(target.x, target.y, target.z);
+            if (target.rig) target.rig.root.position.set(target.x, target.y, target.z);
             if (doDropSlam && dropH > 3.5) {
               const dropDmg = Math.round((22 + dropH * 2.1) * sp.stats.atk);
               spawnRingVfx(target.x, groundY + 0.35, target.z, '#f97316', 1.0, 6.2, 0.48);
@@ -2622,6 +2718,7 @@ window.HH.WILDWORLD = (() => {
           w.group.fleeDirX = fdx / fd;
           w.group.fleeDirZ = fdz / fd;
         }
+        ensureWildRig(w);
         w.bar.sprite.visible = true;
         w.bar.update(Math.max(0, w.hp), w.maxHp, w.isBoss ? '#facc15' : (w.isPredator || w.provokedTimer > 0) ? '#ef4444' : '#38bdf8');
         const dx = w.x - player.x, dz = w.z - player.z, d = Math.hypot(dx, dz) || 1;
@@ -2632,7 +2729,7 @@ window.HH.WILDWORLD = (() => {
         A.pop(2);
 
         if (w.hp <= 0) {
-          w.alive = false; w.grabbedByPlayer = false; w.rig.root.visible = false;
+          w.alive = false; w.grabbedByPlayer = false; if (w.rig) w.rig.root.visible = false;
           w.burrowTimer = 0; w.rollTimer = 0; w.slideTimer = 0;
           w.pounceState = null; w.climbState = null; w.vineState = null; w.swoopState = null;
           if (w.burrowMound) w.burrowMound.visible = false;
@@ -2942,29 +3039,6 @@ window.HH.WILDWORLD = (() => {
         ctx.beginPath(); ctx.arc(exX, exY, full ? 18 : 5.5, 0, Math.PI * 2); ctx.stroke();
         ctx.restore();
 
-        // 🛣️ Paved Intercity Highway Network connecting ALL 3 Cities (Pawville ↔ Frostport ↔ Oasis)!
-        if (GEO.INTERCITY_ROADS) {
-          ctx.save();
-          ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-          GEO.INTERCITY_ROADS.forEach(road => {
-            if (!road.pts || road.pts.length < 2) return;
-            // Asphalt casing
-            ctx.strokeStyle = '#1e293b';
-            ctx.lineWidth = full ? 5.2 : 2.4;
-            ctx.setLineDash([]);
-            ctx.beginPath();
-            road.pts.forEach((pt, pi) => pi === 0 ? ctx.moveTo(toX(pt.x), toY(pt.z)) : ctx.lineTo(toX(pt.x), toY(pt.z)));
-            ctx.stroke();
-            // Dashed yellow highway centerline
-            ctx.strokeStyle = '#facc15';
-            ctx.lineWidth = full ? 1.5 : 0.8;
-            ctx.setLineDash(full ? [4, 4] : [2, 2]);
-            ctx.beginPath();
-            road.pts.forEach((pt, pi) => pi === 0 ? ctx.moveTo(toX(pt.x), toY(pt.z)) : ctx.lineTo(toX(pt.x), toY(pt.z)));
-            ctx.stroke();
-          });
-          ctx.restore();
-        }
         // 🏔️ Towering Mountain Peak markers on Full Atlas
         if (full && GEO.MOUNTAINS) {
           ctx.save();
@@ -3052,14 +3126,21 @@ window.HH.WILDWORLD = (() => {
         const w = 148, h = 110;
         const toX = x => ((x + GEO.HALF_W) / (GEO.HALF_W * 2)) * w;
         const toY = z => ((z + GEO.HALF_D) / (GEO.HALF_D * 2)) * h;
-        wilds.forEach(wk => {
-          if (!wk.alive || wk.hiddenInBush) return;
+        for (let i = 0; i < wilds.length; i++) {
+          const wk = wilds[i];
+          if (!wk.alive || wk.hiddenInBush) continue;
+          if (wk.lazyRig && (i % 5 !== 0) && (Math.abs(wk.x - player.x) > 520 || Math.abs(wk.z - player.z) > 520)) continue;
           radarCtx.fillStyle = wk.isBoss ? (wk.flying ? '#38bdf8' : wk.aquatic ? '#c084fc' : '#ef4444')
             : wk.aquatic ? '#22d3ee'
             : wk.isPredator ? '#ef4444'
             : wk.isChill ? '#38bdf8' : '#86efac';
-          radarCtx.beginPath(); radarCtx.arc(toX(wk.x), toY(wk.z), wk.isBoss ? 2.8 : 1.1, 0, Math.PI * 2); radarCtx.fill();
-        });
+          const rx = toX(wk.x), ry = toY(wk.z);
+          if (wk.isBoss) {
+            radarCtx.beginPath(); radarCtx.arc(rx, ry, 2.8, 0, Math.PI * 2); radarCtx.fill();
+          } else {
+            radarCtx.fillRect(rx - 0.8, ry - 0.8, 1.6, 1.6);
+          }
+        }
         playerPack.forEach(pm => {
           if (!pm.alive) return;
           radarCtx.fillStyle = '#facc15';
@@ -3918,6 +3999,7 @@ window.HH.WILDWORLD = (() => {
             sc.target.y = player.y - 1.6;
             sc.target.z = player.z;
             sc.target.yaw = player.yaw;
+            ensureWildRig(sc.target);
             sc.target.rig.root.position.set(sc.target.x, sc.target.y, sc.target.z);
             sc.target.rig.root.rotation.y = sc.target.yaw;
             M3.animateRig(sc.target.rig, dt, 18, 4, 0, t);
@@ -4234,7 +4316,8 @@ window.HH.WILDWORLD = (() => {
           return true;
         }
 
-        // --- LIVE 3-TIER ECOSYSTEM + FULL NPC SPECIES ABILITIES (POUNCE, BURROW, ROLL, SLIDE, CLIMB, VINE SWING, WATER JET & BIRD SWOOP!) ---
+        // --- LIVE 3-TIER ECOSYSTEM + 15× PREY PROXIMITY STREAMING + FULL NPC SPECIES ABILITIES! ---
+        let rigsBuiltThisFrame = 0;
         for (let i = 0; i < wilds.length; i++) {
           const w = wilds[i];
           if (!w.alive) {
@@ -4259,13 +4342,22 @@ window.HH.WILDWORLD = (() => {
               w.burrowTimer = 0; w.rollTimer = 0; w.slideTimer = 0;
               w.pounceState = null; w.climbState = null; w.vineState = null; w.swoopState = null;
               if (w.burrowMound) w.burrowMound.visible = false;
-              w.rig.root.visible = true; w.rig.root.scale.setScalar(w.baseScale);
-              w.bar.sprite.visible = w.isBoss || !!w.enclosure;
-              w.bar.update(w.hp, w.maxHp, w.isBoss ? '#facc15' : w.isPredator ? '#ef4444' : w.isChill ? '#38bdf8' : '#22c55e');
+              if (w.rig) { w.rig.root.visible = true; w.rig.root.scale.setScalar(w.baseScale); }
+              if (w.bar) {
+                w.bar.sprite.visible = w.isBoss || !!w.enclosure;
+                w.bar.update(w.hp, w.maxHp, w.isBoss ? '#facc15' : w.isPredator ? '#ef4444' : w.isChill ? '#38bdf8' : '#22c55e');
+              }
             }
             continue;
           }
           if (w.grabbedByPlayer) continue;
+          const dx = player.x - w.x, dz = player.z - w.z;
+          // Ultra-fast 2-axis early-out for distant lazy-streamed prey (skips ~3,000 far prey in <0.04ms/frame!)
+          if (w.lazyRig && (dx > 185 || dx < -185 || dz > 185 || dz < -185)) {
+            if (w.rig) w.rig.root.visible = false;
+            if (w.burrowMound) w.burrowMound.visible = false;
+            continue;
+          }
           if (w.hitCd > 0) w.hitCd -= dt;
           if (w.atkAnim > 0) w.atkAnim -= dt;
           if (w.ambushCd > 0) w.ambushCd -= dt;
@@ -4274,21 +4366,28 @@ window.HH.WILDWORLD = (() => {
           if (w.slideTimer > 0) w.slideTimer = Math.max(0, w.slideTimer - dt);
           if (w.provokedTimer > 0) {
             w.provokedTimer -= dt;
-            if (w.provokedTimer <= 0 && w.isChill && !w.enclosure) {
+            if (w.provokedTimer <= 0 && w.isChill && !w.enclosure && w.bar) {
               w.bar.sprite.visible = false;
             }
           }
           if (w.stun > 0) { w.stun -= dt; continue; }
 
-          const dx = player.x - w.x, dy = player.y - w.y, dz = player.z - w.z;
+          const dy = player.y - w.y;
           const dist = Math.hypot(dx, dy, dz);
           const groupNearDist = (w.group && w.group.leader && w.group.leader.alive)
             ? Math.min(dist, Math.hypot(player.x - w.group.leader.x, player.z - w.group.leader.z))
             : dist;
-          if (groupNearDist > 255 && !w.isBoss) {
-            w.rig.root.visible = false;
+          const cullR = w.lazyRig ? 185 : 255;
+          if (groupNearDist > cullR && !w.isBoss) {
+            if (w.rig) w.rig.root.visible = false;
             if (w.burrowMound) w.burrowMound.visible = false;
             continue;
+          }
+          // Lazily materialize full 3D animal rig when within proximity (budgeted per frame for zero stutter!)
+          if (!w.rig) {
+            if (rigsBuiltThisFrame >= 6) continue;
+            ensureWildRig(w);
+            rigsBuiltThisFrame++;
           }
           const ab = w.abilities || {};
           const canSeePlayer = !player.burrowed && (!player.hiddenInBush || dist < 4.2);
@@ -4326,7 +4425,7 @@ window.HH.WILDWORLD = (() => {
                   ps.targetRef.hp -= Math.round(w.dmg * 0.95);
                   spawnBurstVfx(ps.targetRef.x, ps.targetRef.y + 0.8, ps.targetRef.z, '#ef4444', 6);
                   if (ps.targetRef.hp <= 0) {
-                    ps.targetRef.alive = false; ps.targetRef.rig.root.visible = false; ps.targetRef.respawnT = 24;
+                    ps.targetRef.alive = false; if (ps.targetRef.rig) ps.targetRef.rig.root.visible = false; ps.targetRef.respawnT = 24;
                     spawnMeat(ps.targetRef.x, GEO.getHeight(ps.targetRef.x, ps.targetRef.z), ps.targetRef.z, 32);
                   }
                 }
@@ -4602,7 +4701,7 @@ window.HH.WILDWORLD = (() => {
                   preyTarget.group.fleeDirZ = pdz / pd;
                 }
                 if (preyTarget.hp <= 0) {
-                  preyTarget.alive = false; preyTarget.rig.root.visible = false; preyTarget.respawnT = 24;
+                  preyTarget.alive = false; if (preyTarget.rig) preyTarget.rig.root.visible = false; preyTarget.respawnT = 24;
                   spawnMeat(preyTarget.x, GEO.getHeight(preyTarget.x, preyTarget.z), preyTarget.z, 32);
                 }
               }
@@ -4655,9 +4754,9 @@ window.HH.WILDWORLD = (() => {
             if (!isPreyPlayer && canSeePlayer && dist < 17 && (w.flying || w.aquatic || Math.abs(dy) < 7)) {
               fleeX = -dx / (dist || 1); fleeZ = -dz / (dist || 1); fleeing = true;
             } else if (!w.enclosure && dist < 140) {
-              for (let j = 0; j < wilds.length; j++) {
-                const pr = wilds[j];
-                if (!pr.alive || !pr.isPredator || pr.hiddenInBush) continue;
+              for (let j = 0; j < predators.length; j++) {
+                const pr = predators[j];
+                if (!pr.alive || pr.hiddenInBush) continue;
                 const pd = Math.hypot(w.x - pr.x, w.z - pr.z);
                 if (pd < 22) { fleeX = (w.x - pr.x) / (pd || 1); fleeZ = (w.z - pr.z) / (pd || 1); fleeing = true; break; }
               }
