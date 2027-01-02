@@ -650,7 +650,7 @@ window.HH.WILDWORLD = (() => {
       const fog = new THREE.FogExp2('#9ecdf2', 0.0018);
       scene.fog = fog;
 
-      const camera = new THREE.PerspectiveCamera(58, 16 / 9.6, 0.4, 1850);
+      const camera = new THREE.PerspectiveCamera(58, 16 / 9.6, 0.7, 1850);
 
       const hemiLight = new THREE.HemisphereLight('#93c5fd', '#4b5e3c', 0.72);
       scene.add(hemiLight);
@@ -3615,18 +3615,23 @@ window.HH.WILDWORLD = (() => {
             if (p >= 1) {
               const tgt = ss.target;
               if (tgt && tgt.alive) {
-                const grabDmg = Math.round((tgt.isBoss ? 52 : 24) * sp.stats.atk * (player.surgeTimer > 0 ? 1.45 : 1.0));
+                const grabDmg = Math.round((tgt.isBoss ? 52 : 22) * sp.stats.atk * (player.surgeTimer > 0 ? 1.45 : 1.0));
                 spawnRingVfx(tgt.x, tgt.y + 0.4, tgt.z, '#facc15', 0.9, 5.2, 0.42);
                 spawnBurstVfx(tgt.x, tgt.y + 0.9, tgt.z, '#fb923c', 12);
                 A.boom();
                 if (!tgt.isBoss) {
-                  // Clamp talons cleanly onto Prey, Chill, OR Predator animal (no attacking while carrying — fly HIGH & drop for fall damage!)
-                  tgt.grabbedByPlayer = true;
-                  tgt.fallingDrop = null;
-                  tgt.hiddenInBush = false; tgt.bushHome = null;
-                  player.swoopCarry = { target: tgt, timer: 16.0 };
-                  if (elSwoopTouchLbl) elSwoopTouchLbl.textContent = 'DROP';
-                  showBanner(`🦅 GRABBED ${tgt.displayName.toUpperCase()}! Fly HIGH & tap 🦅 DROP (X) — higher drop = MASSIVE fall damage!`, 3.8);
+                  // Deal swoop-strike impact damage on connect, then clamp talons & carry (no attacking while carrying — drop high for fall damage!)
+                  hitWild(tgt, grabDmg, 0);
+                  if (tgt.alive) {
+                    tgt.grabbedByPlayer = true;
+                    tgt.fallingDrop = null;
+                    tgt.hiddenInBush = false; tgt.bushHome = null;
+                    player.swoopCarry = { target: tgt, timer: 16.0 };
+                    if (elSwoopTouchLbl) elSwoopTouchLbl.textContent = 'DROP';
+                    showBanner(`🦅 SWOOP STRIKE (-${grabDmg} HP) & GRABBED ${tgt.displayName.toUpperCase()}! Fly HIGH & tap 🦅 DROP (X) for fall damage!`, 3.8);
+                  } else {
+                    showBanner(`🦅 SWOOP KO on ${tgt.displayName.toUpperCase()} (-${grabDmg} HP)! Collect the 🍖 Meat!`, 3.0);
+                  }
                 } else {
                   hitWild(tgt, grabDmg, 2.0);
                   showBanner(`🦅 AERIAL DIVE-BOMB ON ${tgt.displayName.toUpperCase()} (-${grabDmg} HP)! Pull up back into the sky!`, 3.0);
@@ -3873,6 +3878,7 @@ window.HH.WILDWORLD = (() => {
         } else {
           pounceGuideGroup.visible = false;
           elPounceWrap.classList.add('hidden');
+          const prevMoveX = player.x, prevMoveZ = player.z;
           if (player.lungeTimer > 0) {
             player.lungeTimer -= dt;
             player.x += player.lungeVx * dt;
@@ -3901,6 +3907,8 @@ window.HH.WILDWORLD = (() => {
           } else {
             player.speed = 0;
           }
+          player._prevMoveX = prevMoveX;
+          player._prevMoveZ = prevMoveZ;
 
           // Auto-latch onto a climbable tree trunk when holding Climb (T / #touch-climb) near any tree!
           if (canClimb && !player.perchedTree && !player.burrowed && player.climbCd <= 0 && (keys['KeyT'] || touchState.holdClimb)) {
@@ -3950,12 +3958,47 @@ window.HH.WILDWORLD = (() => {
           }
         }
 
-        // SOLID 3D BUILDING & WALL COLLISIONS ON EVERY FRAME
+        // SOLID 3D BUILDING, ROCK & MOUNTAIN CLIFF COLLISIONS ON EVERY FRAME
         const skyFloor = isBird ? GEO.getSkyFloorAt(player.x, player.y, player.z) : null;
         const branchFloor = (canClimb || isBird) ? world.getBranchFloorAt(player.x, player.y, player.z) : null;
         let inWaterBody = false;
         if (!player.pounceFlight && !player.climbingTree && !player.swoopState && !player.swoopPicking && !player.swingingVine && !player.vineLaunch) {
           world.resolveCollisions(player, 1.25);
+
+          // 🏔️ Solid Steep Mountain Slope Blocking: non-flying ground animals slide cleanly along steep cliffs instead of walking into/through mountains!
+          if (!isBird && !player.perchedTree && typeof player._prevMoveX === 'number') {
+            const pmx = player._prevMoveX, pmz = player._prevMoveZ;
+            const stepD = Math.hypot(player.x - pmx, player.z - pmz);
+            if (stepD > 0.005) {
+              const hPrev = GEO.getHeight(pmx, pmz);
+              const hNext = GEO.getHeight(player.x, player.z);
+              const dh = hNext - hPrev;
+              const eps = 2.0;
+              const gx = (GEO.getHeight(player.x + eps, player.z) - GEO.getHeight(player.x - eps, player.z)) / (2 * eps);
+              const gz = (GEO.getHeight(player.x, player.z + eps) - GEO.getHeight(player.x, player.z - eps)) / (2 * eps);
+              const gradMag = Math.hypot(gx, gz);
+              if (dh > 0.02 && hNext > GEO.WATER_Y + 0.8 && (dh / stepD > 0.50 || (hNext > 18 && gradMag > 0.42))) {
+                let slid = false;
+                if (gradMag > 0.001) {
+                  const ux = gx / gradMag, uz = gz / gradMag;
+                  const dx = player.x - pmx, dz = player.z - pmz;
+                  const upDot = dx * ux + dz * uz;
+                  if (upDot > 0) {
+                    const sx = pmx + (dx - upDot * ux);
+                    const sz = pmz + (dz - upDot * uz);
+                    if (GEO.getHeight(sx, sz) <= hPrev + 0.14) {
+                      player.x = sx; player.z = sz;
+                      slid = true;
+                    }
+                  }
+                }
+                if (!slid) {
+                  player.x = pmx; player.z = pmz;
+                }
+                world.resolveCollisions(player, 1.25);
+              }
+            }
+          }
 
           const newTerrainY = GEO.getHeight(player.x, player.z);
           const overWater = newTerrainY < GEO.WATER_Y - 0.15;
@@ -4043,7 +4086,7 @@ window.HH.WILDWORLD = (() => {
             } else { player.vy = 0; }
 
             player.y = Math.min(350, player.y + player.vy * dt);
-            if (player.y <= floorY && !wantDown) { player.y = floorY; if (player.vy < 0) player.vy = 0; }
+            if (player.y < floorY) { player.y = floorY; if (player.vy < 0) player.vy = 0; }
             player.zHeight = Math.max(0, player.y - floorY);
 
             if (GEO.isInSkyKingdom(player.x, player.y, player.z) && !player.inSkyBannerShown) {
@@ -5675,7 +5718,13 @@ window.HH.WILDWORLD = (() => {
         const horizDist = Math.cos(camPitch) * effCamDist;
         let camX = camTarget.x - Math.sin(camYaw) * horizDist;
         let camZ = camTarget.z - Math.cos(camYaw) * horizDist;
-        const camTerrainY = GEO.getHeight(camX, camZ) + 0.9;
+        const camTerrainY = Math.max(
+          GEO.getHeight(camX, camZ),
+          GEO.getHeight(camX + 1.2, camZ),
+          GEO.getHeight(camX - 1.2, camZ),
+          GEO.getHeight(camX, camZ + 1.2),
+          GEO.getHeight(camX, camZ - 1.2)
+        ) + 1.1;
         let camY = Math.max(camTerrainY, camTarget.y + Math.sin(camPitch) * effCamDist);
         if (curHouse) {
           camX = Math.max(curHouse.x - curHouse.hx + 0.65, Math.min(curHouse.x + curHouse.hx - 0.65, camX));

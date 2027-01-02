@@ -139,9 +139,9 @@ window.HH.WORLD3D_GEO = (() => {
   }
 
   function riverHalfWidth(z) {
-    const lagoonBoost = Math.exp(-Math.pow((z + 40) / 95, 2)) * 34;
-    const mouthBoost = smoothstep(1200, 1680, z) * 110;
-    return 28 + Math.sin(z * 0.006) * 6 + lagoonBoost + mouthBoost;
+    const lagoonBoost = Math.exp(-Math.pow((z + 40) / 95, 2)) * 36;
+    const mouthBoost = smoothstep(1200, 1680, z) * 112;
+    return 34 + Math.sin(z * 0.006) * 5 + lagoonBoost + mouthBoost;
   }
 
   function jungleTribZ(x) {
@@ -149,8 +149,8 @@ window.HH.WORLD3D_GEO = (() => {
   }
 
   function isInJungleBranch(x, z) {
-    if (x < -3900 || x > riverX(z) + 20) return false;
-    return Math.abs(z - jungleTribZ(x)) < 24;
+    if (x < -3900 || x > riverX(z) + 26) return false;
+    return Math.abs(z - jungleTribZ(x)) < 30;
   }
 
   function oceanCoastZ(x) {
@@ -299,8 +299,8 @@ window.HH.WORLD3D_GEO = (() => {
     };
   }
 
-  // Continuous 3D Elevation (Land Peaks up to +44m, Underwater Ocean down to -21m & Sculpted Lost Extinct Island!)
-  function getHeight(x, z) {
+  // Continuous 3D Analytic Elevation (used to build the exact 380×285 terrain mesh height grid!)
+  function getAnalyticHeight(x, z) {
     const bw = biomeWeights(x, z);
 
     const n1 = Math.sin(x * 0.0038) * Math.cos(z * 0.0038) * 7.5;
@@ -319,9 +319,11 @@ window.HH.WORLD3D_GEO = (() => {
     const hBamboo = 3.5 + Math.abs(Math.cos(x * 0.005 - z * 0.004)) * 8.2 + n2 * 0.7;
     // Wide-Open Rolling Golden African Savanna Plains with gentle red-earth kopje rises!
     const hSavanna = 2.9 + Math.sin(x * 0.0042 + 0.5) * Math.cos(z * 0.0045) * 3.8 + n2 * 0.42 + n3 * 0.22;
-    // Dramatic Stepped Crystal Canyon Mesas & Shimmering Gorges!
+    // Dramatic Smoothly-Terraced Crystal Canyon Mesas & Shimmering Gorges!
     const canyonRaw = Math.abs(Math.sin(x * 0.0046 - z * 0.0042)) * 18.0 + Math.cos(x * 0.012) * 3.5;
-    const hCrystal = 4.6 + Math.floor(canyonRaw / 4.2) * 3.2 + (canyonRaw % 4.2) * 0.55 + n3 * 0.6;
+    const cStep = Math.floor(canyonRaw / 4.2);
+    const cFrac = smoothstep(0.12, 0.88, (canyonRaw % 4.2) / 4.2);
+    const hCrystal = 4.6 + (cStep + cFrac) * 3.3 + n3 * 0.55;
 
     let h = hMeadow * bw.meadow + hJungle * bw.jungle + hArctic * bw.arctic + hDesert * bw.desert
           + hSakura * bw.sakura + hVolcano * bw.volcano + hSwamp * bw.swamp
@@ -397,22 +399,22 @@ window.HH.WORLD3D_GEO = (() => {
       }
     }
 
-    // Carve Deep Winding 3D River & Pawville Dive Lagoon
+    // Carve Deep, Smooth Winding 3D River & Pawville Dive Lagoon (wide flat-bottom channel -> zero bank-bridging triangles!)
     const rDist = Math.abs(x - riverX(z));
     const rW = riverHalfWidth(z);
-    if (rDist < rW + 26) {
-      const t = 1 - smoothstep(rW * 0.55, rW + 26, rDist);
-      const bedY = -16.2 + Math.sin(z * 0.015) * 2.2 + Math.cos(x * 0.04) * 1.1;
+    if (rDist < rW + 34) {
+      const t = 1 - smoothstep(rW * 0.72, rW + 34, rDist);
+      const bedY = -16.2 + Math.sin(z * 0.015) * 1.8;
       h = h * (1 - t) + bedY * t;
     }
 
-    // Carve Jungle River Tributary branching west through Rainforest & Crystal border!
-    if (x > -3950 && x < riverX(z) + 32) {
+    // Carve Smooth Jungle River Tributary branching west through Rainforest & Crystal border!
+    if (x > -3950 && x < riverX(z) + 38) {
       const tbDist = Math.abs(z - jungleTribZ(x));
-      if (tbDist < 42) {
+      if (tbDist < 56) {
         const endFade = smoothstep(-3950, -3720, x);
-        const t = (1 - smoothstep(14, 42, tbDist)) * endFade;
-        const bedY = -12.5 + Math.sin(x * 0.016) * 1.6;
+        const t = (1 - smoothstep(24, 56, tbDist)) * endFade;
+        const bedY = -12.8 + Math.sin(x * 0.016) * 1.4;
         h = h * (1 - t) + bedY * t;
       }
     }
@@ -455,6 +457,49 @@ window.HH.WORLD3D_GEO = (() => {
     }
 
     return h;
+  }
+
+  // High-resolution 380×285 terrain height grid (~24.5m cells) for exact 0.000m mesh-to-physics terrain matching!
+  const TERR_SEG_X = 380;
+  const TERR_SEG_Z = 285;
+  let terrainGridH = null;
+
+  function ensureTerrainGrid() {
+    if (terrainGridH) return terrainGridH;
+    const cols = TERR_SEG_X + 1, rows = TERR_SEG_Z + 1;
+    const arr = new Float32Array(cols * rows);
+    const wFull = HALF_W * 2, dFull = HALF_D * 2;
+    for (let iz = 0; iz < rows; iz++) {
+      const z = -HALF_D + (iz / TERR_SEG_Z) * dFull;
+      const rowOff = iz * cols;
+      for (let ix = 0; ix < cols; ix++) {
+        const x = -HALF_W + (ix / TERR_SEG_X) * wFull;
+        arr[rowOff + ix] = getAnalyticHeight(x, z);
+      }
+    }
+    terrainGridH = arr;
+    return arr;
+  }
+
+  // Exact barycentric interpolation matching THREE.PlaneGeometry(HALF_W*2, HALF_D*2, TERR_SEG_X, TERR_SEG_Z) after rotateX(-PI/2)
+  function getHeight(x, z) {
+    const grid = ensureTerrainGrid();
+    const cols = TERR_SEG_X + 1;
+    const gx = ((x + HALF_W) / (HALF_W * 2)) * TERR_SEG_X;
+    const gz = ((z + HALF_D) / (HALF_D * 2)) * TERR_SEG_Z;
+    const ix = Math.max(0, Math.min(TERR_SEG_X - 1, Math.floor(gx)));
+    const iz = Math.max(0, Math.min(TERR_SEG_Z - 1, Math.floor(gz)));
+    const fx = Math.max(0, Math.min(1, gx - ix));
+    const fz = Math.max(0, Math.min(1, gz - iz));
+    const i00 = iz * cols + ix;
+    const h00 = grid[i00];
+    const h10 = grid[i00 + 1];
+    const h01 = grid[i00 + cols];
+    const h11 = grid[i00 + cols + 1];
+    if (fx + fz <= 1) {
+      return h00 + fx * (h10 - h00) + fz * (h01 - h00);
+    }
+    return h11 + (1 - fx) * (h01 - h11) + (1 - fz) * (h10 - h11);
   }
 
   function getSkyFloorAt(x, y, z) {
@@ -746,10 +791,14 @@ window.HH.WORLD3D_GEO = (() => {
                 const dx = ent.x - c.x, dz = ent.z - c.z;
                 const minD = c.r + radius;
                 const d2 = dx * dx + dz * dz;
-                if (d2 < minD * minD && d2 > 0.0001) {
-                  const d = Math.sqrt(d2);
-                  ent.x = c.x + (dx / d) * minD;
-                  ent.z = c.z + (dz / d) * minD;
+                if (d2 < minD * minD) {
+                  if (d2 > 0.0001) {
+                    const d = Math.sqrt(d2);
+                    ent.x = c.x + (dx / d) * minD;
+                    ent.z = c.z + (dz / d) * minD;
+                  } else {
+                    ent.x = c.x + minD;
+                  }
                 }
               }
             }
@@ -758,8 +807,9 @@ window.HH.WORLD3D_GEO = (() => {
       }
     }
 
-    // 1. SCULPTED 9360m × 6920m 3D TERRAIN (3× BIGGER!) + DEEP OCEAN + LOST EXTINCT ISLAND!
-    const segX = 230, segZ = 175;
+    // 1. SCULPTED 9360m × 6920m HIGH-RES 3D TERRAIN (380×285 Exact-Match Grid!) + DEEP OCEAN + LOST EXTINCT ISLAND!
+    const segX = TERR_SEG_X, segZ = TERR_SEG_Z;
+    const gridH = ensureTerrainGrid();
     const tGeo = new THREE.PlaneGeometry(HALF_W * 2, HALF_D * 2, segX, segZ);
     tGeo.rotateX(-Math.PI / 2);
 
@@ -795,7 +845,7 @@ window.HH.WORLD3D_GEO = (() => {
 
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i), z = pos.getZ(i);
-      const h = getHeight(x, z);
+      const h = gridH[i];
       pos.setY(i, h);
 
       const bw = biomeWeights(x, z);
@@ -852,15 +902,17 @@ window.HH.WORLD3D_GEO = (() => {
     terrain.receiveShadow = true;
     scene.add(terrain);
 
-    // 2. DOUBLE-SIDED SHIMMERING 3D OCEAN & RIVER SURFACE (Visible looking down AND looking up from underwater!)
-    const waterGeo = new THREE.PlaneGeometry(HALF_W * 2, HALF_D * 2, 1, 1);
+    // 2. SUBDIVIDED, ZERO-Z-FIGHTING SHIMMERING 3D OCEAN & RIVER SURFACE (Visible looking down AND looking up from underwater!)
+    const waterGeo = new THREE.PlaneGeometry(HALF_W * 2, HALF_D * 2, 72, 54);
     waterGeo.rotateX(-Math.PI / 2);
     const waterMat = new THREE.MeshStandardMaterial({
-      color: '#1b95cc', map: tex.water, roughness: 0.12, metalness: 0.32,
-      transparent: true, opacity: 0.80, side: THREE.DoubleSide
+      color: '#1b95cc', map: tex.water, roughness: 0.14, metalness: 0.28,
+      transparent: true, opacity: 0.84, side: THREE.DoubleSide,
+      depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1
     });
     const water = new THREE.Mesh(waterGeo, waterMat);
     water.position.y = WATER_Y;
+    water.renderOrder = 2;
     water.receiveShadow = true;
     scene.add(water);
 
@@ -2092,6 +2144,7 @@ window.HH.WORLD3D_GEO = (() => {
               // Stepped Pride Rock Sandstone Outcrop!
               const rockBase = new THREE.Mesh(new THREE.DodecahedronGeometry(6.8, 0), matSandstone);
               rockBase.scale.set(1.5, 0.85, 1.1); rockBase.position.set(hx - 12, y + 3.2, hz - 8); rockBase.castShadow = true; scene.add(rockBase);
+              addCollider(hx - 12, hz - 8, 7.2, y + 8);
               const rockLedge = new THREE.Mesh(new THREE.BoxGeometry(9.5, 1.6, 4.6), matSandstone);
               rockLedge.position.set(hx - 8, y + 6.2, hz - 6); rockLedge.rotation.z = 0.14; rockLedge.castShadow = true; scene.add(rockLedge);
               // Flat-Top African Acacia Trees
@@ -2110,6 +2163,7 @@ window.HH.WORLD3D_GEO = (() => {
               // Stepped Rocky Waterfall cascading into a Turquoise Rainforest Pool!
               const cliff = new THREE.Mesh(new THREE.DodecahedronGeometry(6.2, 0), matStone);
               cliff.scale.set(1.3, 1.4, 1.0); cliff.position.set(hx + 12, y + 5.0, hz - 10); cliff.castShadow = true; scene.add(cliff);
+              addCollider(hx + 12, hz - 10, 7.0, y + 12);
               const fallMat = new THREE.MeshStandardMaterial({ color: '#38bdf8', emissive: '#0284c7', emissiveIntensity: 0.35, transparent: true, opacity: 0.82, roughness: 0.14 });
               const fall = new THREE.Mesh(new THREE.BoxGeometry(3.8, 8.8, 0.7), fallMat);
               fall.position.set(hx + 10.5, y + 4.4, hz - 4.8); scene.add(fall);
@@ -2128,8 +2182,10 @@ window.HH.WORLD3D_GEO = (() => {
               // Dramatic Sculpted Arctic Glacier Cliff & Ice Arch + Sunken Penguin Swimming Pool!
               const glacier = new THREE.Mesh(new THREE.DodecahedronGeometry(6.5, 0), matIce);
               glacier.scale.set(1.4, 1.25, 1.1); glacier.position.set(hx - 12, y + 4.8, hz + 8); glacier.castShadow = true; scene.add(glacier);
+              addCollider(hx - 12, hz + 8, 7.6, y + 12);
               const spire = new THREE.Mesh(new THREE.ConeGeometry(4.2, 11.5, 6), matIce);
               spire.position.set(hx - 16, y + 5.9, hz - 4); scene.add(spire);
+              addCollider(hx - 16, hz - 4, 4.2, y + 12);
               const poolRim = new THREE.Mesh(new THREE.CylinderGeometry(9.6, 10.2, 0.55, 18), matRoofSnow);
               poolRim.position.set(hx + 7, y + 0.45, hz + 2); scene.add(poolRim);
               const icePool = new THREE.Mesh(new THREE.CylinderGeometry(8.6, 8.6, 0.42, 18), waterMat);
@@ -2165,6 +2221,7 @@ window.HH.WORLD3D_GEO = (() => {
               koi.position.set(hx - 2, y + 0.38, hz + 7); scene.add(koi);
               const outRock = new THREE.Mesh(new THREE.DodecahedronGeometry(4.5, 0), new THREE.MeshStandardMaterial({ color: '#b45309', roughness: 0.9 }));
               outRock.scale.set(1.4, 0.85, 1.1); outRock.position.set(hx + 11, y + 2.2, hz - 9); scene.add(outRock);
+              addCollider(hx + 11, hz - 9, 5.2, y + 6);
             }
           });
         }
@@ -3050,7 +3107,7 @@ window.HH.WORLD3D_GEO = (() => {
         const sub = new THREE.Mesh(new THREE.ConeGeometry(3.4, 16 + (i % 2) * 5, 5), matIce);
         sub.position.set(Math.cos(a) * 9.0, 8, Math.sin(a) * 9.0); sg.add(sub);
       }
-      scene.add(sg); addCollider(lm.x, lm.z, 10.5);
+      scene.add(sg); addCollider(lm.x, lm.z, 12.8, getHeight(lm.x, lm.z) + 34);
 
       const aGeo = new THREE.PlaneGeometry(520, 62, 36, 4);
       const aMat = new THREE.MeshBasicMaterial({ color: '#2dd4bf', transparent: true, opacity: 0.34, side: THREE.DoubleSide, fog: false, depthWrite: false });
@@ -3061,7 +3118,7 @@ window.HH.WORLD3D_GEO = (() => {
 
     // 7c. Great Golden Pyramid with Twin Golden Obelisks & Temple Gateway
     {
-      const lm = LANDMARKS[2], pg = new THREE.Group(); pg.position.set(lm.x, getHeight(lm.x, lm.z), lm.z);
+      const lm = LANDMARKS[2], py = getHeight(lm.x, lm.z), pg = new THREE.Group(); pg.position.set(lm.x, py, lm.z);
       const pyr = new THREE.Mesh(new THREE.ConeGeometry(26, 32, 4), matSandstone);
       pyr.rotation.y = Math.PI / 4; pyr.position.y = 16; pyr.castShadow = true; pg.add(pyr);
       const cap = new THREE.Mesh(new THREE.ConeGeometry(5.0, 6.2, 4), matGold);
@@ -3071,8 +3128,9 @@ window.HH.WORLD3D_GEO = (() => {
         ob.position.set(ox, 6.75, 24); ob.castShadow = true; pg.add(ob);
         const tip = new THREE.Mesh(new THREE.ConeGeometry(1.7, 3.2, 4), matGold);
         tip.rotation.y = Math.PI / 4; tip.position.set(ox, 15.1, 24); pg.add(tip);
+        addCollider(lm.x + ox, lm.z + 24, 1.8, py + 17);
       });
-      scene.add(pg); addCollider(lm.x, lm.z, 18);
+      scene.add(pg); addBoxCollider(lm.x, lm.z, 18.8, 18.8, py + 32);
     }
 
     // 7d. Sakura Torii Shrine + Volcanic Lava Pools + NEW 💎 Grand Amethyst Citadel (Crystal Canyon!)
@@ -3094,7 +3152,7 @@ window.HH.WORLD3D_GEO = (() => {
     });
     // 7e. BIOME LANDMARK: 💎 Grand Amethyst Crystal Citadel (Guarded by 👑 Crystal T-Rex Titan!)
     {
-      const lm = LANDMARKS[3], cg = new THREE.Group(); cg.position.set(lm.x, getHeight(lm.x, lm.z), lm.z);
+      const lm = LANDMARKS[3], cy = getHeight(lm.x, lm.z), cg = new THREE.Group(); cg.position.set(lm.x, cy, lm.z);
       const matAmethyst = new THREE.MeshStandardMaterial({ color: '#a855f7', emissive: '#7c3aed', emissiveIntensity: 0.62, roughness: 0.16, metalness: 0.35 });
       const matCyanCry  = new THREE.MeshStandardMaterial({ color: '#22d3ee', emissive: '#06b6d4', emissiveIntensity: 0.70, roughness: 0.14, metalness: 0.38 });
       const matPinkCry  = new THREE.MeshStandardMaterial({ color: '#f472b6', emissive: '#db2777', emissiveIntensity: 0.58, roughness: 0.18, metalness: 0.32 });
@@ -3123,6 +3181,7 @@ window.HH.WORLD3D_GEO = (() => {
         const px = Math.cos(a) * rad, pz = Math.sin(a) * rad;
         const baseRock = new THREE.Mesh(new THREE.DodecahedronGeometry(4.2 + (i % 3) * 1.4, 0), matObsidian);
         baseRock.scale.set(1.2, 0.72, 1.1); baseRock.position.set(px, 1.8, pz); cg.add(baseRock);
+        addCollider(lm.x + px, lm.z + pz, 4.8 + (i % 3) * 1.2, cy + 16);
         for (let k = 0; k < 3; k++) {
           const ka = a + (k - 1) * 0.85;
           const shard = new THREE.Mesh(
@@ -3136,12 +3195,12 @@ window.HH.WORLD3D_GEO = (() => {
       }
       const cLight = new THREE.PointLight('#22d3ee', 2.4, 120, 1.25);
       cLight.position.set(0, 28, 0); cg.add(cLight);
-      scene.add(cg); addCollider(lm.x, lm.z, 17);
+      scene.add(cg); addCollider(lm.x, lm.z, 20.5, cy + 36);
     }
 
     // 7f. NEW GOLDEN SAVANNA LANDMARK: 🦁 Pride Rock Kopje (Overlooking the Savanna Watering Hole, guarded by 👑 Savanna Emperor Lion!)
     {
-      const lm = LANDMARKS[4], pr = new THREE.Group(); pr.position.set(lm.x, getHeight(lm.x, lm.z), lm.z);
+      const lm = LANDMARKS[4], pry = getHeight(lm.x, lm.z), pr = new THREE.Group(); pr.position.set(lm.x, pry, lm.z);
       const matKopje = new THREE.MeshStandardMaterial({ color: '#b4653a', roughness: 0.92 });
       const matKopjeHi = new THREE.MeshStandardMaterial({ color: '#d48d56', roughness: 0.88 });
       const matKopjeDark = new THREE.MeshStandardMaterial({ color: '#6b3a22', roughness: 0.95 });
@@ -3172,6 +3231,7 @@ window.HH.WORLD3D_GEO = (() => {
         rock.scale.set(1.3, 0.72, 1.1);
         rock.position.set(Math.cos(a) * rad, 1.6, Math.sin(a) * rad);
         rock.castShadow = true; pr.add(rock);
+        addCollider(lm.x + Math.cos(a) * rad, lm.z + Math.sin(a) * rad, 3.6 + (i % 3) * 0.9, pry + 6);
       }
       // Iconic Flat-Topped Umbrella Acacia Guardian Tree beside Pride Rock
       const gTrunk = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.9, 11.5, 7), matBark);
@@ -3184,7 +3244,7 @@ window.HH.WORLD3D_GEO = (() => {
       const prLight = new THREE.PointLight('#fbbf24', 1.8, 95, 1.3);
       prLight.position.set(-12, 20, 8); pr.add(prLight);
 
-      scene.add(pr); addCollider(lm.x, lm.z, 21);
+      scene.add(pr); addCollider(lm.x, lm.z, 28.5, pry + 24);
     }
 
     // 7g. 💦 5 SCENIC ANIMATED 3D GEOLOGICAL WATERFALLS, NATURAL STONE ARCHES & MOUNTAIN CRAGS!
@@ -3242,7 +3302,15 @@ window.HH.WORLD3D_GEO = (() => {
           grp.add(bld);
         }
         scene.add(grp);
-        addCollider(wf.x - Math.sin(wf.rotY) * wf.w * 0.7, wf.z - Math.cos(wf.rotY) * wf.w * 0.7, wf.w * 0.9, wy + wf.h);
+        // Solid colliders for main waterfall mountain cliff + both flanking rock shoulders!
+        const cSin = Math.sin(wf.rotY), cCos = Math.cos(wf.rotY);
+        addCollider(wf.x - cSin * wf.w * 0.75, wf.z - cCos * wf.w * 0.75, wf.w * 1.45, wy + wf.h);
+        [-1, 1].forEach(side => {
+          const lx = side * wf.w * 0.82, lz = -wf.w * 0.32;
+          const sx = wf.x + lx * cCos + lz * cSin;
+          const sz = wf.z - lx * cSin + lz * cCos;
+          addCollider(sx, sz, wf.w * 0.76, wy + wf.h * 0.85);
+        });
         waterfallAnims.push({ curtain, foamRing, phase: wfi * 1.3 });
       });
 
@@ -3256,10 +3324,12 @@ window.HH.WORLD3D_GEO = (() => {
       ].forEach(ar => {
         const ay = getHeight(ar.x, ar.z);
         const ag = new THREE.Group(); ag.position.set(ar.x, ay, ar.z); ag.rotation.y = ar.rotY;
+        const aSin = Math.sin(ar.rotY), aCos = Math.cos(ar.rotY);
         [-ar.span * 0.46, ar.span * 0.46].forEach(px => {
           const pier = new THREE.Mesh(new THREE.DodecahedronGeometry(3.6, 0), matArchStone);
           pier.scale.set(1.0, ar.h / 5.2, 1.15);
           pier.position.set(px, ar.h * 0.42, 0); pier.castShadow = true; ag.add(pier);
+          addCollider(ar.x + px * aCos, ar.z - px * aSin, 4.1, ay + ar.h);
         });
         const bridgeSpan = new THREE.Mesh(new THREE.BoxGeometry(ar.span * 1.05, 3.2, 4.4), matArchStone);
         bridgeSpan.position.set(0, ar.h * 0.88, 0); bridgeSpan.castShadow = true; ag.add(bridgeSpan);
@@ -3504,9 +3574,13 @@ window.HH.WORLD3D_GEO = (() => {
       calderaLight.position.set(vx, Math.max(28, vPeakY + 6), vz); eg.add(calderaLight);
       for (let i = 0; i < 10; i++) {
         const a = (i / 10) * Math.PI * 2;
-        const spire = new THREE.Mesh(new THREE.ConeGeometry(4.5 + (i % 3) * 1.4, 14 + (i % 2) * 5, 6), matBasalt);
-        spire.position.set(vx + Math.cos(a) * 23, Math.max(23, vPeakY - 2), vz + Math.sin(a) * 23);
+        const rSpire = 4.5 + (i % 3) * 1.4;
+        const hSpire = 14 + (i % 2) * 5;
+        const sx = vx + Math.cos(a) * 23, sz = vz + Math.sin(a) * 23;
+        const spire = new THREE.Mesh(new THREE.ConeGeometry(rSpire, hSpire, 6), matBasalt);
+        spire.position.set(sx, Math.max(23, vPeakY - 2), sz);
         eg.add(spire);
+        addCollider(EXTINCT_ISLAND.x + sx, EXTINCT_ISLAND.z + sz, rSpire * 0.95, Math.max(23, vPeakY - 2) + hSpire * 0.6);
       }
       // Towering Volcanic Smoke Plume visible from far across the ocean!
       for (let s = 0; s < 7; s++) {
