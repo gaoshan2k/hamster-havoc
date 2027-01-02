@@ -698,14 +698,14 @@ window.HH.WILDWORLD = (() => {
       const ambPoints = new THREE.Points(ambGeo, ambMat);
       scene.add(ambPoints);
 
-      // --- PLAYER 3D RIG & NATURAL HABITAT SPAWN ---
+      // --- PLAYER 3D RIG & NATURAL HABITAT SPAWN (NEVER SPAWN NON-OCEAN ANIMALS IN WATER!) ---
       const HABITAT_SPAWNS = {
         savanna: { x: 1360, z: -180, yaw: 0.4,  label: '🦁 Golden African Savanna' },
         jungle:  { x: -1120, z: -480, yaw: 0.8, label: '🌴 Emerald Rainforest Jungle' },
         arctic:  { x: 1620, z: -1320, yaw: -2.4, label: '❄️ Frostpeak Arctic Tundra' },
-        desert:  { x: -320, z: 1180, yaw: 0.2,  label: '🏜️ Sunbaked Redrock Desert' },
+        desert:  { x: 180,  z: 1180, yaw: 0.2,  label: '🏜️ Sunbaked Redrock Desert' },
         bamboo:  { x: 1480, z: 980,  yaw: -1.2, label: '🎋 Jade Bamboo Forest' },
-        swamp:   { x: -2100, z: 1200, yaw: 0.6, label: '🌿 Misty Bayou Swamp' },
+        swamp:   { x: -2280, z: 1280, yaw: 0.6, label: '🌿 Misty Bayou Swamp' },
         sakura:  { x: -2380, z: 40,  yaw: 1.5,  label: '🌸 Sakura Blossom Valley' },
         volcano: { x: 2560, z: 60,   yaw: -1.6, label: '🌋 Obsidian Volcano Highlands' },
         crystal: { x: -2460, z: -1580, yaw: 0.9, label: '💎 Amethyst Crystal Canyon' },
@@ -719,17 +719,11 @@ window.HH.WILDWORLD = (() => {
       const spawnInWater = isOceanOnly || habKey === 'ocean';
       let startX = habitatSpawn.x;
       let startZ = habitatSpawn.z;
-      // Ensure non-aquatic land animals never spawn submerged in a lake/river
-      if (!spawnInWater && !isAquatic && !isBird) {
-        let hCheck = GEO.getHeight(startX, startZ);
-        if (hCheck < GEO.WATER_Y + 0.6) {
-          for (let tries = 0; tries < 16; tries++) {
-            const a = (tries / 16) * Math.PI * 2;
-            const tx = habitatSpawn.x + Math.cos(a) * 42;
-            const tz = habitatSpawn.z + Math.sin(a) * 42;
-            if (GEO.getHeight(tx, tz) >= GEO.WATER_Y + 0.8) { startX = tx; startZ = tz; break; }
-          }
-        }
+      // Guarantee NO land, amphibious, or bird animal EVER spawns in water (rivers, lakes, ditches, or ocean)!
+      if (!spawnInWater && habKey !== 'sky') {
+        const dry = GEO.findDryLandNear(startX, startZ, 280, 1.0, habKey);
+        startX = dry.x;
+        startZ = dry.z;
       }
       const startY = habitatSpawn.y !== undefined
         ? habitatSpawn.y
@@ -1070,7 +1064,12 @@ window.HH.WILDWORLD = (() => {
       function spawnWild(specKey, x, z, isBoss = false, customY = null, extraOpts = null) {
         const spec = AN.WILD_SPECIES[specKey];
         if (!spec) return null;
-        const y = customY !== null ? customY : Math.max(GEO.WATER_Y, GEO.getHeight(x, z));
+        // Guarantee NO land animal (including bosses, herds & wilds) EVER spawns in water (ocean, lake, river, or ditch)!
+        if (!spec.aquatic && !spec.flying && !extraOpts?.enclosure && customY === null) {
+          const dry = GEO.findDryLandNear(x, z, 240, 0.95);
+          x = dry.x; z = dry.z;
+        }
+        const y = customY !== null ? customY : Math.max(GEO.WATER_Y + (spec.aquatic ? -4 : 0.95), GEO.getHeight(x, z));
         const role = extraOpts?.roleOverride || spec.role || (spec.hostile ? 'predator' : 'prey');
         const isPredator = role === 'predator';
         const isChill = role === 'chill';
@@ -1136,6 +1135,10 @@ window.HH.WILDWORLD = (() => {
       function spawnGroup(specKey, count, cx, cz, groupLabel, spread = 13, customY = null, tagPrefixOverride = null) {
         const spec = AN.WILD_SPECIES[specKey];
         if (!spec || count < 2) return null;
+        if (!spec.aquatic && !spec.flying && customY === null) {
+          const dryC = GEO.findDryLandNear(cx, cz, 240, 0.95);
+          cx = dryC.x; cz = dryC.z;
+        }
         const role = spec.role || (spec.hostile ? 'predator' : 'prey');
         const isPredator = role === 'predator';
         const isChill = role === 'chill';
@@ -1184,9 +1187,9 @@ window.HH.WILDWORLD = (() => {
             const worldA = baseYaw + formAngle;
             mx = cx + Math.sin(worldA) * formDist;
             mz = cz + Math.cos(worldA) * formDist;
-            if (!spec.aquatic && !spec.flying && GEO.getHeight(mx, mz) < GEO.WATER_Y + 0.35) {
-              mx = cx + (Math.random() - 0.5) * 4;
-              mz = cz + (Math.random() - 0.5) * 4;
+            if (!spec.aquatic && !spec.flying && (GEO.isWaterAt(mx, mz) || GEO.getHeight(mx, mz) < GEO.WATER_Y + 0.95)) {
+              const dryM = GEO.findDryLandNear(mx, mz, 90, 0.95);
+              mx = dryM.x; mz = dryM.z;
             }
           }
           const my = customY !== null ? customY + (m % 3 - 1) * 0.8 : null;
@@ -1288,7 +1291,7 @@ window.HH.WILDWORLD = (() => {
       // =========================================================================
       // --- 🦁 GOLDEN AFRICAN SAVANNA HERDS, PRIDES & CLANS (East of Pawville, around Savanna Watering Hole & Pride Rock!) ---
       spawnGroup('zebra_prey',        14, 1300, -170, 'Savanna Zebra Mega-Herd', 22);
-      spawnGroup('zebra_prey',        12, 1210,  -40, 'Watering Hole Zebra Herd',20);
+      spawnGroup('zebra_prey',        12, 1250, -260, 'Watering Hole Zebra Herd',20);
       spawnGroup('savanna_wildebeest', 5, 1140, -320, 'Wildebeest Stampede Herd',15);
       spawnGroup('wild_impala',        5, 1390,   60, 'Savanna Impala Herd',     13);
       spawnGroup('wild_gazelle',       5, 1740,   45, 'Golden Gazelle Herd',     13);
@@ -1296,8 +1299,8 @@ window.HH.WILDWORLD = (() => {
       spawnGroup('chill_elephant',     4, 1585, -105, 'Savanna Elephant Herd',   18);
       spawnGroup('chill_hippo',        3, 1465,  -22, 'Watering Hole Hippo Pod', 14);
       spawnGroup('chill_rhino',        3, 1850, -190, 'Armored Rhino Crash',     15);
-      spawnGroup('savanna_ostrich',    4, 1185,  125, 'Savanna Ostrich Flock',   14);
-      spawnGroup('savanna_warthog',    3, 1060,  -85, 'Savanna Warthog Sounder', 12);
+      spawnGroup('savanna_ostrich',    4, 1280,  140, 'Savanna Ostrich Flock',   14);
+      spawnGroup('savanna_warthog',    3, 1180, -340, 'Savanna Warthog Sounder', 12);
       spawnGroup('savanna_lion',       4, 1630, -215, 'Pride Rock Lion Pride',   14);
       spawnGroup('savanna_lion',       3, 1910, -430, 'Eastern Savanna Pride',   14);
       spawnGroup('wild_hyena',         4, 1745, -470, 'Spotted Hyena Clan',      13);
@@ -1792,9 +1795,12 @@ window.HH.WILDWORLD = (() => {
           const randD = 4.2 + Math.random() * 6.5;
           let tx = cx + Math.sin(randA) * randD;
           let tz = cz + Math.cos(randA) * randD;
-          if (!isAquatic && !isBird && GEO.isWaterAt(tx, tz)) { tx = cx; tz = cz; }
+          if (!isOceanOnly && !isBird && GEO.isWaterAt(tx, tz)) {
+            const dry = GEO.findDryLandNear(cx, cz, 120, 0.95);
+            tx = dry.x; tz = dry.z;
+          }
           pm.x = tx; pm.z = tz;
-          pm.y = (isBird || isAquatic) ? cy : Math.max(GEO.WATER_Y, GEO.getHeight(tx, tz));
+          pm.y = (isBird || isOceanOnly) ? cy : Math.max(GEO.WATER_Y + 0.95, GEO.getHeight(tx, tz));
           pm.yaw = yaw + (Math.random() - 0.5) * 1.4;
           pm.idleYaw = pm.yaw;
           pm.wanderOffX = (Math.random() - 0.5) * 14;
@@ -1860,8 +1866,11 @@ window.HH.WILDWORLD = (() => {
         } else {
           spawnX = player.x + Math.sin(randA) * randDist;
           spawnZ = player.z + Math.cos(randA) * randDist;
-          if (!isAquatic && !isBird && GEO.isWaterAt(spawnX, spawnZ)) { spawnX = player.x; spawnZ = player.z; }
-          spawnY = (isBird || isAquatic) ? player.y : Math.max(GEO.WATER_Y, GEO.getHeight(spawnX, spawnZ));
+          if (!isOceanOnly && !isBird && GEO.isWaterAt(spawnX, spawnZ)) {
+            const dry = GEO.findDryLandNear(player.x, player.z, 120, 0.95);
+            spawnX = dry.x; spawnZ = dry.z;
+          }
+          spawnY = (isBird || isOceanOnly) ? player.y : Math.max(GEO.WATER_Y + 0.95, GEO.getHeight(spawnX, spawnZ));
         }
 
         const scaleVar = (scaleMap[sp.id] || 1.08) * (0.90 + (slotIdx % 3) * 0.05);
@@ -4236,8 +4245,12 @@ window.HH.WILDWORLD = (() => {
                 const a = w.group.leader.yaw + w.formAngle;
                 const rx = w.group.leader.x + Math.sin(a) * w.formDist;
                 const rz = w.group.leader.z + Math.cos(a) * w.formDist;
-                w.x = (!w.aquatic && !w.flying && GEO.isWaterAt(rx, rz)) ? w.group.leader.x : rx;
-                w.z = (!w.aquatic && !w.flying && GEO.isWaterAt(rx, rz)) ? w.group.leader.z : rz;
+                if (!w.aquatic && !w.flying && GEO.isWaterAt(rx, rz)) {
+                  const dryR = GEO.findDryLandNear(w.group.leader.x, w.group.leader.z, 90, 0.95);
+                  w.x = dryR.x; w.z = dryR.z;
+                } else {
+                  w.x = rx; w.z = rz;
+                }
                 w.y = w.aquatic || w.flying ? w.homeY : GEO.getHeight(w.x, w.z);
               } else {
                 w.x = w.homeX; w.y = w.homeY; w.z = w.homeZ;
@@ -4841,9 +4854,14 @@ window.HH.WILDWORLD = (() => {
             if (pm.respawnT <= 0) {
               pm.alive = true; pm.hp = pm.maxHp; pm.invuln = 1.0; pm.rig.root.visible = true;
               const ra = Math.random() * Math.PI * 2, rd = 5.0 + Math.random() * 6.5;
-              pm.x = player.x + Math.sin(ra) * rd;
-              pm.z = player.z + Math.cos(ra) * rd;
-              pm.y = (isBird || isAquatic) ? player.y : Math.max(GEO.WATER_Y, GEO.getHeight(pm.x, pm.z));
+              let rx = player.x + Math.sin(ra) * rd;
+              let rz = player.z + Math.cos(ra) * rd;
+              if (!isOceanOnly && !isBird && GEO.isWaterAt(rx, rz)) {
+                const dryP = GEO.findDryLandNear(player.x, player.z, 120, 0.95);
+                rx = dryP.x; rz = dryP.z;
+              }
+              pm.x = rx; pm.z = rz;
+              pm.y = (isBird || isOceanOnly) ? player.y : Math.max(GEO.WATER_Y + 0.95, GEO.getHeight(pm.x, pm.z));
               pm.bar.update(pm.hp, pm.maxHp, '#22d3ee');
             }
             continue;

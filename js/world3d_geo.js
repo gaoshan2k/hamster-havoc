@@ -201,7 +201,36 @@ window.HH.WORLD3D_GEO = (() => {
   }
 
   function isWaterAt(x, z) {
-    return isInOcean(x, z) || isInRiver(x, z) || isInLake(x, z);
+    return isInOcean(x, z) || isInRiver(x, z) || isInLake(x, z) || getHeight(x, z) <= WATER_Y + 0.12;
+  }
+
+  // Guarantee dry land spawn coordinates clear of ocean, rivers, lakes, and water-filled ditches!
+  function findDryLandNear(x, z, maxR = 260, minClearance = 0.95, preferBiome = null) {
+    const isDry = (tx, tz) => {
+      if (Math.abs(tx) > HALF_W - 100 || Math.abs(tz) > HALF_D - 100) return false;
+      if (isInOcean(tx, tz) || isInRiver(tx, tz) || isInLake(tx, tz)) return false;
+      return getHeight(tx, tz) >= WATER_Y + minClearance;
+    };
+    if (isDry(x, z)) return { x, z, y: getHeight(x, z) };
+    let fallback = null;
+    const rings = [10, 22, 36, 54, 78, 108, 142, 180, 220, maxR];
+    for (let ri = 0; ri < rings.length; ri++) {
+      const r = rings[ri];
+      if (r > maxR) break;
+      const steps = 16;
+      for (let s = 0; s < steps; s++) {
+        const a = (s / steps) * Math.PI * 2;
+        const tx = x + Math.cos(a) * r;
+        const tz = z + Math.sin(a) * r;
+        if (!isDry(tx, tz)) continue;
+        if (!preferBiome || getBiome(tx, tz) === preferBiome) {
+          return { x: tx, z: tz, y: getHeight(tx, tz) };
+        }
+        if (!fallback) fallback = { x: tx, z: tz, y: getHeight(tx, tz) };
+      }
+    }
+    if (fallback) return fallback;
+    return { x: DEN_POS.x - 10, z: DEN_POS.z - 8, y: getHeight(DEN_POS.x - 10, DEN_POS.z - 8) };
   }
 
   function distToSeg2D(px, pz, ax, az, bx, bz) {
@@ -4546,13 +4575,13 @@ window.HH.WORLD3D_GEO = (() => {
       HALF_W, HALF_D, WATER_Y, CITIES, ZOO_POS, PETSTORE_POS, PETSTORE_PEN, CITY_PLAZA_POS, OWNER_HOUSE_POS, ADOPTION_CAGES, SHOPS_POS, POUND_POS, JUNGLE_CANOPY_POS,
       MOUNTAINS, DITCHES, WATERFALLS, INTERCITY_ROADS, LAKES, LANDMARKS, OCEAN_SITES, EXTINCT_ISLAND, SKY_ISLANDS, UPDRAFTS, DEN_POS,
       terrain, water, clouds, aurora, berries, shopFoods, hidingBushes, climbTrees, getNearestClimbTree, jungleVines, jungleBranches, getNearestVine, getBranchFloorAt, cityCars, skyTrains, cityAnim, waterfallAnims, enterableHouses, boxColliders, resolveCollisions,
-      getHeight, getSkyFloorAt, isInSkyKingdom, isOnExtinctIsland, getBiome, riverX, riverHalfWidth, jungleTribZ, isInJungleBranch, isInRiver, isInLake, isInOcean, isWaterAt, isOnIntercityRoad, updateEnvironment
+      getHeight, getSkyFloorAt, isInSkyKingdom, isOnExtinctIsland, getBiome, riverX, riverHalfWidth, jungleTribZ, isInJungleBranch, isInRiver, isInLake, isInOcean, isWaterAt, findDryLandNear, isOnIntercityRoad, updateEnvironment
     };
   }
 
   return {
     HALF_W, HALF_D, WATER_Y, CITIES, ZOO_POS, PETSTORE_POS, PETSTORE_PEN, CITY_PLAZA_POS, OWNER_HOUSE_POS, ADOPTION_CAGES, SHOPS_POS, POUND_POS, JUNGLE_CANOPY_POS,
     MOUNTAINS, DITCHES, WATERFALLS, INTERCITY_ROADS, LAKES, LANDMARKS, OCEAN_SITES, EXTINCT_ISLAND, SKY_ISLANDS, UPDRAFTS, DEN_POS,
-    getHeight, getSkyFloorAt, isInSkyKingdom, isOnExtinctIsland, getBiome, riverX, riverHalfWidth, jungleTribZ, isInJungleBranch, isInRiver, isInLake, isInOcean, isWaterAt, isOnIntercityRoad, buildWorld
+    getHeight, getSkyFloorAt, isInSkyKingdom, isOnExtinctIsland, getBiome, riverX, riverHalfWidth, jungleTribZ, isInJungleBranch, isInRiver, isInLake, isInOcean, isWaterAt, findDryLandNear, isOnIntercityRoad, buildWorld
   };
 })();
